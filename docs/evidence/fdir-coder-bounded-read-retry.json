@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "purpose": "Bounded M1c retry after safe read recovery fix; not a benchmark",
+  "runId": "fd115784-3a1c-4d28-8e60-ec26dbc8fbb3",
+  "state": "FAILED",
+  "error": "Run deadline exceeded",
+  "engineCommit": "b30c7a4630ec0ab93c9ffc5eb37bc8da6012a089",
+  "implementationHash": "7a14dd4d758e0b81f98e9cb8f2ac2725814117721ac245dda6eac12766c16e53",
+  "profileManifestSha256": "3c1a664e5cee2b2c4c65108d052f4bc719e14836ae83ef46dc70990d3663b797",
+  "runnerImage": "sha256:c87d7221532437ec6bf04504ac6bb3fdb1d29a05c2a59d244f9f1e3be92f453c",
+  "modelConfig": {
+    "model": "qwen2.5-coder:7b",
+    "options": {
+      "num_ctx": 8192,
+      "num_predict": 4096,
+      "temperature": 0
+    },
+    "modelDigest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "requestTimeoutSeconds": 300
+  },
+  "modelIdentity": {
+    "model": {
+      "name": "qwen2.5-coder:7b",
+      "model": "qwen2.5-coder:7b",
+      "modified_at": "2026-12-03T10:19:38.269812427-08:00",
+      "size": 4683087561,
+      "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "7.6B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 3584
+      },
+      "capabilities": [
+        "completion",
+        "tools",
+        "insert"
+      ]
+    },
+    "serverVersion": {
+      "version": "0.33.3"
+    },
+    "modelParameters": null,
+    "templateSha256": "1e65450c30670713aa47fe23e8b9662bdf4065e81cc8e3cbfaa98924fcc0d320",
+    "licenseSha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+    "freeDiskBytes": 23296212992,
+    "inferenceRequestsMade": 0
+  },
+  "readiness": {
+    "purpose": "Non-inference installed-model load and database readiness before a new execution lease",
+    "loadResponse": {
+      "model": "qwen2.5-coder:7b",
+      "created_at": "2026-12-03T19:33:02.198362Z",
+      "message": {
+        "role": "assistant",
+        "content": ""
+      },
+      "done": true,
+      "done_reason": "load"
+    },
+    "options": {
+      "temperature": 0,
+      "num_ctx": 8192,
+      "num_predict": 4096
+    },
+    "loadedModels": [
+      {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "size": 4979792280,
+        "size_vram": 4979792280,
+        "context_length": 8192
+      }
+    ],
+    "databaseChecks": [
+      {
+        "index": 1,
+        "passed": true
+      },
+      {
+        "index": 2,
+        "passed": true
+      },
+      {
+        "index": 3,
+        "passed": true
+      },
+      {
+        "index": 4,
+        "passed": true
+      },
+      {
+        "index": 5,
+        "passed": true
+      }
+    ],
+    "inferenceRequests": 0,
+    "paidInference": false,
+    "acceptanceChanged": false
+  },
+  "requests": 5,
+  "completedUsageRecords": 4,
+  "recordedTokens": 15834,
+  "reservedUnknownTokens": 22124,
+  "modelUsage": [
+    {
+      "input": 2035,
+      "model": "qwen2.5-coder:7b",
+      "cached": 0,
+      "output": 784,
+      "requestId": null
+    },
+    {
+      "input": 1792,
+      "model": "qwen2.5-coder:7b",
+      "cached": 0,
+      "output": 580,
+      "requestId": null
+    },
+    {
+      "input": 4009,
+      "model": "qwen2.5-coder:7b",
+      "cached": 0,
+      "output": 1292,
+      "requestId": null
+    },
+    {
+      "input": 4029,
+      "model": "qwen2.5-coder:7b",
+      "cached": 0,
+      "output": 1313,
+      "requestId": null
+    }
+  ],
+  "acceptedUnverifiedProposals": 3,
+  "integratedProposals": 3,
+  "repairs": 2,
+  "fence": 1,
+  "published": false,
+  "verification": null,
+  "taskProposals": [
+    {
+      "task": "repair-1",
+      "state": "SUCCEEDED",
+      "error": null,
+      "runFence": 1,
+      "taskFence": 1,
+      "attempts": 1,
+      "resultSha256": "01aaa0e7efc1b660eee430d73873140cdeba639cdd91d8c6d9339c2a726dea1f",
+      "edits": [
+        {
+          "path": "src/api/functions/walk-directory.ts",
+          "contentSha256": "c7d2b5b727759ced8e8c642e8ec432cdf4d86838c4a8b03201ba5a4433b2d7ae"
+        },
+        {
+          "path": "src/api/functions/resolve-symlink.ts",
+          "contentSha256": "c9975b99b032d78697b86edd49855165a46f3cfe23740b340d8e20af15e40430"
+        }
+      ]
+    },
+    {
+      "task": "repair-1-retry",
+      "state": "SUCCEEDED",
+      "error": null,
+      "runFence": 1,
+      "taskFence": 1,
+      "attempts": 1,
+      "resultSha256": "c0f035796f8c1b110256145d300b6d4f753c527ab3a937e71f0419ffcdde495f",
+      "edits": [
+        {
+          "path": "src/api/functions/walk-directory.ts",
+          "contentSha256": "c7d2b5b727759ced8e8c642e8ec432cdf4d86838c4a8b03201ba5a4433b2d7ae"
+        },
+        {
+          "path": "src/api/functions/resolve-symlink.ts",
+          "contentSha256": "607cae0b4c439ca9aadc93cf4b5da7eff62a30c722acc9d17fd050aac0fc9c28"
+        }
+      ]
+    },
+    {
+      "task": "repair-2",
+      "state": "RUNNING",
+      "error": null,
+      "runFence": 1,
+      "taskFence": 1,
+      "attempts": 1,
+      "resultSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "edits": []
+    },
+    {
+      "task": "task-0",
+      "state": "SUCCEEDED",
+      "error": null,
+      "runFence": 1,
+      "taskFence": 1,
+      "attempts": 1,
+      "resultSha256": "ce26049dcf4692a06b2f1f77add74ac1ad11d708c6f4b9a67c7bf0cf53dc41cd",
+      "edits": [
+        {
+          "path": "src/api/functions/resolve-symlink.ts",
+          "contentSha256": "c9975b99b032d78697b86edd49855165a46f3cfe23740b340d8e20af15e40430"
+        }
+      ]
+    },
+    {
+      "task": "task-1",
+      "state": "SUCCEEDED",
+      "error": null,
+      "runFence": 1,
+      "taskFence": 1,
+      "attempts": 1,
+      "resultSha256": "162215206ee7fb2a5fb5466378902b63232232c984158db95ed5206ab2bf3aa7",
+      "edits": [
+        {
+          "path": "src/api/functions/walk-directory.ts",
+          "contentSha256": "c7d2b5b727759ced8e8c642e8ec432cdf4d86838c4a8b03201ba5a4433b2d7ae"
+        }
+      ]
+    }
+  ],
+  "relevantArtifacts": [
+    {
+      "name": "build-0",
+      "value": {
+        "code": 2,
+        "output": "\n> fdir@6.4.6 build\n> tsc\n\nsrc/api/functions/resolve-symlink.ts(8,23): error TS2724: '\"fs/promises\"' has no exported member named 'Stats'. Did you mean 'stat'?\nsrc/api/functions/resolve-symlink.ts(50,26): error TS1308: 'await' expressions are only allowed within async functions and at the top levels of modules.\nsrc/api/functions/resolve-symlink.ts(51,18): error TS1308: 'await' expressions are only allowed within async functions and at the top levels of modules.\nsrc/api/functions/walk-directory.ts(9,26): error TS2694: Namespace '\"fs/promises\"' has no exported member 'Dirent'.\nsrc/api/functions/walk-directory.ts(52,19): error TS2694: Namespace '\"fs/promises\"' has no exported member 'Dirent'.\nsrc/api/functions/walk-directory.ts(54,18): error TS2339: Property 'readdirSync' does not exist on type 'typeof import(\"fs/promises\")'.\n",
+        "durationMs": 6956
+      }
+    },
+    {
+      "name": "build-1",
+      "value": {
+        "code": 2,
+        "output": "\n> fdir@6.4.6 build\n> tsc\n\nsrc/api/functions/resolve-symlink.ts(8,23): error TS2724: '\"fs/promises\"' has no exported member named 'Stats'. Did you mean 'stat'?\nsrc/api/functions/resolve-symlink.ts(54,26): error TS1308: 'await' expressions are only allowed within async functions and at the top levels of modules.\nsrc/api/functions/resolve-symlink.ts(55,18): error TS1308: 'await' expressions are only allowed within async functions and at the top levels of modules.\nsrc/api/functions/walk-directory.ts(9,26): error TS2694: Namespace '\"fs/promises\"' has no exported member 'Dirent'.\nsrc/api/functions/walk-directory.ts(52,19): error TS2694: Namespace '\"fs/promises\"' has no exported member 'Dirent'.\nsrc/api/functions/walk-directory.ts(54,18): error TS2339: Property 'readdirSync' does not exist on type 'typeof import(\"fs/promises\")'.\n",
+        "durationMs": 5972
+      }
+    },
+    {
+      "name": "repair-noop-1",
+      "value": {
+        "reason": "model-proposed-no-effective-change"
+      }
+    }
+  ],
+  "transientReadRecovery": {
+    "retryLogEntries": 3,
+    "coordinatorFence": 1,
+    "generatedProposalsAfterReadRetries": true
+  },
+  "stderrSha256": "84c32e26fbbfd91ce23bbfec2a69e4338c88a63d14684afcd51341701890edbd",
+  "resultSha256": "df1c98637048f0f75f7977fb2e5fc877de962101b4ea1d650af53a4b001a1278",
+  "acceptanceChanged": false,
+  "paidInference": false,
+  "benchmarkCampaign": false,
+  "remoteReadback": {
+    "repository": "rohanshinde24/reposhift-fdir-demo",
+    "branch": "reposhift/fd115784-3a1c-4d28-8e60-ec26dbc8fbb3",
+    "branchStatus": 404,
+    "matchingPullRequests": 0
+  }
+}

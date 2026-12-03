@@ -95,6 +95,21 @@
       "published": false,
       "failureClassification": "generated-code compiler failures followed by database-read coordinator crash and expired-run recovery",
       "modelIdentitySource": "Runtime-pinned digest and options; see fdir-coder-readiness-attempt.json. Final request usage unknown."
+    },
+    {
+      "runId": "fd115784-3a1c-4d28-8e60-ec26dbc8fbb3",
+      "state": "FAILED",
+      "error": "Run deadline exceeded",
+      "requests": 5,
+      "completedUsageRecords": 4,
+      "recordedTokens": 15834,
+      "reservedUnknownTokens": 22124,
+      "acceptedUnverifiedProposals": 3,
+      "repairs": 2,
+      "published": false,
+      "model": "qwen2.5-coder:7b",
+      "evidence": "fdir-coder-bounded-read-retry.json",
+      "acceptanceChanged": false
     }
   ]
 }

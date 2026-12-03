@@ -484,3 +484,37 @@ code identities and receipt/log hashes are in
 `docs/evidence/2026-12-03-database-read-recovery.json`. M1c remains open pending
 a model-generated, independently verified draft delivery. Paid inference and
 benchmark campaigns remain on hold.
+
+## December 3, 2026 — Coding-model retry after read recovery
+
+Committed the verified bounded read-only recovery fix as `b30c7a4`, then reloaded
+the installed coding model without inference and passed five database readiness
+queries. Fresh canonical run `fd115784-3a1c-4d28-8e60-ec26dbc8fbb3` pinned that
+implementation, the same model digest/options, source, profile and runner. It
+recovered live connection-read failures and continued with coordinator fence 1;
+no coordinator replacement was needed. This is one observed recovery trace, not
+a comparative reliability or performance estimate.
+
+The model again changed the shared `fs` import and inserted `await` into synchronous
+code. Both builds failed with six compiler errors. Its first repair was a no-op;
+the permitted retry changed code without clearing the compiler errors. The next
+repair was still pending when the unchanged 900-second run deadline fired. The
+coordinator persisted `FAILED: Run deadline exceeded` and the CLI exited 1 without
+requiring manual terminal-state recovery. Three integrated proposals remain
+unverified. Five model requests yielded four usage records totaling 15,834 recorded
+tokens; the fifth reservation of 22,124 tokens remains unknown usage, not zero.
+
+Preserved full diagnostics, task/result hashes, model and implementation identity,
+readiness, usage and terminal-result hashes in
+`docs/evidence/fdir-coder-bounded-read-retry.json`, appending attempt 8 without
+altering any of the preceding seven entries. GitHub readback confirmed no branch
+or PR exists for this run in the authorized fork. Stopped the selected coding
+model and RepoShift compose services, preserving database volumes and all failed
+run artifacts. No RepoShift source push, paid inference or benchmark campaign.
+
+M1c remains incomplete. The installed model has repeated the same initial compiler
+mistakes and ineffective repair behavior under this frozen contract. Repeating
+the same configuration is not evidence of progress. The next core step is a
+review of the model's instruction/repair failure using these preserved responses;
+any subsequent attempt must keep the original acceptance gates. A reference
+delivery is still not an autonomous-model delivery.
