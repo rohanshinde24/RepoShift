@@ -426,3 +426,20 @@ canonical run using the installed digest and the same 103-test/protected-file/
 independent verification contract. Publish only a verified exact tree as a draft
 to the authorized `rohanshinde24/reposhift-fdir-demo` fork. No paid inference or
 benchmark campaign is authorized.
+
+The awake retry `ea744d2d-4f22-45a7-8a70-697c82f22ec2` reached EXECUTE but failed on
+a PostgreSQL connection timeout during its first model request. Run and task
+heartbeats also reported connection timeouts. No proposal was accepted and no PR
+was published. Its one reservation has unknown usage (15,022 reserved tokens),
+which remains reserved rather than being reported as zero inference consumption.
+Preserved it separately in `docs/evidence/fdir-coder-db-timeout.json`; all earlier
+attempts remain in the ledger. A cold-load/resource contribution is a hypothesis,
+not an established cause or coding-quality result.
+
+Before another execution lease, used Ollama's documented empty-message load request
+with the same 8,192-token context and generation options. It returned `done_reason:
+load` with no generated content. The installed digest was resident, and five
+subsequent database readiness queries succeeded. This was non-inference environment
+preparation, not a benchmark, synthetic migration or unaccounted generation request.
+No production connection timeout, run deadline, source/test boundary or acceptance
+check was changed. Proceed with a fresh canonical run while the host is awake.

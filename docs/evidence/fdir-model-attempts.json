@@ -65,6 +65,21 @@
       "published": false,
       "failureClassification": "Host clamshell suspension; deadline expired before inference. Not a model-quality failure.",
       "modelIdentitySource": "Installed digest and runtime checkpoint; see fdir-coder-host-suspend.json."
+    },
+    {
+      "runId": "ea744d2d-4f22-45a7-8a70-697c82f22ec2",
+      "model": "qwen2.5-coder:7b",
+      "state": "FAILED",
+      "error": "connection timeout expired",
+      "requests": 1,
+      "completedUsageRecords": 0,
+      "recordedTokens": 0,
+      "reservedUnknownTokens": 15022,
+      "acceptedUnverifiedProposals": 0,
+      "repairs": 0,
+      "published": false,
+      "failureClassification": "database-connection-timeout-during-first-model-request",
+      "modelIdentitySource": "Runtime-pinned digest; see fdir-coder-db-timeout.json. Unknown usage remains reserved."
     }
   ]
 }

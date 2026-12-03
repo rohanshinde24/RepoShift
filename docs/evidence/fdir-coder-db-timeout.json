@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "runId": "ea744d2d-4f22-45a7-8a70-697c82f22ec2",
+  "state": "FAILED",
+  "error": "connection timeout expired",
+  "classification": "database-connection-timeout-during-first-model-request",
+  "causeStatus": "Database timeout observed; resource/cold-load contribution is a hypothesis, not proven.",
+  "engineCommit": "73114c87d980ba97c80e4fe5f1a7a60b5921e0f0",
+  "implementationHash": "f7c7e27dbb2116c9149d30af5fb237b618c2ba8039c49ac7848edb50fccf7dc5",
+  "modelConfig": {
+    "model": "qwen2.5-coder:7b",
+    "options": {
+      "num_ctx": 8192,
+      "num_predict": 4096,
+      "temperature": 0
+    },
+    "modelDigest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "requestTimeoutSeconds": 300
+  },
+  "requests": 1,
+  "completedUsageRecords": 0,
+  "recordedTokens": 0,
+  "reservedUnknownTokens": 15022,
+  "acceptedUnverifiedProposals": 0,
+  "repairs": 0,
+  "published": false,
+  "events": [
+    {
+      "state": "QUEUED",
+      "detail": {},
+      "at": "2026-12-03 18:55:51.430934+00:00"
+    },
+    {
+      "state": "ANALYZE",
+      "detail": {},
+      "at": "2026-12-03 18:55:52.683778+00:00"
+    },
+    {
+      "state": "PLAN",
+      "detail": {},
+      "at": "2026-12-03 18:56:08.117645+00:00"
+    },
+    {
+      "state": "PLAN",
+      "detail": {
+        "planHash": "e35d84197613c50e9440a8e6d377c584a7f0fcb674020a62779632456b851357",
+        "planSchemaVersion": 1
+      },
+      "at": "2026-12-03 18:56:08.143687+00:00"
+    },
+    {
+      "state": "EXECUTE",
+      "detail": {},
+      "at": "2026-12-03 18:56:08.153245+00:00"
+    },
+    {
+      "state": "TASK_CLAIMED",
+      "detail": {
+        "task": "task-0",
+        "fence": 1,
+        "worker": "97264:71cb4c06-0898-47c6-9b2f-696d222b9f1f",
+        "attempt": 1
+      },
+      "at": "2026-12-03 18:56:08.627176+00:00"
+    },
+    {
+      "state": "MODEL_RESERVED",
+      "detail": {
+        "task": "task-0",
+        "tokens": 15022,
+        "request": "aee631e1-49b0-4c68-874d-5cc1bfa30390"
+      },
+      "at": "2026-12-03 18:56:08.700853+00:00"
+    },
+    {
+      "state": "FAILED",
+      "detail": {},
+      "at": "2026-12-03 18:56:19.450800+00:00"
+    }
+  ],
+  "stderr": "Run heartbeat temporarily unavailable: connection timeout expired\nTask heartbeat failed for ea744d2d-4f22-45a7-8a70-697c82f22ec2/task-0 fence 1 after 8.2s: connection timeout expired\n",
+  "rawResultSha256": "85163ab8b951e834116e63cc7c6a9dd56e8867b1590f7ae95da781af7fc53811",
+  "paidInference": false,
+  "benchmarkCampaign": false,
+  "acceptanceChanged": false
+}
