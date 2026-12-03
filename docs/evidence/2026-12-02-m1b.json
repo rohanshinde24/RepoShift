@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-02",
+  "scope": "M1b local compatibility isolation; real PostgreSQL and separate Python/compiled Node clients. No benchmark, paid/model inference, or external mutation.",
+  "defaults": {
+    "python": "reposhift_python_v1",
+    "typescript-legacy": "reposhift_legacy_ts_v1"
+  },
+  "protocol": {
+    "python": 1,
+    "typescript-legacy": 1
+  },
+  "historicalDataPolicy": "Retain untagged records without adoption. Old binaries must be stopped; guards are not database authorization.",
+  "tests": {
+    "python": {
+      "command": "pytest -q python_tests",
+      "passed": 85,
+      "warnings": 1,
+      "log": "reports/local/m1b-python-final.log",
+      "note": "Final full suite includes setup.cfg assessment and resumed legacy-publication rejection."
+    },
+    "mixedEngine": {
+      "file": "python_tests/test_engine_isolation.py",
+      "tests": 13,
+      "backends": "Actual Python/Node store and queue against PostgreSQL, including deliberately shared schemas.",
+      "concurrentSchedule": {
+        "clientsPerEngine": 6,
+        "jobsPerEngine": 4,
+        "observedDuplicateOrForeignAcceptedClaims": 0,
+        "scope": "One regression schedule; not capacity or availability evidence."
+      }
+    },
+    "nodeUnit": {
+      "command": "npm test",
+      "passed": 18,
+      "note": "Legacy publisher test now asserts fail-closed/no network; canonical Python exact-tree reconciliation tests retained."
+    },
+    "nodeIntegration": {
+      "command": "npm run test:integration",
+      "passed": 20,
+      "log": "reports/local/m1b-node-integration.log"
+    },
+    "static": [
+      "npm run build",
+      "npm run lint",
+      "npm run format:check",
+      "ruff check reposhift python_tests scripts",
+      "ruff format --check reposhift python_tests scripts",
+      "git diff --check"
+    ],
+    "focusedAssessmentCli": {
+      "passed": 18
+    }
+  },
+  "canonicalReference": {
+    "runId": "d8f3949c-18d3-494d-af57-91a6b3cbe383",
+    "engine": "python",
+    "protocolVersion": 1,
+    "state": "COMPLETE",
+    "sourceCommit": "4a8b167170a049b516fe3aed18dfe1f8ef4a1bdf",
+    "sourceTree": "47e91e9b2d1a91e671ed4362a1c191aa461b85af",
+    "image": "sha256:5fbc5a52c2b311d99d08649d400fe2e615260dfd9e626020cf08c52b86127402",
+    "implementationHash": "f92fb2af71eababdaef385dbf717d6c7683d2cae44934d457206a41df71078a8",
+    "verification": {
+      "hidden": true,
+      "passed": true,
+      "forbidden": [],
+      "migration": true,
+      "regression": null
+    },
+    "upstreamTests": 103,
+    "modelRequests": 0,
+    "publishRequested": false
+  },
+  "sourceHashes": {
+    "reposhift": "2627ba0dd9d13473bb03334b5b0774d1dc497c6bdff29b352fb9006d40b692ca",
+    "src": "04d7c9460c25556e78949ad982f699918f9bfd9b497c417c816d990603d93bda"
+  }
+}

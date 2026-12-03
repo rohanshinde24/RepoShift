@@ -1,0 +1,47 @@
+{
+  "sourceCommit": "4a8b167170a049b516fe3aed18dfe1f8ef4a1bdf",
+  "sourceTree": "47e91e9b2d1a91e671ed4362a1c191aa461b85af",
+  "image": "sha256:48a081852b32adc32abf5383f17b83396a122a2aece4b4f8f3ad3c9df1878742",
+  "profileHash": "184e4d9fe765a86592b874eec073509b2820324f74439fe3c9c17abb6963b22e",
+  "implementationHash": "1d2bb870fca7ac1db1b841116ee7b3023f81c0cc96f67ae3d642e2c6b9ddbed9",
+  "verification": {
+    "hidden": true,
+    "passed": true,
+    "forbidden": [],
+    "migration": true,
+    "regression": null
+  },
+  "requests": 0,
+  "tokens": 0,
+  "commit": "6c9979b122f5582222f7b2efbd39ed937e59184f",
+  "runId": "6cb60db1-209c-4053-b8a8-468f3bbf618c",
+  "kind": "reference-orchestration-only",
+  "state": "COMPLETE",
+  "checks": [
+    {
+      "name": "baseline-build",
+      "code": 0,
+      "durationMs": 9758
+    },
+    {
+      "name": "baseline-visible",
+      "code": 0,
+      "durationMs": 5163
+    },
+    {
+      "name": "build-0",
+      "code": 0,
+      "durationMs": 4126
+    },
+    {
+      "name": "hidden",
+      "code": 0,
+      "durationMs": 2705
+    },
+    {
+      "name": "visible-0",
+      "code": 0,
+      "durationMs": 5372
+    }
+  ]
+}

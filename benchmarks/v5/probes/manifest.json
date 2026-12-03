@@ -1,0 +1,8 @@
+{
+  "version": "v5",
+  "probes": {
+    "blender-text-reader": "47136b1285c734b45abd5b1aba05c6a70b5230e62f21be4e0f99f3dffe03d708",
+    "bumpp-text-io": "512475f6b25ef20bb9619a7d2b3eb951fd5ebcf7b0a74dc7d313911a797938c1",
+    "cake-json-reader": "1df7af46a99b847d269283007fd5432145bf214adf69d60ca665c3c80cb082ca"
+  }
+}

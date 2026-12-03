@@ -1,0 +1,33 @@
+{
+  "model": {
+    "name": "gemma2:2b",
+    "model": "gemma2:2b",
+    "modified_at": "2025-09-18T00:22:57.43306041-07:00",
+    "size": 1629518495,
+    "digest": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "gemma2",
+      "families": [
+        "gemma2"
+      ],
+      "parameter_size": "2.6B",
+      "quantization_level": "Q4_0",
+      "context_length": 8192,
+      "embedding_length": 2304
+    },
+    "capabilities": [
+      "completion"
+    ]
+  },
+  "settings": {
+    "temperature": 0,
+    "num_ctx": 8192,
+    "num_predict": 4096,
+    "requestTimeoutSeconds": 300
+  },
+  "purpose": "smallest installed model for local delivery; not a performance benchmark",
+  "runId": "567518b6-b0c3-49b7-bdaa-7472f8b79dd1",
+  "outcome": "Failed during repair: local response omitted token counts; earlier proposals were invalid and unverified."
+}

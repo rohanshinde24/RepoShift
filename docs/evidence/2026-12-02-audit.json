@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-02",
+  "timeZone": "America/Los_Angeles",
+  "scope": "Local audit, regression checks and static assessment. No new benchmark, inference, paid call, or external mutation. Timed workloads overlapped; no performance comparison.",
+  "head": "17fab93166e88b5fefdb817eba8a736acccb5853",
+  "workingTree": "Uncommitted; preexisting delivery and v5 changes preserved.",
+  "baseline": {
+    "python": {
+      "passed": 57,
+      "warnings": 1
+    },
+    "nodeUnit": {
+      "passed": 18
+    },
+    "nodeIntegration": {
+      "passed": 20
+    },
+    "fixtureControls": {
+      "cases": 20,
+      "allExpected": true
+    },
+    "staticChecks": [
+      "npm run build",
+      "npm run lint",
+      "npm run format:check",
+      "ruff check reposhift python_tests scripts",
+      "ruff format --check reposhift python_tests scripts"
+    ],
+    "fdir": {
+      "runId": "d113619d-a58e-4388-bc26-1d7d9a584e4f",
+      "state": "COMPLETE",
+      "provider": "reference",
+      "image": "sha256:5fbc5a52c2b311d99d08649d400fe2e615260dfd9e626020cf08c52b86127402",
+      "sourceCommit": "4a8b167170a049b516fe3aed18dfe1f8ef4a1bdf",
+      "sourceTree": "47e91e9b2d1a91e671ed4362a1c191aa461b85af",
+      "implementationHash": "bd7f55015d7bbfe759fba4c81351dcef0428e2645c3a0a8819944437c8e35a88",
+      "verification": {
+        "hidden": true,
+        "passed": true,
+        "forbidden": [],
+        "migration": true,
+        "regression": null
+      },
+      "modelRequests": 0,
+      "upstreamTests": {
+        "passed": 103,
+        "failed": 0,
+        "skipped": 0
+      },
+      "publishRequested": false
+    }
+  },
+  "implementation": {
+    "milestone": "M1a assessment only",
+    "focusedTests": {
+      "command": "pytest -q python_tests/test_assessment.py python_tests/test_cli.py",
+      "passed": 15
+    },
+    "pythonSourceHash": "6c8705e08b9ba77eca0872307dc340cec46fc43b1c3a7d487678ad1237e2949b",
+    "assessments": {
+      "reposhift": {
+        "status": "complete",
+        "projects": [
+          {
+            "id": "javascript-typescript:.",
+            "language": "javascript-typescript",
+            "buildSystems": [
+              "npm-compatible"
+            ]
+          },
+          {
+            "id": "python:.",
+            "language": "python",
+            "buildSystems": [
+              "pyproject"
+            ]
+          }
+        ],
+        "languages": {
+          "javascript": 119,
+          "python": 30,
+          "typescript": 312
+        },
+        "telemetry": {
+          "indexingMs": 33.835,
+          "entriesExamined": 932,
+          "manifestBytesRead": 1955,
+          "processPeakRssBytes": 63750144,
+          "memoryScope": "CLI process lifetime high-water mark, not incremental assessment allocation",
+          "contextTokens": 0,
+          "contextTokenScope": "No model context was created."
+        },
+        "validation": {
+          "build": "not-run",
+          "tests": "not-run",
+          "security": "not-run"
+        },
+        "policy": {
+          "repositoryCommandsExecuted": false,
+          "modelCalls": 0,
+          "repositoryModified": false,
+          "proposedChecksRequireReview": true
+        }
+      },
+      "fdir": {
+        "status": "complete",
+        "projects": [
+          {
+            "id": "javascript-typescript:.",
+            "language": "javascript-typescript",
+            "buildSystems": [
+              "npm-compatible"
+            ]
+          }
+        ],
+        "languages": {
+          "javascript": 1,
+          "typescript": 25
+        },
+        "telemetry": {
+          "indexingMs": 2.223,
+          "entriesExamined": 58,
+          "manifestBytesRead": 2416,
+          "processPeakRssBytes": 62177280,
+          "memoryScope": "CLI process lifetime high-water mark, not incremental assessment allocation",
+          "contextTokens": 0,
+          "contextTokenScope": "No model context was created."
+        },
+        "validation": {
+          "build": "not-run",
+          "tests": "not-run",
+          "security": "not-run"
+        },
+        "policy": {
+          "repositoryCommandsExecuted": false,
+          "modelCalls": 0,
+          "repositoryModified": false,
+          "proposedChecksRequireReview": true
+        }
+      }
+    },
+    "memoryMetricScope": "CLI process lifetime high-water mark, not incremental indexing allocations. Discovery timing is one local smoke, not a benchmark.",
+    "regression": {
+      "command": "pytest -q python_tests",
+      "passed": 69,
+      "warnings": 1,
+      "scope": "Full suite after assessment CLI addition; focused 15-test assessment/CLI suite repeated after final streaming-scanner and budget refinements."
+    }
+  }
+}

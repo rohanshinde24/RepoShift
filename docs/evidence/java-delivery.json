@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-02",
+  "runId": "f5f9ec12-5078-4a7a-9131-43fec78fb4b3",
+  "state": "COMPLETE",
+  "engine": "python",
+  "protocolVersion": 1,
+  "profile": {
+    "id": "json-java-release",
+    "version": 2
+  },
+  "provider": "deterministic",
+  "url": "https://github.com/rohanshinde24/reposhift-json-java-demo/pull/1",
+  "repository": "rohanshinde24/reposhift-json-java-demo",
+  "sourceRepository": "stleary/JSON-java",
+  "baseCommit": "f9b5587c87aaf02e4a5ed1991d48d6c05993624a",
+  "baseTree": "fb22752c719c17ec38f8571af4543ea0d718143e",
+  "headCommit": "23f7b123ee4d377ddbb609ff0a4dbd03d728f804",
+  "verifiedTree": "c1d5b3d5f7cd315cefdefdb4558dbd7785205cd8",
+  "remoteTree": "c1d5b3d5f7cd315cefdefdb4558dbd7785205cd8",
+  "reviewedTree": "c1d5b3d5f7cd315cefdefdb4558dbd7785205cd8",
+  "draft": true,
+  "changedFiles": [
+    {
+      "path": "pom.xml",
+      "mode": "100644",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 3,
+      "blobSha": "320a996925c6b4344b7d87db8492ba9ba321c3f7",
+      "contentSha256": "2d5a6c457d446a591409bd45225435320dfa4f3b96cd22318d8a5b81301fa7d3"
+    }
+  ],
+  "verification": {
+    "hidden": true,
+    "passed": true,
+    "forbidden": [],
+    "migration": true,
+    "packaging": true,
+    "regression": null
+  },
+  "evidence": {
+    "checks": [
+      {
+        "code": 0,
+        "name": "baseline-build",
+        "durationMs": 12533
+      },
+      {
+        "code": 0,
+        "name": "baseline-visible",
+        "durationMs": 26404
+      },
+      {
+        "code": 0,
+        "name": "build-0",
+        "durationMs": 10717
+      },
+      {
+        "code": 0,
+        "name": "hidden",
+        "durationMs": 35727
+      },
+      {
+        "code": 0,
+        "name": "visible-0",
+        "durationMs": 28078
+      }
+    ],
+    "modelUsage": [],
+    "modelTokens": 0,
+    "profileHash": "cc0d15aa5899741723b7942a39ad6d2ac4f9038b53e44de135487af7021f01f3",
+    "runnerImage": "sha256:96ab2007c3daff63ecd36763b4c123754f4ddfc5977599d96f1bf441620f10fc",
+    "workerLimit": 1,
+    "verification": {
+      "hidden": true,
+      "passed": true,
+      "forbidden": [],
+      "migration": true,
+      "packaging": true,
+      "regression": null
+    },
+    "modelRequests": 0,
+    "patchProvider": "deterministic",
+    "sourceRepository": "stleary/JSON-java",
+    "implementationHash": "c064d47bcc5cfb9bdfb0988c6b355be24cf50e2b4c4542e7f11fea5e7a122cb0"
+  },
+  "originalTestsPerJdk": {
+    "jdks": [
+      "8",
+      "17"
+    ],
+    "reported": 623,
+    "passed": 621,
+    "skipped": 2,
+    "failures": 0,
+    "errors": 0
+  },
+  "artifactComparison": {
+    "classFiles": 31,
+    "allClassPayloadHashesIdentical": true,
+    "publicApiBefore": "8aefdfa87ba60f0e6d957345017ddcde9a755e3230ba4d2a64b8da7496c28b8d",
+    "publicApiAfter": "8aefdfa87ba60f0e6d957345017ddcde9a755e3230ba4d2a64b8da7496c28b8d",
+    "resourcesIdentical": true,
+    "classVersions": [
+      52,
+      53
+    ]
+  },
+  "patchIdenticalToInitialDevelopmentRun": true,
+  "independentReadback": "GitHub fork parent/owner, open draft, pinned base/ref/tree, head commit and parent, full result tree, only changed file/mode/blob bytes matched local reviewed identities. Title/body reviewed; provenance marker preserved.",
+  "remoteCi": "Not claimed",
+  "limits": [
+    "Historical-release single-profile demonstration, no upstream demand/acceptance",
+    "No general Java source migration, benchmark, paid/model inference or security audit",
+    "Java6 direct-javac, Gradle, signing/deploy and module-path execution unvalidated"
+  ]
+}

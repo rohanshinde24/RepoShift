@@ -1,0 +1,22 @@
+{
+  "runId": "f26b772b-44d5-4194-9c66-1629e098b959",
+  "state": "COMPLETE",
+  "provider": "deterministic",
+  "base": "49d263f60b6f78df8924be51262eeb5216ab1468",
+  "baseTree": "58c031b558069fafb41f8f85abaa311f4c6fe735",
+  "verifiedTree": "f880e05dd85977d05a094de538a2e2309409a6b8",
+  "changedFiles": [
+    "pyproject.toml"
+  ],
+  "verification": {
+    "hidden": true,
+    "passed": true,
+    "forbidden": [],
+    "migration": true,
+    "packaging": true,
+    "regression": null
+  },
+  "modelRequests": 0,
+  "repairs": 0,
+  "scope": "Verified local deterministic packaging migration; publication not performed yet."
+}

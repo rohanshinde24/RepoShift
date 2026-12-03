@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-02",
+  "scope": "M1d deterministic Python packaging through canonical Python engine; Java gate remains open. No new benchmark or paid/model inference.",
+  "deliveryReceipt": "docs/evidence/itsdangerous-delivery.json",
+  "attempts": [
+    {
+      "runId": "9ac48864-f90e-4c8e-8700-e682dd47d1c7",
+      "state": "FAILED",
+      "profileVersion": 1,
+      "verification": {
+        "hidden": false,
+        "passed": false,
+        "forbidden": [],
+        "migration": true,
+        "packaging": true,
+        "regression": null
+      },
+      "error": "Independent verification failed",
+      "note": "Evaluator rejected equivalent >=3.7 and >= 3.7 spelling; original tests/package comparison passed. Original failure retained."
+    },
+    {
+      "runId": "f26b772b-44d5-4194-9c66-1629e098b959",
+      "state": "COMPLETE",
+      "profileVersion": 2,
+      "verification": {
+        "hidden": true,
+        "passed": true,
+        "forbidden": [],
+        "migration": true,
+        "packaging": true,
+        "regression": null
+      },
+      "error": null,
+      "note": "Semantic specifier comparison corrected and checker version bumped before rerun; generated patch unchanged."
+    },
+    {
+      "runId": "ab11122d-8326-42fa-9968-3553c89ea253",
+      "state": "COMPLETE",
+      "profileVersion": 2,
+      "note": "Fresh canonical verification plus actual exact-tree fork PR delivery."
+    }
+  ],
+  "patchesIdenticalAcrossAllAttempts": true,
+  "canonicalPatchCheckpointSha256": "272a99db3511eff1feb7c806a824a6a3faae56f23bc6b09e2af9b38cf171206f",
+  "preparation": {
+    "failedLog": "reports/local/m1d-profile-prepare-attempt-1.log",
+    "correction": "Remove unused ambient wheel from original-test image; keep historical test lock unchanged and isolate current hash-locked builder. pip check passed.",
+    "successfulLog": "reports/local/m1d-profile-prepare-attempt-2.log"
+  },
+  "validation": {
+    "python": {
+      "passed": 105,
+      "warnings": 1,
+      "log": "reports/local/m1d-python-full-tests.log"
+    },
+    "nodeUnit": {
+      "passed": 18,
+      "log": "reports/local/m1d-node-unit-tests.log"
+    },
+    "nodeIntegration": {
+      "passed": 20,
+      "log": "reports/local/m1d-node-integration.log"
+    },
+    "realPythonControlsAndRecovery": {
+      "passed": 2,
+      "log": "reports/local/m1d-runtime-controls.log",
+      "scope": "Original upstream suite + installed wheel, visible/independent early-zero-exit rejection and SIGKILL checkpoint replay of accepted added file."
+    },
+    "static": "Build, ESLint, Prettier, Ruff lint/format including profiles and git diff whitespace passed.",
+    "fdirRegression": {
+      "runId": "3dd7e2db-6354-4640-ab0a-fc729f2b18bc",
+      "state": "COMPLETE",
+      "verification": {
+        "hidden": true,
+        "passed": true,
+        "forbidden": [],
+        "migration": true,
+        "regression": null
+      },
+      "log": "reports/local/m1d-fdir-reference-regression.json"
+    }
+  },
+  "metricsInterpretation": "Test counts describe validation scope; no latency, productivity, adoption, security certification or generalized success-rate inference.",
+  "next": [
+    "M1c needs locally configured model deployment and explicit paid spending approval; no dollar guard yet.",
+    "Select legitimate Java migration with unchanged baseline before implementing Java execution.",
+    "General planning, contextual transforms, hardening and pilots remain roadmap work."
+  ]
+}

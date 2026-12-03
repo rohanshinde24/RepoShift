@@ -1,0 +1,48 @@
+{
+  "version": "v5",
+  "kind": "adapted-upstream-excerpts",
+  "tasks": {
+    "fs-blender-text-01": {
+      "split": "development",
+      "archetype": "blender-text-reader",
+      "sourceRepository": "JacquesLucke/blender_vscode",
+      "files": {
+        "LICENSE.upstream": "f772cb64ad6f6300149c1c106f295c6d520ab15285adf06fbb5732d821721d3e",
+        "base/src/file.ts": "01b4ff77c08e24537846a102742f96817dc163a9fab6d5c0d87834d308a61662",
+        "base/src/preview.ts": "d93ec9905e5b226d921993a76b3024755ff58a39ef2955bd81fe24a394124ca2",
+        "hidden.cjs": "f15447d68f22ce9a42d7542dee57ddf94d96b9d644882e58da44a050f636fd5a",
+        "manifest.json": "623b1ac6fc480dbe1d75ad93fff01c98929c9bb44274a7b37263b0a8b1425543",
+        "reference/src/file.ts": "ece6e4b6b0d0b07bb6fccc50722938282766aa9bfb7401b585df66fef3e216ad",
+        "visible.cjs": "0523663cd46e4c08d69129556ea160aa0160d7d9b265d46a14c402f7ea5c53bb"
+      }
+    },
+    "fs-bumpp-text-01": {
+      "split": "held-out",
+      "archetype": "bumpp-text-io",
+      "sourceRepository": "antfu-collective/bumpp",
+      "files": {
+        "LICENSE.upstream": "a26310b47a240c0daef8652ce9cc4365153d69b3e71a8779ebdc68722179921f",
+        "base/src/file.ts": "cf8e87692182c78ecb0c1f07172eb9611b0c28fab45cf830fce892d06e908492",
+        "base/src/notes.ts": "c6a651c808f971bbff88d23f1ee0fbb8c026b66e981de0d85074befb9e9f52d4",
+        "hidden.cjs": "ed5b7437a15fc7af054b74fed70bf70a9e36e8a2f883d84a686e952ade1c3532",
+        "manifest.json": "c448519bfd49c894d920204efb47df1e651b20288ca4e3337400f77d6bed9be8",
+        "reference/src/file.ts": "cb88377148b6f04c93451062e56b803ca6c04777ad961357ce5b0a88818bf90e",
+        "visible.cjs": "fec30b2a0afae82793b64b4d4a3abc6353bcd5c11788341c1ee14b2c30c73e26"
+      }
+    },
+    "fs-cake-json-01": {
+      "split": "held-out",
+      "archetype": "cake-json-reader",
+      "sourceRepository": "cakedefi/merkle-proof-tool",
+      "files": {
+        "LICENSE.upstream": "8eb388bff9f9e2cc57917effb9fc05ca8e1538b5f0d291f65508024f27e9bd0c",
+        "base/src/file.ts": "57bf1c97d76fe1d92439694564f0979625c9850e746e1f515f656c62da5c0112",
+        "base/src/summary.ts": "c7e0123298227bce1aa78ff2ff227779bb7142d3f8481b8c65b9c25c8e902056",
+        "hidden.cjs": "019d751f07b96d58912004a337afb32cf36bab0d9124dd90efd5c1eca919b964",
+        "manifest.json": "4d1eb11bb45cd6caa4249999503876172ce8109651de218c9a7a8e03f6fec443",
+        "reference/src/file.ts": "e833b9406037740c026489aff1e34b2038666c80c44898c488781652d129d198",
+        "visible.cjs": "449324d7707e18682b982f967f0f647af6068d847ab54683e5ba6a1dd601517e"
+      }
+    }
+  }
+}

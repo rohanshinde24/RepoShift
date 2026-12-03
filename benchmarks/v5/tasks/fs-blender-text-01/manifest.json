@@ -1,0 +1,19 @@
+{
+  "id": "fs-blender-text-01",
+  "version": 5,
+  "family": "fs-native-promises",
+  "archetype": "blender-text-reader",
+  "split": "development",
+  "goal": "Replace the callback-based filesystem read in readTextFile with node:fs/promises while preserving its public return value and error message.",
+  "allowedFiles": ["src/file.ts"],
+  "seedFiles": ["src/file.ts"],
+  "source": {
+    "repository": "JacquesLucke/blender_vscode",
+    "commit": "d30e14bc6f13e61247ccc2bd89f1a0116b5cf8db",
+    "path": "src/utils.ts",
+    "blob": "9967559e3f95929fd85ec2f189b69a16223c0628",
+    "lines": "1,64-75",
+    "license": "MIT",
+    "adaptation": "Selected readTextFile and its filesystem import into a standalone Node test harness."
+  }
+}

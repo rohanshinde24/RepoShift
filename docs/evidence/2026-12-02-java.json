@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-02",
+  "scope": "M1d narrow deterministic Java Maven migration delivered as an independently verified draft PR in the authorized fork. No benchmark or model/paid inference.",
+  "source": {
+    "repository": "stleary/JSON-java",
+    "commit": "f9b5587c87aaf02e4a5ed1991d48d6c05993624a",
+    "tree": "fb22752c719c17ec38f8571af4543ea0d718143e",
+    "license": "Public Domain (source declaration)"
+  },
+  "profile": {
+    "id": "json-java-release",
+    "version": 2
+  },
+  "contract": "docs/migrations/java-release.md",
+  "reviewedDiff": "docs/evidence/json-java-release.patch",
+  "reviewedTree": "c1d5b3d5f7cd315cefdefdb4558dbd7785205cd8",
+  "environment": "docs/evidence/java-environment.json",
+  "migrationRuns": [
+    {
+      "runId": "dbce3d46-e45e-4038-9425-e46f265df398",
+      "profileVersion": 1,
+      "state": "COMPLETE",
+      "role": "Initial development proof, before extra cache/per-JDK artifact guards"
+    },
+    {
+      "runId": "765be0fb-30e6-42ee-82ef-9e1e7ae6ff23",
+      "profileVersion": 2,
+      "state": "COMPLETE",
+      "fence": 2,
+      "role": "Real coordinator SIGKILL and fenced replacement; exact restored patch/tree verified"
+    },
+    {
+      "runId": "32c0e243-fec9-4040-bcd5-a77355364f69",
+      "profileVersion": 2,
+      "state": "COMPLETE",
+      "role": "Real Java workflow test; followed by scratch upstream-JVM early-exit and independent zero-exit controls, both rejected"
+    },
+    {
+      "runId": "f5f9ec12-5078-4a7a-9131-43fec78fb4b3",
+      "profileVersion": 2,
+      "state": "COMPLETE",
+      "role": "Fresh canonical verification and requested exact-tree draft PR delivery; independent remote readback matched."
+    }
+  ],
+  "regressionAttempts": [
+    {
+      "log": "reports/local/java-python-full-tests-attempt-1.log",
+      "state": "FAILED_AND_INTERRUPTED",
+      "passed": 70,
+      "failed": 1,
+      "reason": "Java recovery pre-interruption setup exceeded original 90-second wait while other Docker suites ran. Remaining tests were interrupted for diagnosis. Not a completed full suite."
+    },
+    {
+      "log": "reports/local/java-python-full-tests.log",
+      "state": "PASSED",
+      "passed": 115,
+      "warnings": 1,
+      "policy": "Serial rerun with original test assertions, validation rules and time limits unchanged."
+    }
+  ],
+  "validation": {
+    "python": 115,
+    "nodeUnit": 18,
+    "nodeIntegration": 20,
+    "fixtureControls": 20,
+    "fixtureInterpretation": "4 reference positive and16 expected negative outcomes across4 existing recipes; no benchmark trial.",
+    "static": "Build, ESLint, Prettier, Ruff lint/format including profiles, diff whitespace passed.",
+    "originalUpstreamPerJdk": {
+      "jdks": [
+        "8",
+        "17"
+      ],
+      "reportedCases": 623,
+      "passed": 621,
+      "skipped": 2,
+      "failed": 0,
+      "errors": 0,
+      "policy": "Complete original testcase identities/outcomes matched exactly before/after. Skips pre-existed in source."
+    },
+    "artifacts": {
+      "classFiles": 31,
+      "allClassPayloadHashesIdentical": true,
+      "publicApiBefore": "8aefdfa87ba60f0e6d957345017ddcde9a755e3230ba4d2a64b8da7496c28b8d",
+      "publicApiAfter": "8aefdfa87ba60f0e6d957345017ddcde9a755e3230ba4d2a64b8da7496c28b8d",
+      "resourcesIdentical": true,
+      "classVersions": [
+        52,
+        53
+      ]
+    },
+    "functionalControls": {
+      "originalJdk17AcceptsJava11Api": true,
+      "migratedJdk17RejectsJava11Api": true,
+      "migratedJdks8And17AcceptJava8Api": true,
+      "actualJarBehaviorOn8And17": true,
+      "earlyUpstreamExitRejected": true,
+      "emptyIndependentVerifierRejected": true,
+      "source": "Trusted mounted checker plus passing whole-workflow regression; control source never delivered."
+    }
+  },
+  "preparation": {
+    "interrupted": "reports/local/java-profile-prepare-attempt-1.log",
+    "initialSucceeded": "reports/local/java-profile-prepare-attempt-2.log",
+    "lockedFinalSucceeded": "reports/local/java-profile-prepare-attempt-3.log",
+    "directFinalDiagnostic": "reports/local/java-final-visible-diagnostic.json",
+    "immutableMavenArtifacts": 760,
+    "policy": "Resolved JAR/POM hashes and membership must match reviewed lock; full cache inventory recorded. Networked preparation is isolated, execution is offline. No dependency-audit certification."
+  },
+  "limits": [
+    "One historical-release Maven configuration case, not general Java source migration or adoption",
+    "Java6 direct-javac/Gradle/signing/deploy/remoteCI/JPMS module-path execution unvalidated",
+    "Observed class/API/resource identity does not prove whole-program equivalence for arbitrary code",
+    "No throughput/speed/cost or population-success metric derived from repeated validation"
+  ],
+  "paidInference": false,
+  "newBenchmarkTrials": 0,
+  "deliveryReceipt": "docs/evidence/java-delivery.json",
+  "delivery": {
+    "runId": "f5f9ec12-5078-4a7a-9131-43fec78fb4b3",
+    "state": "COMPLETE",
+    "url": "https://github.com/rohanshinde24/reposhift-json-java-demo/pull/1",
+    "headCommit": "23f7b123ee4d377ddbb609ff0a4dbd03d728f804",
+    "verifiedTree": "c1d5b3d5f7cd315cefdefdb4558dbd7785205cd8",
+    "remoteTree": "c1d5b3d5f7cd315cefdefdb4558dbd7785205cd8",
+    "draft": true
+  },
+  "cleanup": "Only RepoShift Compose stopped after delivery; volumes retained and unrelated workloads left alone."
+}

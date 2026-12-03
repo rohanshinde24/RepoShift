@@ -1,0 +1,231 @@
+{
+  "batch": "2477c7b6-2270-4c40-803b-a47f5ca3b31e",
+  "suite": "v5",
+  "split": "held-out",
+  "selectedTasks": [
+    "fs-bumpp-text-01",
+    "fs-cake-json-01"
+  ],
+  "trialsPerTask": 1,
+  "configurations": [
+    "A",
+    "C"
+  ],
+  "orderStrategy": "counterbalanced-by-task-and-trial",
+  "implementationHash": "36f083b492aa1710546a20a473fab5b425472a0a15b645d5f5feb4fe3ef56f08",
+  "catalogHash": "9a0d0b1f4b11164abf50cf1228a335c9495c3ed7449eb35cb7dde7eba2529ab1",
+  "probeCatalogHash": "fc80788bb999de4eecb7d0310f1211459c15b87f489ef31eaa9e85f60749a50a",
+  "model": "qwen2.5:7b",
+  "kind": "adapted-upstream-excerpts-not-full-repository-benchmark",
+  "attempts": [
+    {
+      "runId": "32a10919-5970-473d-aa75-5255fcb0ed7e",
+      "task": "fs-bumpp-text-01",
+      "archetype": "bumpp-text-io",
+      "trial": 0,
+      "configuration": "A",
+      "provider": "ollama",
+      "runnerImage": "sha256:b8eeb8b01e4d585480fc609b223a0a5d645725bf7db0a7f0d211fb7f2c4c33ce",
+      "success": true,
+      "delivery": null,
+      "latencyMs": 52330,
+      "stateTimingsMs": {
+        "SETUP": 510,
+        "ANALYZE": 7237,
+        "PLAN": 24,
+        "EXECUTE": 26662,
+        "BUILD": 3213,
+        "TEST": 10371,
+        "VERIFY": 4308
+      },
+      "checkTimingsMs": {
+        "baseline-build": 2269,
+        "baseline-visible": 1872,
+        "build-0": 3168,
+        "hidden": 3395,
+        "probe-0": 5287,
+        "probe-baseline": 2247,
+        "visible-0": 3430
+      },
+      "initialCheckFailed": false,
+      "tokens": 853,
+      "estimatedCostUsd": null,
+      "state": "COMPLETE",
+      "error": null
+    },
+    {
+      "runId": "3440090f-8906-454d-897e-67d91a527ccf",
+      "task": "fs-bumpp-text-01",
+      "archetype": "bumpp-text-io",
+      "trial": 0,
+      "configuration": "C",
+      "provider": "ollama",
+      "runnerImage": "sha256:b8eeb8b01e4d585480fc609b223a0a5d645725bf7db0a7f0d211fb7f2c4c33ce",
+      "success": true,
+      "delivery": null,
+      "latencyMs": 66653,
+      "stateTimingsMs": {
+        "SETUP": 521,
+        "ANALYZE": 14611,
+        "PLAN": 43,
+        "EXECUTE": 33383,
+        "BUILD": 3648,
+        "TEST": 7445,
+        "VERIFY": 6999
+      },
+      "checkTimingsMs": {
+        "baseline-build": 4556,
+        "baseline-visible": 3909,
+        "build-0": 3596,
+        "hidden": 6451,
+        "probe-0": 2397,
+        "probe-baseline": 4386,
+        "visible-0": 3197
+      },
+      "initialCheckFailed": false,
+      "tokens": 853,
+      "estimatedCostUsd": null,
+      "state": "COMPLETE",
+      "error": null
+    },
+    {
+      "runId": "b31c201a-0297-4b10-bb8e-ff4b03a4a065",
+      "task": "fs-cake-json-01",
+      "archetype": "cake-json-reader",
+      "trial": 0,
+      "configuration": "C",
+      "provider": "ollama",
+      "runnerImage": "sha256:b8eeb8b01e4d585480fc609b223a0a5d645725bf7db0a7f0d211fb7f2c4c33ce",
+      "success": false,
+      "delivery": null,
+      "latencyMs": 85501,
+      "stateTimingsMs": {
+        "SETUP": 711,
+        "ANALYZE": 10325,
+        "PLAN": 25,
+        "EXECUTE": 21661,
+        "BUILD": 3119,
+        "TEST": 2761,
+        "REPAIR": 46896
+      },
+      "checkTimingsMs": {
+        "baseline-build": 2750,
+        "baseline-visible": 2941,
+        "build-0": 3079,
+        "probe-baseline": 3374,
+        "visible-0": 2627
+      },
+      "initialCheckFailed": true,
+      "tokens": 2298,
+      "estimatedCostUsd": null,
+      "state": "FAILED",
+      "error": "Repair produced no effective change after retry"
+    },
+    {
+      "runId": "9116b8f2-fbe6-4bad-a326-6717837d03ac",
+      "task": "fs-cake-json-01",
+      "archetype": "cake-json-reader",
+      "trial": 0,
+      "configuration": "A",
+      "provider": "ollama",
+      "runnerImage": "sha256:b8eeb8b01e4d585480fc609b223a0a5d645725bf7db0a7f0d211fb7f2c4c33ce",
+      "success": false,
+      "delivery": null,
+      "latencyMs": 71291,
+      "stateTimingsMs": {
+        "SETUP": 871,
+        "ANALYZE": 9387,
+        "PLAN": 29,
+        "EXECUTE": 18218,
+        "BUILD": 3342,
+        "TEST": 2929,
+        "REPAIR": 36511
+      },
+      "checkTimingsMs": {
+        "baseline-build": 2566,
+        "baseline-visible": 2449,
+        "build-0": 3193,
+        "probe-baseline": 2844,
+        "visible-0": 2839
+      },
+      "initialCheckFailed": true,
+      "tokens": 2298,
+      "estimatedCostUsd": null,
+      "state": "FAILED",
+      "error": "Repair produced no effective change after retry"
+    }
+  ],
+  "summary": [
+    {
+      "configuration": "A",
+      "attempts": 2,
+      "distinctTasks": 2,
+      "successes": 1,
+      "successRate": 0.5,
+      "deliveryRate": null,
+      "repairEligible": 1,
+      "repairRecovered": 0,
+      "repairRecovery": 0.0,
+      "latencyMs": {
+        "median": 61810.5,
+        "p95": 71291
+      },
+      "successfulLatencyMs": {
+        "median": 52330,
+        "p95": 52330
+      },
+      "tokens": 3151,
+      "estimatedCostUsd": null
+    },
+    {
+      "configuration": "C",
+      "attempts": 2,
+      "distinctTasks": 2,
+      "successes": 1,
+      "successRate": 0.5,
+      "deliveryRate": null,
+      "repairEligible": 1,
+      "repairRecovered": 0,
+      "repairRecovery": 0.0,
+      "latencyMs": {
+        "median": 76077.0,
+        "p95": 85501
+      },
+      "successfulLatencyMs": {
+        "median": 66653,
+        "p95": 66653
+      },
+      "tokens": 3151,
+      "estimatedCostUsd": null
+    }
+  ],
+  "paired": {
+    "pairedAttempts": 2,
+    "distinctTasks": 2,
+    "distinctArchetypes": 2,
+    "byArchetype": [
+      {
+        "archetype": "bumpp-text-io",
+        "pairedAttempts": 1,
+        "baselineSuccesses": 1,
+        "candidateSuccesses": 1
+      },
+      {
+        "archetype": "cake-json-reader",
+        "pairedAttempts": 1,
+        "baselineSuccesses": 0,
+        "candidateSuccesses": 0
+      }
+    ],
+    "baselineSuccesses": 1,
+    "candidateSuccesses": 1,
+    "successDeltaPercentagePoints": 0.0,
+    "candidateOnlySuccesses": 0,
+    "baselineOnlySuccesses": 0,
+    "allAttemptMedianLatencyMs": {
+      "A": 61810.5,
+      "C": 76077.0
+    },
+    "allAttemptMedianReduction": -0.23081029922100615
+  }
+}

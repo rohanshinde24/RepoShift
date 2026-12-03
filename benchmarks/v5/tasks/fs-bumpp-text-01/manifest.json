@@ -1,0 +1,19 @@
+{
+  "id": "fs-bumpp-text-01",
+  "version": 5,
+  "family": "fs-native-promises",
+  "archetype": "bumpp-text-io",
+  "split": "held-out",
+  "goal": "Replace callback-based readTextFile and writeTextFile filesystem calls with node:fs/promises while preserving the TextFile shape and error behavior.",
+  "allowedFiles": ["src/file.ts"],
+  "seedFiles": ["src/file.ts"],
+  "source": {
+    "repository": "antfu-collective/bumpp",
+    "commit": "4622fc0ee6f0ff9100e4b14c3be96c808f92be46",
+    "path": "src/fs.ts",
+    "blob": "0bc82ccd43d4a6f24aa8aba95198c1a34a41489e",
+    "lines": "1-2,7-11,55-86",
+    "license": "MIT",
+    "adaptation": "Selected TextFile, readTextFile, and writeTextFile. Changed default Node imports to namespace imports for the standalone runner."
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "batch": "94d20951-358c-4520-be44-665bf4af8838",
+  "suite": "v5",
+  "split": "development",
+  "selectedTasks": [
+    "fs-blender-text-01"
+  ],
+  "trialsPerTask": 1,
+  "configurations": [
+    "A",
+    "C"
+  ],
+  "orderStrategy": "counterbalanced-by-task-and-trial",
+  "implementationHash": "36f083b492aa1710546a20a473fab5b425472a0a15b645d5f5feb4fe3ef56f08",
+  "catalogHash": "9a0d0b1f4b11164abf50cf1228a335c9495c3ed7449eb35cb7dde7eba2529ab1",
+  "probeCatalogHash": "fc80788bb999de4eecb7d0310f1211459c15b87f489ef31eaa9e85f60749a50a",
+  "model": "qwen2.5:7b",
+  "kind": "adapted-upstream-excerpts-not-full-repository-benchmark",
+  "attempts": [
+    {
+      "runId": "16d55df8-172c-4565-9974-f7950be4a37b",
+      "task": "fs-blender-text-01",
+      "archetype": "blender-text-reader",
+      "trial": 0,
+      "configuration": "A",
+      "provider": "ollama",
+      "runnerImage": "sha256:b8eeb8b01e4d585480fc609b223a0a5d645725bf7db0a7f0d211fb7f2c4c33ce",
+      "success": true,
+      "delivery": null,
+      "latencyMs": 88949,
+      "stateTimingsMs": {
+        "SETUP": 597,
+        "ANALYZE": 10312,
+        "PLAN": 27,
+        "EXECUTE": 15335,
+        "BUILD": 16652,
+        "TEST": 18275,
+        "REPAIR": 23686,
+        "VERIFY": 4059
+      },
+      "checkTimingsMs": {
+        "baseline-build": 2680,
+        "baseline-visible": 2864,
+        "build-0": 12368,
+        "build-1": 3657,
+        "hidden": 3451,
+        "probe-1": 3223,
+        "probe-baseline": 3473,
+        "visible-0": 8367,
+        "visible-1": 4541
+      },
+      "initialCheckFailed": true,
+      "tokens": 1108,
+      "estimatedCostUsd": null,
+      "state": "COMPLETE",
+      "error": null
+    },
+    {
+      "runId": "8e5eb515-ab9c-413e-b71c-dadc674b81ac",
+      "task": "fs-blender-text-01",
+      "archetype": "blender-text-reader",
+      "trial": 0,
+      "configuration": "C",
+      "provider": "ollama",
+      "runnerImage": "sha256:b8eeb8b01e4d585480fc609b223a0a5d645725bf7db0a7f0d211fb7f2c4c33ce",
+      "success": true,
+      "delivery": null,
+      "latencyMs": 130155,
+      "stateTimingsMs": {
+        "SETUP": 1136,
+        "ANALYZE": 20800,
+        "PLAN": 34,
+        "EXECUTE": 21756,
+        "BUILD": 22040,
+        "TEST": 36818,
+        "REPAIR": 22242,
+        "VERIFY": 5322
+      },
+      "checkTimingsMs": {
+        "baseline-build": 3643,
+        "baseline-visible": 8636,
+        "build-0": 15330,
+        "build-1": 6347,
+        "hidden": 4507,
+        "probe-1": 9354,
+        "probe-baseline": 6491,
+        "visible-0": 16126,
+        "visible-1": 4908
+      },
+      "initialCheckFailed": true,
+      "tokens": 1108,
+      "estimatedCostUsd": null,
+      "state": "COMPLETE",
+      "error": null
+    }
+  ],
+  "summary": [
+    {
+      "configuration": "A",
+      "attempts": 1,
+      "distinctTasks": 1,
+      "successes": 1,
+      "successRate": 1.0,
+      "deliveryRate": null,
+      "repairEligible": 1,
+      "repairRecovered": 1,
+      "repairRecovery": 1.0,
+      "latencyMs": {
+        "median": 88949,
+        "p95": 88949
+      },
+      "successfulLatencyMs": {
+        "median": 88949,
+        "p95": 88949
+      },
+      "tokens": 1108,
+      "estimatedCostUsd": null
+    },
+    {
+      "configuration": "C",
+      "attempts": 1,
+      "distinctTasks": 1,
+      "successes": 1,
+      "successRate": 1.0,
+      "deliveryRate": null,
+      "repairEligible": 1,
+      "repairRecovered": 1,
+      "repairRecovery": 1.0,
+      "latencyMs": {
+        "median": 130155,
+        "p95": 130155
+      },
+      "successfulLatencyMs": {
+        "median": 130155,
+        "p95": 130155
+      },
+      "tokens": 1108,
+      "estimatedCostUsd": null
+    }
+  ],
+  "paired": {
+    "pairedAttempts": 1,
+    "distinctTasks": 1,
+    "distinctArchetypes": 1,
+    "byArchetype": [
+      {
+        "archetype": "blender-text-reader",
+        "pairedAttempts": 1,
+        "baselineSuccesses": 1,
+        "candidateSuccesses": 1
+      }
+    ],
+    "baselineSuccesses": 1,
+    "candidateSuccesses": 1,
+    "successDeltaPercentagePoints": 0.0,
+    "candidateOnlySuccesses": 0,
+    "baselineOnlySuccesses": 0,
+    "allAttemptMedianLatencyMs": {
+      "A": 88949,
+      "C": 130155
+    },
+    "allAttemptMedianReduction": -0.4632542243307962
+  }
+}

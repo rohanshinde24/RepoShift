@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-02",
+  "runId": "ab11122d-8326-42fa-9968-3553c89ea253",
+  "state": "COMPLETE",
+  "engine": "python",
+  "protocolVersion": 1,
+  "provider": "deterministic",
+  "profileVersion": 2,
+  "url": "https://github.com/rohanshinde24/reposhift-itsdangerous-demo/pull/1",
+  "repository": "rohanshinde24/reposhift-itsdangerous-demo",
+  "baseCommit": "49d263f60b6f78df8924be51262eeb5216ab1468",
+  "baseTree": "58c031b558069fafb41f8f85abaa311f4c6fe735",
+  "headCommit": "44fe53d90b18e87bb447908dbc5d588dbe56b9b2",
+  "verifiedTree": "f880e05dd85977d05a094de538a2e2309409a6b8",
+  "remoteTree": "f880e05dd85977d05a094de538a2e2309409a6b8",
+  "localReviewedTree": "f880e05dd85977d05a094de538a2e2309409a6b8",
+  "draft": true,
+  "changedFiles": [
+    {
+      "path": "pyproject.toml",
+      "status": "added",
+      "additions": 3,
+      "deletions": 0
+    }
+  ],
+  "verification": {
+    "hidden": true,
+    "passed": true,
+    "forbidden": [],
+    "migration": true,
+    "packaging": true,
+    "regression": null
+  },
+  "evidence": {
+    "checks": [
+      {
+        "code": 0,
+        "name": "baseline-build",
+        "durationMs": 1540
+      },
+      {
+        "code": 0,
+        "name": "baseline-visible",
+        "durationMs": 1437
+      },
+      {
+        "code": 0,
+        "name": "build-0",
+        "durationMs": 1640
+      },
+      {
+        "code": 0,
+        "name": "hidden",
+        "durationMs": 2378
+      },
+      {
+        "code": 0,
+        "name": "visible-0",
+        "durationMs": 1640
+      }
+    ],
+    "modelUsage": [],
+    "modelTokens": 0,
+    "profileHash": "28cce6ea62ca0e56d24ac0fa32477d0debe6671af1ef70a1428b8565ded1af4b",
+    "runnerImage": {
+      "build": "sha256:43ba0fbc69d4b3ab08098c0e1650527088e06de8cff2252ef33f2ca6ff34fe33",
+      "hidden": "sha256:43ba0fbc69d4b3ab08098c0e1650527088e06de8cff2252ef33f2ca6ff34fe33",
+      "visible": "sha256:9f644b2f990e589d177d70b937abd1b5af646977a7cef0172d6537f4862e130b"
+    },
+    "workerLimit": 1,
+    "verification": {
+      "hidden": true,
+      "passed": true,
+      "forbidden": [],
+      "migration": true,
+      "packaging": true,
+      "regression": null
+    },
+    "modelRequests": 0,
+    "patchProvider": "deterministic",
+    "sourceRepository": "pallets/itsdangerous",
+    "implementationHash": "7539c661b3cffcc9a364d7681983ec1b683d5c330d55529c98335c95856448a9"
+  },
+  "originalTests": {
+    "passed": 297,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "runtime": "Python 3.11 only"
+  },
+  "readback": "Independent GitHub API readback of fork, open draft, pinned base, head, parent, complete tree and file diff; locally verified tree matched exactly.",
+  "limits": [
+    "Historical-release demonstration, not current upstream demand or acceptance",
+    "No model synthesis, new benchmark, speedup or complete security audit",
+    "No Java execution; no general Python code migration",
+    "No remote CI result claimed"
+  ]
+}

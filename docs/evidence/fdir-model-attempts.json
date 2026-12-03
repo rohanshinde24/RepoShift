@@ -1,0 +1,42 @@
+{
+  "scope": "Development attempts, not a model benchmark. Unknown usage remains reserved; recorded tokens are not necessarily total inference usage. Accepted worker proposals are not verified migrations.",
+  "attempts": [
+    {
+      "runId": "a5c57cfc-f84a-4f92-b02c-cd9908f1bc79",
+      "model": "qwen2.5:7b",
+      "state": "FAILED",
+      "error": "canceling statement due to statement timeout",
+      "requests": 1,
+      "completedUsageRecords": 0,
+      "recordedTokens": 0,
+      "acceptedUnverifiedProposals": 0,
+      "repairs": 0,
+      "published": false,
+      "modelIdentitySource": "Separate preflight identity; attempt predates frozen modelConfig checkpoint."
+    },
+    {
+      "runId": "84deff66-5068-4b7b-ada2-5b4b68299d43",
+      "model": "qwen3.5:4b",
+      "state": "FAILED",
+      "error": "timed out",
+      "requests": 2,
+      "completedUsageRecords": 1,
+      "recordedTokens": 3743,
+      "acceptedUnverifiedProposals": 1,
+      "repairs": 0,
+      "published": false
+    },
+    {
+      "runId": "567518b6-b0c3-49b7-bdaa-7472f8b79dd1",
+      "model": "gemma2:2b",
+      "state": "FAILED",
+      "error": "Local model response omitted token counts",
+      "requests": 3,
+      "completedUsageRecords": 2,
+      "recordedTokens": 5049,
+      "acceptedUnverifiedProposals": 2,
+      "repairs": 1,
+      "published": false
+    }
+  ]
+}

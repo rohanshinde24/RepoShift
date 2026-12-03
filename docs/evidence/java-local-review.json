@@ -1,0 +1,42 @@
+{
+  "runId": "765be0fb-30e6-42ee-82ef-9e1e7ae6ff23",
+  "state": "COMPLETE",
+  "profileVersion": 2,
+  "fence": 2,
+  "baseCommit": "f9b5587c87aaf02e4a5ed1991d48d6c05993624a",
+  "baseTree": "fb22752c719c17ec38f8571af4543ea0d718143e",
+  "verifiedTree": "c1d5b3d5f7cd315cefdefdb4558dbd7785205cd8",
+  "changedFiles": [
+    "pom.xml"
+  ],
+  "verification": {
+    "hidden": true,
+    "passed": true,
+    "forbidden": [],
+    "migration": true,
+    "packaging": true,
+    "regression": null
+  },
+  "image": "sha256:96ab2007c3daff63ecd36763b4c123754f4ddfc5977599d96f1bf441620f10fc",
+  "profileHash": "cc0d15aa5899741723b7942a39ad6d2ac4f9038b53e44de135487af7021f01f3",
+  "implementationHash": "c064d47bcc5cfb9bdfb0988c6b355be24cf50e2b4c4542e7f11fea5e7a122cb0",
+  "modelRequests": 0,
+  "repairs": 0,
+  "acceptedTaskIds": [
+    "task-0"
+  ],
+  "initialDevelopmentRun": "dbce3d46-e45e-4038-9425-e46f265df398",
+  "patchIdenticalToInitialRun": true,
+  "artifactComparison": {
+    "classFiles": 31,
+    "allClassPayloadHashesIdentical": true,
+    "publicApiBefore": "8aefdfa87ba60f0e6d957345017ddcde9a755e3230ba4d2a64b8da7496c28b8d",
+    "publicApiAfter": "8aefdfa87ba60f0e6d957345017ddcde9a755e3230ba4d2a64b8da7496c28b8d",
+    "resourcesIdentical": true,
+    "classVersions": [
+      52,
+      53
+    ]
+  },
+  "scope": "Final profile verified after real coordinator kill and fenced replacement. Publication pending separate canonical run."
+}

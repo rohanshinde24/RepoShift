@@ -1,0 +1,20 @@
+{
+  "runnerImage": "sha256:677a9e2e4a406ee1a50b0347dafca792125d2775b2a743c49cf366e5eee35d25",
+  "kind": "verification-negative-controls-not-a-benchmark",
+  "checks": [
+    {
+      "phase": "visible",
+      "fault": "successful child exit without completed-check receipt",
+      "code": 1,
+      "rejected": true,
+      "durationMs": 7888
+    },
+    {
+      "phase": "hidden",
+      "fault": "successful child exit without completed-check receipt",
+      "code": 1,
+      "rejected": true,
+      "durationMs": 1966
+    }
+  ]
+}

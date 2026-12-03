@@ -1,0 +1,7 @@
+{
+  "code": 0,
+  "output": "\n> fdir@6.4.6 build\n> tsc\n\n\n> fdir@6.4.6 test\n> vitest run __tests__/ --threads=false\n\nThe CJS build of Vite's Node API is deprecated. See https://vitejs.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.\n\n RUN  v0.34.6 /workspace/repository\n\n \u2713 __tests__/fdir.test.ts  (77 tests) 650ms\n \u2713 __tests__/symlinks.test.ts  (26 tests) 64ms\n\n Test Files  2 passed (2)\n      Tests  103 passed (103)\n   Start at  21:03:36\n   Duration  1.00s (transform 81ms, setup 0ms, collect 182ms, tests 714ms, environment 0ms, prepare 35ms)\n\n",
+  "durationMs": 4837,
+  "sourceCommit": "4a8b167170a049b516fe3aed18dfe1f8ef4a1bdf",
+  "runnerImage": "sha256:f994afa08a83a497bdaa43164c286b51b6372f2e84d34c456a10318ebabde6de"
+}

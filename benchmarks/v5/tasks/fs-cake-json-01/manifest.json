@@ -1,0 +1,19 @@
+{
+  "id": "fs-cake-json-01",
+  "version": 5,
+  "family": "fs-native-promises",
+  "archetype": "cake-json-reader",
+  "split": "held-out",
+  "goal": "Replace the callback-based readJsonFile filesystem read with node:fs/promises while preserving parsed values and existing rejection values, including falsey JSON inputs.",
+  "allowedFiles": ["src/file.ts"],
+  "seedFiles": ["src/file.ts"],
+  "source": {
+    "repository": "cakedefi/merkle-proof-tool",
+    "commit": "29711b73aa43c543bae682d62347d6423ec144d4",
+    "path": "src/file.ts",
+    "blob": "8bbc126e666e712caefe93f370cbe1fa60609741",
+    "lines": "1-23",
+    "license": "MIT",
+    "adaptation": "Changed the default filesystem import to a namespace import for the standalone runner."
+  }
+}

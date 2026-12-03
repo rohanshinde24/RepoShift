@@ -1,0 +1,17 @@
+diff --git a/pom.xml b/pom.xml
+index 7b10243..320a996 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -100,10 +100,9 @@
+             <plugin>
+                 <groupId>org.apache.maven.plugins</groupId>
+                 <artifactId>maven-compiler-plugin</artifactId>
+-                <version>3.11.0</version>
++                <version>3.13.0</version>
+                 <configuration>
+-                    <source>1.8</source>
+-                    <target>1.8</target>
++                    <release>8</release>
+                     <compilerArgs>
+                         <arg>-Xlint:unchecked</arg>
+                     </compilerArgs>

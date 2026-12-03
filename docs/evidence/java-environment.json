@@ -1,0 +1,47 @@
+{
+  "image": "sha256:96ab2007c3daff63ecd36763b4c123754f4ddfc5977599d96f1bf441620f10fc",
+  "originalTestManifestSha256": "25836ea8d5d561af24f4bf02b85c24ab419b7c5cdad0f987054ab6ffabdd1175",
+  "cacheInventorySha256": "669716779fdd00d15d52f3affa5f4f9fe59a0343dba7ac70695bc87a9e84299b",
+  "immutableArtifacts": 760,
+  "originalTests": {
+    "17": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 2,
+      "tests": 623,
+      "passed": 621,
+      "skippedCases": [
+        [
+          "org.json.junit.JSONArrayTest",
+          "issue654StackOverflowInputWellFormed"
+        ],
+        [
+          "org.json.junit.JSONObjectTest",
+          "issue654StackOverflowInputWellFormed"
+        ]
+      ]
+    },
+    "8": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 2,
+      "tests": 623,
+      "passed": 621,
+      "skippedCases": [
+        [
+          "org.json.junit.JSONArrayTest",
+          "issue654StackOverflowInputWellFormed"
+        ],
+        [
+          "org.json.junit.JSONObjectTest",
+          "issue654StackOverflowInputWellFormed"
+        ]
+      ]
+    }
+  },
+  "javaVersions": {
+    "8": "openjdk version \"1.8.0_452\"\nOpenJDK Runtime Environment (Temurin)(build 1.8.0_452-b09)\nOpenJDK 64-Bit Server VM (Temurin)(build 25.452-b09, mixed mode)",
+    "17": "openjdk version \"17.0.15\" 2025-04-15\nOpenJDK Runtime Environment Temurin-17.0.15+6 (build 17.0.15+6)\nOpenJDK 64-Bit Server VM Temurin-17.0.15+6 (build 17.0.15+6, mixed mode, sharing)"
+  },
+  "scope": "Prepared immutable image and artifact inventory; not an audit certification or benchmark."
+}

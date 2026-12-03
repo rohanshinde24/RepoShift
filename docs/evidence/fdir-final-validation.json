@@ -1,0 +1,47 @@
+{
+  "scope": "Final local regression and fresh setup checks; reference provider, not model quality or performance benchmark.",
+  "python": {
+    "command": ".venv/bin/pytest -q python_tests",
+    "passed": 57,
+    "warnings": 1,
+    "warning": "Starlette TestClient httpx deprecation"
+  },
+  "node": {
+    "command": "npm test",
+    "passed": 18
+  },
+  "staticChecks": [
+    "npm run build",
+    "npm run lint",
+    "npm run format:check",
+    "ruff check reposhift python_tests scripts",
+    "ruff format --check reposhift python_tests scripts",
+    "git diff --check"
+  ],
+  "focusedPublisherTests": {
+    "passed": 4,
+    "reason": "Repeated after adding explicit provider attribution to generated PR bodies."
+  },
+  "freshSetup": {
+    "prepareCommand": "PYTHONPATH=. .venv/bin/python scripts/prepare_repository.py fdir-fs-promises",
+    "runId": "c0a8c848-8d8f-47aa-9508-b391700dda38",
+    "state": "COMPLETE",
+    "image": "sha256:5fbc5a52c2b311d99d08649d400fe2e615260dfd9e626020cf08c52b86127402",
+    "verification": {
+      "hidden": true,
+      "passed": true,
+      "forbidden": [],
+      "migration": true,
+      "regression": null
+    }
+  },
+  "recoveryChecks": {
+    "file": "python_tests/test_delivery.py",
+    "cases": [
+      "active Docker cancellation within ten seconds",
+      "coordinator SIGKILL after accepted checkpoint, restored prefix without duplicate integration",
+      "durable publication retry after simulated response loss"
+    ],
+    "limitations": "Real database/Docker; GitHub response loss uses a protocol double. No live remote fault or before/after timing benchmark."
+  }
+}

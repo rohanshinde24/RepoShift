@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-02",
+  "repository": {
+    "repository": "stleary/JSON-java",
+    "commit": "f9b5587c87aaf02e4a5ed1991d48d6c05993624a",
+    "tree": "fb22752c719c17ec38f8571af4543ea0d718143e",
+    "license": "Public Domain (source declaration)"
+  },
+  "release": "20240303",
+  "decision": "Select Maven source/target 1.8 to release 8 with compiler 3.13.0; negative API-leak control and JDK 8 fallback are explicit acceptance gates. Historical source, user-owned fork only.",
+  "originalBaseline": {
+    "17": {
+      "command": "mvn -B -ntp clean package",
+      "log": "reports/local/java-original-build.log",
+      "reportedTests": 623,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 2,
+      "passed": 621
+    },
+    "8": {
+      "command": "mvn -B -ntp clean package",
+      "log": "reports/local/java-original-java8-build.log",
+      "reportedTests": 623,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 2,
+      "passed": 621
+    }
+  },
+  "preparation": {
+    "interruptedLog": "reports/local/java-profile-prepare-attempt-1.log",
+    "interruption": "Operator interrupted a public-image preparation stalled at desktop credential helper; no migration run created.",
+    "successfulLog": "reports/local/java-profile-prepare-attempt-2.log",
+    "policy": "Original and migrated dependencies prepared on JDK 8/17; execution offline. Resolved cache inventory and final image identities retained separately."
+  },
+  "limits": [
+    "Java 6 direct-javac and Gradle workflows unchanged but unvalidated",
+    "Two original stack-depth tests are already ignored; no test assertion or skip policy edited",
+    "Pinned JDK images are validation environments, not a production security recommendation",
+    "No benchmark or paid inference"
+  ]
+}

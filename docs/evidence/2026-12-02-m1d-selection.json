@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-02",
+  "scope": "M1d static selection and one untouched Python baseline. Not a benchmark, completed migration, maintainer request, or publication.",
+  "candidates": [
+    {
+      "repository": "pallets/itsdangerous",
+      "tag": "2.1.2",
+      "commit": "49d263f60b6f78df8924be51262eeb5216ab1468",
+      "tree": "58c031b558069fafb41f8f85abaa311f4c6fe735",
+      "declaredLicense": "BSD-3-Clause",
+      "sourceUnchanged": true,
+      "decision": "Timestamp cleanup rejected: already uses timezone-aware fromtimestamp. Packaging bootstrap is the proposed next contract; untouched compilation and 297 original tests passed."
+    },
+    {
+      "repository": "jhy/jsoup",
+      "tag": "jsoup-1.17.2",
+      "commit": "9dec1baba5b3d0fa11268c95630b391f9de664ad",
+      "tree": "2cdb6c794031b14f189d04fe7d7ec0471899cdbe",
+      "declaredLicense": "MIT",
+      "sourceUnchanged": true,
+      "decision": "Compiler release migration rejected: JDK 9+ profile already uses release. Charset replacement rejected: source explicitly preserves Android API 10 compatibility; StandardCharsets requires a later API."
+    },
+    {
+      "repository": "java-json-tools/json-patch",
+      "tag": "v1.13",
+      "commit": "7c391b5d3c6b1649178c7278c1096b65e974e4ae",
+      "tree": "0f1ef3eb8af6455a5d41af83897cba1b3e6402c3",
+      "declaredLicense": "LGPL-3.0-or-later OR Apache-2.0 (declared dual license)",
+      "sourceUnchanged": true,
+      "decision": "Proposed production Guava charset migration rejected: no matching usages in src/main. Existing legacy Gradle/plugin setup was inspected, not executed; no build/test baseline or new Java execution support is claimed."
+    }
+  ],
+  "pythonBaseline": "m1d-itsdangerous-baseline.json",
+  "pythonAssessmentImprovement": "Static setup.cfg discovery with interpolation disabled and no dynamic attribute import; conflicting runtime declarations produce partial status rather than silent overwrite.",
+  "focusedAssessmentCliTests": {
+    "passed": 18
+  }
+}

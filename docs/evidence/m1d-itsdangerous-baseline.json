@@ -1,0 +1,22 @@
+{
+  "repository": "pallets/itsdangerous",
+  "tag": "2.1.2",
+  "commit": "49d263f60b6f78df8924be51262eeb5216ab1468",
+  "tree": "58c031b558069fafb41f8f85abaa311f4c6fe735",
+  "image": "sha256:10ef9d2cf69e2df606922b1e1d55aa812873a3ab0f84e90cc9f8552c04096f6f",
+  "dependencyLockSha256": "b92045676485e00d0a9bc0d616c43ddd648d79b1f8e5c5caf0c9e04fc29d152c",
+  "code": 0,
+  "sourceUnchanged": true,
+  "scope": "Untouched candidate baseline in non-root offline container. Original locked test dependencies and warning policy preserved. No package distribution build or RepoShift Python migration adapter is claimed.",
+  "receipt": {
+    "compileExit": 0,
+    "testExit": 0,
+    "counts": {
+      "tests": 297,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "python": "3.11.18 (main, Nov 24 2026, 05:11:07) [GCC 12.2.0]"
+  }
+}

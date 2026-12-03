@@ -1,0 +1,8 @@
+{
+  "runnerImage": "sha256:fe8e3721107b63c166580305c26b0834eea010ee61f91d8a2534af2d4804850c",
+  "kind": "visible-failure-feedback-control",
+  "input": "unverified rejected proposal from 84deff66-5068-4b7b-ada2-5b4b68299d43",
+  "code": 1,
+  "failureFeedbackVisible": true,
+  "durationMs": 9898
+}

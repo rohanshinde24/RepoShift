@@ -1,0 +1,33 @@
+{
+  "runId": "bb1c9143-2c39-44bb-abfc-4914d93ca719",
+  "state": "COMPLETE",
+  "provider": "reference",
+  "url": "https://github.com/rohanshinde24/reposhift-fdir-demo/pull/1",
+  "draft": true,
+  "base": "4a8b167170a049b516fe3aed18dfe1f8ef4a1bdf",
+  "head": "759d92f00586816c9de5edc63a86a2b4be756921",
+  "tree": "decac5e42a856b3613d6360419f4085aa23f1cba",
+  "runnerImage": "sha256:fe8e3721107b63c166580305c26b0834eea010ee61f91d8a2534af2d4804850c",
+  "profileHash": "5b329bc678cb54d336df3adc35fd4f67c9e699a1169b7eceaf255b44376c2f05",
+  "implementationHash": "d884b9f1b14b3de0ec5946513447ac87e3bb196a997a363a6dc83b772a07a8d0",
+  "verification": {
+    "hidden": true,
+    "passed": true,
+    "forbidden": [],
+    "migration": true,
+    "regression": null
+  },
+  "upstreamTests": {
+    "passed": 103,
+    "failed": 0,
+    "skipped": 0
+  },
+  "changedFiles": [
+    "src/api/functions/resolve-symlink.ts",
+    "src/api/functions/walk-directory.ts"
+  ],
+  "repairs": 0,
+  "modelRequests": 0,
+  "modelTokens": 0,
+  "scope": "Reference patch; no autonomous model success or remote CI claim. Remote draft identity independently read back from GitHub."
+}
