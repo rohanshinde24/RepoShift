@@ -7,8 +7,10 @@ import uuid
 import httpx
 import pytest
 
-from reposhift.core import ROOT, check, command, git, resolve_image
-from reposhift.workflow import execute
+from reposhift.core import ROOT, atomic_json, check, command, git, resolve_image
+from reposhift.workflow import RUN_DEADLINE_SECONDS, execute
+
+RECOVERY_FAULT_SCHEDULE_VERSION = 2
 
 
 def test_coordinator_reclaims_pending_delivery_without_duplicate_integration(
@@ -129,9 +131,15 @@ def test_sigkill_coordinator_restores_accepted_patches(
         )
         run = None
         try:
-            deadline = time.monotonic() + 90
-            while time.monotonic() < deadline:
+            # Schedule v2: preparation uses the real run budget; the 90-second
+            # accepted-checkpoint window starts when execution becomes eligible.
+            # Fetch/check commands already have limits longer than 90 seconds.
+            deadline = time.monotonic() + RUN_DEADLINE_SECONDS
+            execution_deadline = None
+            while time.monotonic() < min(deadline, execution_deadline or deadline):
                 rows = store.all("SELECT * FROM runs ORDER BY created_at DESC LIMIT 1")
+                if rows and rows[0]["state"] == "EXECUTE" and execution_deadline is None:
+                    execution_deadline = time.monotonic() + 90
                 if (
                     rows
                     and rows[0]["checkpoint"]["patches"]
@@ -167,6 +175,28 @@ def test_sigkill_coordinator_restores_accepted_patches(
             task_ids = [patch["task"] for patch in result["checkpoint"]["patches"]]
             assert len(task_ids) == len(set(task_ids))
         finally:
+            if run is None:
+                # Preserve the preparation stage before fixture teardown drops its schema.
+                # This diagnostic does not relax the fault-injection wait or acceptance.
+                try:
+                    rows = store.all("SELECT * FROM runs ORDER BY created_at DESC LIMIT 1")
+                    if rows:
+                        latest = rows[0]
+                        events = store.events(latest["id"])
+                        atomic_json(
+                            tmp_path / "setup-failure.json",
+                            {
+                                "faultScheduleVersion": RECOVERY_FAULT_SCHEDULE_VERSION,
+                                "run": latest,
+                                "events": events,
+                                "artifacts": store.artifacts(latest["id"]),
+                            },
+                        )
+                        for event in events:
+                            if event["state"] == "TASK_CLAIMED":
+                                worker_pids.add(int(event["detail"]["worker"].split(":")[0]))
+                except Exception:
+                    pass  # Preserve the original test failure if diagnostics also fail.
             if process.poll() is None:
                 process.kill()
                 process.wait(timeout=5)

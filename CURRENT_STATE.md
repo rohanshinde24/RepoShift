@@ -21,6 +21,24 @@ See [continuation evidence](docs/evidence/2026-12-02-continuation.json). Model d
 Java/Python source modernization and operational quotas remain open; paid inference
 and benchmark campaigns remain held.
 
+## December 3 plan-contract milestone
+
+The initial migration plan is now a frozen, versioned contract with source/manifest
+identity, file-operation ownership and graph-backed task dependencies. The
+coordinator pins it before workers and refuses changed/unsupported plan recovery.
+The complete revised suite passed **165 Python tests**, including actual SIGKILL
+recovery for all three demonstration languages. A full fdir reference run completed
+with its unchanged 103 original tests and the same reviewed result tree. Eighteen
+Node unit tests and build/lint/format checks also passed.
+
+The earlier run had 162 passes and a Java fault-test preparation timeout; it is
+retained. Fault schedule v2 separates the existing 900-second preparation/run budget
+from the unchanged 90-second worker-checkpoint window. Product deadlines and
+upstream/final verification checks are unchanged. See the [contract](docs/contracts/migration-plan-v1.md)
+and [evidence](docs/evidence/2026-12-03-plan-contract.json). Sequential repair remains
+separately checkpointed; automatic revisions, rollback and substantive Java/Python
+source modernization are still open.
+
 ## Reproduced baseline
 
 Before implementation, the existing suites and real reference workflow were started against local PostgreSQL and Docker. No model inference, benchmark trial, cloud deployment, or PR creation was performed. Runs overlapped; their elapsed times are not performance comparisons.
@@ -36,7 +54,7 @@ Before implementation, the existing suites and real reference workflow were star
 
 Raw output: `reports/local/audit-*-baseline.*`. Portable summary: [audit evidence](docs/evidence/2026-12-02-audit.json). fdir run: `d113619d-a58e-4388-bc26-1d7d9a584e4f`. Tests use local doubles for Azure and ambiguous GitHub responses; they do not establish production availability or live Azure inference.
 
-Latest regression: **135 Python tests**, **18 Node unit tests**, **20 Node integration tests**, build/lint/format and whitespace checks passed. Thirteen tests use actual Python/Node clients against PostgreSQL to prove engine isolation. The canonical fdir reference regression still completes. [M1b evidence](docs/evidence/2026-12-02-m1b.json) preserves its earlier 85-test checkpoint. The new deterministic Python profile passes all 297 unchanged ItsDangerous tests, distribution parity and installed-wheel checks, including separate early-exit negative controls and accepted-file recovery after coordinator termination. See [Python exit evidence](docs/migrations/python-packaging.md). Java delivery is independently verified in the approved fork. Its Maven profile passes its original suites on JDK 8/17 (621 passes, two original skips each), API/resource parity, API-boundary controls, real coordinator recovery and false-success controls; see its [contract](docs/migrations/java-release.md). Real-model fdir delivery remains open. These counts are validation scope, not performance measurements.
+Latest regression: **165 Python tests**, **18 Node unit tests**, **20 Node integration tests**, build/lint/format and whitespace checks passed. Thirteen tests use actual Python/Node clients against PostgreSQL to prove engine isolation. The canonical fdir reference regression still completes. [M1b evidence](docs/evidence/2026-12-02-m1b.json) preserves its earlier 85-test checkpoint. The new deterministic Python profile passes all 297 unchanged ItsDangerous tests, distribution parity and installed-wheel checks, including separate early-exit negative controls and accepted-file recovery after coordinator termination. See [Python exit evidence](docs/migrations/python-packaging.md). Java delivery is independently verified in the approved fork. Its Maven profile passes its original suites on JDK 8/17 (621 passes, two original skips each), API/resource parity, API-boundary controls, real coordinator recovery and false-success controls; see its [contract](docs/migrations/java-release.md). Real-model fdir delivery remains open. These counts are validation scope, not performance measurements.
 
 ## Capability inventory
 

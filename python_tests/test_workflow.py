@@ -1,3 +1,4 @@
+import shutil
 import threading
 import time
 import uuid
@@ -5,6 +6,7 @@ from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 
 import pytest
 
+from reposhift.core import ROOT, digest
 from reposhift.store import Store
 from reposhift.workflow import _task_heartbeat, execute, implementation_identity, patch_changes_files
 
@@ -14,6 +16,69 @@ def test_repair_change_check_rejects_unchanged_file_content():
     assert not patch_changes_files(files, {"edits": []})
     assert not patch_changes_files(files, {"edits": [{"path": "src/reader.ts", "content": "before"}]})
     assert patch_changes_files(files, {"edits": [{"path": "src/reader.ts", "content": "after"}]})
+
+
+@pytest.mark.parametrize("mode", ["conflict", "changed", "version", "boolean-version", "durable"])
+def test_plan_is_validated_and_pinned_before_workers(monkeypatch, isolated_store, mode):
+    import json
+
+    store = isolated_store
+    submitted = store.submit({"recipe": "sdk-options", "provider": "reference"}, str(uuid.uuid4()))
+    run = store.claim("coordinator", submitted["id"])
+    if mode in {"changed", "version", "boolean-version"}:
+        run["checkpoint"]["planHash"] = "original-plan"
+        if mode == "version":
+            run["checkpoint"]["planSchemaVersion"] = 99
+        elif mode == "boolean-version":
+            run["checkpoint"]["planSchemaVersion"] = True
+        store.save(run, run["state"])
+        store.artifact(run, "plan-v1", {"original": True})
+
+    def prepare(_data, _manifest, checkout):
+        shutil.copytree(ROOT / "fixtures/sdk-options/base", checkout, dirs_exist_ok=True)
+
+    monkeypatch.setattr("reposhift.workflow.prepare_source", prepare)
+    monkeypatch.setattr("reposhift.workflow.resolve_image", lambda *_: "unused-image")
+    monkeypatch.setattr(
+        "reposhift.workflow.check", lambda *_args, **_kwargs: {"code": 0, "output": "", "durationMs": 0}
+    )
+    monkeypatch.setattr("reposhift.workflow.probe_path", lambda *_: None)
+    if mode == "conflict":
+        monkeypatch.setattr(
+            "reposhift.workflow.plan_migration",
+            lambda *_: [
+                {"id": "one", "files": ["src/retail.ts"], "dependsOn": []},
+                {"id": "two", "files": ["src/retail.ts"], "dependsOn": []},
+            ],
+        )
+
+    def workers(*args, **kwargs):
+        assert mode == "durable", "Invalid plan reached worker construction"
+        saved = store.get(run["id"])
+        receipt = next(a["value"] for a in store.artifacts(run["id"]) if a["name"] == "plan-v1")
+        assert saved["checkpoint"]["planHash"] == digest(
+            json.dumps(receipt, sort_keys=True, separators=(",", ":"))
+        )
+        assert saved["checkpoint"]["planSchemaVersion"] == receipt["schemaVersion"] == 1
+        raise RuntimeError("Stopped at worker boundary")
+
+    monkeypatch.setattr("reposhift.workflow.WorkerPool", workers)
+    result = execute(store, run)
+    assert result["state"] == "FAILED"
+    expected = {
+        "conflict": "Conflicting task file ownership",
+        "changed": "Migration plan changed since the checkpoint",
+        "version": "Unsupported checkpoint plan schema",
+        "boolean-version": "Unsupported checkpoint plan schema",
+        "durable": "Stopped at worker boundary",
+    }
+    assert result["error"] == expected[mode]
+    assert not store.all("SELECT * FROM tasks WHERE run_id=%s", (run["id"],))
+    assert not store.all("SELECT * FROM model_calls WHERE run_id=%s", (run["id"],))
+    if mode in {"changed", "version", "boolean-version"}:
+        assert next(a["value"] for a in store.artifacts(run["id"]) if a["name"] == "plan-v1") == {
+            "original": True
+        }
 
 
 @pytest.mark.parametrize(

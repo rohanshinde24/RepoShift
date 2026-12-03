@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "milestone": "M2 initial-plan validation slice; source modernization and general revisions remain open",
+  "testedWorkingBaseCommit": "10d41d7e82927c5f73be0a21048348b4805426f9",
+  "implementationHash": "f7c7e27dbb2116c9149d30af5fb237b618c2ba8039c49ac7848edb50fccf7dc5",
+  "testedFileSha256": {
+    "reposhift/planning.py": "d72fc207e6692f4c9b24b15e1a8c6dd548edea85732435308e03876348c9263e",
+    "reposhift/workflow.py": "2fad41ffd229de6c559b46264ffe9e8af8c58d30019150f215da5b5e9d339c62",
+    "python_tests/test_planning.py": "84cfa837784f20204a715d1b721d58d7abc7c27054eedcd3edbbd11f9f6a7e7e",
+    "python_tests/test_workflow.py": "500e1786bb7200023900af82a21f701dd9c31cdb386e4dd0062c7d057d46e970",
+    "python_tests/test_delivery.py": "b55a9eb7c36e172208f8d3fa1360d8539d51b98168664191070d8533924e17c2"
+  },
+  "tests": {
+    "planContract": 25,
+    "coordinatorBoundaries": 5,
+    "fullPython": 165,
+    "existingWarnings": 1,
+    "nodeUnit": 18,
+    "buildLintFormat": "passed"
+  },
+  "earlierResults": [
+    {
+      "faultScheduleVersion": 1,
+      "fullPythonPassed": 162,
+      "failed": 1,
+      "failure": "Java SIGKILL test preparation wait expired before its accepted checkpoint."
+    },
+    {
+      "faultScheduleVersion": 1,
+      "isolatedJavaRecovery": "passed unchanged after adding diagnostic capture",
+      "runId": "d417663b-2850-42fb-9895-fc3d434090c0",
+      "interpretation": "Does not erase the earlier failure or establish a performance improvement."
+    }
+  ],
+  "currentFaultSchedule": {
+    "version": 2,
+    "preparationBudgetSeconds": 900,
+    "executionCheckpointWindowSeconds": 90,
+    "productDeadlineSeconds": 900,
+    "change": "Parent preparation allowance now follows the real run budget; the 90-second window starts at EXECUTE. SIGKILL/replay/duplicate-task/final-verification assertions unchanged."
+  },
+  "fdirReference": {
+    "runId": "b192cb56-3306-4fc5-b210-c4ac85990db9",
+    "state": "COMPLETE",
+    "sourceCommit": "4a8b167170a049b516fe3aed18dfe1f8ef4a1bdf",
+    "sourceTree": "47e91e9b2d1a91e671ed4362a1c191aa461b85af",
+    "resultTree": "decac5e42a856b3613d6360419f4085aa23f1cba",
+    "sameResultTreeAsPreviousBaseline": true,
+    "verification": {
+      "hidden": true,
+      "passed": true,
+      "forbidden": [],
+      "migration": true,
+      "regression": null
+    },
+    "modelRequests": 0,
+    "planHash": "e35d84197613c50e9440a8e6d377c584a7f0fcb674020a62779632456b851357",
+    "plan": {
+      "tasks": [
+        {
+          "id": "task-0",
+          "files": [
+            "src/api/functions/resolve-symlink.ts"
+          ],
+          "creates": [],
+          "dependsOn": [],
+          "operations": [
+            {
+              "kind": "replace",
+              "path": "src/api/functions/resolve-symlink.ts",
+              "expectedHash": "f0e8c6bc785e36ed5ff4d71874aee32e2795fd71686cbdd8d8d303d144b225bc"
+            }
+          ]
+        },
+        {
+          "id": "task-1",
+          "files": [
+            "src/api/functions/walk-directory.ts"
+          ],
+          "creates": [],
+          "dependsOn": [],
+          "operations": [
+            {
+              "kind": "replace",
+              "path": "src/api/functions/walk-directory.ts",
+              "expectedHash": "385116967a63e254ca07b79f35c2bbdc0d47b845580c42960495309b5eac97ac"
+            }
+          ]
+        }
+      ],
+      "revision": 1,
+      "sourceHash": "90cf859952deec5960d7cc772ad893e0858d7a4d8e4796c880ac560974cb7a6d",
+      "manifestHash": "d811b093e95dd35079ceb253f27b2edee5f22609f20b0e47d7de71ec75362f66",
+      "inputEvidence": [
+        {
+          "path": "src/api/functions/resolve-symlink.ts",
+          "sha256": "f0e8c6bc785e36ed5ff4d71874aee32e2795fd71686cbdd8d8d303d144b225bc"
+        },
+        {
+          "path": "src/api/functions/walk-directory.ts",
+          "sha256": "385116967a63e254ca07b79f35c2bbdc0d47b845580c42960495309b5eac97ac"
+        }
+      ],
+      "schemaVersion": 1,
+      "dependencyEvidence": []
+    }
+  },
+  "rawLocalLogs": {
+    "reposhift-plan-full-python-tests.log": {
+      "sha256": "2490826dcd0228689140c068ac7672973078212a1d0dd1a5fd37796e58832bb2",
+      "bytes": 3399
+    },
+    "reposhift-plan-java-recovery-diagnostic.log": {
+      "sha256": "11123ee46749280e03ee52756424fe256361c5d9f90d0b9f366aea7376799dcb",
+      "bytes": 110
+    },
+    "reposhift-plan-v2-full-python-tests.log": {
+      "sha256": "ebeb7ee862417e60225702b4164259fe45a51a1fc199dfcd3b131e4b0d97e08c",
+      "bytes": 788
+    },
+    "reposhift-plan-v2-build.log": {
+      "sha256": "25af31026a40ef430516a5e33d0a02a6ea475628fde19c1208e2de2a84175cc8",
+      "bytes": 49
+    },
+    "reposhift-plan-v2-node-unit.log": {
+      "sha256": "8c1a5fc5e39c9781fd2af19d39602b5364ac06241f2177f4f856bc52853aa6c4",
+      "bytes": 1531
+    },
+    "reposhift-plan-v2-eslint.log": {
+      "sha256": "0b15016ef1af2d99dd1a1d10493042cc61d8fcb2cce5f41e87ff2ffc0b57883e",
+      "bytes": 69
+    },
+    "reposhift-plan-v2-prettier.log": {
+      "sha256": "c562ae23af16c4a0573e5c3cb6760d3e8b9b68928cfdb35c6a8dc60a0800929f",
+      "bytes": 188
+    }
+  },
+  "limits": [
+    "Initial migration plan only; sequential repair operations remain separately checkpointed.",
+    "No automatic revisions, rollback, substantive Java/Python source migration or agentic layer added.",
+    "No model-success, paid inference, benchmark-campaign or remote-CI claim.",
+    "Existing trusted local Docker images reused."
+  ]
+}

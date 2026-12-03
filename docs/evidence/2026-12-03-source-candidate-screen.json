@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "status": "Read-only candidate screening; not selected migration contracts, baselines, benchmark tasks or supported new capabilities.",
+  "java": {
+    "repository": "spring-projects/spring-petclinic",
+    "commit": "3f8468432d86dcbd0cf4372e93e06d2f47aed26a",
+    "tree": "884ce4ffb2b8bd628c331a10e92c578447ed9fab",
+    "files": 108,
+    "license": "Apache-2.0",
+    "licenseBlob": "ff77379631504c17ad0a94dddc6803f0d3fb0fbb",
+    "lockfiles": [],
+    "languageFileCount": 35,
+    "observedOriginal": {
+      "springBoot": "2.7.1",
+      "declaredJava": "1.8"
+    },
+    "candidateFamily": "Spring Boot 3 / Jakarta source and dependency migration",
+    "toolToEvaluate": "Pinned OpenRewrite recipe/plugin after license and compatibility review; not selected or executed.",
+    "requirementsSource": "https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide",
+    "openDecisions": [
+      "Exact target release, Java 17 runtime policy and recipe versions",
+      "Untouched baseline and trusted dependency image",
+      "Editable imports/configuration versus protected assertions and independent application behavior checks"
+    ]
+  },
+  "python": {
+    "repository": "dmontagu/fastapi-utils",
+    "commit": "af95ff4a8195caaa9edaa3dbd5b6eeb09691d9c7",
+    "tree": "c66e43b09266aebd711f37eb0512cb56a515ecbd",
+    "files": 82,
+    "license": "MIT",
+    "licenseBlob": "99953cb7737b6af9a9ab41b10dbcd20b1c4cbc44",
+    "lockfiles": [
+      "poetry.lock",
+      "scripts/lock.sh"
+    ],
+    "languageFileCount": 42,
+    "tag": "v0.2.1",
+    "runtimeFiles": 12,
+    "testFiles": 13,
+    "observedOriginalLock": {
+      "fastapi": "0.52.0",
+      "pydantic": "1.4",
+      "pytest": "5.3.5",
+      "sqlalchemy": "1.3.13",
+      "starlette": "0.13.2"
+    },
+    "candidateFamily": "Pydantic v1-to-v2 source/API migration",
+    "observedSourceChangesRequired": [
+      "APIModel uses BaseConfig and legacy ORM/population configuration.",
+      "Class-based views import private pydantic.typing.is_classvar."
+    ],
+    "toolToEvaluate": "bump-pydantic/LibCST, with explicitly bounded unsupported cases; not selected or executed.",
+    "requirementsSource": "https://docs.pydantic.dev/2.0/migration/",
+    "openDecisions": [
+      "Historical runtime baseline from original poetry.lock",
+      "Exact Pydantic/FastAPI targets and intentional runtime/API policy changes",
+      "Preservation of application behavior/assertions when client APIs require migration"
+    ]
+  },
+  "inspectedSourceIdentities": {
+    "java-pom.xml": {
+      "url": "https://raw.githubusercontent.com/spring-projects/spring-petclinic/3f8468432d86dcbd0cf4372e93e06d2f47aed26a/pom.xml",
+      "sha256": "d245c7f13e39cbf47f68ee1d0d8ba7496d2cf6a66e2c5da45604e5297cc245e2"
+    },
+    "python-pyproject.toml": {
+      "url": "https://raw.githubusercontent.com/dmontagu/fastapi-utils/af95ff4a8195caaa9edaa3dbd5b6eeb09691d9c7/pyproject.toml",
+      "sha256": "3c428c166589709e9e3900fbfc0c56705261bfe933579ae21d93c0bfae96008b"
+    },
+    "python-api_model.py": {
+      "url": "https://raw.githubusercontent.com/dmontagu/fastapi-utils/af95ff4a8195caaa9edaa3dbd5b6eeb09691d9c7/fastapi_utils/api_model.py",
+      "sha256": "ba8154097755510b9e169ce5d5894b1aeb3e741a30d0b5fb1c7d6bad47b6c660"
+    },
+    "python-cbv.py": {
+      "url": "https://raw.githubusercontent.com/dmontagu/fastapi-utils/af95ff4a8195caaa9edaa3dbd5b6eeb09691d9c7/fastapi_utils/cbv.py",
+      "sha256": "ae4a85cfa45245c04f29a01692a921102feef1908d56dfd0ec84d15765bd23c3"
+    }
+  },
+  "originalPythonLockSha256": "a4a0e6c8921445b49f0abc5b2546d8eed3166edc925bb941b1afd3cd181ec4fc",
+  "pinVerification": "Root trees resolved from git commit object tree.sha, not the treeish echoed by a recursive tree lookup.",
+  "limits": [
+    "Both pins are historical development candidates, not current maintainer requests or deployment recommendations.",
+    "No candidate build/test, transformation, fork or PR has run.",
+    "Full untouched baselines and reviewed acceptance contracts are required before implementation.",
+    "No paid inference or benchmark campaign."
+  ]
+}

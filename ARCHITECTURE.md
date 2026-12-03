@@ -66,6 +66,12 @@ build and accepts a Java 8 API. Controls use disposable scratch copies only.
 
 ## Durable invariants — implemented and limited
 
+The [plan v1 contract](docs/contracts/migration-plan-v1.md) binds original source and
+manifest identities, file/operation ownership and source-backed dependencies. The
+canonical coordinator pins its receipt before workers and rejects plan drift on
+recovery. Legacy plan-list consumers are preserved. No automatic plan revisions or
+new execution engine are introduced.
+
 - Submission reuses an idempotency key only with the same canonical request body.
 - Run/task writes require current fences, live leases, and applicable cancellation checks. This protects accepted state; it cannot revoke a request already sent to an external service.
 - Worker proposals use explicit editable paths and a source snapshot. The coordinator integrates serially, detects changed source conflicts, and replays accepted checkpoints after replacement.

@@ -28,11 +28,13 @@ from .migration import (
     migration_assertions,
     plan_migration,
 )
+from .planning import validate_plan
 from .provider import local_model_identity, propose
 from .regression import capture_probe, compare_probes
 from .store import TASK_LEASE_MS, Store
 
 logger = logging.getLogger(__name__)
+RUN_DEADLINE_SECONDS = 900
 
 
 def patch_changes_files(files: dict[str, str], patch: dict) -> bool:
@@ -289,7 +291,7 @@ def execute(store: Store, run: dict):
             "SELECT EXTRACT(EPOCH FROM clock_timestamp() - created_at) AS seconds FROM runs WHERE id=%s",
             (run["id"],),
         )["seconds"]
-        deadline = time.monotonic() + max(0, 900 - max(0, float(age)))
+        deadline = time.monotonic() + max(0, RUN_DEADLINE_SECONDS - max(0, float(age)))
         if run["input"]["provider"] == "azure" and os.getenv("REPOSHIFT_ALLOW_PAID") != "1":
             raise RuntimeError("Paid model calls are disabled")
         guard()
@@ -392,12 +394,25 @@ def execute(store: Store, run: dict):
         git(checkout, "add", ".")
         git(checkout, "commit", "--allow-empty", "-m", "Restore accepted checkpoint")
         transition("PLAN")
-        tasks = (
+        proposed_tasks = (
             [{"id": "flat", "files": manifest["allowedFiles"], "dependsOn": []}]
             if run["input"].get("configuration") == "A"
             else plan_migration(graph, manifest)
         )
-        store.artifact(run, "plan", tasks)
+        plan_version = run["checkpoint"].get("planSchemaVersion", 1)
+        if type(plan_version) is not int or plan_version != 1:
+            raise ValueError("Unsupported checkpoint plan schema")
+        contract = validate_plan(proposed_tasks, before, manifest, graph)
+        plan_hash = contract.identity()
+        if run["checkpoint"].get("planHash", plan_hash) != plan_hash:
+            raise ValueError("Migration plan changed since the checkpoint")
+        if run["checkpoint"]["patches"] and "planHash" not in run["checkpoint"]:
+            raise ValueError("Accepted checkpoint has no frozen migration plan")
+        run["checkpoint"].update(planHash=plan_hash, planSchemaVersion=1)
+        store.artifact(run, "plan", proposed_tasks)
+        store.artifact(run, "plan-v1", contract.as_dict())
+        store.save(run, "PLAN", {"planHash": plan_hash, "planSchemaVersion": 1})
+        tasks = [task.payload() for task in contract.tasks]
         transition("EXECUTE")
         completed = {
             item["task"] for item in run["checkpoint"]["patches"] if not item["task"].startswith("repair-")

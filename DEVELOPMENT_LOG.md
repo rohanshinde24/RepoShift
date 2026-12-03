@@ -312,3 +312,94 @@ disk, so a concrete download-allocation question is pending; no model download h
 started. Azure and benchmark holds remain. Continue with evidence-bound typed plan
 validation while that resource decision is pending, preserving the same execution
 engine and supported contracts.
+
+## December 3, 2026 — Versioned execution plans (validation in progress)
+
+Added an immutable plan v1 contract around the existing planner outputs. It binds
+original source and trusted manifest identities, task identities, explicit create/
+replace ownership, expected input hashes and source-edge dependency witnesses. It
+rejects conflicting scopes, unsafe/reserved identities, unsupported operations,
+unknown/cyclic/unwitnessed dependencies, omitted source edges and stale input
+evidence. Limits match the existing ten-task/twenty-edit execution budgets. No new
+framework or model execution authority is introduced.
+
+The coordinator preserves the existing plan-list artifact, persists `plan-v1` and
+its checkpoint identity before workers, and executes only normalized validated
+tasks. Recovery refuses plan drift and preserves an old receipt when rejecting a
+replacement. Automatic plan revisions and rollback remain unimplemented; the
+revision is explicitly fixed at 1. Contract inputs, outputs, side effects, failure
+and authorization boundaries are documented in `docs/contracts/migration-plan-v1.md`.
+
+Twenty-five pure contract tests and three actual coordinator/PostgreSQL boundary
+tests passed. The first focused run had one initial database connection timeout
+and two failures because the new test harness used an intentionally nonexistent
+image without doubling earlier baseline checks. Corrected that test setup to
+isolate the worker boundary; production baseline/acceptance assertions were not
+changed. The failed log is retained and is not counted as a pass. Full serial
+regression and full fdir reference validation are running with process-scoped
+idle-sleep prevention. Source code is frozen during those checks.
+
+M1c remains open after the preserved model-quality failure. The coding-model
+download allocation is still pending; no download, paid inference or benchmark
+campaign has started. Java/Python substantive source migrations remain open despite
+read-only candidate inspection. The advanced agentic/enterprise workstreams remain
+outside this core task.
+
+**Regression and fault-schedule review:** the first complete run produced 162
+passes and one Java recovery-test failure. Its original 90-second preparation wait
+expired before an accepted checkpoint; no plan-validation failure was reported.
+The isolated test subsequently passed unchanged in schedule v1. Observed events
+showed about 40 seconds before EXECUTE and less than a second from EXECUTE to
+accepted work; original baseline build/visible checks accounted for almost all of
+that preparation. These observations diagnose the harness, not migration latency.
+The initial failure's precise in-progress stage was lost during schema teardown;
+added best-effort stage/event/artifact capture for future setup failures, including
+cleanup of any workers claimed before an accepted checkpoint.
+
+**Explicit fault schedule v2, declared before the next run:** the parent test's
+preparation allowance now uses the existing 900-second product run budget; its
+90-second accepted-checkpoint window begins at EXECUTE. Previously that single
+90-second window also included source fetching and baseline checks, even though
+individual supported commands already allow more than 90 seconds. This separates
+preparation from the fault being tested rather than treating preparation latency
+as a recovery result. The test's preparation allowance has changed; the product's
+900-second deadline, command/lease budgets, SIGKILL point, accepted-patch replay,
+duplicate-task assertions and final independent verification have not. Original
+upstream tests are unchanged. V1's failure remains a failure and its timing is not
+compared against v2 as a performance result. The product budget is now a named
+constant to keep the harness aligned with the actual engine.
+
+Review also added explicit checkpoint plan-schema validation, including rejection
+of Boolean values masquerading as integer version 1. A complete fresh serial run
+of the revised 165-test suite is next, followed by the real fdir reference path.
+
+**Plan-contract slice completed:** schedule-v2 full run passed **165 Python tests**
+with the existing single Starlette/httpx warning. All three real coordinator SIGKILL
+cases passed with unchanged replay/duplicate/final-verification assertions. The
+full fdir reference run `b192cb56-3306-4fc5-b210-c4ac85990db9` completed with plan
+schema 1, 103 unchanged original tests, protected-file and independent checks, zero
+model requests and the same `decac5e42a856b3613d6360419f4085aa23f1cba` result tree
+as the earlier delivery. Eighteen Node unit tests, build, ESLint, Prettier, Ruff and
+whitespace checks passed. No paid call, benchmark campaign, source publication or
+new migration PR occurred. The failed schedule-v1 run is retained, not relabeled.
+
+`docs/evidence/2026-12-03-plan-contract.json` binds results to code hashes, execution
+identity, the actual plan receipt and raw log hashes. Initial tasks are covered;
+the existing sequential repair ledger is separate. M2 remains partial until
+substantive Java/Python source transformations and the remaining contextual/revision
+interfaces are demonstrated. Candidate screening is portable in
+`docs/evidence/2026-12-03-source-candidate-screen.json`; no candidate execution or
+new source-support claim follows from it.
+
+**First safe prototype boundary:** after this tested plan-v1 commit, a separately
+authorized, isolated mock-only prototype can consume assessment schema v1 and pure
+plan validation v1 with source/graph fixtures. It must mock every execution/provider/
+state/verification/publication effect and cannot own core state or retries. Live
+agentic integration still needs the remaining stable core interfaces; no advanced
+prototype or enterprise identity implementation is begun here.
+
+**Next highest priority:** M1c with an appropriate local coding model, once the
+pending download-allocation decision is resolved. Free disk was subsequently
+observed at 22 GiB, up from 15 GiB at the original question; no download has started.
+Paid inference and benchmark holds remain. General diagnosis/rollback, bounded
+intake/logs/artifacts and global admission remain open core work.
