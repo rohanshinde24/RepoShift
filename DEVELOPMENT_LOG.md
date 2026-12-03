@@ -245,3 +245,35 @@ The unchanged upstream JSON-java license retains its original trailing blank lin
 all other staged whitespace checks passed. No third-party license text was altered.
 Documentation is the next coherent local commit, followed by actual committed-clone
 reproduction. Source publication remains outside this authorization.
+
+**R0 completed locally:** documentation commit `e0cf6b6` completes the three coherent
+baseline groups. The main checkout is clean and no source was pushed. The changed
+implementation passed all **135 Python tests** in its independently installed source
+copy, with the existing single dependency warning. A separate `git clone
+--no-hardlinks` of `e0cf6b6` installed using the version constraints, rebuilt the native
+helper and passed 18 Node unit tests, 20 integration tests, 20 fixture controls,
+three frozen reference validations, lint/format and dependency-consistency checks.
+Its three canonical CLI demonstrations completed with independent verification and
+zero model requests: fdir `9ff85052-4311-426d-9126-9724491e1eee`, Python
+`88fe4f29-a312-4b5f-9c63-615c720db787`, Java
+`a5222a39-61e4-4c6d-827f-ccc8a4db4ff5`. Execution and dependency-input fingerprints
+match across the changed-source export, committed clone and main checkout. Existing
+runner images/PostgreSQL were reused; no fresh-machine, clean-image-build or remote
+CI claim is made. The working environment is synchronized and now reports 0.1.0.
+
+**Reproduction failure retained:** initial committed-clone fdir run
+`c932605a-3208-4a82-b536-45b14846b4fd` failed its deadline after a roughly 40-minute
+event gap. macOS power logs confirm host suspension during that interval. It accepted
+zero patches, made zero model requests and published nothing. The replacement claim
+did not extend the run's age-based deadline. A fresh retry with process-scoped idle
+sleep prevention passed; no timeout, assertion or acceptance criterion was changed.
+Documented the host-awake prerequisite. Raw failure and retry records remain local.
+
+**Evidence and limits:** `docs/evidence/2026-12-02-continuation.json` records commit,
+source/result tree, image and implementation identities, actual outcomes, failed
+attempt and log hashes. All 531 reachable historical blobs at `e0cf6b6` passed the
+credential/private-key/personal-path pattern scan; this remains a limited scan, not
+security certification. No paid inference or benchmark campaign occurred. M1c is
+next; isolated agentic work remains gated on stable core interfaces, not R0 alone.
+Read-only source screening found substantive Spring/Jakarta and Pydantic candidate
+changes, but neither is selected, baselined or delivered yet.

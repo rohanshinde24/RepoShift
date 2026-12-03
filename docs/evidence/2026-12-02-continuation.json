@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "milestone": "R0-local-committed-baseline",
+  "date": "2026-12-02",
+  "implementationAuditHead": "17fab93166e88b5fefdb817eba8a736acccb5853",
+  "initialAuditFingerprintsMatched": 599,
+  "localCommits": [
+    "6047ffa",
+    "e22b6cb",
+    "e0cf6b6"
+  ],
+  "testedCommit": "e0cf6b64efac9f34c516db4dc6a35e167261cb2b",
+  "cloneMethod": "git clone --no-hardlinks from the authorized local baseline",
+  "sourcePublished": false,
+  "implementationHash": "f308ca9560cdd69153e3ad2ac5c1df97a7b2a7022b2b0cd1fa2f603b4272bf15",
+  "pythonTests": {
+    "originalSnapshot": 115,
+    "changedSource": 135,
+    "passed": true,
+    "existingWarnings": 1,
+    "scope": "Full suites executed in separate independently installed source exports; committed clone execution identity matches changed source."
+  },
+  "committedCloneChecks": {
+    "nodeUnitTests": 18,
+    "nodeIntegrationTests": 20,
+    "fixtureControls": 20,
+    "frozenV5ReferenceValidations": 3,
+    "buildLintFormatAndDependencyCheck": "passed",
+    "npmAdvisoriesBefore": 12,
+    "npmAdvisoriesAfter": 0
+  },
+  "committedCloneWorkflows": [
+    {
+      "workflow": "fdir-reference-retry",
+      "runId": "9ff85052-4311-426d-9126-9724491e1eee",
+      "state": "COMPLETE",
+      "provider": "reference",
+      "sourceCommit": "4a8b167170a049b516fe3aed18dfe1f8ef4a1bdf",
+      "sourceTree": "47e91e9b2d1a91e671ed4362a1c191aa461b85af",
+      "resultTree": "decac5e42a856b3613d6360419f4085aa23f1cba",
+      "image": "sha256:c87d7221532437ec6bf04504ac6bb3fdb1d29a05c2a59d244f9f1e3be92f453c",
+      "implementationHash": "f308ca9560cdd69153e3ad2ac5c1df97a7b2a7022b2b0cd1fa2f603b4272bf15",
+      "verification": {
+        "hidden": true,
+        "passed": true,
+        "forbidden": [],
+        "migration": true,
+        "regression": null
+      },
+      "modelRequests": 0
+    },
+    {
+      "workflow": "python-delivery",
+      "runId": "88fe4f29-a312-4b5f-9c63-615c720db787",
+      "state": "COMPLETE",
+      "provider": "deterministic",
+      "sourceCommit": "49d263f60b6f78df8924be51262eeb5216ab1468",
+      "sourceTree": "58c031b558069fafb41f8f85abaa311f4c6fe735",
+      "resultTree": "f880e05dd85977d05a094de538a2e2309409a6b8",
+      "image": {
+        "build": "sha256:43ba0fbc69d4b3ab08098c0e1650527088e06de8cff2252ef33f2ca6ff34fe33",
+        "hidden": "sha256:43ba0fbc69d4b3ab08098c0e1650527088e06de8cff2252ef33f2ca6ff34fe33",
+        "visible": "sha256:9f644b2f990e589d177d70b937abd1b5af646977a7cef0172d6537f4862e130b"
+      },
+      "implementationHash": "f308ca9560cdd69153e3ad2ac5c1df97a7b2a7022b2b0cd1fa2f603b4272bf15",
+      "verification": {
+        "hidden": true,
+        "passed": true,
+        "forbidden": [],
+        "migration": true,
+        "packaging": true,
+        "regression": null
+      },
+      "modelRequests": 0
+    },
+    {
+      "workflow": "java-delivery",
+      "runId": "a5222a39-61e4-4c6d-827f-ccc8a4db4ff5",
+      "state": "COMPLETE",
+      "provider": "deterministic",
+      "sourceCommit": "f9b5587c87aaf02e4a5ed1991d48d6c05993624a",
+      "sourceTree": "fb22752c719c17ec38f8571af4543ea0d718143e",
+      "resultTree": "c1d5b3d5f7cd315cefdefdb4558dbd7785205cd8",
+      "image": "sha256:96ab2007c3daff63ecd36763b4c123754f4ddfc5977599d96f1bf441620f10fc",
+      "implementationHash": "f308ca9560cdd69153e3ad2ac5c1df97a7b2a7022b2b0cd1fa2f603b4272bf15",
+      "verification": {
+        "hidden": true,
+        "passed": true,
+        "forbidden": [],
+        "migration": true,
+        "packaging": true,
+        "regression": null
+      },
+      "modelRequests": 0
+    }
+  ],
+  "failedReproductionAttempts": [
+    {
+      "runId": "c932605a-3208-4a82-b536-45b14846b4fd",
+      "provider": "reference",
+      "state": "FAILED",
+      "error": "Run deadline exceeded",
+      "acceptedPatches": 0,
+      "modelRequests": 0,
+      "classification": "host-suspension-associated deadline expiry",
+      "evidence": "Durable event gap and local macOS sleep/wake records; original deadlines unchanged; retry used process-scoped idle-sleep prevention."
+    }
+  ],
+  "secretPatternScan": {
+    "commit": "e0cf6b64efac9f34c516db4dc6a35e167261cb2b",
+    "historicalBlobsScanned": 531,
+    "findings": [],
+    "scope": "High-confidence token/private-key and personal-path pattern scan of all reachable blobs; not comprehensive secret detection or a security certification."
+  },
+  "rawLocalLogs": {
+    "reposhift-committed-install.log": {
+      "sha256": "07bf6fa9c5bcc348cccfa691b84b4cabac1aa46f5810b2300bbc88a6769545a4",
+      "bytes": 6961
+    },
+    "reposhift-committed-npm-install.log": {
+      "sha256": "13417e309d0842a0ffc928999061543afc590e0c38a8cb1a48f28ccb86349a62",
+      "bytes": 143
+    },
+    "reposhift-committed-build.log": {
+      "sha256": "25af31026a40ef430516a5e33d0a02a6ea475628fde19c1208e2de2a84175cc8",
+      "bytes": 49
+    },
+    "reposhift-committed-pip-check.log": {
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+      "bytes": 30
+    },
+    "reposhift-committed-node-unit.log": {
+      "sha256": "0cfd67176b9864f09f7bb136db9fd6fa5109fb58a4c49b5f5b5e1f590aff2c53",
+      "bytes": 1534
+    },
+    "reposhift-committed-eslint.log": {
+      "sha256": "0b15016ef1af2d99dd1a1d10493042cc61d8fcb2cce5f41e87ff2ffc0b57883e",
+      "bytes": 69
+    },
+    "reposhift-committed-prettier.log": {
+      "sha256": "c562ae23af16c4a0573e5c3cb6760d3e8b9b68928cfdb35c6a8dc60a0800929f",
+      "bytes": 188
+    },
+    "reposhift-committed-node-integration.log": {
+      "sha256": "2cdacd30dab2bac282887f43b987f36c7175a2791ff92e6dcd5e9b208ebc05e6",
+      "bytes": 1920
+    },
+    "reposhift-committed-fixtures.log": {
+      "sha256": "ae8c5accf2f38630f3350ff975d6fe87ca9663ed3df6bcd19e35389db1aa423b",
+      "bytes": 2869
+    },
+    "reposhift-committed-v5-controls.log": {
+      "sha256": "f05d85a1f4700926effe85156d5fac286601681c1a3ea64338dbc35f6bac633b",
+      "bytes": 123
+    }
+  },
+  "limits": [
+    "Existing locally built runner images and PostgreSQL service reused; not a fresh-machine or clean-image-build claim.",
+    "No benchmark campaign, paid inference, remote CI or source publication.",
+    "Pattern scanning is not comprehensive secret detection or security certification.",
+    "Actual installed dependency contents and host runtime are not attested by implementationHash."
+  ],
+  "next": "M1c actual local model-generated fdir delivery; Java/Python source modernization and remaining core hardening stay open."
+}

@@ -162,6 +162,11 @@ npm run format:check
 python -m reposhift.cli demo sdk-options reference
 ```
 
+Keep the host awake during deadline-bound local workflows. On macOS, prefix a long
+command with `caffeinate -i` to prevent idle sleep for that process. Closing the lid
+can still suspend execution; a suspended run can expire rather than resume after
+its deadline. No global power-setting change is required.
+
 The demo should finish with `"state": "COMPLETE"`, `"verification": {"passed": true, ...}`, and zero model requests. Its complete report is saved at `.runs/<run-id>/report.json`. The Python tests include real PostgreSQL and Docker workflow checks, so they require both services started above.
 
 ## Run the API

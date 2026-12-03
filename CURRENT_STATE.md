@@ -10,9 +10,14 @@ Continuation safeguards pin execution/dependency inputs before intake, reject
 changed-code recovery and local weight-digest drift, and retain bounded provider
 failure classifications without response/prompt text. Python development dependency
 versions are constrained; compatible Node dependency updates remove the advisories
-reported by the fresh install's lockfile audit. Full changed-source regression and
-committed-checkout reproduction are in progress. The independent original snapshot
-already passed 115 Python tests and a complete fdir reference run. Model delivery,
+reported by the fresh install's lockfile audit. The changed implementation passed
+135 Python tests in an independent source installation. A fresh local Git clone of
+`e0cf6b6` passed 18 Node unit tests, 20 integration tests, 20 fixture controls, three
+frozen reference validations and all three real-repository CLI workflows. Its
+execution/dependency identity matches the main checkout. Existing runner images
+were reused; this is not a clean-image-build or fresh-machine claim. One fdir
+reproduction failed after host suspension; the unchanged-deadline retry passed.
+See [continuation evidence](docs/evidence/2026-12-02-continuation.json). Model delivery,
 Java/Python source modernization and operational quotas remain open; paid inference
 and benchmark campaigns remain held.
 
@@ -31,7 +36,7 @@ Before implementation, the existing suites and real reference workflow were star
 
 Raw output: `reports/local/audit-*-baseline.*`. Portable summary: [audit evidence](docs/evidence/2026-12-02-audit.json). fdir run: `d113619d-a58e-4388-bc26-1d7d9a584e4f`. Tests use local doubles for Azure and ambiguous GitHub responses; they do not establish production availability or live Azure inference.
 
-Latest regression: **115 Python tests**, **18 Node unit tests**, **20 Node integration tests**, build/lint/format and whitespace checks passed. Thirteen tests use actual Python/Node clients against PostgreSQL to prove engine isolation. The canonical fdir reference regression still completes. [M1b evidence](docs/evidence/2026-12-02-m1b.json) preserves its earlier 85-test checkpoint. The new deterministic Python profile passes all 297 unchanged ItsDangerous tests, distribution parity and installed-wheel checks, including separate early-exit negative controls and accepted-file recovery after coordinator termination. See [Python exit evidence](docs/migrations/python-packaging.md). Java delivery is independently verified in the approved fork. Its Maven profile passes its original suites on JDK 8/17 (621 passes, two original skips each), API/resource parity, API-boundary controls, real coordinator recovery and false-success controls; see its [contract](docs/migrations/java-release.md). Real-model fdir delivery remains open. These counts are validation scope, not performance measurements.
+Latest regression: **135 Python tests**, **18 Node unit tests**, **20 Node integration tests**, build/lint/format and whitespace checks passed. Thirteen tests use actual Python/Node clients against PostgreSQL to prove engine isolation. The canonical fdir reference regression still completes. [M1b evidence](docs/evidence/2026-12-02-m1b.json) preserves its earlier 85-test checkpoint. The new deterministic Python profile passes all 297 unchanged ItsDangerous tests, distribution parity and installed-wheel checks, including separate early-exit negative controls and accepted-file recovery after coordinator termination. See [Python exit evidence](docs/migrations/python-packaging.md). Java delivery is independently verified in the approved fork. Its Maven profile passes its original suites on JDK 8/17 (621 passes, two original skips each), API/resource parity, API-boundary controls, real coordinator recovery and false-success controls; see its [contract](docs/migrations/java-release.md). Real-model fdir delivery remains open. These counts are validation scope, not performance measurements.
 
 ## Capability inventory
 
