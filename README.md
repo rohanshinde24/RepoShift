@@ -1,8 +1,96 @@
 # RepoShift
 
-RepoShift migrates supported TypeScript repositories with a Python coordinator, bounded worker processes, compiler-based dependency planning, Docker checks, and optional model-generated patches. Start with the reference provider to verify the whole workflow without an LLM account or API charges.
+RepoShift runs reviewed migration profiles through a Python coordinator, constrained edits, Docker checks, and verified draft PR delivery. Supported demonstrations are a TypeScript filesystem migration, deterministic Python packaging modernization, and a narrow Java Maven compatibility migration. TypeScript uses compiler-based planning; Python packaging uses static configuration checks. Local reference and deterministic validation require no paid model.
 
-The original recipes are `sdk-options`, `fs-promises`, `sdk-wrapper`, and `fs-settings`. The versioned v2 benchmark has 20 synthetic instances across four migration archetypes. The v3 suite has six synthetic archetypes. The v4 suite has 12 distinct program behaviors, with four development and eight held-out tasks. The verifier recognizes these migration patterns. It does not validate arbitrary migration goals.
+The [current-state audit](CURRENT_STATE.md), [architecture](ARCHITECTURE.md),
+[roadmap and exit criteria](ROADMAP.md), [security model](SECURITY.md),
+[evaluation specification](BENCHMARK_SPEC.md), and [development log](DEVELOPMENT_LOG.md)
+distinguish implemented capabilities from planned platform work.
+
+## Assess a local repository
+
+After installing RepoShift, inspect a local checkout without running its code or
+connecting to a database/model:
+
+```sh
+python -m reposhift.cli assess /absolute/path/to/repository
+python -m reposhift.cli assess /absolute/path/to/repository --json
+```
+
+Static adapters discover Java Maven/Gradle, Python pyproject/setup.cfg, and JavaScript/TypeScript
+package projects. They report declared metadata, lockfiles, test locations, and
+suggested checks for review. Build/tests/security remain explicitly unexecuted.
+Discovery alone does not establish migration support. Gradle scripts, dynamic
+Python metadata, and transitive dependencies are not evaluated. Scan limits fail
+explicitly; hidden and generated/dependency directories are excluded. Assessment
+uses POSIX file-descriptor controls and is tested on macOS; Windows is unvalidated.
+
+## Execution isolation and upgrades
+
+The Python workflow and legacy TypeScript tools use separate default PostgreSQL
+schemas and enforce durable engine/protocol ownership on job and task execution.
+Legacy PR publication is disabled. Historical untagged jobs remain intact and
+cannot resume automatically. Stop old workers before upgrading; see the
+[storage and upgrade contract](docs/migrations/engine-isolation.md), especially
+for historical jobs or pending publication.
+
+## Real repository delivery
+
+[Draft PR #1](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/1) delivers the verified **reference patch** in a user-owned fork. The remote base, head, and complete tree match [the delivery receipt](docs/evidence/fdir-delivery.json). Autonomous model delivery remains incomplete after three failed local development attempts; see [the attempt ledger](docs/evidence/fdir-model-attempts.json). No new benchmark was run.
+
+The first full-repository target is fdir v6.4.6, pinned to commit
+`4a8b167170a049b516fe3aed18dfe1f8ef4a1bdf`. Its unchanged build and all
+103 upstream tests pass. The migration replaces callback filesystem operations
+in directory traversal and symlink resolution while preserving the public API.
+See [the acceptance contract](docs/migrations/first-delivery.md) and
+[baseline evidence](docs/evidence/fdir-baseline.json). This is a development
+delivery target; it is not a new benchmark suite or a general performance claim.
+
+Prepare the pinned dependency image, with the virtual environment active:
+
+```sh
+PYTHONPATH=. python scripts/prepare_repository.py fdir-fs-promises
+docker compose up -d --wait
+python -m reposhift.cli demo fdir-fs-promises reference
+```
+
+The profile supplies the exact source repository and commit. Build/test commands
+and dependencies come from the trusted profile. Checks use the full repository,
+its compiler settings, and its existing test suite inside offline non-root
+containers. Only two specified source files are editable. Binary assets remain
+unchanged. Caches and build outputs use disposable scratch space.
+
+For an authorized draft PR, set `REPOSHIFT_GITHUB_REPOSITORY` to the selected
+user-owned fork and provide `GITHUB_TOKEN` privately, then add `--publish`.
+Publication creates a pinned base branch and checks that the remote result has
+the exact verified Git tree. Do not use an upstream maintainer repository for
+this demonstration. A transient publication failure leaves the run in
+`PUBLISH`; `python -m reposhift.cli worker` reclaims it after a short delay and
+reconciles the remote branch/PR. `COMPLETE` requires successful requested delivery.
+
+Model-generated attempts use `ollama` instead of `reference`, with `REPOSHIFT_OLLAMA_MODEL` selecting an installed model. No local model has passed this migration yet. Azure remains unconfigured and paid calls remain disabled. Historical synthetic/excerpt results below do not satisfy this delivery gate.
+
+## Deterministic Python packaging delivery
+
+[Verified draft PR](https://github.com/rohanshinde24/reposhift-itsdangerous-demo/pull/1) delivers the deterministic Python result. The `itsdangerous-pep517` profile adds only an explicit setuptools PEP 517
+`pyproject.toml` to pinned ItsDangerous 2.1.2. It preserves all original source,
+metadata, dependencies and tests. All 297 upstream tests pass; wheel contents
+and metadata remain identical, with only declared source-distribution manifest
+bookkeeping added. The independent check installs and exercises the built wheel.
+This historical-release demonstration does not establish general Python source
+migration, model synthesis, or a need in current upstream.
+
+```sh
+PYTHONPATH=. python scripts/prepare_repository.py itsdangerous-pep517
+python -m reposhift.cli demo itsdangerous-pep517 deterministic
+```
+
+Preparation fetches pinned source and dependency/image inputs using the network;
+execution checks run offline. Build and original-test environments are separate,
+with their resolved image identities frozen per run. To request a draft PR, set
+`GITHUB_TOKEN` and `REPOSHIFT_GITHUB_REPOSITORY` to an authorized fork, then add
+`--publish`. Credentials never enter check containers. See the
+[contract and exit evidence](docs/migrations/python-packaging.md).
 
 ## Prerequisites
 
@@ -13,14 +101,38 @@ The original recipes are `sdk-options`, `fs-promises`, `sdk-wrapper`, and `fs-se
 
 These instructions use a macOS or Linux shell. The reference run does not need Azure credentials, a GitHub token, or Ollama.
 
+## Java Maven compatibility migration
+
+[Verified draft PR](https://github.com/rohanshinde24/reposhift-json-java-demo/pull/1) delivers the Java result. `json-java-release` targets the pinned JSON-java 20240303 Maven build. It replaces
+source/target 1.8 with release 8 and updates the compiler plugin to retain JDK 8
+build support. The benefit is concrete: the newer-JDK build rejects Java 11-only
+APIs that source/target alone accepts. The source, original tests, dependencies,
+public JAR API and runtime resources are protected.
+
+```sh
+PYTHONPATH=. python scripts/prepare_repository.py json-java-release
+python -m reposhift.cli demo json-java-release deterministic
+```
+
+Checks cover JDK 8 and JDK 17, each with 621 passing original tests and two
+pre-existing skips. Preparation verifies resolved Maven artifact hashes; execution
+runs offline. This is a reviewed Maven configuration profile, not general Java
+source transformation or Gradle support. The separate upstream direct-javac Java 6
+workflow is preserved and unvalidated. See the [contract and delivery evidence](docs/migrations/java-release.md).
+
 ## Install from a fresh clone
+
+The current delivery profiles and continuation changes are committed locally.
+They have not been published to the remote default branch. The commands below
+require a checkout containing these files; cloning the older public default branch
+does not yet reproduce this baseline.
 
 ```sh
 git clone https://github.com/rohanshinde24/RepoShift.git
 cd RepoShift
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e '.[dev]'
+python -m pip install -c requirements-dev.lock -e '.[dev]'
 npm ci
 npm run build
 docker compose up -d --wait
@@ -29,13 +141,20 @@ docker build -t reposhift-runner:dev -f runner/Dockerfile .
 
 `npm run build` creates the TypeScript parser helper used by the Python service. Docker Compose starts a development PostgreSQL instance on `127.0.0.1:55432`; its credentials in `compose.yaml` are for local use only. The runner image is used for build, visible-test, regression-probe, and hidden-test checks.
 
+`requirements-dev.lock` fixes the runtime and test dependency resolution used
+with Python 3.13.2. It does not pin package artifact hashes or the isolated build
+backend. Python 3.12 is the declared minimum; this baseline is exercised on 3.13.
+
 ## Verify the installation
 
 Run these from the repository root with the virtual environment active:
 
 ```sh
-ruff check reposhift python_tests scripts
-ruff format --check reposhift python_tests scripts
+PYTHONPATH=. python scripts/prepare_repository.py fdir-fs-promises
+PYTHONPATH=. python scripts/prepare_repository.py itsdangerous-pep517
+PYTHONPATH=. python scripts/prepare_repository.py json-java-release
+ruff check reposhift python_tests scripts profiles
+ruff format --check reposhift python_tests scripts profiles
 pytest -q python_tests
 npm run lint
 npm run test
@@ -90,9 +209,19 @@ The response contains a run ID. Use `GET /runs/<id>` to read its state, artifact
 
 `azure` requires `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT`, and `AZURE_OPENAI_API_KEY`. Paid calls are blocked unless `REPOSHIFT_ALLOW_PAID=1` is set. The request and token ceilings are safeguards, not a dollar cap.
 
-For a public GitHub source, set `REPOSHIFT_ALLOWED_REPOSITORIES=owner/repo` and submit `repository: "owner/repo"` with `baseRef` set to a full 40-character commit SHA. The source must contain the recipe's allowed files. The `reference` provider additionally requires the full source tree to match the recipe's frozen base. To request a draft PR, also set `GITHUB_TOKEN`, `REPOSHIFT_GITHUB_REPOSITORY`, and `publish: true`. Publication verifies that the target repository's base files match the source snapshot and never merges the PR.
+Paid inference remains held. The [smoke-test preparation](docs/operations/azure-smoke.md)
+provides an offline configuration check and a proposed spending limit, and records
+the enforcement work required before any live approval request.
+
+Allowlisted public GitHub sources may be used for local fixture experiments by setting `REPOSHIFT_ALLOWED_REPOSITORIES=owner/repo` and supplying an immutable `baseRef`. Fixture checks do not validate an arbitrary repository's actual build and tests. Draft PR delivery requires a trusted full-repository profile; see the real repository delivery instructions below. Publication binds the pinned base and complete verified Git tree, and never merges the PR.
 
 ## Run the evaluation harness
+
+Benchmark campaigns remain on hold. The commands in this section document the
+existing harness for later authorized use; fixture/reference correctness checks
+do not establish model migration success.
+
+The original recipes are `sdk-options`, `fs-promises`, `sdk-wrapper`, and `fs-settings`. The versioned v2 benchmark has 20 synthetic instances across four migration archetypes. The v3 suite has six synthetic archetypes. The v4 suite has 12 distinct program behaviors, with four development and eight held-out tasks. The v5 suite adds three adapted source excerpts from separate public repositories, with one development and two held-out tasks. The verifier recognizes these migration patterns. It does not validate arbitrary migration goals.
 
 This command runs one task under configurations A and C using reference patches to check the evaluation harness:
 
@@ -108,6 +237,18 @@ To validate every v4 fixture and run paired A/C trials on its development split:
 PYTHONPATH=. python scripts/verify_v2_tasks.py --suite v4
 python -m reposhift.cli benchmark --suite v4 --split development --provider ollama --trials 1 --compare-only
 ```
+
+To validate the v5 source excerpts without model calls:
+
+```sh
+PYTHONPATH=. python scripts/verify_v2_tasks.py --suite v5
+```
+
+The v5 task manifests pin upstream commits and file blobs from `JacquesLucke/blender_vscode`, `antfu-collective/bumpp`, and `cakedefi/merkle-proof-tool`. Each task includes the upstream MIT license. The base programs select and, where needed, adapt those sources to the standalone runner. The tests validate the excerpt behavior, not the full upstream repository.
+
+On November 23, 2026, one paired local Ollama `qwen2.5:7b` development trial on the Blender excerpt completed under both A and C after an initial failed check. All-attempt latency was 88,949 ms for A and 130,155 ms for C. This single-file task gives both configurations essentially the same patch path, so the timing difference is model and runner variance, not evidence of an architecture speedup. See the [raw v5 development report](benchmarks/results/v5-development-qwen2.5-7b.json).
+
+One paired held-out trial on each of the two other v5 excerpts passed the `bumpp` text I/O task and failed the Cakedefi JSON reader task under both A and C. The JSON failure was in a visible test for the existing parse rejection value; repair produced no effective change. Each configuration passed 1/2 tasks. Median all-attempt latency was 61,810.5 ms for A and 76,077 ms for C. This two-task excerpt sample does not establish a general success rate or a speed improvement. See the [raw v5 held-out report](benchmarks/results/v5-heldout-qwen2.5-7b.json).
 
 The v2 instances are controlled variants of four archetypes, with two archetypes in each split. Treat the archetype as the independent unit when interpreting those results. The v3 suite has six synthetic archetypes. The v4 tasks exercise 12 program behaviors, but each migration family shares a common scaffold. The eight held-out v4 tasks have not been used for model evaluation. These correlated synthetic tasks do not establish a general migration success rate. A release comparison needs independent unseen repositories, a fixed model and prompt, identical trial counts and budgets, and raw reports retained for audit. The harness alternates configuration order by task and trial to reduce model warmup bias. The report records task, probe, and implementation hashes, the runner image digest, pairs A and C by task and trial, and includes failed attempts in the success and all-attempt latency figures. Each attempt also records `stateTimingsMs` and `checkTimingsMs` to separate workflow time from individual Docker checks. On a resumed run, check timings show the latest check for each stage; state timings cover the full run. A reference run validates orchestration only; it does not measure model migration quality.
 

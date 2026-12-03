@@ -1,0 +1,247 @@
+# Development log
+
+## December 2, 2026 — M0 audit and M1a assessment
+
+**Request:** audit before modifying; preserve working Python/TypeScript architecture; develop real multi-language modernization in gated milestones. Do not add technologies or performance claims merely for presentation.
+
+**Audit scope:** six reachable Git commits, current tracked/untracked source/configuration/docs, both execution paths and compiler helper, tests, trusted runners/profiles, benchmark manifests/results, CI and local deployment. Initial HEAD `17fab93`; pre-existing uncommitted delivery/v5 changes preserved. History and working tree show no Java migration support or Python target-language migration adapter. The new request's assumption was recorded rather than treated as an implemented feature.
+
+**Baseline reproduction:** 57 Python tests, 18 Node unit tests, 20 integration tests, and four recipes' five positive/negative fixture variants passed as expected. Build, lint and format checks passed. A real pinned fdir reference run completed with all required checks. Raw outputs remain under ignored `reports/local/audit-*`; portable identities/outcomes are in `docs/evidence/2026-12-02-audit.json`. One dependency deprecation warning was retained. Overlapping checks make durations unsuitable for performance claims. No new benchmark/model experiment or external mutation occurred.
+
+**Highest-impact gaps:** generic repository/multi-language workflow; divergent engines sharing state; verifier/host-resource threat boundaries; global quotas/cleanup/failure classification; missing real model and representative multi-language evidence/costs. Detailed risks and acceptance criteria are in CURRENT_STATE, SECURITY and ROADMAP.
+
+**Implemented M1a:** database-independent `assess PATH [--json]`, typed static discovery adapters for Java Maven/Gradle, Python pyproject, JS/TS package manifests. Reports explicit unexecuted validation, declared metadata, fixed suggested checks, lockfile/test locations and scan telemetry. Bounded POSIX traversal reads only recognized manifests without following links or executing build metadata. No new runtime dependency or execution infrastructure. Human output escapes untrusted control characters. Other commands preserve their existing behavior.
+
+**Validation:** the assessment/CLI focused suite checks mixed modules, malformed/hostile manifests, symlink/FIFO handling, a stat/open link race, directory/credential exclusions, resource budgets, terminal control escaping, no subprocess/DB access and unchanged input. The full Python suite passed 69 tests with one dependency warning after adding assessment. The focused assessment/CLI suite passed 15 tests again after final scanner refinements. CLI smokes on RepoShift and the pinned fdir checkout completed. Identities and scoped telemetry are retained in audit evidence. The full existing baseline was preserved; no test assertions were weakened and no hidden source was supplied to generation.
+
+**Decisions:** retain the native TS compiler and PostgreSQL rather than introduce Tree-sitter everywhere or a workflow service. Static discovery is a separate capability from execution, so an adapter can report useful facts without pretending it can migrate a language. Keep fdir's original acceptance criteria and separate reference/deterministic/model evidence.
+
+**Remaining:** M1 is not complete. No Java/Python migration execution, general request planner, approval state, repair-only mode, incremental semantic index, remote workers, stronger verifier boundary, production deployment, OpenTelemetry, dollar budget, or new performance/adoption result was delivered in this slice. The historical fork reference PR is not model synthesis or upstream adoption. Paid Azure work remains unapproved/unconfigured by this task.
+
+**Next:** M1b engine separation/legacy entry-point safety; then the existing fdir model-delivery gate when an approved model is available, and reviewed deterministic real Python/Java contracts in parallel with no benchmark expansion. Source remains unstaged/uncommitted for review.
+
+## December 2, 2026 — M1b complete; M1d source assessment and Python baseline
+
+**Implemented:** distinct default schemas for Python (`reposhift_python_v1`) and legacy TS (`reposhift_legacy_ts_v1`); database-owned engine/protocol columns; exact ownership predicates on run/task claims and execution mutations; persisted-identity validation before execution effects. Explicit operator namespaces remain supported. Unknown/untagged/future execution records are retained, never automatically adopted. Idempotency cannot turn a foreign record into a compatible job. Status/history within an explicitly shared namespace remains operator-readable.
+
+**Publication:** retired the weaker TS publisher. Legacy submissions cannot request PRs; a stored legacy publication attempt fails before source preparation/outbox, and direct publisher calls reject before network access. The former legacy reconciliation unit test was replaced with the retirement invariant because that implementation no longer exists. The canonical Python publisher and its exact-tree/response-loss/reclamation tests were retained and passed.
+
+**Verification:** final full Python suite **85 passed**, with one existing dependency deprecation warning; Node unit **18 passed**, integration **20 passed**; build, linters, formatting and diff whitespace passed. Thirteen new real PostgreSQL tests invoke both Python and a separate compiled Node client, including deliberate same-schema placement, explicit foreign IDs, expiry, task writes, accounting, idempotency, forged envelopes, unknown versions, upgrades in either order, cancellation and publication refusal. Six clients per engine competing for four jobs each produced no duplicate or foreign accepted claim in that one schedule; this is not a throughput, capacity, availability or exactly-once claim. fdir reference run `d8f3949c-18d3-494d-af57-91a6b3cbe383` completed with engine/protocol identity and all original/independent checks. No inference or PR creation occurred. See `docs/evidence/2026-12-02-m1b.json` and the upgrade contract.
+
+**Decisions/limits:** physical default separation protects ordinary deployment; row predicates protect intentional shared test/operator namespaces. No speculative historical engine backfill, conversion command, new service, or data deletion was introduced. Old executables must be stopped and kept away from new schemas. This is compatibility isolation, not database-role/tenant authorization or zero-downtime cross-version migration. Pending historical external effects require explicit reconciliation before replacement jobs.
+
+**Continued M1d:** pinned and assessed ItsDangerous, jsoup and json-patch sources; recorded rejected proposals instead of forcing changes already implemented or incompatible with declared runtime support. Added safe static setup.cfg discovery when the real Python candidate exposed that metadata gap; disabled interpolation/dynamic imports and report conflicting runtime declarations explicitly. The assessment/CLI focused suite passed 18 tests. ItsDangerous 2.1.2 at `49d263f60b6f78df8924be51262eeb5216ab1468` passed source compilation and all **297 unchanged original tests** on pinned Python 3.11 with its unmodified dependency lock and warning policy, offline/non-root. No wheel/sdist baseline or Python migration adapter is claimed. The next Python packaging contract is in `docs/migrations/python-packaging.md`; selection and baseline evidence are retained. Java migration selection remains open.
+
+**Next:** M1c still needs Azure configuration and explicit paid-use/deployment budget approval; neither is present and no paid call was made. Independently, M1d's next gate is the untouched Python distribution build and a constrained deterministic transformation through the canonical engine, including deliberately validated file additions. No benchmark expansion, upstream submission, adoption or model-success claim. Source remains unstaged/uncommitted and existing v5 work is preserved.
+
+## December 2, 2026 — native Python packaging delivered after M1b
+
+**Completed:** trusted `itsdangerous-pep517` profile version 2, static configuration
+planning and AST-guarded deterministic generation through the canonical engine.
+Explicit profile-owned additions now use shared validation, exclusive no-follow
+creation, protected-file checks and checkpoint replay. Default patches still only
+replace existing files. Separate digest-frozen build/test images preserve the old
+test lock while using current hash-locked build tools. The TS compiler path remains.
+
+**Observed migration:** ItsDangerous 2.1.2 pinned commit/tree, exactly one new
+pyproject.toml, all 297 unchanged upstream tests passed before and after, wheel
+payload/metadata parity and narrowly declared sdist bookkeeping, independent
+installed-wheel signing/expiry/RECORD checks. Deterministic provider, zero model
+requests/tokens and zero repair rounds. Native whole-workflow tests reject both
+visible and independent early-success controls; a real coordinator SIGKILL test
+replays the accepted added file without duplicate accepted tasks.
+
+**Retained failures:** preparation initially found an ambient wheel/test-lock
+conflict; separate images and removing the unused ambient test-image tool restored
+consistency without changing original requirements. First run failed because a
+checker compared equivalent Python support specifiers as raw text. Corrected to
+domain-parser comparison, tested changed-policy rejection, and bumped profile
+version before rerunning. All three generated patches are identical; the first run
+remains FAILED. See the attempt ledger, not a success-only summary.
+
+**Delivery:** canonical publication run `ab11122d-8326-42fa-9968-3553c89ea253`
+completed. [Draft PR](https://github.com/rohanshinde24/reposhift-itsdangerous-demo/pull/1)
+is in the previously approved account's fork. Independent readback confirmed pinned
+base, parent, head `44fe53d90b18e87bb447908dbc5d588dbe56b9b2`, exact reviewed tree
+`f880e05dd85977d05a094de538a2e2309409a6b8`, open draft and one-file diff. The PR
+labels deterministic provenance, historical-release scope and local checks. No
+upstream-maintainer submission, remote CI result or adoption claim.
+
+**Final regression:** 105 Python tests with one existing Starlette/httpx warning,
+18 Node unit and 20 integration tests; build, ESLint, Prettier, Ruff lint/format
+including profiles and diff whitespace passed. Focused native positive/negative
+and SIGKILL controls passed. Generalized preparation and original fdir reference
+regression also passed (`3dd7e2db-6354-4640-ab0a-fc729f2b18bc`). Logs may overlap;
+durations are not performance evidence. Portable receipts: `docs/evidence/2026-12-02-m1d.json`
+and `docs/evidence/itsdangerous-delivery.json`.
+
+**Limits and next priorities:** M1b complete; M1d Python portion complete, Java
+selection/execution open. General Python code migration, general planning/contextual
+transforms, production quotas and stronger hostile-code verification remain future
+work. M1c model-generated fdir delivery still needs local Azure configuration and
+explicit deployment/spending approval plus an enforced dollar budget. No paid call
+or new benchmark ran; no defensible before/after performance claim arose. Source
+remains unstaged/uncommitted; preserve existing v5 work. Proposed commit message:
+`Isolate legacy execution and add verified Python packaging migration`.
+
+## December 2, 2026 — Java Maven compatibility delivered
+
+**Scope and decision:** user explicitly authorized a real Java migration and verified
+draft PR in a rohanshinde24 fork, holding benchmarks and paid inference. Selected
+JSON-java 20240303 (Public Domain declared source), frozen commit/tree in the contract.
+Its Maven source/target 1.8 configuration left the newer-JDK API boundary unenforced.
+The reviewed single-POM change uses compiler 3.13.0 and release 8, retaining JDK 8
+builds. The separate direct-javac Java 6 and Gradle paths are preserved and unvalidated.
+This is a historical-release demonstration, not a current upstream maintainer request.
+
+**Implementation:** narrow `maven-release` dispatch through the existing canonical
+engine, static configuration evidence/preconditions, full reviewed POM identities,
+minimal deterministic edit, unsupported-layout refusal, no model requests. Shared
+build receipt dispatch preserves the Python packaging and TS compiler paths. Trusted
+Maven image includes both JDKs, completed-test manifests, original per-JDK JAR API/
+resources and a 760-artifact hash lock. Networked preparation stays in containers;
+validation uses offline/read-only caches, non-root execution and pinned image IDs.
+No generic Java semantic graph or arbitrary source-level codemod was added.
+
+**Observed before/after:** each JDK's original and migrated suite reports 623 cases,
+621 passed, zero failures/errors, same two pre-existing stack-depth skips. JAR public/
+protected API, runtime resources and class versions match; all 31 class payload
+hashes match in the JDK 17 comparison. Independent clients exercise the actual built
+JAR on both runtimes. Original JDK 17 source/target accepts String.isBlank(); migrated
+release 8 rejects it, while valid String.join() compiles on both runtimes. Scratch
+controls are excluded from the delivered source. This demonstrates a specific
+compatibility guard, not a measured productivity or population-success improvement.
+
+**Failures retained:** first public-image preparation was interrupted and retried
+without changing user Docker settings. Initial profile 1 completed; profile 2 added
+cache drift enforcement and per-JDK artifact parity without changing the patch.
+First full regression attempt hit the Java recovery test's 90-second pre-interruption
+setup wait while Docker suites competed; it was interrupted after 70 other passes.
+An unchanged direct diagnostic passed. Serial complete rerun passed with no assertion,
+validation or timeout change. All attempt logs are retained and the first partial
+run is not counted as a successful full suite. Noexec native-library fallback,
+upstream plugin/Javadoc and dependency deprecation warnings remain recorded.
+
+**Final tests:** 115 Python tests (one existing Starlette/httpx warning), 18 Node
+unit tests, 20 integration tests, 20 existing positive/negative fixture controls,
+build, ESLint, Prettier, Ruff lint/format and diff whitespace passed. The actual Java
+SIGKILL/replacement run completed under fence 2 with one accepted patch and the same
+reviewed tree. Native positive/early-test-exit/empty-independent-verifier controls
+passed. Scheduling tests serially is not a throughput or latency benchmark.
+
+**Delivery:** canonical publication run `f5f9ec12-5078-4a7a-9131-43fec78fb4b3`
+reached COMPLETE under profile 2, zero model requests/tokens and zero repairs.
+[Draft PR](https://github.com/rohanshinde24/reposhift-json-java-demo/pull/1) is in the authorized fork.
+Independent readback matched pinned base, head `23f7b123ee4d377ddbb609ff0a4dbd03d728f804`,
+parent, full reviewed tree `c1d5b3d5f7cd315cefdefdb4558dbd7785205cd8`, only POM
+file/mode and exact blob bytes. Public rationale states provenance and limits.
+Portable evidence: `docs/evidence/java-delivery.json`, `docs/evidence/2026-12-02-java.json`,
+`docs/evidence/java-environment.json`; contract `docs/migrations/java-release.md`.
+
+**Remaining:** M1d is complete for narrow Python/Java configuration profiles; M1c
+model-generated fdir delivery remains open and paid inference/benchmarks held.
+General planning/contextual transforms, operational admission/retention and stronger
+hostile-code verification remain roadmap work. No upstream submission/acceptance,
+remote CI, release signing/deployment, module-path or production security result.
+RepoShift implementation remains unstaged/uncommitted; existing work preserved.
+Proposed commit: `Add verified Java Maven compatibility delivery`.
+
+## December 2, 2026 — Core continuation and release baseline (in progress)
+
+**Reconciliation:** all 599 source/evidence fingerprints initially matched the
+completed audit. HEAD remained `17fab93166e88b5fefdb817eba8a736acccb5853`;
+32 tracked modifications, 105 untracked files and zero staged files predated this
+continuation. Classified the existing implementation, frozen v5 assets, portable
+delivery evidence, documentation and ignored local/generated outputs. Pattern
+scans of current text files and 390 reachable historical Git blobs found no
+matching credentials, private keys or personal absolute paths. This is a bounded
+pattern scan, not a security certification.
+
+**Initial commit gate (subsequently resolved below):** the user's current request explicitly authorizes coherent
+local commits. Automatic approval review nevertheless rejected direct staging
+twice, citing an execution constraint prohibiting RepoShift staging. No alternate
+index, Git plumbing, copied repository or other staging workaround was used.
+At that point the first 55-file baseline commit was planned but no commit existed;
+a permissions question was pending. No source push or history rewrite was attempted.
+
+**Independent installation:** exported the exact source manifest into a temporary
+directory without `.git`, ignored dependencies or build products. A fresh Python
+3.13.2 environment installed version 0.1.0 from the exported project; `npm ci` and
+the native-helper build succeeded. Full workflow checks are running serially using
+the existing local database and runner images. This is an independent source-copy
+rehearsal, not proof of a clean Git clone, fresh image build or release completion.
+The old working environment's editable metadata says 0.2.0 while pyproject declares
+0.1.0; fresh installation correctly reports 0.1.0. No artificial version bump was
+used to hide that stale local metadata.
+
+**Unblocked correctness work:** added persisted implementation identity before
+intake and per-fence actual/expected evidence, with fail-closed checks before
+execution and pending publication. Three focused database tests passed. Added
+canonical local weight-digest pinning and before/after-request checks. Local provider
+errors now distinguish transport, HTTP, response/usage, truncation and patch failures
+without persisting response/prompt text. Missing usage remains reserved; completed
+usage remains charged even for rejected output. Twenty-one provider tests passed,
+including changed weights and malformed-response controls. Full changed-source
+regression remains pending; these focused passes are not a release claim.
+
+**Reproducibility:** added exact Python runtime/test version constraints from the
+fresh resolution, referenced by installation instructions and CI. Package artifact
+hashes and isolated build tooling are not locked. Clarified that the published
+default branch does not yet contain the local profiles/continuation work.
+
+**Next:** finish independent regression and full-repository reference rehearsal,
+then exercise the changed implementation and make one bounded local fdir model
+attempt with recorded digest/settings. Paid inference and benchmark campaigns
+remain held. Java/Python source modernization and core repair/resource limits
+remain open. An isolated agentic prototype is **not yet cleared to start**: first
+complete the committed reproducible baseline and stabilize the execution/plan,
+diagnostic and verification interfaces; experiments must not own core state.
+
+**Baseline rehearsal completed:** independent original snapshot passed all 115
+Python tests with the one existing Starlette/httpx deprecation warning. Full fdir
+reference run `7a467096-b674-4e45-bba9-1d4c5a60ee4e` reached COMPLETE with passed
+original/independent/protected verification and no model call or publication. Raw
+logs and exact export manifest are retained under temporary rehearsal records;
+this still does not satisfy the blocked committed-checkout gate.
+
+**Dependency finding and response:** fresh npm installation reported 12 advisories
+(one critical, ten moderate, one low). The critical cross-spawn advisory concerns
+Windows batch-file spawning, not an observed exploit in this macOS run. Updated
+Fastify 5.12.5 to 5.12.8 and refreshed compatible transitive/development resolutions
+without force or package scripts. The corrected lockfile's install audit reports
+zero known advisories. TypeScript remains 5.9.3; direct dependency major versions
+are unchanged. Regression with the new lockfile is pending; zero advisories is not
+a security certification. Sources: [cross-spawn advisory](https://github.com/advisories/GHSA-ghv9-86vm-4v8m),
+[Fastify advisory](https://github.com/advisories/GHSA-389g-gv7q-r4x8),
+[minimatch advisory](https://github.com/advisories/GHSA-c859-jr93-m5j4).
+
+Implementation identity now includes declared Python/Node dependency inputs, with
+three additional tests proving lockfile, source and built-helper drift change it.
+Actual installed dependency contents and host runtime remain outside attestation.
+The independent changed-source installation has been refreshed and its complete
+135-test Python suite is running serially. No source edit is being made during that
+run; subsequent documentation/evidence updates do not change execution identity.
+
+**Azure preparation:** added `docs/operations/azure-smoke.md`. The offline check
+correctly rejects absent configuration and accepts synthetic configuration while
+keeping live authorization false and suppressing secrets. No network/model request
+occurs in either check. Proposed later smoke limit is one request and $1.00, not
+approved spend; dollar-reservation enforcement and retry suppression remain required
+before approval can be requested. Current authorized cloud spend remains zero.
+
+**Publication preflight:** the stored authorized fork account is available and
+readback confirms `rohanshinde24`; no global account switch or publication occurred.
+System Python's certificate-store probe failed before account readback. Retrying
+with the application's HTTP client's certificate bundle succeeded with TLS
+verification enabled; no trust-store setting or credential was exposed.
+
+**Local commit permission resolved:** the user explicitly answered “Enable local
+staging and commits.” A direct retry then succeeded; no workaround was necessary.
+Created `6047ffa` for frozen v5 assets and historical delivery evidence (55 files),
+then `e22b6cb` for the coupled canonical runtime, legacy isolation, trusted profiles,
+tests, migration contracts and dependency inputs (78 files). Staged credential/path
+pattern checks passed after reviewing an identifier substring false positive.
+The unchanged upstream JSON-java license retains its original trailing blank line;
+all other staged whitespace checks passed. No third-party license text was altered.
+Documentation is the next coherent local commit, followed by actual committed-clone
+reproduction. Source publication remains outside this authorization.

@@ -1,0 +1,65 @@
+# Current state
+
+Audited December 2, 2026 at `17fab93` (then six reachable commits), with substantial
+uncommitted delivery and v5 evaluation work. That read-only audit changed no source.
+The authorized continuation has now committed frozen assets/evidence as `6047ffa`
+and the canonical runtime/profiles/tests as `e22b6cb`. No implementation source has
+been pushed. This remains a development baseline, not a released package.
+
+Continuation safeguards pin execution/dependency inputs before intake, reject
+changed-code recovery and local weight-digest drift, and retain bounded provider
+failure classifications without response/prompt text. Python development dependency
+versions are constrained; compatible Node dependency updates remove the advisories
+reported by the fresh install's lockfile audit. Full changed-source regression and
+committed-checkout reproduction are in progress. The independent original snapshot
+already passed 115 Python tests and a complete fdir reference run. Model delivery,
+Java/Python source modernization and operational quotas remain open; paid inference
+and benchmark campaigns remain held.
+
+## Reproduced baseline
+
+Before implementation, the existing suites and real reference workflow were started against local PostgreSQL and Docker. No model inference, benchmark trial, cloud deployment, or PR creation was performed. Runs overlapped; their elapsed times are not performance comparisons.
+
+| Check | Result |
+| --- | --- |
+| Python tests | 57 passed; one Starlette/httpx deprecation warning |
+| Node unit tests | 18 passed |
+| Node integration tests | 20 passed, including protocol doubles and process interruption |
+| Fixture controls | Four recipes × original/reference/incomplete/behavior-bug/forbidden produced expected outcomes |
+| Build, ESLint, Prettier, Ruff checks | Passed |
+| fdir full-repository reference migration | `COMPLETE`; unchanged upstream suite, migration assertions, protected-file checks, independent checks passed |
+
+Raw output: `reports/local/audit-*-baseline.*`. Portable summary: [audit evidence](docs/evidence/2026-12-02-audit.json). fdir run: `d113619d-a58e-4388-bc26-1d7d9a584e4f`. Tests use local doubles for Azure and ambiguous GitHub responses; they do not establish production availability or live Azure inference.
+
+Latest regression: **115 Python tests**, **18 Node unit tests**, **20 Node integration tests**, build/lint/format and whitespace checks passed. Thirteen tests use actual Python/Node clients against PostgreSQL to prove engine isolation. The canonical fdir reference regression still completes. [M1b evidence](docs/evidence/2026-12-02-m1b.json) preserves its earlier 85-test checkpoint. The new deterministic Python profile passes all 297 unchanged ItsDangerous tests, distribution parity and installed-wheel checks, including separate early-exit negative controls and accepted-file recovery after coordinator termination. See [Python exit evidence](docs/migrations/python-packaging.md). Java delivery is independently verified in the approved fork. Its Maven profile passes its original suites on JDK 8/17 (621 passes, two original skips each), API/resource parity, API-boundary controls, real coordinator recovery and false-success controls; see its [contract](docs/migrations/java-release.md). Real-model fdir delivery remains open. These counts are validation scope, not performance measurements.
+
+## Capability inventory
+
+| Capability | Implemented evidence | Limit |
+| --- | --- | --- |
+| Python control plane | FastAPI, CLI, PostgreSQL, multiprocessing coordinator/workers | Local development service, shared bearer token; no tenancy or production deployment |
+| TypeScript analysis | Compiler import/reference graph, SCC grouping, targeted context, two typed catch repairs | `.ts` only; hard-coded compiler options, no general tsconfig/project-reference resolution, no incremental index |
+| Migration planning | TS graph/DAG planning; Python/Java configuration evidence and preconditions, explicit scoped additions | No general request-to-plan compiler, risk approval, or incremental replanning |
+| Execution/repair | Fenced leases, worktrees, serial integration, bounded repair/no-op retry, Docker checks | Failed repairs remain in attempt history and become the next repair base; no general rollback selection |
+| Full repository validation | Pinned fdir (103 tests), ItsDangerous packaging (297 tests), and JSON-java Maven (621 passes, two original skips per JDK) profiles | Most catalog tasks are fixtures or adapted excerpts; arbitrary repositories are not supported migrations |
+| Delivery | Exact base/tree Python publisher; fdir reference, [Python packaging draft PR](https://github.com/rohanshinde24/reposhift-itsdangerous-demo/pull/1), and [Java Maven draft PR](https://github.com/rohanshinde24/reposhift-json-java-demo/pull/1) | All three fdir local-model attempts failed; no maintainer acceptance or model-success claim |
+| Reliability | Real DB/Docker cancellation and coordinator replacement; seeded state-store simulation | No live GitHub response-loss experiment, multi-host availability result, or 10–20-job capacity claim |
+| Evaluation | Frozen v1–v5 catalogs, paired summaries, differential probes, retained failures | Synthetic correlation/excerpt limits; no multi-language benchmark, fair agent baseline, or dollar accounting |
+| Security | Allowlisted source pins, constrained patches, offline non-root checks, no credential mounts | Same-user in-container test/code trust, shared host/kernel, host parsing/fetching, no global artifact quota |
+| Observability | Run/task IDs, events, check/stage durations, recorded usage | No OpenTelemetry instrumentation, complete failure taxonomy, memory profiling, or cost attribution |
+
+## Target-language support
+
+The checked history starts with a TypeScript migration prototype and later moves orchestration into Python (`c30b78d`). At the initial audit, no Java migration implementation or fixtures were found. Python orchestration alone was not Python target-language migration support. M1d adds narrow deterministic Python packaging and Java Maven profiles. Java support means the reviewed Maven contract, not a general Java semantic adapter. The original request's assumption of existing Java/Python migration support did not match the audited checkout; no implementation was removed.
+
+After this audit's first implementation slice, `python -m reposhift.cli assess PATH [--json]` discovers Java Maven/Gradle, Python pyproject/setup.cfg, and JS/TS package projects through a typed static adapter interface. It reports manifests, declared dependencies where parsed, runtime declarations, test filenames, lockfile presence, proposed checks, scan counts and indexing time. It never executes those checks or contacts a model/database. Only one reviewed Java Maven configuration profile executes; general Java/Python source transformations and .NET support remain unimplemented. The reviewed Python packaging and Java Maven profiles use the canonical engine; they do not infer commands from assessment. Gradle dependency resolution, Maven inheritance, Python dynamic metadata, workspaces, and transitive dependency resolution are not inferred. C# filenames can be counted without claiming an adapter.
+
+## Five highest-impact gaps
+
+1. **P1 — General repository workflow and multi-language coverage remain incomplete.** `RunInput` requires a recipe; `core.PROFILE_IDS` now contains three repositories; narrow Python and Java configuration planners complement TS compiler planning, but arbitrary requests remain unsupported. **Started:** safe assessment now provides a usable intake command. **Exit:** reviewed requests and real Java/Python/TS migrations meet [M1](ROADMAP.md), including independent validation and patch export/delivery.
+2. **P1 baseline finding — divergent execution engines shared durable state. Remediated in M1b.** Default schemas are now distinct and all execution mutations require engine/protocol compatibility, including intentionally shared storage. Thirteen real mixed-engine tests cover foreign IDs, expiry, concurrency, unknown versions, upgrade order and forged envelopes. The weaker legacy publisher was retired; canonical publication tests remain. Old history is retained without automatic adoption. Stop old binaries before upgrading; see the [storage contract](docs/migrations/engine-isolation.md). This is application compatibility isolation, not separate database-role authorization.
+3. **P1 — Independent verification is not a hostile-code security boundary.** `runner/check.cjs` trusts child exit status; the fdir and Python-profile runners add completion receipts, but untrusted code and verifier still share a user/process environment and visible checks can inspect same-container files. Host-side `core.tree` reads files before applying size handling; `command` bounds returned output but its temporary log can grow until timeout. **Exit:** adversarial early-exit/tampering tests for every runner, bounded intake/logs, documented threat tiers, isolated verifier design before arbitrary public workloads.
+4. **P1 — Per-run limits do not provide operational quotas.** Two workers per run, finite repairs, and fenced writes work, but concurrent coordinators have no global admission limit; `.runs` and artifacts have no retention policy. Failure kinds are mostly strings; source fetch and model requests do not uniformly interrupt immediately on cancellation. **Exit:** configured admission/disk limits, cleanup that protects active jobs, typed failure/retry policy, interruption tests covering all long operations.
+5. **P2 — Evidence and economics do not support the target claims.** No real-model fdir success, production pilot, valid multi-repository speedup, or cost per successful migration. Azure identity/pricing is not frozen like Ollama config and no dollar ceiling exists. **Exit:** reproducible real delivery first; versioned telemetry and fair repository-level experiments afterward, without tuning held-out cases.
+
+These are design/code findings, not claims of observed credential theft or remote exploitation. Risk and sequencing are recorded in [SECURITY.md](SECURITY.md) and [ROADMAP.md](ROADMAP.md).
