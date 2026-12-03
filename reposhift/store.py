@@ -1,5 +1,7 @@
 import json
+import logging
 import os
+import time
 import uuid
 
 import psycopg
@@ -11,6 +13,34 @@ from .core import digest
 from .engine import DEFAULT_SCHEMA, ENGINE, OWN_RUN, PROTOCOL_VERSION, assert_compatible, has_search_path
 
 TASK_LEASE_MS = 30000
+logger = logging.getLogger(__name__)
+
+
+def _read_with_retry(read, guard=None):
+    """Retry only known read-only lookups; never replay a mutation or transaction."""
+    for attempt in range(4):
+        if guard:
+            guard()
+        try:
+            result = read()
+        except psycopg.OperationalError as exc:
+            state = exc.sqlstate
+            transient = (
+                state is None or state.startswith("08") or state in {"57014", "57P01", "57P02", "57P03"}
+            )
+            if not transient or attempt == 3:
+                raise
+            if guard:
+                guard()
+            logger.warning(
+                "Database read temporarily unavailable (%s); retry %s/3", type(exc).__name__, attempt + 1
+            )
+            time.sleep(0.1 * (attempt + 1))
+        else:
+            if guard:
+                guard()
+            return result
+
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS runs (
@@ -91,8 +121,8 @@ class Store:
                 raise ValueError("Idempotency key conflicts with prior request")
             return row
 
-    def get(self, run_id):
-        return self.one("SELECT * FROM runs WHERE id=%s", (run_id,))
+    def get(self, run_id, guard=None):
+        return _read_with_retry(lambda: self.one("SELECT * FROM runs WHERE id=%s", (run_id,)), guard)
 
     def claim(self, owner: str, run_id=None):
         return self.one(
@@ -292,8 +322,10 @@ class Store:
             if not current or current["run_fence"] != run["fence"]:
                 raise RuntimeError("Coordinator lease lost")
 
-    def task(self, run_id, task_id):
-        return self.one("SELECT * FROM tasks WHERE run_id=%s AND id=%s", (run_id, task_id))
+    def task(self, run_id, task_id, guard=None):
+        return _read_with_retry(
+            lambda: self.one("SELECT * FROM tasks WHERE run_id=%s AND id=%s", (run_id, task_id)), guard
+        )
 
     def claim_task(self, run_id, owner, lease_ms=TASK_LEASE_MS):
         with self.connect() as conn:

@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "runId": "2173841b-fac6-4226-8c4f-69a8ac0a8553",
+  "state": "FAILED",
+  "error": "Run deadline exceeded",
+  "classification": "generated-code compiler failures followed by database-read coordinator crash and expired-run recovery",
+  "engineCommit": "2c3103167c6d090d1bcbd2bbc0618027919ab95a",
+  "implementationHash": "f7c7e27dbb2116c9149d30af5fb237b618c2ba8039c49ac7848edb50fccf7dc5",
+  "modelConfig": {
+    "model": "qwen2.5-coder:7b",
+    "options": {
+      "num_ctx": 8192,
+      "num_predict": 4096,
+      "temperature": 0
+    },
+    "modelDigest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "requestTimeoutSeconds": 300
+  },
+  "readiness": {
+    "purpose": "Non-inference installed-model load and database readiness before a new execution lease",
+    "loadResponse": {
+      "model": "qwen2.5-coder:7b",
+      "created_at": "2026-12-03T18:58:46.544069Z",
+      "message": {
+        "role": "assistant",
+        "content": ""
+      },
+      "done": true,
+      "done_reason": "load"
+    },
+    "options": {
+      "temperature": 0,
+      "num_ctx": 8192,
+      "num_predict": 4096
+    },
+    "loadedModels": [
+      {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "size": 4979792280,
+        "size_vram": 4979792280,
+        "context_length": 8192
+      }
+    ],
+    "databaseChecks": [
+      {
+        "index": 1,
+        "passed": true
+      },
+      {
+        "index": 2,
+        "passed": true
+      },
+      {
+        "index": 3,
+        "passed": true
+      },
+      {
+        "index": 4,
+        "passed": true
+      },
+      {
+        "index": 5,
+        "passed": true
+      }
+    ],
+    "inferenceRequests": 0,
+    "paidInference": false,
+    "acceptanceChanged": false
+  },
+  "requests": 5,
+  "completedUsageRecords": 4,
+  "recordedTokens": 15834,
+  "reservedUnknownTokens": 22124,
+  "modelUsage": [
+    {
+      "input": 2035,
+      "model": "qwen2.5-coder:7b",
+      "cached": 0,
+      "output": 784,
+      "requestId": null
+    },
+    {
+      "input": 1792,
+      "model": "qwen2.5-coder:7b",
+      "cached": 0,
+      "output": 580,
+      "requestId": null
+    },
+    {
+      "input": 4009,
+      "model": "qwen2.5-coder:7b",
+      "cached": 0,
+      "output": 1292,
+      "requestId": null
+    },
+    {
+      "input": 4029,
+      "model": "qwen2.5-coder:7b",
+      "cached": 0,
+      "output": 1313,
+      "requestId": null
+    }
+  ],
+  "acceptedUnverifiedProposals": 3,
+  "repairs": 2,
+  "fence": 2,
+  "published": false,
+  "verification": null,
+  "taskProposals": [
+    {
+      "task": "repair-1",
+      "state": "SUCCEEDED",
+      "edits": 2,
+      "effectivePaths": [],
+      "resultSha256": "01aaa0e7efc1b660eee430d73873140cdeba639cdd91d8c6d9339c2a726dea1f"
+    },
+    {
+      "task": "repair-1-retry",
+      "state": "SUCCEEDED",
+      "edits": 2,
+      "effectivePaths": [
+        "src/api/functions/resolve-symlink.ts"
+      ],
+      "resultSha256": "c0f035796f8c1b110256145d300b6d4f753c527ab3a937e71f0419ffcdde495f"
+    },
+    {
+      "task": "repair-2",
+      "state": "RUNNING",
+      "edits": 0,
+      "effectivePaths": [],
+      "resultSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "task": "task-0",
+      "state": "SUCCEEDED",
+      "edits": 1,
+      "effectivePaths": [
+        "src/api/functions/resolve-symlink.ts"
+      ],
+      "resultSha256": "ce26049dcf4692a06b2f1f77add74ac1ad11d708c6f4b9a67c7bf0cf53dc41cd"
+    },
+    {
+      "task": "task-1",
+      "state": "SUCCEEDED",
+      "edits": 1,
+      "effectivePaths": [
+        "src/api/functions/walk-directory.ts"
+      ],
+      "resultSha256": "162215206ee7fb2a5fb5466378902b63232232c984158db95ed5206ab2bf3aa7"
+    }
+  ],
+  "relevantArtifacts": [
+    {
+      "name": "build-0",
+      "value": {
+        "code": 2,
+        "output": "\n> fdir@6.4.6 build\n> tsc\n\nsrc/api/functions/resolve-symlink.ts(8,23): error TS2724: '\"fs/promises\"' has no exported member named 'Stats'. Did you mean 'stat'?\nsrc/api/functions/resolve-symlink.ts(50,26): error TS1308: 'await' expressions are only allowed within async functions and at the top levels of modules.\nsrc/api/functions/resolve-symlink.ts(51,18): error TS1308: 'await' expressions are only allowed within async functions and at the top levels of modules.\nsrc/api/functions/walk-directory.ts(9,26): error TS2694: Namespace '\"fs/promises\"' has no exported member 'Dirent'.\nsrc/api/functions/walk-directory.ts(52,19): error TS2694: Namespace '\"fs/promises\"' has no exported member 'Dirent'.\nsrc/api/functions/walk-directory.ts(54,18): error TS2339: Property 'readdirSync' does not exist on type 'typeof import(\"fs/promises\")'.\n",
+        "durationMs": 4032
+      }
+    },
+    {
+      "name": "build-1",
+      "value": {
+        "code": 2,
+        "output": "\n> fdir@6.4.6 build\n> tsc\n\nsrc/api/functions/resolve-symlink.ts(8,23): error TS2724: '\"fs/promises\"' has no exported member named 'Stats'. Did you mean 'stat'?\nsrc/api/functions/resolve-symlink.ts(54,26): error TS1308: 'await' expressions are only allowed within async functions and at the top levels of modules.\nsrc/api/functions/resolve-symlink.ts(55,18): error TS1308: 'await' expressions are only allowed within async functions and at the top levels of modules.\nsrc/api/functions/walk-directory.ts(9,26): error TS2694: Namespace '\"fs/promises\"' has no exported member 'Dirent'.\nsrc/api/functions/walk-directory.ts(52,19): error TS2694: Namespace '\"fs/promises\"' has no exported member 'Dirent'.\nsrc/api/functions/walk-directory.ts(54,18): error TS2339: Property 'readdirSync' does not exist on type 'typeof import(\"fs/promises\")'.\n",
+        "durationMs": 5784
+      }
+    },
+    {
+      "name": "coordinator-crash-diagnostic",
+      "value": {
+        "stage": "repair-2",
+        "failure": "Task polling statement timeout followed by failure-handler connection timeout",
+        "stderrSha256": "ac862423402e3d487acd8e9267b1836df36b1cbb448e348b913acf33242fd963",
+        "originalFence": 1,
+        "acceptanceChanged": false,
+        "originalRunAgeSecondsAtRecovery": 955
+      }
+    },
+    {
+      "name": "repair-noop-1",
+      "value": {
+        "reason": "model-proposed-no-effective-change"
+      }
+    }
+  ],
+  "stderrSha256": "ac862423402e3d487acd8e9267b1836df36b1cbb448e348b913acf33242fd963",
+  "recoveredResultSha256": "cdf31a3e57bd4572657666a3947b28dfda72f0b1734a93f585331e75bf0ece0b",
+  "acceptanceChanged": false,
+  "paidInference": false,
+  "benchmarkCampaign": false
+}

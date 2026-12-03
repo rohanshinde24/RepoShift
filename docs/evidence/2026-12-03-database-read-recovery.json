@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "purpose": "Bounded read-only coordinator recovery after preserved M1c failure",
+  "testedWorkingBaseCommit": "2c3103167c6d090d1bcbd2bbc0618027919ab95a",
+  "implementationHash": "7a14dd4d758e0b81f98e9cb8f2ac2725814117721ac245dda6eac12766c16e53",
+  "testedFileSha256": {
+    "reposhift/store.py": "74f0f403a092d5bae9fcf452071ec892101f322dc8d49e35bdf2de8bad909a94",
+    "reposhift/workflow.py": "27dfc7930e7ae46fc39f36f5a8439d39315200907a7320de89d7fe4af0cfdb22",
+    "python_tests/test_database_reads.py": "6bec20ce2d0ed2ab932abf8cedfc3e4bf6d085820e28bd0815d497fff006617b",
+    "python_tests/test_workflow.py": "e75a2e7f43080e951787ce7bc1cff3bc4e296d59c19d2a327417fe278c62c417"
+  },
+  "tests": {
+    "fullPython": 176,
+    "databaseReadUnitCases": 9,
+    "databaseReadWorkflowCases": 2,
+    "nodeUnit": 18,
+    "buildLintFormat": "passed"
+  },
+  "rawLogSha256": {
+    "fullPython": "0c10f24efeda89505fe70fe09f0c0cfd8cfc49c3f6178096e5f2e0839b535334",
+    "fdirReference": "8c6a99f0c69b4313620c17d5213d023e21de40d4ab10d931e74049a250caa6b9"
+  },
+  "fdirReference": {
+    "runId": "7145603d-16bd-40be-ab18-0716a99b166b",
+    "state": "COMPLETE",
+    "modelRequests": 0,
+    "verification": {
+      "hidden": true,
+      "passed": true,
+      "forbidden": [],
+      "migration": true,
+      "regression": null
+    },
+    "publicationRequested": false
+  },
+  "retryPolicy": {
+    "maximumReadAttempts": 4,
+    "backoffSeconds": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "lookups": [
+      "Store.get",
+      "Store.task"
+    ],
+    "writesRetried": false,
+    "connectionTimeoutSeconds": 5,
+    "statementTimeoutMilliseconds": 5000,
+    "runDeadlineSeconds": 900,
+    "acceptanceChanged": false
+  },
+  "credentialAndPersonalPathScan": {
+    "workingFiles": 7,
+    "historicalBlobs": 560,
+    "findings": 0,
+    "scope": "High-confidence patterns only; not a security certification"
+  },
+  "paidInference": false,
+  "benchmarkCampaign": false
+}

@@ -4,6 +4,7 @@ import time
 import uuid
 from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 
+import psycopg
 import pytest
 
 from reposhift.core import ROOT, digest
@@ -16,6 +17,55 @@ def test_repair_change_check_rejects_unchanged_file_content():
     assert not patch_changes_files(files, {"edits": []})
     assert not patch_changes_files(files, {"edits": [{"path": "src/reader.ts", "content": "before"}]})
     assert patch_changes_files(files, {"edits": [{"path": "src/reader.ts", "content": "after"}]})
+
+
+def test_transient_task_reads_recover_without_duplicate_integration(monkeypatch, isolated_store):
+    store = isolated_store
+    original = store.one
+    failures = []
+
+    def interrupted(sql, params=()):
+        if sql.startswith("SELECT * FROM tasks") and len(failures) < 2:
+            failures.append(True)
+            if len(failures) == 1:
+                raise psycopg.errors.QueryCanceled("statement timeout")
+            raise psycopg.errors.ConnectionTimeout("connection timeout")
+        return original(sql, params)
+
+    monkeypatch.setattr(store, "one", interrupted)
+    submitted = store.submit({"recipe": "sdk-options", "provider": "reference"}, str(uuid.uuid4()))
+    result = execute(store, store.claim("read-outage-test", submitted["id"]))
+    assert result["state"] == "COMPLETE", result["error"]
+    assert len(failures) == 2
+    tasks = [item["task"] for item in result["checkpoint"]["patches"]]
+    assert tasks and len(tasks) == len(set(tasks))
+    assert result["checkpoint"]["verification"]["passed"] is True
+    assert result["checkpoint"]["requests"] == 0
+
+
+def test_failure_handler_recovers_a_transient_run_read(monkeypatch, isolated_store):
+    store = isolated_store
+    original = store.one
+    failure_started = []
+    retried = []
+
+    def unavailable_image(*args):
+        failure_started.append(True)
+        raise ValueError("Original preparation failure")
+
+    def interrupted(sql, params=()):
+        if failure_started and sql.startswith("SELECT * FROM runs") and not retried:
+            retried.append(True)
+            raise psycopg.errors.ConnectionTimeout("failure-handler read unavailable")
+        return original(sql, params)
+
+    monkeypatch.setattr(store, "one", interrupted)
+    monkeypatch.setattr("reposhift.workflow.resolve_image", unavailable_image)
+    submitted = store.submit({"recipe": "sdk-options", "provider": "reference"}, str(uuid.uuid4()))
+    result = execute(store, store.claim("failure-read-test", submitted["id"]))
+    assert result["state"] == "FAILED"
+    assert result["error"] == "Original preparation failure"
+    assert len(retried) == 1
 
 
 @pytest.mark.parametrize("mode", ["conflict", "changed", "version", "boolean-version", "durable"])

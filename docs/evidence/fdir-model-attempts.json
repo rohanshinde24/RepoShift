@@ -80,6 +80,21 @@
       "published": false,
       "failureClassification": "database-connection-timeout-during-first-model-request",
       "modelIdentitySource": "Runtime-pinned digest; see fdir-coder-db-timeout.json. Unknown usage remains reserved."
+    },
+    {
+      "runId": "2173841b-fac6-4226-8c4f-69a8ac0a8553",
+      "model": "qwen2.5-coder:7b",
+      "state": "FAILED",
+      "error": "Run deadline exceeded",
+      "requests": 5,
+      "completedUsageRecords": 4,
+      "recordedTokens": 15834,
+      "reservedUnknownTokens": 22124,
+      "acceptedUnverifiedProposals": 3,
+      "repairs": 2,
+      "published": false,
+      "failureClassification": "generated-code compiler failures followed by database-read coordinator crash and expired-run recovery",
+      "modelIdentitySource": "Runtime-pinned digest and options; see fdir-coder-readiness-attempt.json. Final request usage unknown."
     }
   ]
 }

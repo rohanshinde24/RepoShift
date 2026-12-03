@@ -228,7 +228,7 @@ def execute(store: Store, run: dict):
         while True:
             guard()
             pool.check()
-            pending = store.task(run["id"], task_id)
+            pending = store.task(run["id"], task_id, guard=guard)
             if pending["run_fence"] != run["fence"]:
                 raise RuntimeError("Task belongs to stale coordinator")
             if pending["state"] == "FAILED":

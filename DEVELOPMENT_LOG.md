@@ -443,3 +443,44 @@ subsequent database readiness queries succeeded. This was non-inference environm
 preparation, not a benchmark, synthetic migration or unaccounted generation request.
 No production connection timeout, run deadline, source/test boundary or acceptance
 check was changed. Proceed with a fresh canonical run while the host is awake.
+
+## December 3, 2026 — Preserve coordinator crash and bound safe read recovery
+
+Readiness-prepared coding-model run `2173841b-fac6-4226-8c4f-69a8ac0a8553`
+generated proposals but did not pass the original build. Both build attempts
+reported six compiler errors, including replacing the shared `fs` import with
+`fs/promises` and introducing `await` into synchronous code. One repair was a
+no-op; its permitted retry changed source without fixing those errors. During
+the next repair, task polling hit a statement timeout and the failure handler's
+run lookup hit a connection timeout, allowing the coordinator to exit before
+persisting a terminal state. The original traceback hash, proposals, compiler
+diagnostics and usage are preserved in
+`docs/evidence/fdir-coder-readiness-attempt.json` and the append-only attempt ledger.
+Five requests include four completed usage records (15,834 recorded tokens) and
+one unknown reservation (22,124 tokens); these are not a total usage estimate.
+Three integrated proposals were unverified. No PR was published.
+
+After the coordinator's lease and original 900-second deadline had expired,
+reclaimed the same run through canonical fencing with its unchanged implementation
+identity. Fence 2 persisted `FAILED: Run deadline exceeded`, without new inference
+or publication. The failed run was neither extended nor relabeled successful.
+
+Added at most four attempts for transient operational errors in only the read-only
+run and task lookups, with short bounded backoff and sanitized error-class logs.
+Task polling checks the original cancellation/deadline/lease guard before and after
+each read and between retries. Generic queries, writes, transactions, fences,
+connection/statement/lock timeouts, model options, repair limits and acceptance
+criteria are unchanged. Persistent read outages still fail after the fixed bound.
+Nine unit cases passed for retry bounds, cancellation/deadline interruption,
+nontransient errors, log privacy and no mutation retries. Two real-database
+workflow tests passed for recovery without duplicate integration and preserving
+the original preparation error through a temporary failure-handler read outage.
+Eighteen Node unit tests, build, ESLint, Prettier, Ruff and whitespace checks passed.
+
+Full regression completed: 176 Python tests passed, plus a fresh real fdir
+reference delivery through all 103 unchanged upstream tests, protected-file and
+independent verification checks, with zero model calls and no publication. Exact
+code identities and receipt/log hashes are in
+`docs/evidence/2026-12-03-database-read-recovery.json`. M1c remains open pending
+a model-generated, independently verified draft delivery. Paid inference and
+benchmark campaigns remain on hold.
