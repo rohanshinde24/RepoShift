@@ -1,6 +1,6 @@
 # First real repository delivery: fdir
 
-Milestones 1 and 2 are complete. A verified reference migration was delivered to [draft PR #1](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/1), completing the delivery mechanism in milestone 5. All 103 unchanged upstream tests and independent checks passed; the remote base, head, and full tree were read back and matched. Milestone 3 remains incomplete: none of the three local-model attempts produced a verified migration. This PR proves reference-patch delivery, not autonomous model migration. See [delivery evidence](../evidence/fdir-delivery.json) and the [failed-attempt ledger](../evidence/fdir-model-attempts.json).
+Milestones 1 and 2 are complete. A verified reference migration was delivered to [draft PR #1](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/1), completing the delivery mechanism in milestone 5. All 103 unchanged upstream tests and independent checks passed; the remote base, head, and full tree were read back and matched. Milestone 3 remains incomplete: the retained local-model attempts have not produced a verified migration. This PR proves reference-patch delivery, not autonomous model migration. See [delivery evidence](../evidence/fdir-delivery.json) and the [failed-attempt ledger](../evidence/fdir-model-attempts.json).
 
 ## Frozen source
 

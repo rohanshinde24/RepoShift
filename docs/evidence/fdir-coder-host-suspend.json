@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "scope": "Authorized coding-model delivery execution stopped before inference; not a model-quality result or benchmark.",
+  "runId": "cde6f3fb-abf6-4d93-90c1-e9850f083f9f",
+  "state": "FAILED",
+  "error": "Run deadline exceeded",
+  "classification": "host-clamshell-suspension-before-inference",
+  "engineCommit": "e87d3bed00bc41f4710a55d3127ca289379bcd46",
+  "implementationHash": "f7c7e27dbb2116c9149d30af5fb237b618c2ba8039c49ac7848edb50fccf7dc5",
+  "profileManifestSha256": "3c1a664e5cee2b2c4c65108d052f4bc719e14836ae83ef46dc70990d3663b797",
+  "runnerImage": "sha256:c87d7221532437ec6bf04504ac6bb3fdb1d29a05c2a59d244f9f1e3be92f453c",
+  "modelIdentity": {
+    "model": {
+      "name": "qwen2.5-coder:7b",
+      "model": "qwen2.5-coder:7b",
+      "modified_at": "2026-12-03T10:19:38.269812427-08:00",
+      "size": 4683087561,
+      "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "7.6B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 3584
+      },
+      "capabilities": [
+        "completion",
+        "tools",
+        "insert"
+      ]
+    },
+    "serverVersion": {
+      "version": "0.33.3"
+    },
+    "modelParameters": null,
+    "templateSha256": "1e65450c30670713aa47fe23e8b9662bdf4065e81cc8e3cbfaa98924fcc0d320",
+    "licenseSha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+    "freeDiskBytes": 23296212992,
+    "inferenceRequestsMade": 0
+  },
+  "modelConfig": {
+    "model": "qwen2.5-coder:7b",
+    "options": {
+      "num_ctx": 8192,
+      "num_predict": 4096,
+      "temperature": 0
+    },
+    "modelDigest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "requestTimeoutSeconds": 300
+  },
+  "requests": 0,
+  "completedUsageRecords": 0,
+  "acceptedUnverifiedProposals": 0,
+  "repairs": 0,
+  "published": false,
+  "events": [
+    {
+      "state": "QUEUED",
+      "detail": {},
+      "at": "2026-12-03 18:20:58.785599+00:00"
+    },
+    {
+      "state": "ANALYZE",
+      "detail": {},
+      "at": "2026-12-03 18:21:01.564491+00:00"
+    },
+    {
+      "state": "FAILED",
+      "detail": {},
+      "at": "2026-12-03 18:36:05.068841+00:00"
+    }
+  ],
+  "powerEvidence": {
+    "sleepReason": "Clamshell Sleep followed by Maintenance Sleep",
+    "maintenanceSleepSeconds": 900,
+    "source": "Local macOS power log; raw private system log retained locally only."
+  },
+  "rawResultSha256": "bf46bdce82dd79d9f4637f11f554b173370b104e2c5c0723c6d736af8e9e414e",
+  "acceptanceChanged": false,
+  "paidInference": false,
+  "benchmarkCampaign": false
+}

@@ -51,6 +51,20 @@
       "published": false,
       "failureClassification": "generated-code compiler failures followed by repeated no-effective-change repairs",
       "modelIdentitySource": "Runtime-pinned digest with pre/post-request checks; see fdir-qwen2.5-continuation.json."
+    },
+    {
+      "runId": "cde6f3fb-abf6-4d93-90c1-e9850f083f9f",
+      "model": "qwen2.5-coder:7b",
+      "state": "FAILED",
+      "error": "Run deadline exceeded",
+      "requests": 0,
+      "completedUsageRecords": 0,
+      "recordedTokens": 0,
+      "acceptedUnverifiedProposals": 0,
+      "repairs": 0,
+      "published": false,
+      "failureClassification": "Host clamshell suspension; deadline expired before inference. Not a model-quality failure.",
+      "modelIdentitySource": "Installed digest and runtime checkpoint; see fdir-coder-host-suspend.json."
     }
   ]
 }

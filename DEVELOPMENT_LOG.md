@@ -403,3 +403,26 @@ pending download-allocation decision is resolved. Free disk was subsequently
 observed at 22 GiB, up from 15 GiB at the original question; no download has started.
 Paid inference and benchmark holds remain. General diagnosis/rollback, bounded
 intake/logs/artifacts and global admission remain open core work.
+
+## December 3, 2026 — Coding-model download and suspended preparation
+
+The user authorized the approximately 4.7 GB `qwen2.5-coder:7b` download and a new
+M1c attempt, retaining the original acceptance criteria and paid/benchmark holds.
+Installed model digest
+`dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364`
+was verified locally (7.6B, Q4_K_M; Ollama 0.33.3). About 22 GiB remained after
+download. Engine, trusted profile and runner identities match the tested baseline;
+no execution code or acceptance check changed.
+
+First preparation run `cde6f3fb-abf6-4d93-90c1-e9850f083f9f` expired before inference.
+The power log recorded Clamshell Sleep followed by a 900-second maintenance sleep.
+It made zero model requests, accepted zero proposals and published nothing. This
+is an environmental preparation failure, not a coding-model quality result. Its
+receipt is `docs/evidence/fdir-coder-host-suspend.json`; all four prior ledger
+entries remain unchanged. The run deadline was not extended or bypassed.
+
+The user has now confirmed the laptop is open and awake. Start a fresh bounded
+canonical run using the installed digest and the same 103-test/protected-file/
+independent verification contract. Publish only a verified exact tree as a draft
+to the authorized `rohanshinde24/reposhift-fdir-demo` fork. No paid inference or
+benchmark campaign is authorized.
