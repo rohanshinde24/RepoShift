@@ -36,7 +36,7 @@ for historical jobs or pending publication.
 
 ## Real repository delivery
 
-[Draft PR #1](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/1) delivers the verified **reference patch** in a user-owned fork. The remote base, head, and complete tree match [the delivery receipt](docs/evidence/fdir-delivery.json). Autonomous model delivery remains incomplete after three failed local development attempts; see [the attempt ledger](docs/evidence/fdir-model-attempts.json). No new benchmark was run.
+[Draft PR #1](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/1) delivers the verified **reference patch** in a user-owned fork. The remote base, head, and complete tree match [the delivery receipt](docs/evidence/fdir-delivery.json). Autonomous model delivery remains incomplete after four failed local development attempts; see [the attempt ledger](docs/evidence/fdir-model-attempts.json). No new benchmark was run.
 
 The first full-repository target is fdir v6.4.6, pinned to commit
 `4a8b167170a049b516fe3aed18dfe1f8ef4a1bdf`. Its unchanged build and all

@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "scope": "Single full-repository development delivery attempt, not a benchmark trial or model comparison. Accepted proposals were unverified.",
+  "runId": "7a1332ca-f250-4a93-bd46-26c3db18dbc6",
+  "state": "FAILED",
+  "error": "Repair produced no effective change after retry",
+  "failureClassification": "generated-code compiler failures followed by repeated no-effective-change repairs",
+  "engine": {
+    "purpose": "M1c single real-repository development delivery attempt, not a benchmark campaign",
+    "engineCommit": "e0cf6b64efac9f34c516db4dc6a35e167261cb2b",
+    "implementationHash": "f308ca9560cdd69153e3ad2ac5c1df97a7b2a7022b2b0cd1fa2f603b4272bf15",
+    "model": "qwen2.5:7b",
+    "paidInferenceAllowed": false,
+    "publicationDestination": "rohanshinde24/reposhift-fdir-demo",
+    "hostIdleSleepPreventedForProcess": true
+  },
+  "environment": {
+    "python": "3.13.2",
+    "platform": "Darwin",
+    "architecture": "arm64",
+    "logicalCpuCount": 8,
+    "physicalMemoryBytes": 17179869184,
+    "node": "v24.10.0",
+    "modelRequestsMade": 0,
+    "currentlyLoadedModels": [],
+    "duringFirstRequest": {
+      "serverVersion": {
+        "version": "0.33.3"
+      },
+      "loadedModels": [
+        {
+          "name": "qwen2.5:7b",
+          "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+          "size": 4979792280,
+          "size_vram": 4979792280,
+          "context_length": 8192,
+          "processor": null
+        }
+      ]
+    }
+  },
+  "source": {
+    "repository": "thecodrr/fdir",
+    "commit": "4a8b167170a049b516fe3aed18dfe1f8ef4a1bdf",
+    "tree": "47e91e9b2d1a91e671ed4362a1c191aa461b85af"
+  },
+  "image": "sha256:c87d7221532437ec6bf04504ac6bb3fdb1d29a05c2a59d244f9f1e3be92f453c",
+  "profileHash": "5b329bc678cb54d336df3adc35fd4f67c9e699a1169b7eceaf255b44376c2f05",
+  "modelConfig": {
+    "model": "qwen2.5:7b",
+    "options": {
+      "num_ctx": 8192,
+      "num_predict": 4096,
+      "temperature": 0
+    },
+    "modelDigest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "requestTimeoutSeconds": 300
+  },
+  "requests": 4,
+  "completedUsageRecords": 4,
+  "recordedTokens": 15562,
+  "reservedUnknownTokens": 0,
+  "modelCalls": [
+    {
+      "reserved": 15022,
+      "usage": {
+        "input": 2035,
+        "model": "qwen2.5:7b",
+        "cached": 0,
+        "output": 761,
+        "requestId": null
+      },
+      "rejected": false
+    },
+    {
+      "reserved": 14122,
+      "usage": {
+        "input": 1792,
+        "model": "qwen2.5:7b",
+        "cached": 0,
+        "output": 572,
+        "requestId": null
+      },
+      "rejected": false
+    },
+    {
+      "reserved": 21841,
+      "usage": {
+        "input": 3935,
+        "model": "qwen2.5:7b",
+        "cached": 0,
+        "output": 1256,
+        "requestId": null
+      },
+      "rejected": false
+    },
+    {
+      "reserved": 21960,
+      "usage": {
+        "input": 3955,
+        "model": "qwen2.5:7b",
+        "cached": 0,
+        "output": 1256,
+        "requestId": null
+      },
+      "rejected": false
+    }
+  ],
+  "acceptedUnverifiedProposals": 2,
+  "repairs": 1,
+  "published": false,
+  "verification": null,
+  "relevantArtifacts": [
+    {
+      "name": "build-0",
+      "value": {
+        "code": 2,
+        "output": "\n> fdir@6.4.6 build\n> tsc\n\nsrc/api/functions/resolve-symlink.ts(32,19): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'Error | null'.\nsrc/api/functions/walk-directory.ts(30,29): error TS2345: Argument of type '{ readonly withFileTypes: true; }' is not assignable to parameter of type '(err: ErrnoException | null, files: string[]) => void'.\n  Type '{ readonly withFileTypes: true; }' provides no match for the signature '(err: ErrnoException | null, files: string[]): void'.\nsrc/api/functions/walk-directory.ts(30,42): error TS2339: Property 'then' does not exist on type 'void'.\nsrc/api/functions/walk-directory.ts(35,6): error TS7006: Parameter 'error' implicitly has an 'any' type.\n",
+        "durationMs": 3519
+      }
+    },
+    {
+      "name": "implementation-attempt-1",
+      "value": {
+        "actual": "f308ca9560cdd69153e3ad2ac5c1df97a7b2a7022b2b0cd1fa2f603b4272bf15",
+        "expected": null,
+        "compatible": true
+      }
+    },
+    {
+      "name": "repair-noop-1",
+      "value": {
+        "reason": "model-proposed-no-effective-change"
+      }
+    }
+  ],
+  "acceptedProposalHashes": [
+    {
+      "task": "task-0",
+      "sha256": "273075caa42d37fab5828544e918637c92c1677b466dc2740a22b4f913019dc5"
+    },
+    {
+      "task": "task-1",
+      "sha256": "b9b07d7796ddf5d776317a187c2b40e6f6a0fd953b5288ae036eeb5855523f24"
+    }
+  ],
+  "rawResultSha256": "d53c0a43c96334ed6612b806228455fef286ae27c68d6b405ccec42f01726f23",
+  "limits": [
+    "No verified model migration or PR; no performance or population success claim.",
+    "Cloud inference and benchmark campaigns remain held."
+  ]
+}

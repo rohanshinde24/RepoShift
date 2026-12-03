@@ -277,3 +277,38 @@ security certification. No paid inference or benchmark campaign occurred. M1c is
 next; isolated agentic work remains gated on stable core interfaces, not R0 alone.
 Read-only source screening found substantive Spring/Jakarta and Pydantic candidate
 changes, but neither is selected, baselined or delivered yet.
+
+## December 2, 2026 — M1c actual local attempt, unsuccessful
+
+Ran the complete pinned fdir migration through the committed canonical engine with
+`qwen2.5:7b`, frozen digest/configuration, a 300-second request timeout and the
+unchanged overall deadline/verification contract. Run
+`7a1332ca-f250-4a93-bd46-26c3db18dbc6` failed before verification/publication. The
+model supplied two initial proposals, but the build reported four TypeScript
+diagnostics: callback `fs.readdir` chained as a promise and invalid error typing.
+The proposed code also violated stated queue/synchronous-path constraints. The first
+repair copied both invalid files unchanged; its single permitted no-op retry did
+the same, so execution stopped with `Repair produced no effective change after
+retry`. No reference patch or manual correction was substituted.
+
+All four requests completed with usage: 15,562 recorded tokens, zero unknown pending
+reservations, two accepted **unverified** proposals, one repair round plus its no-op
+retry. The first repair's prompt/output counts were 3,935/1,256; it was not a missing-
+usage, truncated-response or transport failure. This is observed model-quality
+failure, not evidence that every local model is incapable. Model weights were
+reported resident by Ollama 0.33.3. No accepted migration, model-success percentage,
+PR, paid call or benchmark result is claimed. The three earlier attempts remain
+unchanged in the ledger; this is the fourth development delivery attempt.
+
+Portable evidence: `docs/evidence/fdir-qwen2.5-continuation.json`; aggregate ledger:
+`docs/evidence/fdir-model-attempts.json`. Source/implementation/image identities,
+all usage records, compiler/no-op artifacts and raw-result/proposal hashes are
+recorded. Full local execution data remains in PostgreSQL and the run report.
+
+Screened a coding-specific free local fallback,
+[`qwen2.5-coder:7b`](https://ollama.com/library/qwen2.5-coder:7b), whose published
+package is about 4.7 GB under Apache-2.0. Only 15 GiB was available on the current
+disk, so a concrete download-allocation question is pending; no model download has
+started. Azure and benchmark holds remain. Continue with evidence-bound typed plan
+validation while that resource decision is pending, preserving the same execution
+engine and supported contracts.

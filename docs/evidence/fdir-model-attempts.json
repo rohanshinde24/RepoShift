@@ -37,6 +37,20 @@
       "acceptedUnverifiedProposals": 2,
       "repairs": 1,
       "published": false
+    },
+    {
+      "runId": "7a1332ca-f250-4a93-bd46-26c3db18dbc6",
+      "model": "qwen2.5:7b",
+      "state": "FAILED",
+      "error": "Repair produced no effective change after retry",
+      "requests": 4,
+      "completedUsageRecords": 4,
+      "recordedTokens": 15562,
+      "acceptedUnverifiedProposals": 2,
+      "repairs": 1,
+      "published": false,
+      "failureClassification": "generated-code compiler failures followed by repeated no-effective-change repairs",
+      "modelIdentitySource": "Runtime-pinned digest with pre/post-request checks; see fdir-qwen2.5-continuation.json."
     }
   ]
 }
