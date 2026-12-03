@@ -7,6 +7,7 @@ import { ROOT, git } from "./core.js";
 import { recipe } from "./recipes.js";
 import { propose } from "./provider.js";
 import { applyPatch } from "./patch.js";
+import { assertCompatible } from "./engine.js";
 
 const runId = process.env.REPOSHIFT_TASK_RUN_ID;
 if (!runId) throw new Error("Worker requires REPOSHIFT_TASK_RUN_ID");
@@ -32,6 +33,7 @@ try {
       parent.cancel_requested
     )
       break;
+    assertCompatible(parent);
     const task = await queue.claim(runId, owner);
     if (!task) {
       await new Promise((r) => setTimeout(r, 100));

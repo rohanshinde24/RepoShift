@@ -5,7 +5,19 @@ import uuid
 from math import ceil
 from statistics import median
 
-from .core import PROBE_ROOT, ROOT, V2_ROOT, V3_ROOT, V4_ROOT, atomic_json, digest, recipe, snapshot, tree
+from .core import (
+    PROBE_ROOT,
+    ROOT,
+    V2_ROOT,
+    V3_ROOT,
+    V4_ROOT,
+    V5_ROOT,
+    atomic_json,
+    digest,
+    recipe,
+    snapshot,
+    tree,
+)
 from .store import Store
 from .workflow import execute
 
@@ -173,13 +185,13 @@ def run_benchmark(
         raise ValueError("Choose development or held-out")
     if provider not in {"reference", "ollama", "azure"}:
         raise ValueError("Unsupported provider")
-    if suite not in {"v1", "v2", "v3", "v4"} or not 1 <= trials <= 10:
-        raise ValueError("Choose v1, v2, v3, or v4 and between one and ten trials")
+    if suite not in {"v1", "v2", "v3", "v4", "v5"} or not 1 <= trials <= 10:
+        raise ValueError("Choose v1 through v5 and between one and ten trials")
     if provider == "azure" and (
         os.getenv("REPOSHIFT_ALLOW_PAID") != "1" or not os.getenv("AZURE_OPENAI_API_KEY")
     ):
         raise RuntimeError("Paid model runs are disabled or credentials are missing")
-    suite_root = {"v2": V2_ROOT, "v3": V3_ROOT, "v4": V4_ROOT}.get(suite)
+    suite_root = {"v2": V2_ROOT, "v3": V3_ROOT, "v4": V4_ROOT, "v5": V5_ROOT}.get(suite)
     catalog = (
         ["sdk-options", "fs-promises", "sdk-wrapper", "fs-settings"]
         if suite == "v1"
@@ -208,7 +220,7 @@ def run_benchmark(
         implementation_files[name] = (ROOT / name).read_text()
     implementation_hash = snapshot(implementation_files)
     catalog_hash = digest((suite_root / "manifest.json").read_bytes()) if suite_root else None
-    probe_catalog = (V4_ROOT / "probes" if suite == "v4" else PROBE_ROOT) / "manifest.json"
+    probe_catalog = (suite_root / "probes" if suite in {"v4", "v5"} else PROBE_ROOT) / "manifest.json"
     probe_catalog_hash = digest(probe_catalog.read_bytes()) if probe_catalog.exists() else None
     store = Store()
     store.init()
@@ -275,6 +287,8 @@ def run_benchmark(
                 if quick
                 else "reference-orchestration-only"
                 if provider == "reference"
+                else "adapted-upstream-excerpts-not-full-repository-benchmark"
+                if suite == "v5"
                 else "small-model-pilot-not-release-benchmark"
             ),
             "attempts": attempts,

@@ -5,7 +5,7 @@ import threading
 import time
 import uuid
 
-from .analysis import compiler, plan, targeted_context
+from .analysis import compiler, targeted_context
 from .core import (
     ROOT,
     apply_patch,
@@ -19,7 +19,16 @@ from .core import (
     snapshot,
     tree,
 )
-from .provider import propose
+from .engine import assert_compatible
+from .migration import (
+    analyze_repository,
+    build_receipt,
+    compare_profile_builds,
+    configuration_migration,
+    migration_assertions,
+    plan_migration,
+)
+from .provider import local_model_identity, propose
 from .regression import capture_probe, compare_probes
 from .store import TASK_LEASE_MS, Store
 
@@ -30,14 +39,36 @@ def patch_changes_files(files: dict[str, str], patch: dict) -> bool:
     return any(files.get(edit["path"]) != edit["content"] for edit in patch["edits"])
 
 
+def implementation_identity() -> str:
+    """Fingerprint engine/helper code, built output and declared dependency inputs."""
+    return snapshot(
+        {
+            **{
+                name: (ROOT / name).read_text()
+                for name in ("package.json", "package-lock.json", "pyproject.toml", "requirements-dev.lock")
+            },
+            **{
+                f"{directory}/{name}": content
+                for directory in ("reposhift", "src", "dist")
+                for name, content in tree(ROOT / directory).items()
+            },
+        }
+    )
+
+
 def _heartbeat(stop: threading.Event, interval: float, action, errors: list):
+    last_renewal = time.monotonic()
     while not stop.wait(interval):
         try:
             action()
         except Exception as exc:
-            errors.append(exc)
-            stop.set()
-            return
+            if isinstance(exc, RuntimeError) or time.monotonic() - last_renewal >= 50:
+                errors.append(exc)
+                stop.set()
+                return
+            logger.warning("Run heartbeat temporarily unavailable: %s", exc)
+        else:
+            last_renewal = time.monotonic()
 
 
 def _task_heartbeat(stop, store, task, errors, lease_ms=TASK_LEASE_MS, interval=3.0, retry_interval=1.0):
@@ -75,9 +106,10 @@ def task_worker(run_id: str, stop):
         run = store.get(run_id)
         if not run or run["state"] in {"COMPLETE", "FAILED", "CANCELLED"} or run["cancel_requested"]:
             return
+        assert_compatible(run)
         task = store.claim_task(run_id, owner)
         if not task:
-            time.sleep(0.1)
+            time.sleep(0.5)
             continue
         heartbeat_stop = threading.Event()
         errors = []
@@ -144,17 +176,22 @@ class WorkerPool:
 
 
 def execute(store: Store, run: dict):
+    assert_compatible(run)
+    assert_compatible(store.get(run["id"]))
+    run["error"] = None
     base_dir = ROOT / ".runs" / str(run["id"]) / f"attempt-{run['fence']}"
     checkout = base_dir / "checkout"
     checkout.mkdir(parents=True, exist_ok=True)
     deadline = None
     stopped = threading.Event()
     heartbeat_errors = []
+    lease_renewed = [time.monotonic()]
     pool = None
 
     def beat():
         if store.heartbeat(run):
             raise RuntimeError("Cancelled")
+        lease_renewed[0] = time.monotonic()
 
     heartbeat = threading.Thread(target=_heartbeat, args=(stopped, 1.0, beat, heartbeat_errors), daemon=True)
     heartbeat.start()
@@ -164,8 +201,10 @@ def execute(store: Store, run: dict):
             raise heartbeat_errors[0]
         if deadline is None or time.monotonic() > deadline:
             raise TimeoutError("Run deadline exceeded")
-        if store.get(run["id"])["cancel_requested"]:
+        if run["cancel_requested"]:
             raise RuntimeError("Cancelled")
+        if time.monotonic() - lease_renewed[0] > 55:
+            raise RuntimeError("Run lease renewal timed out")
 
     def transition(state, detail=None):
         guard()
@@ -199,20 +238,51 @@ def execute(store: Store, run: dict):
     def accept_repair(repair_id, patch, allowed):
         repair_dir = base_dir / repair_id
         git(checkout, "worktree", "add", "--detach", str(repair_dir), "HEAD")
-        apply_patch(repair_dir, patch, allowed)
+        apply_patch(repair_dir, patch, allowed, manifest.get("allowedNewFiles", []))
         run["checkpoint"]["patches"].append({"task": repair_id, "patch": patch})
         store.save(run, "REPAIR")
-        apply_patch(checkout, patch, allowed)
+        apply_patch(checkout, patch, allowed, manifest.get("allowedNewFiles", []))
         git(checkout, "add", ".")
         git(checkout, "commit", "--allow-empty", "-m", "Repair")
-        store.artifact(run, "graph", compiler("analyze", root=str(checkout)))
+        store.artifact(run, "graph", analyze_repository(checkout, manifest))
 
     def measured_probe(name):
         started = time.monotonic_ns()
         try:
-            return capture_probe(checkout, manifest["id"], image)
+            return capture_probe(checkout, manifest["id"], image, guard=guard)
         finally:
             store.artifact(run, name, {"durationMs": (time.monotonic_ns() - started) // 1_000_000})
+
+    def deliver(publication):
+        from .github import publish
+
+        if not run["checkpoint"].get("verification", {}).get("passed"):
+            raise ValueError("Publication requires a verified checkpoint")
+        transition("PUBLISH")
+        store.one(
+            "INSERT INTO publish_outbox(run_id,branch) VALUES(%s,%s) ON CONFLICT DO NOTHING RETURNING run_id",
+            (run["id"], f"reposhift/{run['id']}"),
+        )
+
+        def publication_guard():
+            guard()
+            beat()
+
+        receipt = publish(str(run["id"]), run["input"]["recipe"], publication, guard=publication_guard)
+        url = receipt["url"]
+        # Retain a known remote effect even if cancellation raced with its response.
+        store.one("UPDATE publish_outbox SET pr_url=%s WHERE run_id=%s RETURNING run_id", (url, run["id"]))
+        store.artifact(run, "pull_request", url)
+        store.artifact(run, "publication_receipt", receipt)
+        run["checkpoint"]["publishedCommit"] = receipt["head"]
+
+    def write_report():
+        latest = store.get(run["id"])
+        atomic_json(
+            ROOT / ".runs" / str(run["id"]) / "report.json",
+            {"run": latest, "artifacts": store.artifacts(run["id"]), "events": store.events(run["id"])},
+        )
+        return latest
 
     try:
         age = store.one(
@@ -224,11 +294,60 @@ def execute(store: Store, run: dict):
             raise RuntimeError("Paid model calls are disabled")
         guard()
         manifest = recipe(run["input"]["recipe"])
-        image = run["checkpoint"].get("image") or resolve_image()
+        if run["input"]["provider"] == "ollama" and "modelConfig" not in run["checkpoint"]:
+            config = {
+                "model": os.getenv("REPOSHIFT_OLLAMA_MODEL", "qwen2.5:7b"),
+                "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 4096},
+                "requestTimeoutSeconds": manifest.get("localRequestTimeoutSeconds", 180),
+            }
+            thinking = os.getenv("REPOSHIFT_OLLAMA_THINK")
+            if thinking is not None:
+                if thinking not in {"0", "1"}:
+                    raise ValueError("REPOSHIFT_OLLAMA_THINK must be 0 or 1")
+                config["think"] = thinking == "1"
+            run["checkpoint"]["modelConfig"] = config
+        current_implementation = implementation_identity()
+        expected_implementation = run["checkpoint"].get("implementationHash")
+        store.artifact(
+            run,
+            f"implementation-attempt-{run['fence']}",
+            {
+                "expected": expected_implementation,
+                "actual": current_implementation,
+                "compatible": expected_implementation in (None, current_implementation),
+            },
+        )
+        if expected_implementation not in (None, current_implementation):
+            raise ValueError("Implementation changed since the checkpoint; automatic resume refused")
+        run["checkpoint"]["implementationHash"] = current_implementation
+        if run["input"]["provider"] == "ollama":
+            config = run["checkpoint"]["modelConfig"]
+            model_digest = local_model_identity(config["model"])
+            if config.get("modelDigest", model_digest) != model_digest:
+                raise ValueError("Local model digest changed since the checkpoint")
+            config["modelDigest"] = model_digest
+        # Persist before image resolution, repository intake, workers or publication.
+        # Even an interrupted first attempt must retain its actual implementation.
+        store.save(run, run["state"])
+        if manifest.get("kind") == "repository-profile":
+            from .core import recipe_root
+
+            profile_hash = snapshot(tree(recipe_root(manifest["id"])))
+            if run["checkpoint"].get("profileHash", profile_hash) != profile_hash:
+                raise ValueError("Repository profile changed since the checkpoint")
+            run["checkpoint"]["profileHash"] = profile_hash
+        if run["state"] == "PUBLISH" and run["checkpoint"].get("publication"):
+            deliver(run["checkpoint"]["publication"])
+            transition("COMPLETE")
+            return write_report()
+        image = run["checkpoint"].get("image") or resolve_image(manifest["id"])
         run["checkpoint"]["image"] = image
         prepare_source(run["input"], manifest, checkout)
+        if run["input"].get("repository"):
+            run["checkpoint"]["sourceCommit"] = git(checkout, "rev-parse", "HEAD")
+            run["checkpoint"]["sourceTree"] = git(checkout, "rev-parse", "HEAD^{tree}")
         before = tree(checkout)
-        if compiler("assert", files=before, recipe=manifest):
+        if migration_assertions(before, manifest):
             raise ValueError("Requested migration is already complete")
         if not (checkout / ".git").exists():
             git(checkout, "init", "-b", "main")
@@ -255,33 +374,40 @@ def execute(store: Store, run: dict):
         transition("ANALYZE")
         if not run["checkpoint"]["patches"]:
             for phase in ("build", "visible"):
-                result = check(checkout, manifest["id"], phase, image)
+                result = check(checkout, manifest["id"], phase, image, guard=guard)
                 store.artifact(run, f"baseline-{phase}", result)
                 if result["code"]:
                     raise RuntimeError("Baseline repository checks failed")
+                if phase == "build" and configuration_migration(manifest):
+                    run["checkpoint"]["baselineBuild"] = build_receipt(result, manifest)
         baseline_probe = None
         if probe_path(manifest["id"]) is not None:
             baseline_probe = measured_probe("probe-baseline")
             store.artifact(run, "regression-baseline", baseline_probe)
-        graph = compiler("analyze", root=str(checkout))
+        graph = analyze_repository(checkout, manifest)
         store.artifact(run, "graph", graph)
         for saved in run["checkpoint"]["patches"]:
             patch = {**saved["patch"], "base_hash": snapshot(tree(checkout))}
-            apply_patch(checkout, patch, manifest["allowedFiles"])
+            apply_patch(checkout, patch, manifest["allowedFiles"], manifest.get("allowedNewFiles", []))
         git(checkout, "add", ".")
         git(checkout, "commit", "--allow-empty", "-m", "Restore accepted checkpoint")
         transition("PLAN")
         tasks = (
             [{"id": "flat", "files": manifest["allowedFiles"], "dependsOn": []}]
             if run["input"].get("configuration") == "A"
-            else plan(graph, manifest)
+            else plan_migration(graph, manifest)
         )
         store.artifact(run, "plan", tasks)
         transition("EXECUTE")
         completed = {
             item["task"] for item in run["checkpoint"]["patches"] if not item["task"].startswith("repair-")
         }
-        pool = WorkerPool(str(run["id"]), 1 if run["input"].get("configuration") == "A" else 2)
+        worker_limit = 1 if run["input"].get("configuration") == "A" else 2
+        worker_limit = min(worker_limit, manifest.get("workerLimit", 2))
+        if run["input"]["provider"] == "ollama":
+            worker_limit = min(worker_limit, manifest.get("localModelWorkers", 2))
+        run["checkpoint"]["workerLimit"] = worker_limit
+        pool = WorkerPool(str(run["id"]), worker_limit)
         while any(task["id"] not in completed for task in tasks):
             guard()
             ready = [
@@ -302,7 +428,7 @@ def execute(store: Store, run: dict):
                 context = (
                     files
                     if run["input"].get("configuration") == "A"
-                    else targeted_context(graph, files, task["files"])
+                    else targeted_context(graph, files, task["files"], manifest.get("contextFiles"))
                 )
                 store.enqueue(
                     run,
@@ -317,29 +443,40 @@ def execute(store: Store, run: dict):
                 outputs.append((task, work, files))
             for task, work, files in outputs:
                 patch = queued_patch(task["id"], files, task["files"])
-                apply_patch(work, patch, task["files"])
+                apply_patch(work, patch, task["files"], manifest.get("allowedNewFiles", []))
                 current = tree(checkout)
                 if any(current.get(edit["path"]) != files.get(edit["path"]) for edit in patch["edits"]):
                     raise RuntimeError("Integration conflict")
                 run["checkpoint"]["patches"].append({"task": task["id"], "patch": patch})
                 store.save(run, "EXECUTE", {"task": task["id"]})
-                apply_patch(checkout, {**patch, "base_hash": snapshot(current)}, task["files"])
+                apply_patch(
+                    checkout,
+                    {**patch, "base_hash": snapshot(current)},
+                    task["files"],
+                    manifest.get("allowedNewFiles", []),
+                )
                 git(checkout, "add", ".")
                 git(checkout, "commit", "--allow-empty", "-m", task["id"])
                 completed.add(task["id"])
         while True:
             transition("BUILD")
-            build = check(checkout, manifest["id"], "build", image)
+            build = check(checkout, manifest["id"], "build", image, guard=guard)
             store.artifact(run, f"build-{run['checkpoint']['repairs']}", build)
+            integrity = {"passed": True, "diagnostic": ""}
+            if build["code"] == 0 and configuration_migration(manifest):
+                integrity = compare_profile_builds(
+                    run["checkpoint"]["baselineBuild"], build, tree(checkout), manifest
+                )
+                store.artifact(run, f"packaging-{run['checkpoint']['repairs']}", integrity)
             visible = {"code": 1, "output": ""}
             migration = False
             regression = {"passed": None if baseline_probe is None else True, "cases": 0, "diagnostic": ""}
-            if build["code"] == 0:
+            if build["code"] == 0 and integrity["passed"]:
                 transition("TEST")
-                visible = check(checkout, manifest["id"], "visible", image)
+                visible = check(checkout, manifest["id"], "visible", image, guard=guard)
                 store.artifact(run, f"visible-{run['checkpoint']['repairs']}", visible)
                 if visible["code"] == 0:
-                    migration = compiler("assert", files=tree(checkout), recipe=manifest)
+                    migration = migration_assertions(tree(checkout), manifest)
                     store.artifact(run, f"migration-{run['checkpoint']['repairs']}", {"passed": migration})
                     if migration and baseline_probe is not None:
                         try:
@@ -358,11 +495,12 @@ def execute(store: Store, run: dict):
                 build["code"] == 0
                 and visible["code"] == 0
                 and migration
+                and integrity["passed"]
                 and regression["passed"] is not False
             ):
                 break
-            if run["checkpoint"]["repairs"] >= (
-                3 if run["input"].get("configuration", "C") in {"A", "C"} else 0
+            if run["checkpoint"]["repairs"] >= manifest.get(
+                "repairLimit", 3 if run["input"].get("configuration", "C") in {"A", "C"} else 0
             ):
                 raise RuntimeError("Repair budget exhausted")
             run["checkpoint"]["repairs"] += 1
@@ -389,8 +527,16 @@ def execute(store: Store, run: dict):
                     accept_repair(repair_id, patch, [deterministic_edit["path"]])
                     continue
             repair_allowed = manifest["allowedFiles"]
-            repair_context = None
-            original = None
+            repair_context = (
+                targeted_context(graph, files, repair_allowed, manifest.get("contextFiles"))
+                if manifest.get("kind") == "repository-profile"
+                else None
+            )
+            original = (
+                {name: before[name] for name in repair_allowed if name in before}
+                if manifest.get("kind") == "repository-profile"
+                else None
+            )
             focus_note = ""
             if regression["passed"] is False:
                 changed = [
@@ -423,6 +569,12 @@ def execute(store: Store, run: dict):
             diagnostics = (
                 build["output"]
                 + visible["output"]
+                + integrity["diagnostic"]
+                + (
+                    "\n" + "\n".join(compiler("repository-diagnostics", files=files))
+                    if manifest["family"] == "fs-repository-promises"
+                    else ""
+                )
                 + regression["diagnostic"]
                 + focus_note
                 + (
@@ -433,6 +585,17 @@ def execute(store: Store, run: dict):
                     and build["code"] == 0
                     and visible["code"] == 0
                     and manifest["family"] == "fs-promises"
+                    else "Migration assertion failed. Replace callback fs imports with node:fs/promises "
+                    "while keeping the public API and behavior.\n"
+                    if not migration
+                    and build["code"] == 0
+                    and visible["code"] == 0
+                    and manifest["family"] == "fs-native-promises"
+                    else "Repository migration assertion failed. " + manifest["goal"] + "\n"
+                    if not migration
+                    and build["code"] == 0
+                    and visible["code"] == 0
+                    and manifest.get("kind") == "repository-profile"
                     else "Migration assertion failed. Use sdk-v2 object-style quote calls.\n"
                     if not migration and build["code"] == 0 and visible["code"] == 0
                     else ""
@@ -475,11 +638,19 @@ def execute(store: Store, run: dict):
             for name in set(before) | set(after)
             if before.get(name) != after.get(name) and name not in manifest["allowedFiles"]
         )
-        migration = compiler("assert", files=after, recipe=manifest)
+        forbidden = sorted(
+            set(forbidden)
+            | {
+                name
+                for name in git(checkout, "diff", "--name-only", base_sha, "HEAD").splitlines()
+                if name not in manifest["allowedFiles"]
+            }
+        )
+        migration = migration_assertions(after, manifest)
         hidden = False
         if not forbidden and migration:
-            hidden_result = check(checkout, manifest["id"], "hidden", image)
-            store.artifact(run, "hidden", hidden_result)
+            hidden_result = check(checkout, manifest["id"], "hidden", image, guard=guard)
+            store.artifact(run, "hidden", {key: hidden_result[key] for key in ("code", "durationMs")})
             hidden = hidden_result["code"] == 0
         verification = {
             "passed": not forbidden and migration and regression["passed"] is not False and hidden,
@@ -488,6 +659,8 @@ def execute(store: Store, run: dict):
             "regression": regression["passed"],
             "hidden": hidden,
         }
+        if configuration_migration(manifest):
+            verification["packaging"] = integrity["passed"]
         run["checkpoint"]["verification"] = verification
         store.artifact(run, "verification", verification)
         if not verification["passed"]:
@@ -495,26 +668,75 @@ def execute(store: Store, run: dict):
         run["checkpoint"]["commit"] = git(checkout, "rev-parse", "HEAD")
         store.artifact(run, "patch", git(checkout, "diff", base_sha, "HEAD"))
         if run["input"].get("publish"):
-            from .github import publish
-
-            transition("PUBLISH")
-            store.one(
-                "INSERT INTO publish_outbox(run_id,branch) VALUES(%s,%s) "
-                "ON CONFLICT DO NOTHING RETURNING run_id",
-                (run["id"], f"reposhift/{run['id']}"),
-            )
-            url = publish(str(run["id"]), manifest["id"], before, after)
-            store.artifact(run, "pull_request", url)
-            store.one(
-                "UPDATE publish_outbox SET pr_url=%s WHERE run_id=%s RETURNING run_id", (url, run["id"])
-            )
+            if not run["input"].get("repository"):
+                raise ValueError("Publication requires an explicit repository and pinned source commit")
+            publication = {
+                "repository": os.getenv("REPOSHIFT_GITHUB_REPOSITORY", ""),
+                "baseCommit": run["checkpoint"]["sourceCommit"],
+                "baseTree": run["checkpoint"]["sourceTree"],
+                "targetTree": git(checkout, "rev-parse", "HEAD^{tree}"),
+                "repairs": run["checkpoint"]["repairs"],
+                "evidence": {
+                    "patchProvider": run["input"]["provider"],
+                    "sourceRepository": run["input"]["repository"],
+                    "runnerImage": image,
+                    "profileHash": run["checkpoint"].get("profileHash"),
+                    "implementationHash": run["checkpoint"]["implementationHash"],
+                    "verification": verification,
+                    "modelRequests": run["checkpoint"]["requests"],
+                    "workerLimit": run["checkpoint"]["workerLimit"],
+                    "modelTokens": run["checkpoint"]["tokens"],
+                    "modelUsage": run["checkpoint"]["usage"],
+                    "checks": [
+                        {
+                            "name": artifact["name"],
+                            **{
+                                key: artifact["value"][key]
+                                for key in ("code", "durationMs")
+                                if key in artifact["value"]
+                            },
+                        }
+                        for artifact in store.artifacts(run["id"])
+                        if artifact["name"].startswith(("baseline-", "build-", "visible-"))
+                        or artifact["name"] == "hidden"
+                    ],
+                },
+                "edits": [
+                    {
+                        "path": name,
+                        "mode": git(checkout, "ls-tree", "HEAD", "--", name).split()[0],
+                        "type": "blob",
+                        "content": after[name],
+                    }
+                    for name in manifest["allowedFiles"]
+                    if before.get(name) != after.get(name)
+                ],
+            }
+            prior_publication = run["checkpoint"].get("publication")
+            if prior_publication and prior_publication != publication:
+                raise ValueError("Publication identity changed since the verified checkpoint")
+            run["checkpoint"]["publication"] = publication
+            deliver(publication)
         transition("COMPLETE")
     except Exception as exc:
         run["error"] = str(exc)[:2000]
         latest = store.get(run["id"])
         if latest and latest["fence"] == run["fence"]:
             try:
-                store.save(run, "CANCELLED" if latest["cancel_requested"] else "FAILED")
+                from .github import transient_publication_error
+
+                retry_publication = latest["state"] == "PUBLISH" and transient_publication_error(exc)
+                retry_lease = isinstance(exc, RuntimeError) and str(exc) in {
+                    "Run lease lost",
+                    "Run lease renewal timed out",
+                }
+                if not latest["cancel_requested"] and (retry_publication or retry_lease):
+                    store.save(
+                        run, latest["state"], {"retry": "publication" if retry_publication else "lease"}
+                    )
+                    store.defer_run(run)
+                else:
+                    store.save(run, "CANCELLED" if latest["cancel_requested"] else "FAILED")
             except Exception:
                 pass
     finally:
@@ -526,12 +748,7 @@ def execute(store: Store, run: dict):
             git(checkout, "worktree", "prune")
         except Exception:
             pass
-    latest = store.get(run["id"])
-    atomic_json(
-        ROOT / ".runs" / str(run["id"]) / "report.json",
-        {"run": latest, "artifacts": store.artifacts(run["id"]), "events": store.events(run["id"])},
-    )
-    return latest
+    return write_report()
 
 
 def work_once(store: Store):

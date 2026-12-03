@@ -3,10 +3,12 @@ import os
 import uuid
 
 import psycopg
+from psycopg.conninfo import conninfo_to_dict
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
 from .core import digest
+from .engine import DEFAULT_SCHEMA, ENGINE, OWN_RUN, PROTOCOL_VERSION, assert_compatible, has_search_path
 
 TASK_LEASE_MS = 30000
 
@@ -33,6 +35,9 @@ CREATE TABLE IF NOT EXISTS model_calls (
  id uuid PRIMARY KEY, run_id uuid NOT NULL REFERENCES runs(id), run_fence integer NOT NULL,
  task_id text, task_fence integer, reserved integer NOT NULL, usage jsonb,
  created_at timestamptz NOT NULL DEFAULT now());
+ALTER TABLE model_calls ADD COLUMN IF NOT EXISTS rejected boolean NOT NULL DEFAULT false;
+ALTER TABLE runs ADD COLUMN IF NOT EXISTS engine text;
+ALTER TABLE runs ADD COLUMN IF NOT EXISTS protocol_version integer;
 """
 
 
@@ -41,12 +46,23 @@ class Store:
         self.url = url or os.getenv(
             "DATABASE_URL", "postgres://reposhift:reposhift@127.0.0.1:55432/reposhift"
         )
+        self.options = conninfo_to_dict(self.url).get("options", "")
+        self.default_schema = not has_search_path(self.options)
+        if self.default_schema:
+            self.options += f" -c search_path={DEFAULT_SCHEMA}"
 
     def connect(self):
-        return psycopg.connect(self.url, row_factory=dict_row)
+        return psycopg.connect(
+            self.url,
+            row_factory=dict_row,
+            connect_timeout=5,
+            options=self.options + " -c statement_timeout=5000 -c lock_timeout=5000",
+        )
 
     def init(self):
         with self.connect() as conn:
+            if self.default_schema:
+                conn.execute(f"CREATE SCHEMA IF NOT EXISTS {DEFAULT_SCHEMA}")
             conn.execute(SCHEMA)
 
     def one(self, sql, params=()):
@@ -64,11 +80,13 @@ class Store:
         checkpoint = {"patches": [], "repairs": 0, "requests": 0, "tokens": 0, "usage": []}
         with self.connect() as conn:
             conn.execute(
-                "INSERT INTO runs(id,key,request_hash,input,checkpoint) VALUES(%s,%s,%s,%s,%s) "
+                "INSERT INTO runs(id,key,request_hash,input,checkpoint,engine,protocol_version) "
+                "VALUES(%s,%s,%s,%s,%s,%s,%s) "
                 "ON CONFLICT(key) DO NOTHING",
-                (uuid.uuid4(), key, request_hash, Jsonb(data), Jsonb(checkpoint)),
+                (uuid.uuid4(), key, request_hash, Jsonb(data), Jsonb(checkpoint), ENGINE, PROTOCOL_VERSION),
             )
             row = conn.execute("SELECT * FROM runs WHERE key=%s", (key,)).fetchone()
+            assert_compatible(row)
             if row["request_hash"] != request_hash:
                 raise ValueError("Idempotency key conflicts with prior request")
             return row
@@ -80,6 +98,7 @@ class Store:
         return self.one(
             "UPDATE runs SET lease_owner=%s, lease_until=now()+interval '60 seconds', "
             "fence=fence+1 WHERE id=(SELECT id FROM runs WHERE "
+            f"{OWN_RUN} AND "
             "state NOT IN ('COMPLETE','FAILED','CANCELLED') AND (%s::uuid IS NULL OR id=%s) "
             "AND (lease_until IS NULL OR lease_until<now()) "
             "ORDER BY created_at FOR UPDATE SKIP LOCKED LIMIT 1) RETURNING *",
@@ -89,7 +108,7 @@ class Store:
     def heartbeat(self, run):
         row = self.one(
             "UPDATE runs SET lease_until=now()+interval '60 seconds' "
-            "WHERE id=%s AND fence=%s AND lease_owner=%s AND lease_until>now() "
+            f"WHERE {OWN_RUN} AND id=%s AND fence=%s AND lease_owner=%s AND lease_until>now() "
             "RETURNING cancel_requested",
             (run["id"], run["fence"], run["lease_owner"]),
         )
@@ -100,7 +119,7 @@ class Store:
     def accounting(self, conn, run_id):
         return conn.execute(
             "SELECT count(*)::int AS requests, "
-            "COALESCE(sum(reserved) FILTER (WHERE usage IS NULL),0)::int AS pending, "
+            "COALESCE(sum(reserved) FILTER (WHERE usage IS NULL AND NOT rejected),0)::int AS pending, "
             "COALESCE(sum((usage->>'input')::int+(usage->>'output')::int) "
             "FILTER (WHERE usage IS NOT NULL),0)::int AS spent, "
             "COALESCE(jsonb_agg(usage ORDER BY created_at,id) "
@@ -112,7 +131,7 @@ class Store:
     def save(self, run, state: str, detail=None):
         with self.connect() as conn:
             locked = conn.execute(
-                "SELECT id FROM runs WHERE id=%s AND fence=%s AND lease_owner=%s "
+                f"SELECT id FROM runs WHERE {OWN_RUN} AND id=%s AND fence=%s AND lease_owner=%s "
                 "AND lease_until>now() AND state NOT IN ('COMPLETE','FAILED','CANCELLED') FOR UPDATE",
                 (run["id"], run["fence"], run["lease_owner"]),
             ).fetchone()
@@ -128,7 +147,7 @@ class Store:
             row = conn.execute(
                 "UPDATE runs SET state=%s, checkpoint=%s, updated_at=now(), error=%s, "
                 "lease_until=CASE WHEN %s IN ('COMPLETE','FAILED','CANCELLED') "
-                "THEN NULL ELSE lease_until END WHERE id=%s AND fence=%s "
+                f"THEN NULL ELSE lease_until END WHERE {OWN_RUN} AND id=%s AND fence=%s "
                 "AND lease_owner=%s AND lease_until>now() "
                 "AND (NOT cancel_requested OR %s='CANCELLED') RETURNING id",
                 (
@@ -151,16 +170,27 @@ class Store:
             run["state"] = state
 
     def cancel(self, run_id):
+        assert_compatible(self.get(run_id))
         self.one(
-            "UPDATE runs SET cancel_requested=true WHERE id=%s "
+            f"UPDATE runs SET cancel_requested=true WHERE {OWN_RUN} AND id=%s "
             "AND state NOT IN ('COMPLETE','FAILED','CANCELLED') RETURNING id",
             (run_id,),
         )
 
+    def defer_run(self, run):
+        row = self.one(
+            "UPDATE runs SET lease_owner=NULL,lease_until=now()+interval '5 seconds' "
+            f"WHERE {OWN_RUN} AND id=%s AND fence=%s AND lease_owner=%s AND lease_until>now() "
+            "AND state NOT IN ('COMPLETE','FAILED','CANCELLED') AND NOT cancel_requested RETURNING id",
+            (run["id"], run["fence"], run["lease_owner"]),
+        )
+        if not row:
+            raise RuntimeError("Run lease lost or cancelled")
+
     def artifact(self, run, name, value):
         row = self.one(
             "INSERT INTO artifacts(run_id,name,value) SELECT id,%s,%s FROM runs "
-            "WHERE id=%s AND fence=%s AND lease_owner=%s AND lease_until>now() "
+            f"WHERE {OWN_RUN} AND id=%s AND fence=%s AND lease_owner=%s AND lease_until>now() "
             "AND NOT cancel_requested ON CONFLICT(run_id,name) "
             "DO UPDATE SET value=EXCLUDED.value RETURNING name",
             (name, Jsonb(value), run["id"], run["fence"], run["lease_owner"]),
@@ -179,7 +209,7 @@ class Store:
             raise ValueError("Invalid token reservation")
         with self.connect() as conn:
             parent = conn.execute(
-                "SELECT id FROM runs WHERE id=%s AND fence=%s AND lease_until>now() "
+                f"SELECT id FROM runs WHERE {OWN_RUN} AND id=%s AND fence=%s AND lease_until>now() "
                 "AND NOT cancel_requested AND state IN ('EXECUTE','REPAIR') FOR UPDATE",
                 (run["id"], run["fence"]),
             ).fetchone()
@@ -214,7 +244,8 @@ class Store:
             prior = conn.execute("SELECT * FROM model_calls WHERE id=%s", (model_id,)).fetchone()
             if not prior:
                 raise ValueError("Unknown model reservation")
-            conn.execute("SELECT id FROM runs WHERE id=%s FOR UPDATE", (prior["run_id"],))
+            parent = conn.execute("SELECT * FROM runs WHERE id=%s FOR UPDATE", (prior["run_id"],)).fetchone()
+            assert_compatible(parent)
             if prior["usage"] is not None:
                 if prior["usage"] != usage:
                     raise ValueError("Model usage already recorded differently")
@@ -225,10 +256,30 @@ class Store:
                 (prior["run_id"], Jsonb({"request": str(model_id), **usage})),
             )
 
+    def reject_model(self, model_id, status_code):
+        if status_code != 429:
+            raise ValueError("Only definitive rate-limit rejections release reservations")
+        with self.connect() as conn:
+            prior = conn.execute("SELECT run_id FROM model_calls WHERE id=%s", (model_id,)).fetchone()
+            if not prior:
+                raise ValueError("Unknown model reservation")
+            parent = conn.execute("SELECT * FROM runs WHERE id=%s FOR UPDATE", (prior["run_id"],)).fetchone()
+            assert_compatible(parent)
+            row = conn.execute(
+                "UPDATE model_calls SET rejected=true WHERE id=%s AND usage IS NULL RETURNING id",
+                (model_id,),
+            ).fetchone()
+            if not row:
+                raise ValueError("Completed model call cannot be rejected")
+            conn.execute(
+                "INSERT INTO events(run_id,state,detail) VALUES(%s,'MODEL_REJECTED',%s)",
+                (prior["run_id"], Jsonb({"request": str(model_id), "statusCode": status_code})),
+            )
+
     def enqueue(self, run, task_id, payload):
         row = self.one(
             "INSERT INTO tasks(run_id,id,state,run_fence,payload,attempts,fence) "
-            "SELECT id,%s,'QUEUED',fence,%s,0,0 FROM runs WHERE id=%s AND fence=%s "
+            f"SELECT id,%s,'QUEUED',fence,%s,0,0 FROM runs WHERE {OWN_RUN} AND id=%s AND fence=%s "
             "AND state IN ('EXECUTE','REPAIR') AND lease_until>now() AND NOT cancel_requested "
             "ON CONFLICT(run_id,id) DO UPDATE SET state='QUEUED',run_fence=EXCLUDED.run_fence, "
             "payload=EXCLUDED.payload,attempts=0,result=NULL,error=NULL,lease_until=NULL "
@@ -236,6 +287,7 @@ class Store:
             (task_id, Jsonb(payload), run["id"], run["fence"]),
         )
         if not row:
+            assert_compatible(self.get(run["id"]))
             current = self.task(run["id"], task_id)
             if not current or current["run_fence"] != run["fence"]:
                 raise RuntimeError("Coordinator lease lost")
@@ -246,7 +298,7 @@ class Store:
     def claim_task(self, run_id, owner, lease_ms=TASK_LEASE_MS):
         with self.connect() as conn:
             parent = conn.execute(
-                "SELECT * FROM runs WHERE id=%s AND state IN ('EXECUTE','REPAIR') "
+                f"SELECT * FROM runs WHERE {OWN_RUN} AND id=%s AND state IN ('EXECUTE','REPAIR') "
                 "AND NOT cancel_requested AND lease_until>now() FOR UPDATE SKIP LOCKED",
                 (run_id,),
             ).fetchone()
@@ -296,7 +348,7 @@ class Store:
             "UPDATE tasks SET lease_until=now()+(%s * interval '1 millisecond') "
             "WHERE run_id=%s AND id=%s AND fence=%s AND lease_owner=%s "
             "AND state='RUNNING' AND lease_until>now() AND EXISTS(SELECT 1 FROM runs "
-            "WHERE id=%s AND fence=%s AND state IN ('EXECUTE','REPAIR') "
+            f"WHERE {OWN_RUN} AND id=%s AND fence=%s AND state IN ('EXECUTE','REPAIR') "
             "AND lease_until>now() AND NOT cancel_requested) RETURNING id",
             (
                 lease_ms,
@@ -314,7 +366,8 @@ class Store:
     def finish_task(self, task, patch=None, error=None):
         with self.connect() as conn:
             parent = conn.execute(
-                "SELECT id FROM runs WHERE id=%s AND fence=%s AND state IN ('EXECUTE','REPAIR') "
+                f"SELECT id FROM runs WHERE {OWN_RUN} AND id=%s AND fence=%s "
+                "AND state IN ('EXECUTE','REPAIR') "
                 "AND lease_until>now() AND NOT cancel_requested FOR UPDATE",
                 (task["run_id"], task["run_fence"]),
             ).fetchone()

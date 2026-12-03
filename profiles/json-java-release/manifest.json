@@ -1,0 +1,42 @@
+{
+  "id": "json-java-release",
+  "kind": "repository-profile",
+  "version": 2,
+  "language": "java",
+  "family": "maven-release",
+  "goal": "Enforce JSON-java's default Maven Java 8 API boundary on newer JDKs while retaining JDK 8 builds, original source/tests/dependencies and public JAR API.",
+  "allowedFiles": [
+    "pom.xml"
+  ],
+  "allowedNewFiles": [],
+  "seedFiles": [
+    "pom.xml"
+  ],
+  "contextFiles": [
+    "pom.xml"
+  ],
+  "providers": [
+    "deterministic"
+  ],
+  "transformer": "maven-java8-release",
+  "sourcePomSha256": "994baf5d89bf4caa5ce968e4c4eab135c8f9783ecf4d2b7b0e9d1c8a4ddf1e4f",
+  "resultPomSha256": "2d5a6c457d446a591409bd45225435320dfa4f3b96cd22318d8a5b81301fa7d3",
+  "runnerImage": "reposhift-json-java:dev",
+  "imageBuilds": {
+    "reposhift-json-java:dev": "Dockerfile"
+  },
+  "buildInputs": [
+    "runner.py",
+    "prepare.py",
+    "maven-artifacts.lock.json"
+  ],
+  "hiddenFile": "hidden.py",
+  "repairLimit": 0,
+  "workerLimit": 1,
+  "source": {
+    "repository": "stleary/JSON-java",
+    "commit": "f9b5587c87aaf02e4a5ed1991d48d6c05993624a",
+    "tree": "fb22752c719c17ec38f8571af4543ea0d718143e",
+    "license": "Public Domain (source declaration)"
+  }
+}

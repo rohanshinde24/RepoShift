@@ -11,6 +11,7 @@ __pycache__/
 .env
 SPEC.md
 HANDOFF.md
+RULES.md
 .runs/
 reports/local/
 *.log

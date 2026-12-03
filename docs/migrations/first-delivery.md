@@ -1,0 +1,71 @@
+# First real repository delivery: fdir
+
+Milestones 1 and 2 are complete. A verified reference migration was delivered to [draft PR #1](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/1), completing the delivery mechanism in milestone 5. All 103 unchanged upstream tests and independent checks passed; the remote base, head, and full tree were read back and matched. Milestone 3 remains incomplete: none of the three local-model attempts produced a verified migration. This PR proves reference-patch delivery, not autonomous model migration. See [delivery evidence](../evidence/fdir-delivery.json) and the [failed-attempt ledger](../evidence/fdir-model-attempts.json).
+
+## Frozen source
+
+- Repository: https://github.com/thecodrr/fdir
+- Release: v6.4.6
+- Commit: `4a8b167170a049b516fe3aed18dfe1f8ef4a1bdf`
+- Git tree: `47e91e9b2d1a91e671ed4362a1c191aa461b85af`
+- License: MIT. Retain the full repository and license, including binary assets.
+- Dependency source: the unmodified upstream `package-lock.json`; `npm ci --ignore-scripts` prepares a dedicated image. Repository install scripts never execute on the host.
+- Validation runtime: Node 18 on Debian Bookworm, pinned by container digest in the profile Dockerfile. The generated library must retain upstream Node >=12 compatibility; use `fs.promises` rather than introducing a newer runtime requirement. This first delivery validates execution on the recorded Node 18 runtime only.
+- Baseline: actual `npm run build` (`tsc`) and `npm test -- --threads=false`: 103 passed, zero skipped, zero failed. Full local report: `reports/local/real-repo/fdir-stable-baseline.json`.
+
+The container uses a working directory two levels below `/` because upstream relative-symlink tests assume that depth. `/etc` is searchable but not listable by the non-root test user because upstream permission tests expect a restricted directory there. These are explicit environment prerequisites, not edits to tests or migration inputs.
+
+## Migration contract
+
+Replace callback filesystem operations with native promise operations in exactly these files:
+
+- `src/api/functions/walk-directory.ts`: asynchronous `readdir`.
+- `src/api/functions/resolve-symlink.ts`: asynchronous `realpath` followed by `stat`.
+
+Keep synchronous operations, exported signatures, CLI/package configuration, callback and promise crawl APIs, output paths, counts, depth limits, error suppression, symlink cycle handling, and abort behavior intact. Preserve original error identity. Dequeue once for each enqueued operation; visit directory entries before dequeuing. Tests, lockfile, compiler settings, metadata, CI, all other source files, and binary assets are protected.
+
+This is a two-module migration across the real traversal and symlink paths. Unlike the earlier proposed helper-and-two-callers example, it does not require a public async signature change. Do not manufacture extra edits to reach a file count. This delivery proves full-repository validation and PR identity; it does not establish general call-graph propagation or concurrency speedup.
+
+## Exit criteria
+
+| Milestone | Required evidence |
+| --- | --- |
+| 1. Source freeze | Exact commit/tree and license recorded; complete untouched build and test pass retained. Complete. |
+| 2. Trusted runner | Complete. Actual commands run offline, non-root, from read-only input. Reference run `6cb60db1-209c-4053-b8a8-468f3bbf618c` passed build, upstream tests, migration/protected-file checks, and independent verification. Unit checks reject incomplete migrations and forbidden edits. |
+| 3. Model migration | **Incomplete.** A recorded local-model run completes without human patch edits, passes all 103 upstream tests, migration assertions, protected-file checks, and additional native-filesystem error/order checks. Retain all failed development attempts. |
+| 4. Recovery | Regression checks exercise active check cancellation within 10 seconds; deadline enforcement; coordinator and worker interruption recover without duplicate accepted integration; stale results are rejected. |
+| 5. Delivery | **Complete for the reference provider:** [PR #1](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/1). Draft PR in the selected user-owned fork; exact pinned base and verified Git tree; automatic reconciliation after response loss; inspect remote PR identity. No upstream PR. |
+| 6. Release | **Partial; model delivery remains incomplete.** Fresh instructions reproduce delivery. PR/report identify base/head/tree, runner, checks, repairs, and one actual recovery trace. Final required checks pass. |
+
+Publication must never substitute a current default-branch tree for the verified base. A pending publication remains recoverable after network errors. Cancellation may race with an in-flight remote creation; record and reconcile any resulting PR rather than claiming cancellation undid it.
+
+## Candidate decisions
+
+- TypeStrong/tsconfig: one implementation file; insufficient multi-module exercise.
+- tsconfig-paths: callbacks are part of its public filesystem injection contract; avoid unnecessary API redesign for this first delivery.
+- ts-node-dev: rejected after three unchanged transformer tests failed on two compatible runtimes. No source/test fixes were made to force acceptance.
+- fdir development head: rejected because of existing test failures. Selected the stable v6.4.6 release, whose baseline passes with documented environment prerequisites.
+
+## Measurement policy
+
+No new benchmark suites before verified delivery. Ordinary run evidence includes source/module scope, native operations migrated, upstream test count, model requests/tokens, repairs, and verification/delivery duration. None is a general success-rate estimate.
+
+Useful before/after measurements may include cancellation latency and automatic recovery from a fixed publication-response-loss scenario. Retain conditions and raw outcomes. Directory-crawl throughput is domain-relevant, but promises are not assumed faster: measure only with representative fixed trees and equivalent verified outputs when delivery works, and retain regressions. Do not add helpers, parallel tasks, or selective trials to manufacture a speedup. Resume claims require recorded evidence and explicit scope.
+
+The authorized destination is https://github.com/rohanshinde24/reposhift-fdir-demo, a user-owned fork. The runner preserves dependency executable links in a disposable copy; approved npm tools execute inside that bounded scratch mount. Hidden-check details are excluded from ordinary run artifacts.
+
+The final evaluator requires a structured upstream report with exactly 103 passing tests and a separate completion receipt from independent checks. A zero exit code without completed assertions is rejected. Reference-source attribution is retained in `profiles/fdir-fs-promises/LICENSE.upstream`.
+
+The first Ollama delivery uses one model worker while retaining DAG planning and bounded repair. This avoids overlapping requests and extra model memory on the local machine. The report records the worker limit; this run cannot support a concurrency speedup claim.
+
+The 7B-model attempt (`a5c57cfc-f84a-4f92-b02c-cd9908f1bc79`) failed during database pressure before a completed model response. The 4B attempt (`84deff66-5068-4b7b-ada2-5b4b68299d43`) returned an unverified proposal, then timed out; its resolver skipped queue completion on symlink cycles. A visible-test replay exposed five recursive-symlink timeouts. The 2B attempt (`567518b6-b0c3-49b7-bdaa-7472f8b79dd1`) returned incomplete files and failed during repair when its response omitted token counts. All attempts are retained; no failed attempt was published. These runs used evolving development settings and cannot support before/after performance claims.
+
+The next gate is one model-generated migration passing the existing contract and being delivered through the same publisher. Paid inference remains disabled; no Azure endpoint, deployment, or credentials are configured. Obtain explicit paid-use approval and an agreed spending limit before configuring that path. Do not weaken checks, substitute the reference patch, or add another benchmark suite to bypass this gate.
+
+The final runner separately verifies the upstream JSON report (103 passed, zero failed/skipped) and an independent evaluator completion receipt. Both positive controls passed; both successful-exit-without-completion negative controls were rejected. See `docs/evidence/fdir-reference-completion.json` and `docs/evidence/fdir-negative-controls.json`.
+
+## Recovery scope and reproducibility
+
+`python_tests/test_delivery.py` exercises real PostgreSQL and Docker with isolated database schemas. It cancels an active container within ten seconds, kills a coordinator after an accepted checkpoint and resumes its accepted prefix without duplicate task integration, and reclaims persisted publication after a simulated lost GitHub response. `python_tests/test_github.py` checks exact-tree publication and lost-response reconciliation against an HTTP protocol double. These are regression checks; no live GitHub response-loss fault or throughput benchmark is claimed.
+
+Follow the real-repository section near the top of README to prepare the pinned runner and reproduce reference delivery. Credentials come from the configured environment, not repository files. RepoShift implementation changes remain local and uncommitted, so these instructions reproduce this working tree rather than a published RepoShift release. The PR contains only the two migrated fdir files.

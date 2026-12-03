@@ -1,4 +1,6 @@
-import base64
+"""Publish only the exact Git tree that passed verification."""
+
+import json
 import os
 import re
 import subprocess
@@ -6,7 +8,7 @@ from urllib.parse import quote
 
 import httpx
 
-from .core import ROOT, digest
+from .core import ROOT
 
 
 def _commit_identity() -> dict | None:
@@ -19,14 +21,29 @@ def _commit_identity() -> dict | None:
     return {"name": values[0], "email": values[1]}
 
 
-def publish(run_id: str, recipe_id: str, before: dict, after: dict) -> str:
-    repository = os.getenv("REPOSHIFT_GITHUB_REPOSITORY", "")
+def transient_publication_error(error):
+    return isinstance(error, httpx.RequestError) or (
+        isinstance(error, httpx.HTTPStatusError)
+        and (error.response.status_code == 429 or error.response.status_code >= 500)
+    )
+
+
+def publish(run_id: str, recipe_id: str, publication: dict, guard=None) -> dict:
+    repository = publication["repository"]
     token = os.getenv("GITHUB_TOKEN", "")
-    if not re.fullmatch(r"[-\w.]+/[-\w.]+", repository) or not token:
-        raise ValueError("Configure an authorized GitHub repository and token")
+    if (
+        not re.fullmatch(r"[-\w.]+/[-\w.]+", repository)
+        or repository != os.getenv("REPOSHIFT_GITHUB_REPOSITORY", "")
+        or not token
+    ):
+        raise ValueError("Configure the authorized publication repository and token")
+    base, base_tree, target_tree = (publication[key] for key in ("baseCommit", "baseTree", "targetTree"))
+    if any(not re.fullmatch(r"[0-9a-f]{40}", value) for value in (base, base_tree, target_tree)):
+        raise ValueError("Publication requires immutable verified Git identities")
     branch = f"reposhift/{run_id}"
+    base_branch = f"reposhift/base-{base}"
     head = quote(repository.split("/")[0] + ":" + branch, safe="")
-    client = httpx.Client(
+    with httpx.Client(
         base_url=f"https://api.github.com/repos/{repository}",
         timeout=30,
         headers={
@@ -34,73 +51,83 @@ def publish(run_id: str, recipe_id: str, before: dict, after: dict) -> str:
             "Accept": "application/vnd.github+json",
             "X-GitHub-Api-Version": "2022-11-28",
         },
-    )
+    ) as client:
 
-    def api(route: str, method="GET", payload=None, missing=False):
-        endpoint = f"https://api.github.com/repos/{repository}" if not route else route
-        response = client.request(method, endpoint, json=payload)
-        if missing and response.status_code == 404:
-            return None
-        response.raise_for_status()
-        return response.json()
+        def api(route, method="GET", payload=None, missing=False):
+            if guard:
+                guard()
+            response = client.request(method, route, json=payload)
+            if missing and response.status_code == 404:
+                return None
+            response.raise_for_status()
+            return response.json()
 
-    try:
-        prior = api(f"/pulls?state=all&head={head}")
-        if prior:
-            return prior[0]["html_url"]
-        base_branch = api("")["default_branch"]
-        base = api(f"/git/ref/heads/{quote(base_branch, safe='')}")["object"]["sha"]
-        commit = api(f"/git/commits/{base}")
-        for name, content in before.items():
-            remote = api(f"/contents/{quote(name, safe='/')}?ref={base}")
-            if remote.get("encoding") != "base64" or digest(base64.b64decode(remote["content"])) != digest(
-                content
-            ):
-                raise ValueError("Remote base differs from verified source")
-        changed = [
-            {"path": name, "mode": "100644", "type": "blob", "content": content}
-            for name, content in after.items()
-            if before.get(name) != content
-        ]
-        target_tree = api("/git/trees", "POST", {"base_tree": commit["tree"]["sha"], "tree": changed})["sha"]
+        if api(f"/git/commits/{base}")["tree"]["sha"] != base_tree:
+            raise ValueError("Remote source tree differs from verified base")
+        pinned_ref = api(f"/git/ref/heads/{quote(base_branch, safe='')}", missing=True)
+        if pinned_ref:
+            if pinned_ref["object"]["sha"] != base:
+                raise ValueError("Publication base branch moved")
+        else:
+            api("/git/refs", "POST", {"ref": f"refs/heads/{base_branch}", "sha": base})
+        actual_tree = api("/git/trees", "POST", {"base_tree": base_tree, "tree": publication["edits"]})["sha"]
+        if actual_tree != target_tree:
+            raise ValueError("Published tree would differ from verified result")
         ref = api(f"/git/ref/heads/{quote(branch, safe='')}", missing=True)
         if ref:
-            current = api(f"/git/commits/{ref['object']['sha']}")
-            if current["tree"]["sha"] != target_tree:
-                raise ValueError("Existing publication branch differs from verified patch")
+            commit_sha = ref["object"]["sha"]
+            commit = api(f"/git/commits/{commit_sha}")
+            if commit["tree"]["sha"] != target_tree or [p["sha"] for p in commit["parents"]] != [base]:
+                raise ValueError("Existing publication branch differs from verified commit")
         else:
-            payload = {
-                "message": f"Apply {recipe_id} migration",
-                "tree": target_tree,
-                "parents": [base],
-            }
+            payload = {"message": f"Apply {recipe_id} migration", "tree": target_tree, "parents": [base]}
             identity = _commit_identity()
             if identity:
-                payload["author"] = identity
-                payload["committer"] = identity
-            created = api(
-                "/git/commits",
-                "POST",
-                payload,
-            )
-            api("/git/refs", "POST", {"ref": f"refs/heads/{branch}", "sha": created["sha"]})
+                payload.update(author=identity, committer=identity)
+            commit_sha = api("/git/commits", "POST", payload)["sha"]
+            api("/git/refs", "POST", {"ref": f"refs/heads/{branch}", "sha": commit_sha})
         prior = api(f"/pulls?state=all&head={head}")
         if prior:
-            return prior[0]["html_url"]
-        created = api(
-            "/pulls",
-            "POST",
-            {
-                "title": f"RepoShift: {recipe_id}",
-                "head": branch,
-                "base": base_branch,
-                "draft": True,
-                "body": f"Verified migration for run {run_id}.\n\n"
-                "Build, visible tests, hidden tests, migration assertions and forbidden-file "
-                "checks passed.\n\nThis development-fixture run is not a benchmark result.\n\n"
-                f"<!-- reposhift:{run_id} -->",
-            },
-        )
-        return created["html_url"]
-    finally:
-        client.close()
+            pr = prior[0]
+        else:
+            marker = f"<!-- reposhift:{run_id} -->"
+            provider = publication.get("evidence", {}).get("patchProvider", "unrecorded")
+            pr = api(
+                "/pulls",
+                "POST",
+                {
+                    "title": f"RepoShift: {recipe_id}",
+                    "head": branch,
+                    "base": base_branch,
+                    "draft": True,
+                    "body": f"Verified migration for run `{run_id}`.\n\n"
+                    f"Patch provider: `{provider}`.\n\n"
+                    + (
+                        "This uses a prewritten reference patch and does not establish "
+                        "autonomous model migration.\n\n"
+                        if provider == "reference"
+                        else ""
+                    )
+                    + f"Base commit: `{base}`\nPR head commit: `{commit_sha}`\n"
+                    f"Verified tree: `{target_tree}`\n\n"
+                    "Build, visible tests, migration assertions, protected-file checks, and "
+                    "hidden verification passed.\n\n"
+                    f"Changed files: {', '.join(edit['path'] for edit in publication['edits'])}\n"
+                    f"Repair rounds: {publication.get('repairs', 0)}\n\n"
+                    "<details><summary>Verification report</summary>\n\n```json\n"
+                    + json.dumps(publication.get("evidence", {}), indent=2)
+                    + "\n```\n</details>\n\n"
+                    "This is a development delivery demonstration, not a benchmark result.\n\n"
+                    f"{marker}",
+                },
+            )
+        if (
+            pr["head"]["sha"] != commit_sha
+            or pr["base"]["ref"] != base_branch
+            or pr["base"]["sha"] != base
+            or pr["state"] != "open"
+            or not pr["draft"]
+            or f"<!-- reposhift:{run_id} -->" not in (pr.get("body") or "")
+        ):
+            raise ValueError("Existing PR differs from the expected verified draft")
+        return {"url": pr["html_url"], "head": commit_sha, "base": base, "tree": target_tree}

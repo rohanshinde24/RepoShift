@@ -38,7 +38,7 @@ def create_app(store: Store | None = None, token: str | None = None) -> FastAPI:
             raise HTTPException(status_code=400, detail="Idempotency-Key header required")
         try:
             recipe(body.recipe)
-            if body.provider not in {"reference", "ollama", "azure"}:
+            if body.provider not in {"reference", "ollama", "azure", "deterministic"}:
                 raise ValueError("Unsupported provider")
             if body.configuration not in {"A", "B", "C"}:
                 raise ValueError("Unsupported configuration")
@@ -62,7 +62,10 @@ def create_app(store: Store | None = None, token: str | None = None) -> FastAPI:
     def cancel(run_id: UUID):
         if not store.get(run_id):
             raise HTTPException(status_code=404, detail="Unknown run")
-        store.cancel(run_id)
+        try:
+            store.cancel(run_id)
+        except ValueError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
         return {"requested": True}
 
     return app

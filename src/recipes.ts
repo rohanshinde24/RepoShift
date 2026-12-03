@@ -15,7 +15,11 @@ export interface Recipe {
   allowedFiles: string[];
   seedFiles: string[];
   split: string;
-  family: "sdk-options" | "fs-promises";
+  family:
+    | "sdk-options"
+    | "fs-promises"
+    | "fs-native-promises"
+    | "fs-repository-promises";
   behaviorBug: { file: string; find: string; replace: string };
 }
 export function recipePath(id: string) {

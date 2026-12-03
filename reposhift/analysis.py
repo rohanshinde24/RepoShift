@@ -21,8 +21,11 @@ def compiler(action: str, **kwargs):
     return json.loads(result.stdout)
 
 
-def targeted_context(graph: dict, files: dict, owned: list[str]) -> dict:
+def targeted_context(graph: dict, files: dict, owned: list[str], context_files=None) -> dict:
     selected = set(owned)
+    if context_files is not None:
+        selected.update(context_files)
+        return {name: content for name, content in files.items() if name in selected}
     for edge in graph["edges"]:
         if edge["to"] in owned:
             selected.add(edge["from"])

@@ -10,6 +10,7 @@ from reposhift.core import (
     V2_ROOT,
     V3_ROOT,
     V4_ROOT,
+    V5_ROOT,
     apply_patch,
     recipe,
     snapshot,
@@ -120,6 +121,48 @@ def test_v4_catalog_has_frozen_tasks_and_separate_probes():
     assert len(archetypes["development"]) == 4
     assert len(archetypes["held-out"]) == 8
     assert archetypes["development"].isdisjoint(archetypes["held-out"])
+
+
+def test_v5_catalog_uses_distinct_pinned_sources_and_frozen_checks():
+    catalog = json.loads((V5_ROOT / "manifest.json").read_text())
+    assert catalog["kind"] == "adapted-upstream-excerpts"
+    assert len(catalog["tasks"]) == 3
+    assert len({entry["sourceRepository"] for entry in catalog["tasks"].values()}) == 3
+    assert sorted(entry["split"] for entry in catalog["tasks"].values()) == [
+        "development",
+        "held-out",
+        "held-out",
+    ]
+    for task_id, entry in catalog["tasks"].items():
+        manifest = recipe(task_id)
+        root = V5_ROOT / "tasks" / task_id
+        assert manifest["source"]["repository"] == entry["sourceRepository"]
+        assert (root / "LICENSE.upstream").is_file()
+        assert core.probe_path(task_id).parent == V5_ROOT / "probes"
+        before = tree(root / "base")
+        after = {**before, **tree(root / "reference")}
+        assert compiler("assert", files=before, recipe=manifest) is False
+        assert compiler("assert", files=after, recipe=manifest) is True
+
+
+def test_native_promise_assertion_requires_real_import():
+    manifest = recipe("fs-blender-text-01")
+    assert (
+        compiler("assert", files={"src/file.ts": 'export const fake = "node:fs/promises";'}, recipe=manifest)
+        is False
+    )
+    assert (
+        compiler("assert", files={"src/file.ts": 'import * as fs from "node:fs";'}, recipe=manifest) is False
+    )
+    spoof = """import { readFile } from "node:fs/promises";
+const fs = require(String.fromCharCode(102, 115));
+export function readTextFile(path: string) {
+  return new Promise((resolve, reject) => {
+    fs.readFile(path, "utf8", (error: Error, data: string) => error ? reject(error) : resolve(data));
+  });
+}
+"""
+    assert compiler("assert", files={"src/file.ts": spoof}, recipe=manifest) is False
 
 
 def test_compiler_reports_new_fallback_catch_file():

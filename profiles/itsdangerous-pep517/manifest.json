@@ -1,0 +1,57 @@
+{
+  "id": "itsdangerous-pep517",
+  "kind": "repository-profile",
+  "version": 2,
+  "language": "python",
+  "family": "setuptools-build",
+  "goal": "Add an explicit PEP 517 setuptools build-system declaration to ItsDangerous 2.1.2 without changing its package metadata, supported Python declaration, runtime code, original tests, or wheel payload.",
+  "allowedFiles": [
+    "pyproject.toml"
+  ],
+  "allowedNewFiles": [
+    "pyproject.toml"
+  ],
+  "seedFiles": [
+    "setup.cfg",
+    "setup.py"
+  ],
+  "contextFiles": [
+    "setup.cfg",
+    "setup.py"
+  ],
+  "providers": [
+    "deterministic"
+  ],
+  "transformer": "explicit-setuptools-build",
+  "packageName": "itsdangerous",
+  "buildSystem": {
+    "requires": [
+      "setuptools>=40.8.0",
+      "wheel"
+    ],
+    "build-backend": "setuptools.build_meta"
+  },
+  "generatedSourceManifest": "src/itsdangerous.egg-info/SOURCES.txt",
+  "runnerImages": {
+    "build": "reposhift-itsdangerous-build:dev",
+    "visible": "reposhift-itsdangerous-tests:dev",
+    "hidden": "reposhift-itsdangerous-build:dev"
+  },
+  "imageBuilds": {
+    "reposhift-itsdangerous-build:dev": "Dockerfile.build",
+    "reposhift-itsdangerous-tests:dev": "Dockerfile.visible"
+  },
+  "buildInputs": [
+    "runner.py",
+    "build.lock"
+  ],
+  "hiddenFile": "hidden.py",
+  "repairLimit": 0,
+  "workerLimit": 1,
+  "source": {
+    "repository": "pallets/itsdangerous",
+    "commit": "49d263f60b6f78df8924be51262eeb5216ab1468",
+    "tree": "58c031b558069fafb41f8f85abaa311f4c6fe735",
+    "license": "BSD-3-Clause"
+  }
+}

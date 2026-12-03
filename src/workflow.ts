@@ -12,7 +12,10 @@ import { publish } from "./github.js";
 import { prepareSource } from "./source.js";
 import { TaskQueue } from "./task-queue.js";
 import { workerPool } from "./local-workers.js";
+import { assertCompatible } from "./engine.js";
 export async function execute(store: Store, run: Run, external?: AbortSignal) {
+  assertCompatible(run);
+  assertCompatible(await store.get(run.id));
   const controller = new AbortController();
   const remaining = 900000 - (Date.now() - new Date(run.created_at).getTime());
   const timer = setTimeout(
@@ -39,6 +42,10 @@ export async function execute(store: Store, run: Run, external?: AbortSignal) {
     await store.save(run, state, detail);
   };
   try {
+    if (run.input.publish)
+      throw new Error(
+        "Legacy execution is local-only; use the Python workflow for verified PR delivery",
+      );
     if (run.cancel_requested) throw new Error("Cancelled");
     if (
       run.input.provider === "azure" &&

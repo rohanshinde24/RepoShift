@@ -42,7 +42,10 @@ export async function analyze(root: string): Promise<Graph> {
   const files = Object.keys(all).filter((f) => f.endsWith(".ts"));
   if (
     files.length > 100 ||
-    Object.values(all).join("\n").split("\n").length > 10000
+    files
+      .map((file) => all[file])
+      .join("\n")
+      .split("\n").length > 10000
   )
     throw new Error("Repository exceeds MVP limits");
   const graph: Graph = { files, edges: [], symbols: [], unresolved: [] };

@@ -1,0 +1,36 @@
+{
+  "id": "fdir-fs-promises",
+  "kind": "repository-profile",
+  "version": 2,
+  "family": "fs-repository-promises",
+  "goal": "Migrate fdir v6.4.6's asynchronous directory traversal and symlink resolution from callback filesystem operations to native fs.promises. Preserve synchronous APIs, queue accounting, error suppression, symlink handling, and public callback/promise crawl APIs.",
+  "allowedFiles": [
+    "src/api/functions/walk-directory.ts",
+    "src/api/functions/resolve-symlink.ts"
+  ],
+  "seedFiles": [
+    "src/api/functions/walk-directory.ts",
+    "src/api/functions/resolve-symlink.ts"
+  ],
+  "runnerImage": "reposhift-fdir:dev",
+  "source": {
+    "repository": "thecodrr/fdir",
+    "commit": "4a8b167170a049b516fe3aed18dfe1f8ef4a1bdf",
+    "tree": "47e91e9b2d1a91e671ed4362a1c191aa461b85af",
+    "license": "MIT"
+  },
+  "constraints": [
+    "Use native fs.promises through the existing fs import or import { promises } from 'fs', preserving Node >=12 compatibility. Keep all synchronous filesystem operations, function signatures, exports, imports needed by synchronous code, and public APIs unchanged. No shared helper is needed.",
+    "In walk-directory, enqueue and count once; call the entry visitor before dequeue. On readdir rejection, visit [] before dequeuing with the original error unless suppressErrors is true. Preserve the negative-depth fast path.",
+    "In resolve-symlink, enqueue once, await realpath then stat, keep recursion detection and callback order, and dequeue exactly once on every filesystem success/failure path. Keep original error identity when suppressErrors is false.",
+    "Do not import SDK modules or readText. Do not modify tests, package metadata, lockfile, compiler configuration, or other files. Return complete replacement contents for changed allowed files only.",
+    "Use direct fs.promises.method calls or imported promises.method calls. Handle filesystem rejections using then(success, onFsError). Do not catch visitor or callback exceptions as filesystem failures, and never invoke a visitor or completion callback twice."
+  ],
+  "localModelWorkers": 1,
+  "contextFiles": [
+    "src/types.ts",
+    "src/api/queue.ts"
+  ],
+  "systemInstructions": "For this callback-preserving migration, keep the async helpers as ordinary functions. Replace each callback fs call with fs.promises.method(...).then(successHandler, errorHandler). Do not introduce async functions, try/catch, or finally. Preserve every queue.dequeue completion path, including cycle detection. Errors thrown by visitors must not be handled as filesystem errors.",
+  "localRequestTimeoutSeconds": 300
+}

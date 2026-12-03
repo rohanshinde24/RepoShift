@@ -22,8 +22,8 @@ from reposhift.regression import capture_probe, compare_probes
 
 
 def main(selected_tasks=None, suite="v2"):
-    if suite not in {"v2", "v3", "v4"}:
-        raise ValueError("Choose v2, v3, or v4")
+    if suite not in {"v2", "v3", "v4", "v5"}:
+        raise ValueError("Choose v2 through v5")
     catalog = json.loads((ROOT / f"benchmarks/{suite}/manifest.json").read_text())
     tasks = selected_tasks or list(catalog["tasks"])
     if len(set(tasks)) != len(tasks) or not set(tasks) <= set(catalog["tasks"]):
@@ -80,6 +80,6 @@ def main(selected_tasks=None, suite="v2"):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--task", action="append")
-    parser.add_argument("--suite", choices=["v2", "v3", "v4"], default="v2")
+    parser.add_argument("--suite", choices=["v2", "v3", "v4", "v5"], default="v2")
     args = parser.parse_args()
     main(args.task, args.suite)

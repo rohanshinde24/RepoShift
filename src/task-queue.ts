@@ -1,5 +1,6 @@
 import type { Store, Run } from "./store.js";
 import type { Patch } from "./patch.js";
+import { OWN_RUN, assertCompatible } from "./engine.js";
 
 export interface TaskPayload {
   recipe: string;
@@ -31,12 +32,13 @@ export class TaskQueue {
   async enqueue(run: Run, id: string, payload: TaskPayload) {
     const result = await this.store.pool.query(
       `INSERT INTO tasks(run_id,id,state,run_fence,payload,attempts,fence)
-      SELECT id,$3,'QUEUED',fence,$4,0,0 FROM runs WHERE id=$1 AND fence=$2 AND state IN ('EXECUTE','REPAIR') AND lease_until>now() AND NOT cancel_requested
+      SELECT id,$3,'QUEUED',fence,$4,0,0 FROM runs WHERE ${OWN_RUN} AND id=$1 AND fence=$2 AND state IN ('EXECUTE','REPAIR') AND lease_until>now() AND NOT cancel_requested
       ON CONFLICT(run_id,id) DO UPDATE SET state='QUEUED',run_fence=EXCLUDED.run_fence,payload=EXCLUDED.payload,attempts=0,result=NULL,error=NULL,lease_until=NULL
       WHERE tasks.run_fence<>EXCLUDED.run_fence`,
       [run.id, run.fence, id, JSON.stringify(payload)],
     );
     if (!result.rowCount) {
+      assertCompatible(await this.store.get(run.id));
       const current = await this.get(run.id, id);
       if (!current || current.run_fence !== run.fence)
         throw new Error("Coordinator lease lost");
@@ -57,7 +59,7 @@ export class TaskQueue {
       // Serialize claims per run so separate workers cannot exceed the shared cap.
       const parent = (
         await client.query(
-          `SELECT * FROM runs WHERE id=$1 AND state IN ('EXECUTE','REPAIR') AND NOT cancel_requested AND lease_until>now() FOR UPDATE SKIP LOCKED`,
+          `SELECT * FROM runs WHERE ${OWN_RUN} AND id=$1 AND state IN ('EXECUTE','REPAIR') AND NOT cancel_requested AND lease_until>now() FOR UPDATE SKIP LOCKED`,
           [runId],
         )
       ).rows[0] as Run | undefined;
@@ -112,7 +114,7 @@ export class TaskQueue {
   }
   async heartbeat(task: QueuedTask) {
     const result = await this.store.pool.query(
-      `UPDATE tasks SET lease_until=now()+$6*interval '1 millisecond' WHERE run_id=$1 AND id=$2 AND fence=$3 AND lease_owner=$4 AND state='RUNNING' AND lease_until>now() AND EXISTS(SELECT 1 FROM runs WHERE id=$1 AND fence=$5 AND state IN ('EXECUTE','REPAIR') AND lease_until>now() AND NOT cancel_requested)`,
+      `UPDATE tasks SET lease_until=now()+$6*interval '1 millisecond' WHERE run_id=$1 AND id=$2 AND fence=$3 AND lease_owner=$4 AND state='RUNNING' AND lease_until>now() AND EXISTS(SELECT 1 FROM runs WHERE ${OWN_RUN} AND id=$1 AND fence=$5 AND state IN ('EXECUTE','REPAIR') AND lease_until>now() AND NOT cancel_requested)`,
       [
         task.run_id,
         task.id,
@@ -129,7 +131,7 @@ export class TaskQueue {
     try {
       await client.query("BEGIN");
       const parent = await client.query(
-        `SELECT id FROM runs WHERE id=$1 AND fence=$2 AND state IN ('EXECUTE','REPAIR') AND lease_until>now() AND NOT cancel_requested FOR UPDATE`,
+        `SELECT id FROM runs WHERE ${OWN_RUN} AND id=$1 AND fence=$2 AND state IN ('EXECUTE','REPAIR') AND lease_until>now() AND NOT cancel_requested FOR UPDATE`,
         [task.run_id, task.run_fence],
       );
       if (!parent.rowCount)

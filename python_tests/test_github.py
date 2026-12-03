@@ -1,4 +1,3 @@
-import base64
 import json
 
 import httpx
@@ -6,64 +5,132 @@ import pytest
 
 from reposhift.github import publish
 
+BASE, BASE_TREE, TARGET, HEAD = (character * 40 for character in "abcd")
 
-def test_python_publisher_reconciles_lost_pr_response(monkeypatch):
+
+@pytest.fixture
+def github(monkeypatch):
     monkeypatch.setenv("REPOSHIFT_GITHUB_REPOSITORY", "operator/demo")
     monkeypatch.setenv("GITHUB_TOKEN", "test-only")
     monkeypatch.setattr(
-        "reposhift.github._commit_identity",
-        lambda: {"name": "Repo Owner", "email": "owner@example.com"},
+        "reposhift.github._commit_identity", lambda: {"name": "Owner", "email": "o@example.com"}
     )
-    state = {"branch": False, "pr": False, "creates": 0}
+    state = {
+        "baseBranch": None,
+        "branch": False,
+        "pr": None,
+        "creates": 0,
+        "tree": TARGET,
+        "loseResponse": False,
+    }
+    publication = {
+        "repository": "operator/demo",
+        "baseCommit": BASE,
+        "baseTree": BASE_TREE,
+        "targetTree": TARGET,
+        "evidence": {"patchProvider": "reference"},
+        "edits": [{"path": "source.ts", "mode": "100644", "type": "blob", "content": "after"}],
+    }
 
     def handle(request):
         route = request.url.path.removeprefix("/repos/operator/demo")
         method = request.method
-        if route == "/pulls" and method == "GET":
-            body = [{"html_url": "https://github.com/operator/demo/pull/1"}] if state["pr"] else []
-        elif route == "":
-            body = {"default_branch": "main"}
-        elif route == "/git/ref/heads/main":
-            body = {"object": {"sha": "base"}}
-        elif route == "/git/commits/base":
-            body = {"tree": {"sha": "base-tree"}}
-        elif route == "/contents/source.ts":
-            body = {"encoding": "base64", "content": base64.b64encode(b"before").decode()}
-        elif route == "/git/trees":
-            body = {"sha": "target-tree"}
-        elif route.startswith("/git/ref/heads/"):
-            if not state["branch"]:
-                return httpx.Response(404, json={})
-            body = {"object": {"sha": "target-commit"}}
-        elif route == "/git/commits" and method == "POST":
-            state["commit_payload"] = json.loads(request.content)
-            body = {"sha": "target-commit"}
+        payload = json.loads(request.content) if request.content else None
+        if route == f"/git/commits/{BASE}":
+            body = {"tree": {"sha": BASE_TREE}}
+        elif route == f"/git/ref/heads/reposhift/base-{BASE}":
+            if state["baseBranch"] is None:
+                return httpx.Response(404)
+            body = {"object": {"sha": state["baseBranch"]}}
         elif route == "/git/refs":
-            state["branch"] = True
-            body = {"object": {"sha": "target-commit"}}
-        elif route == "/git/commits/target-commit":
-            body = {"tree": {"sha": "target-tree"}}
+            if payload["ref"] == f"refs/heads/reposhift/base-{BASE}":
+                state["baseBranch"] = payload["sha"]
+            else:
+                state["branch"] = True
+            body = {}
+        elif route == "/git/trees":
+            assert payload == {"base_tree": BASE_TREE, "tree": publication["edits"]}
+            body = {"sha": state["tree"]}
+        elif route == "/git/ref/heads/reposhift/run":
+            if not state["branch"]:
+                return httpx.Response(404)
+            body = {"object": {"sha": HEAD}}
+        elif route == "/git/commits" and method == "POST":
+            state["commit"] = payload
+            body = {"sha": HEAD}
+        elif route == f"/git/commits/{HEAD}":
+            body = {"tree": {"sha": TARGET}, "parents": [{"sha": BASE}]}
+        elif route == "/pulls" and method == "GET":
+            body = [state["pr"]] if state["pr"] else []
         elif route == "/pulls" and method == "POST":
             state["creates"] += 1
-            state["pr"] = True
-            raise httpx.ReadError("Injected response loss")
+            body = {
+                "head": {"sha": HEAD},
+                "base": {"ref": payload["base"], "sha": BASE},
+                "body": payload["body"],
+                "state": "open",
+                "draft": True,
+                "html_url": "https://github.com/operator/demo/pull/1",
+            }
+            state["pr"] = body
+            if state["loseResponse"]:
+                state["loseResponse"] = False
+                raise httpx.ReadError("Injected response loss")
         else:
             raise AssertionError(f"Unexpected request {method} {route}")
-        return httpx.Response(200, content=json.dumps(body))
+        return httpx.Response(200, json=body)
 
     real_client = httpx.Client
     transport = httpx.MockTransport(handle)
     monkeypatch.setattr(httpx, "Client", lambda **kwargs: real_client(transport=transport, **kwargs))
+    return state, publication
+
+
+def test_publisher_reconciles_lost_response_and_preserves_exact_base(github):
+    state, publication = github
+    state["loseResponse"] = True
     with pytest.raises(httpx.ReadError, match="response loss"):
-        publish("run", "sdk-options", {"source.ts": "before"}, {"source.ts": "after"})
-    assert (
-        publish("run", "sdk-options", {"source.ts": "before"}, {"source.ts": "after"})
-        == "https://github.com/operator/demo/pull/1"
-    )
-    assert state["creates"] == 1
-    assert state["commit_payload"]["message"] == "Apply sdk-options migration"
-    assert state["commit_payload"]["author"] == {
-        "name": "Repo Owner",
-        "email": "owner@example.com",
+        publish("run", "migration", publication)
+    assert publish("run", "migration", publication) == {
+        "url": "https://github.com/operator/demo/pull/1",
+        "head": HEAD,
+        "base": BASE,
+        "tree": TARGET,
     }
-    assert state["commit_payload"]["committer"] == state["commit_payload"]["author"]
+    assert state["creates"] == 1
+    assert state["commit"]["parents"] == [BASE]
+    assert state["commit"]["tree"] == TARGET
+    assert state["commit"]["author"] == {"name": "Owner", "email": "o@example.com"}
+    assert "prewritten reference patch" in state["pr"]["body"]
+
+
+def test_publisher_rejects_a_tree_that_was_not_verified(github):
+    state, publication = github
+    state["tree"] = "e" * 40
+    with pytest.raises(ValueError, match="differ from verified"):
+        publish("run", "migration", publication)
+    assert state["creates"] == 0
+    assert not state["branch"]
+
+
+def test_publisher_rejects_moved_base_and_changed_pr(github):
+    state, publication = github
+    state["baseBranch"] = "f" * 40
+    with pytest.raises(ValueError, match="base branch moved"):
+        publish("run", "migration", publication)
+    state["baseBranch"] = BASE
+    publish("run", "migration", publication)
+    state["pr"]["head"]["sha"] = "f" * 40
+    with pytest.raises(ValueError, match="expected verified draft"):
+        publish("run", "migration", publication)
+
+
+def test_publisher_checks_cancellation_before_network(github):
+    state, publication = github
+
+    def guard():
+        raise RuntimeError("Cancelled")
+
+    with pytest.raises(RuntimeError, match="Cancelled"):
+        publish("run", "migration", publication, guard=guard)
+    assert state["baseBranch"] is None

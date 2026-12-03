@@ -3,6 +3,14 @@ import { randomUUID } from "node:crypto";
 import { hash } from "./core.js";
 import type { Patch } from "./patch.js";
 import type { Usage } from "./provider.js";
+import {
+  ENGINE,
+  PROTOCOL_VERSION,
+  DEFAULT_SCHEMA,
+  OWN_RUN,
+  assertCompatible,
+  legacyConnection,
+} from "./engine.js";
 export interface Input {
   repository?: string;
   baseRef?: string;
@@ -24,6 +32,9 @@ export interface Checkpoint {
   image?: string;
 }
 export interface Run {
+  request_hash: string;
+  engine: string | null;
+  protocol_version: number | null;
   id: string;
   input: Input;
   state: string;
@@ -37,14 +48,19 @@ export interface Run {
 export class Store {
   pool: pg.Pool;
   readonly url: string;
+  readonly defaultSchema: boolean;
   constructor(
     url = process.env.DATABASE_URL ??
       "postgres://reposhift:reposhift@127.0.0.1:55432/reposhift",
   ) {
-    this.url = url;
-    this.pool = new pg.Pool({ connectionString: url });
+    const connection = legacyConnection(url);
+    this.url = connection.url;
+    this.defaultSchema = connection.defaultSchema;
+    this.pool = new pg.Pool({ connectionString: this.url });
   }
   async init() {
+    if (this.defaultSchema)
+      await this.pool.query(`CREATE SCHEMA IF NOT EXISTS ${DEFAULT_SCHEMA}`);
     await this.pool.query(`
  CREATE TABLE IF NOT EXISTS runs (id uuid PRIMARY KEY, key text UNIQUE NOT NULL, request_hash text NOT NULL, input jsonb NOT NULL, state text NOT NULL DEFAULT 'QUEUED', checkpoint jsonb NOT NULL, fence integer NOT NULL DEFAULT 0, cancel_requested boolean NOT NULL DEFAULT false, lease_owner text, lease_until timestamptz, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(), error text);
  CREATE TABLE IF NOT EXISTS events (id bigserial PRIMARY KEY, run_id uuid REFERENCES runs(id), state text NOT NULL, detail jsonb NOT NULL DEFAULT '{}', at timestamptz NOT NULL DEFAULT now());
@@ -60,6 +76,8 @@ export class Store {
  ALTER TABLE tasks ADD COLUMN IF NOT EXISTS error text;
  CREATE TABLE IF NOT EXISTS publish_outbox (run_id uuid PRIMARY KEY REFERENCES runs(id), branch text NOT NULL, pr_url text);
  CREATE TABLE IF NOT EXISTS model_calls (id uuid PRIMARY KEY, run_id uuid NOT NULL REFERENCES runs(id), run_fence integer NOT NULL, task_id text, task_fence integer, reserved integer NOT NULL, usage jsonb, created_at timestamptz NOT NULL DEFAULT now());
+ ALTER TABLE runs ADD COLUMN IF NOT EXISTS engine text;
+ ALTER TABLE runs ADD COLUMN IF NOT EXISTS protocol_version integer;
  `);
   }
   async reserveModelCall(
@@ -75,7 +93,7 @@ export class Store {
       await client.query("BEGIN");
       const parent = (
         await client.query(
-          `SELECT id,state FROM runs WHERE id=$1 AND fence=$2 AND lease_until>now() AND NOT cancel_requested AND state IN ('EXECUTE','REPAIR') FOR UPDATE`,
+          `SELECT id,state FROM runs WHERE ${OWN_RUN} AND id=$1 AND fence=$2 AND lease_until>now() AND NOT cancel_requested AND state IN ('EXECUTE','REPAIR') FOR UPDATE`,
           [runId, runFence],
         )
       ).rows[0];
@@ -135,9 +153,11 @@ export class Store {
         await client.query(`SELECT * FROM model_calls WHERE id=$1`, [id])
       ).rows[0];
       if (!prior) throw new Error("Unknown model reservation");
-      await client.query(`SELECT id FROM runs WHERE id=$1 FOR UPDATE`, [
-        prior.run_id,
-      ]);
+      const parent = await client.query(
+        `SELECT * FROM runs WHERE id=$1 FOR UPDATE`,
+        [prior.run_id],
+      );
+      assertCompatible(parent.rows[0]);
       const result = await client.query(
         `UPDATE model_calls SET usage=$2 WHERE id=$1 AND usage IS NULL RETURNING run_id`,
         [id, JSON.stringify(usage)],
@@ -179,6 +199,10 @@ export class Store {
     ).rows[0];
   }
   async submit(input: Input, key: string) {
+    if (input.publish)
+      throw new Error(
+        "Legacy execution is local-only; use the Python workflow for verified PR delivery",
+      );
     if (!key || key.length > 200) throw new Error("Idempotency key required");
     const id = randomUUID(),
       digest = hash(
@@ -196,12 +220,13 @@ export class Store {
       usage: [],
     };
     await this.pool.query(
-      "INSERT INTO runs(id,key,request_hash,input,checkpoint) VALUES($1,$2,$3,$4,$5) ON CONFLICT(key) DO NOTHING",
-      [id, key, digest, input, checkpoint],
+      "INSERT INTO runs(id,key,request_hash,input,checkpoint,engine,protocol_version) VALUES($1,$2,$3,$4,$5,$6,$7) ON CONFLICT(key) DO NOTHING",
+      [id, key, digest, input, checkpoint, ENGINE, PROTOCOL_VERSION],
     );
     const { rows } = await this.pool.query("SELECT * FROM runs WHERE key=$1", [
       key,
     ]);
+    assertCompatible(rows[0]);
     if (rows[0].request_hash !== digest)
       throw new Error("Idempotency key conflicts with prior request");
     return rows[0] as Run;
@@ -213,14 +238,14 @@ export class Store {
   async claim(owner: string, id?: string): Promise<Run | undefined> {
     return (
       await this.pool.query(
-        `UPDATE runs SET lease_owner=$1,lease_until=now()+interval '60 seconds',fence=fence+1 WHERE id=(SELECT id FROM runs WHERE state NOT IN ('COMPLETE','FAILED','CANCELLED') AND ($2::uuid IS NULL OR id=$2) AND (lease_until IS NULL OR lease_until<now()) ORDER BY created_at FOR UPDATE SKIP LOCKED LIMIT 1) RETURNING *`,
+        `UPDATE runs SET lease_owner=$1,lease_until=now()+interval '60 seconds',fence=fence+1 WHERE id=(SELECT id FROM runs WHERE ${OWN_RUN} AND state NOT IN ('COMPLETE','FAILED','CANCELLED') AND ($2::uuid IS NULL OR id=$2) AND (lease_until IS NULL OR lease_until<now()) ORDER BY created_at FOR UPDATE SKIP LOCKED LIMIT 1) RETURNING *`,
         [owner, id ?? null],
       )
     ).rows[0];
   }
   async heartbeat(run: Run) {
     const result = await this.pool.query(
-      "UPDATE runs SET lease_until=now()+interval '60 seconds' WHERE id=$1 AND fence=$2 AND lease_owner=$3 AND lease_until>now() RETURNING cancel_requested",
+      `UPDATE runs SET lease_until=now()+interval '60 seconds' WHERE ${OWN_RUN} AND id=$1 AND fence=$2 AND lease_owner=$3 AND lease_until>now() RETURNING cancel_requested`,
       [run.id, run.fence, run.lease_owner],
     );
     if (!result.rowCount) throw new Error("Lease lost");
@@ -231,7 +256,7 @@ export class Store {
     try {
       await client.query("BEGIN");
       const locked = await client.query(
-        `SELECT id FROM runs WHERE id=$1 AND fence=$2 AND lease_owner=$3 AND lease_until>now() AND state NOT IN ('COMPLETE','FAILED','CANCELLED') FOR UPDATE`,
+        `SELECT id FROM runs WHERE ${OWN_RUN} AND id=$1 AND fence=$2 AND lease_owner=$3 AND lease_until>now() AND state NOT IN ('COMPLETE','FAILED','CANCELLED') FOR UPDATE`,
         [run.id, run.fence, run.lease_owner],
       );
       if (!locked.rowCount) throw new Error("Lease lost");
@@ -249,7 +274,7 @@ export class Store {
         usage: accounting.usage,
       };
       const r = await client.query(
-        `UPDATE runs SET state=$3,checkpoint=$4,updated_at=now(),error=$5,lease_until=CASE WHEN $3 IN ('COMPLETE','FAILED','CANCELLED') THEN NULL ELSE lease_until END WHERE id=$1 AND fence=$2 AND lease_owner=$6 AND lease_until>now() AND state NOT IN ('COMPLETE','FAILED','CANCELLED') AND (NOT cancel_requested OR $3='CANCELLED') RETURNING id`,
+        `UPDATE runs SET state=$3,checkpoint=$4,updated_at=now(),error=$5,lease_until=CASE WHEN $3 IN ('COMPLETE','FAILED','CANCELLED') THEN NULL ELSE lease_until END WHERE ${OWN_RUN} AND id=$1 AND fence=$2 AND lease_owner=$6 AND lease_until>now() AND state NOT IN ('COMPLETE','FAILED','CANCELLED') AND (NOT cancel_requested OR $3='CANCELLED') RETURNING id`,
         [run.id, run.fence, state, run.checkpoint, run.error, run.lease_owner],
       );
       if (!r.rowCount) throw new Error("Lease lost or cancelled");
@@ -267,14 +292,15 @@ export class Store {
     }
   }
   async cancel(id: string) {
+    assertCompatible(await this.get(id));
     await this.pool.query(
-      "UPDATE runs SET cancel_requested=true WHERE id=$1 AND state NOT IN ('COMPLETE','FAILED','CANCELLED')",
+      `UPDATE runs SET cancel_requested=true WHERE ${OWN_RUN} AND id=$1 AND state NOT IN ('COMPLETE','FAILED','CANCELLED')`,
       [id],
     );
   }
   async artifact(run: Run, name: string, value: unknown) {
     const result = await this.pool.query(
-      `INSERT INTO artifacts(run_id,name,value) SELECT id,$3,$4 FROM runs WHERE id=$1 AND fence=$2 AND lease_owner=$5 AND lease_until>now() AND NOT cancel_requested ON CONFLICT(run_id,name) DO UPDATE SET value=EXCLUDED.value`,
+      `INSERT INTO artifacts(run_id,name,value) SELECT id,$3,$4 FROM runs WHERE ${OWN_RUN} AND id=$1 AND fence=$2 AND lease_owner=$5 AND lease_until>now() AND NOT cancel_requested ON CONFLICT(run_id,name) DO UPDATE SET value=EXCLUDED.value`,
       [run.id, run.fence, name, JSON.stringify(value), run.lease_owner],
     );
     if (!result.rowCount) throw new Error("Lease lost or cancelled");

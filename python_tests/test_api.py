@@ -42,3 +42,23 @@ def test_fastapi_auth_validation_and_idempotency():
     assert first.json()["id"] == second.json()["id"]
     assert client.get(f"/runs/{first.json()['id']}", headers=headers).status_code == 200
     assert client.post("/runs", json={**body, "extra": True}, headers=headers).status_code == 422
+
+
+def test_publication_configuration_is_rejected_before_queueing(monkeypatch):
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    store = FakeStore()
+    client = TestClient(create_app(store, "local-test-token-long-enough"))
+    headers = {"Authorization": "Bearer local-test-token-long-enough", "Idempotency-Key": "delivery"}
+    response = client.post(
+        "/runs",
+        headers=headers,
+        json={
+            "recipe": "fdir-fs-promises",
+            "provider": "ollama",
+            "publish": True,
+            "repository": "thecodrr/fdir",
+            "baseRef": "4a8b167170a049b516fe3aed18dfe1f8ef4a1bdf",
+        },
+    )
+    assert response.status_code == 400
+    assert store.items == {}

@@ -6,8 +6,8 @@ from pathlib import Path
 from .core import check
 
 
-def capture_probe(root: Path, recipe_id: str, image: str) -> dict[str, object]:
-    result = check(root, recipe_id, "probe", image)
+def capture_probe(root: Path, recipe_id: str, image: str, guard=None) -> dict[str, object]:
+    result = check(root, recipe_id, "probe", image, **({"guard": guard} if guard else {}))
     if result["code"]:
         raise RuntimeError(f"Regression probe failed: {result['output'][-2000:]}")
     try:

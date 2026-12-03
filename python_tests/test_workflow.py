@@ -6,7 +6,7 @@ from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 import pytest
 
 from reposhift.store import Store
-from reposhift.workflow import _task_heartbeat, execute, patch_changes_files
+from reposhift.workflow import _task_heartbeat, execute, implementation_identity, patch_changes_files
 
 
 def test_repair_change_check_rejects_unchanged_file_content():
@@ -14,6 +14,86 @@ def test_repair_change_check_rejects_unchanged_file_content():
     assert not patch_changes_files(files, {"edits": []})
     assert not patch_changes_files(files, {"edits": [{"path": "src/reader.ts", "content": "before"}]})
     assert patch_changes_files(files, {"edits": [{"path": "src/reader.ts", "content": "after"}]})
+
+
+@pytest.mark.parametrize(
+    "changed_file", ["package-lock.json", "reposhift/engine.py", "dist/python-helper.js"]
+)
+def test_implementation_identity_covers_dependency_inputs_source_and_built_helper(
+    monkeypatch, tmp_path, changed_file
+):
+    for name in (
+        "package.json",
+        "package-lock.json",
+        "pyproject.toml",
+        "requirements-dev.lock",
+        "reposhift/engine.py",
+        "src/python-helper.ts",
+        "dist/python-helper.js",
+    ):
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("original")
+    monkeypatch.setattr("reposhift.workflow.ROOT", tmp_path)
+    initial = implementation_identity()
+    assert implementation_identity() == initial
+    (tmp_path / changed_file).write_text("changed")
+    assert implementation_identity() != initial
+
+
+@pytest.mark.parametrize("state", ["EXECUTE", "PUBLISH"])
+def test_changed_implementation_refuses_resume_before_external_effects(monkeypatch, isolated_store, state):
+    store = isolated_store
+    submitted = store.submit({"recipe": "sdk-options", "provider": "reference"}, str(uuid.uuid4()))
+    run = store.claim("coordinator", submitted["id"])
+    run["checkpoint"].update(
+        implementationHash="original-implementation",
+        verification={"passed": True},
+        publication={"targetTree": "verified-tree"},
+    )
+    store.save(run, state)
+    monkeypatch.setattr("reposhift.workflow.implementation_identity", lambda: "changed-implementation")
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("Incompatible resume reached an external effect")
+
+    monkeypatch.setattr("reposhift.workflow.resolve_image", forbidden)
+    monkeypatch.setattr("reposhift.workflow.prepare_source", forbidden)
+    monkeypatch.setattr("reposhift.workflow.WorkerPool", forbidden)
+    monkeypatch.setattr("reposhift.github.publish", forbidden)
+    result = execute(store, run)
+    assert result["state"] == "FAILED"
+    assert "Implementation changed" in result["error"]
+    assert result["checkpoint"]["implementationHash"] == "original-implementation"
+    assert result["checkpoint"]["publication"] == {"targetTree": "verified-tree"}
+    evidence = next(
+        item["value"]
+        for item in store.artifacts(run["id"])
+        if item["name"] == f"implementation-attempt-{run['fence']}"
+    )
+    assert evidence == {
+        "expected": "original-implementation",
+        "actual": "changed-implementation",
+        "compatible": False,
+    }
+    assert not store.all("SELECT * FROM tasks WHERE run_id=%s", (run["id"],))
+
+
+def test_first_implementation_pin_is_durable_before_source_intake(monkeypatch, isolated_store):
+    store = isolated_store
+    submitted = store.submit({"recipe": "sdk-options", "provider": "reference"}, str(uuid.uuid4()))
+    run = store.claim("coordinator", submitted["id"])
+    monkeypatch.setattr("reposhift.workflow.implementation_identity", lambda: "pinned-implementation")
+
+    def interrupted(*args):
+        assert store.get(run["id"])["checkpoint"]["implementationHash"] == "pinned-implementation"
+        raise RuntimeError("Intake interrupted")
+
+    monkeypatch.setattr("reposhift.workflow.resolve_image", interrupted)
+    result = execute(store, run)
+    assert result["state"] == "FAILED"
+    assert result["error"] == "Intake interrupted"
+    assert result["checkpoint"]["implementationHash"] == "pinned-implementation"
 
 
 def isolated_url(base: str, schema: str) -> str:
@@ -151,3 +231,25 @@ def test_slow_task_keeps_lease_after_transient_heartbeat_error(monkeypatch, capl
             heartbeat.join(timeout=2)
         with admin.connect() as conn:
             conn.execute(f"DROP SCHEMA {schema} CASCADE")
+
+
+def test_run_heartbeat_recovers_transient_failure_and_stops_on_cancellation():
+    from reposhift.workflow import _heartbeat
+
+    stop = threading.Event()
+    errors = []
+    calls = []
+
+    def action():
+        calls.append(1)
+        if len(calls) == 1:
+            raise OSError("temporary connection failure")
+        if len(calls) == 3:
+            raise RuntimeError("Cancelled")
+
+    thread = threading.Thread(target=_heartbeat, args=(stop, 0.01, action, errors))
+    thread.start()
+    thread.join(timeout=2)
+    assert not thread.is_alive()
+    assert len(calls) == 3
+    assert len(errors) == 1 and str(errors[0]) == "Cancelled"

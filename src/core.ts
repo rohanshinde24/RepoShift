@@ -32,9 +32,20 @@ export async function tree(
     if (entry.isDirectory()) Object.assign(out, await tree(root, relative));
     else {
       const stat = await lstat(path.join(root, relative));
-      if (!stat.isFile() || stat.size > 256000)
-        throw new Error("Unsupported file");
-      out[relative] = await readFile(path.join(root, relative), "utf8");
+      if (!stat.isFile()) throw new Error("Unsupported file");
+      const bytes = await readFile(path.join(root, relative));
+      const content = bytes.toString("utf8");
+      out[relative] =
+        stat.size > 256000 ||
+        content.includes("\0") ||
+        !Buffer.from(content).equals(bytes)
+          ? "__REPOSHIFT_OPAQUE_SHA256__:" + hash(bytes)
+          : content;
+      if (
+        out[relative] === content &&
+        content.startsWith("__REPOSHIFT_OPAQUE_SHA256__:")
+      )
+        throw new Error("Reserved snapshot marker in text file");
     }
   }
   return out;
