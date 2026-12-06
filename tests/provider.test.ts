@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { propose } from "../src/provider.js";
 import { recipe } from "../src/recipes.js";
-test("paid calls fail before any network request unless explicitly enabled", async () => {
+test("legacy paid calls fail before any network request", async () => {
   const saved = process.env.REPOSHIFT_ALLOW_PAID,
     originalFetch = globalThis.fetch;
   delete process.env.REPOSHIFT_ALLOW_PAID;
@@ -31,84 +31,36 @@ test("paid calls fail before any network request unless explicitly enabled", asy
     else process.env.REPOSHIFT_ALLOW_PAID = saved;
   }
 });
-test("Azure rate limits retry within budget and record successful usage", async () => {
+test("legacy paid flag cannot bypass canonical monetary enforcement", async () => {
   const originalFetch = globalThis.fetch;
-  const original = { ...process.env };
+  const saved = process.env.REPOSHIFT_ALLOW_PAID;
   process.env.REPOSHIFT_ALLOW_PAID = "1";
-  let calls = 0,
-    reservations = 0,
-    records = 0;
-  process.env.AZURE_OPENAI_ENDPOINT = "https://example.openai.azure.com";
-  process.env.AZURE_OPENAI_API_KEY = "test";
-  process.env.AZURE_OPENAI_DEPLOYMENT = "test";
-  globalThis.fetch = async (_url, init) => {
+  let calls = 0;
+  globalThis.fetch = async () => {
     calls++;
-    if (calls === 1)
-      return new Response("{}", {
-        status: 429,
-        headers: { "retry-after": "0" },
-      });
-    const body = JSON.parse(init!.body as string);
-    const request = JSON.parse(body.messages[1].content);
-    return new Response(
-      JSON.stringify({
-        model: "test",
-        usage: { prompt_tokens: 10, completion_tokens: 20 },
-        choices: [
-          {
-            finish_reason: "tool_calls",
-            message: {
-              tool_calls: [
-                {
-                  function: {
-                    name: "propose_patch",
-                    arguments: JSON.stringify({
-                      base_hash: request.base_hash,
-                      edits: [],
-                    }),
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      }),
-    );
+    throw new Error("Unexpected paid call");
   };
   try {
-    const patch = await propose({
-      provider: "azure",
-      recipe: await recipe("sdk-options"),
-      files: { "src/file.ts": "source" },
-      allowed: ["src/file.ts"],
-      signal: new AbortController().signal,
-      reserve: async (tokens) => {
-        assert.ok(tokens > 8000);
-        reservations++;
-        return `mock-${reservations}`;
-      },
-      record: async (usage) => {
-        assert.equal(usage.input + usage.output, 30);
-        records++;
-      },
-    });
-    assert.equal(patch.edits.length, 0);
-    assert.equal(calls, 2);
-    assert.equal(reservations, 2);
-    assert.equal(records, 1);
+    await assert.rejects(
+      propose({
+        provider: "azure",
+        recipe: await recipe("sdk-options"),
+        files: {},
+        allowed: [],
+        signal: new AbortController().signal,
+        reserve: async () => "unused",
+        record: async () => {},
+      }),
+      /canonical Python spend authorization/,
+    );
+    assert.equal(calls, 0);
   } finally {
     globalThis.fetch = originalFetch;
-    for (const key of [
-      "REPOSHIFT_ALLOW_PAID",
-      "AZURE_OPENAI_ENDPOINT",
-      "AZURE_OPENAI_API_KEY",
-      "AZURE_OPENAI_DEPLOYMENT",
-    ]) {
-      if (original[key] === undefined) delete process.env[key];
-      else process.env[key] = original[key];
-    }
+    if (saved === undefined) delete process.env.REPOSHIFT_ALLOW_PAID;
+    else process.env.REPOSHIFT_ALLOW_PAID = saved;
   }
 });
+
 test("local provider uses loopback JSON schema and records model usage without paid opt-in", async () => {
   const originalFetch = globalThis.fetch;
   const paid = process.env.REPOSHIFT_ALLOW_PAID;

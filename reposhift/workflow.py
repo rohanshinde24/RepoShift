@@ -266,7 +266,7 @@ def execute(store: Store, run: dict):
             store.artifact(run, name, {"durationMs": (time.monotonic_ns() - started) // 1_000_000})
 
     def deliver(publication):
-        from .github import publish
+        from .github import ManualReviewRequired, publish
 
         if not run["checkpoint"].get("verification", {}).get("passed"):
             raise ValueError("Publication requires a verified checkpoint")
@@ -275,6 +275,19 @@ def execute(store: Store, run: dict):
             "INSERT INTO publish_outbox(run_id,branch) VALUES(%s,%s) ON CONFLICT DO NOTHING RETURNING run_id",
             (run["id"], f"reposhift/{run['id']}"),
         )
+        if run["input"]["provider"] == "azure":
+            review = run["checkpoint"].get("publicationReview", {})
+            expected = {
+                "runId": str(run["id"]),
+                "targetTree": publication["targetTree"],
+                "implementationHash": run["checkpoint"]["implementationHash"],
+                "profileHash": run["checkpoint"]["profileHash"],
+                "decision": "approved",
+            }
+            if review != expected:
+                raise ManualReviewRequired(
+                    "Manual review of the exact verified tree is required before publication"
+                )
 
         def publication_guard():
             guard()
@@ -306,6 +319,32 @@ def execute(store: Store, run: dict):
             raise RuntimeError("Paid model calls are disabled")
         guard()
         manifest = recipe(run["input"]["recipe"])
+        if run["input"]["provider"] == "azure":
+            from .azure_budget import validate_policy
+
+            if manifest["id"] != "fdir-fs-promises":
+                raise ValueError("This bounded Azure integration supports only the reviewed fdir migration")
+            config = run["checkpoint"].get("modelConfig")
+            if config is None:
+                budget_id = os.getenv("REPOSHIFT_AZURE_BUDGET_ID")
+                if not budget_id:
+                    raise RuntimeError("Azure inference requires an enforced spend authorization")
+                policy = store.bind_azure_budget(budget_id, run["id"])
+                config = {
+                    "azureBudgetId": budget_id,
+                    "azurePolicy": policy,
+                    "model": policy["deployment"],
+                    "editMode": MODE,
+                    "editScopePolicyHash": policy_hash(manifest["id"]),
+                }
+                run["checkpoint"]["modelConfig"] = config
+            validate_policy(config.get("azurePolicy"))
+            if config.get("editMode") != MODE or config.get("editScopePolicyHash") != policy_hash(
+                manifest["id"]
+            ):
+                raise ValueError("Azure scoped configuration changed")
+            if store.bind_azure_budget(config["azureBudgetId"], run["id"]) != config["azurePolicy"]:
+                raise ValueError("Azure spend policy changed since the checkpoint")
         if run["input"]["provider"] == "ollama" and "modelConfig" not in run["checkpoint"]:
             config = {
                 "model": os.getenv("REPOSHIFT_OLLAMA_MODEL", "qwen2.5:7b"),
@@ -440,6 +479,8 @@ def execute(store: Store, run: dict):
         worker_limit = min(worker_limit, manifest.get("workerLimit", 2))
         if run["input"]["provider"] == "ollama":
             worker_limit = min(worker_limit, manifest.get("localModelWorkers", 2))
+        if run["input"]["provider"] == "azure":
+            worker_limit = 1
         run["checkpoint"]["workerLimit"] = worker_limit
         pool = WorkerPool(str(run["id"]), worker_limit)
         while any(task["id"] not in completed for task in tasks):
@@ -761,6 +802,23 @@ def execute(store: Store, run: dict):
                     artifact["name"]: canonical_hash(artifact["value"])
                     for artifact in store.artifacts(run["id"])
                     if artifact["name"].startswith("expression-scope-")
+                }
+            if run["input"]["provider"] == "azure":
+                config = run["checkpoint"]["modelConfig"]
+                policy = config["azurePolicy"]
+                publication["evidence"]["azureInference"] = {
+                    "model": policy["model"],
+                    "version": policy["version"],
+                    "deployment": policy["deployment"],
+                    "deploymentType": policy["sku"],
+                    "region": policy["region"],
+                    "budgetId": config["azureBudgetId"],
+                    "maximumUsd": "1.00",
+                    "maximumCalls": 4,
+                    "spendingMicrousd": run["checkpoint"]["azureSpending"],
+                    "pricesUsdPerThousandTokens": {
+                        name: str(meter["retailPrice"]) for name, meter in policy["meters"].items()
+                    },
                 }
             prior_publication = run["checkpoint"].get("publication")
             if prior_publication and prior_publication != publication:

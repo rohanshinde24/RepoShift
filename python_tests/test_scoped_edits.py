@@ -166,7 +166,7 @@ def test_invalid_scope_fails_before_reservation_or_network(monkeypatch, invalid)
     elif invalid == "recipe":
         task["payload"]["recipe"] = "sdk-options"
     elif invalid == "provider":
-        run["input"]["provider"] = "azure"
+        run["input"]["provider"] = "deterministic"
     else:
         task["payload"]["allowed"] = ["src/types.ts"]
     accounting = Accounting()

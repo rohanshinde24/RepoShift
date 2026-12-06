@@ -212,34 +212,16 @@ def test_fs_prompt_preserves_shared_reader_contract(monkeypatch):
     propose(Accounting(), run, task)
 
 
-def test_rate_limit_releases_only_rejected_reservation(monkeypatch):
+def test_azure_cannot_run_without_a_monetary_authorization(monkeypatch):
     run, task = task_input("azure")
     monkeypatch.setenv("REPOSHIFT_ALLOW_PAID", "1")
-    monkeypatch.setenv("AZURE_OPENAI_ENDPOINT", "https://example.openai.azure.com")
-    monkeypatch.setenv("AZURE_OPENAI_DEPLOYMENT", "test-deployment")
-    monkeypatch.setenv("AZURE_OPENAI_API_KEY", "test-key")
-    monkeypatch.setattr("reposhift.provider.time.sleep", lambda _: None)
 
-    class Rejections(Accounting):
-        def __init__(self):
-            super().__init__()
-            self.rejected = []
+    def unexpected(*args, **kwargs):
+        pytest.fail("Unbudgeted Azure request reached the network")
 
-        def reject_model(self, reservation, status_code):
-            self.rejected.append((reservation, status_code))
-
-    accounting = Rejections()
-    responses = iter([429, 500, 429, 429])
-
-    def response(url, **_kwargs):
-        return httpx.Response(next(responses), request=httpx.Request("POST", url))
-
-    monkeypatch.setattr(httpx, "post", response)
-    with pytest.raises(RuntimeError, match="transient failure"):
-        propose(accounting, run, task)
-    assert len(accounting.reservations) == 4
-    assert accounting.rejected == [("reservation", 429)] * 3
-    assert accounting.usage == []
+    monkeypatch.setattr(httpx, "post", unexpected)
+    with pytest.raises(RuntimeError, match="spend authorization"):
+        propose(Accounting(), run, task)
 
 
 def test_provider_rejects_unstorable_or_opaque_replacements_before_persistence():

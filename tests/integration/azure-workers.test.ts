@@ -7,7 +7,7 @@ import path from "node:path";
 import { Store } from "../../src/store.js";
 import { TaskQueue } from "../../src/task-queue.js";
 import { spawnTaskWorker } from "../../src/local-workers.js";
-import { recipePath, reference } from "../../src/recipes.js";
+import { recipePath } from "../../src/recipes.js";
 import { tree } from "../../src/core.js";
 import { mockAzure } from "./mock-azure.js";
 
@@ -30,7 +30,7 @@ async function stop(child: ChildProcess) {
   await done;
 }
 test(
-  "Azure protocol double across process loss and cancellation",
+  "Legacy Azure isolation across workers and cancellation",
   { timeout: 60000 },
   async (t) => {
     const admin = new Store(),
@@ -42,7 +42,6 @@ test(
     await store.init();
     const queue = new TaskQueue(store, 1000),
       files = await tree(path.join(recipePath("sdk-options"), "base"));
-    const values = await reference("sdk-options");
     const children: ChildProcess[] = [];
     const saved = {
       paid: process.env.REPOSHIFT_ALLOW_PAID,
@@ -51,48 +50,10 @@ test(
       deployment: process.env.AZURE_OPENAI_DEPLOYMENT,
       ca: process.env.NODE_EXTRA_CA_CERTS,
     };
-    let release: () => void = () => {};
-    const held = new Promise<void>((resolve) => {
-      release = resolve;
-    });
-    let releaseCancelled: () => void = () => {};
-    const heldCancelled = new Promise<void>((resolve) => {
-      releaseCancelled = resolve;
-    });
-    const server = await mockAzure(async (body, call) => {
-      if (call === 1) await held;
-      if (call === 3) await heldCancelled;
-      const input = JSON.parse(body.messages[1].content);
-      return {
-        body: {
-          model: "local-double",
-          usage: { prompt_tokens: 100, completion_tokens: 100 },
-          choices: [
-            {
-              finish_reason: "tool_calls",
-              message: {
-                tool_calls: [
-                  {
-                    function: {
-                      name: "propose_patch",
-                      arguments: JSON.stringify({
-                        base_hash: input.base_hash,
-                        edits: [
-                          {
-                            path: "src/retail.ts",
-                            content: values["src/retail.ts"],
-                          },
-                        ],
-                      }),
-                    },
-                  },
-                ],
-              },
-            },
-          ],
-        },
-      };
-    });
+    const server = await mockAzure(async () => ({
+      status: 500,
+      body: { error: "Unexpected legacy Azure inference" },
+    }));
     process.env.REPOSHIFT_ALLOW_PAID = "1";
     process.env.AZURE_OPENAI_ENDPOINT = server.endpoint;
     process.env.AZURE_OPENAI_API_KEY = "local-test-only";
@@ -109,7 +70,7 @@ test(
     }
     try {
       await t.test(
-        "killed worker leaves a charged reservation and replacement completes safely",
+        "legacy worker refuses Azure before reserving or sending a request",
         async () => {
           const run = await parent();
           await queue.enqueue(run, "migrate", {
@@ -117,35 +78,20 @@ test(
             files,
             allowed: ["src/retail.ts"],
           });
-          const first = spawnTaskWorker(store, run.id, 1000);
-          children.push(first);
-          await until(async () =>
-            server.calls() === 1 &&
-            (await store.modelAccounting(run.id)).requests === 1
-              ? true
-              : undefined,
-          );
-          const old = (await queue.get(run.id, "migrate"))!;
-          await stop(first);
-          release();
-          const second = spawnTaskWorker(store, run.id, 1000);
-          children.push(second);
+          const worker = spawnTaskWorker(store, run.id, 1000);
+          children.push(worker);
           const done = await until(async () => {
             const row = await queue.get(run.id, "migrate");
-            return row?.state === "SUCCEEDED" ? row : undefined;
+            return row?.state === "FAILED" ? row : undefined;
           });
-          assert.equal(done.attempts, 2);
-          assert.notEqual(done.lease_owner, old.lease_owner);
-          assert.equal(done.result?.edits[0]?.path, "src/retail.ts");
-          await assert.rejects(queue.finish(old, done.result), /lease lost/i);
-          const totals = await store.modelAccounting(run.id);
-          assert.equal(totals.requests, 2);
-          assert.equal(totals.spent, 200);
-          assert.ok(totals.pending > 0);
-          await store.save(run, "COMPLETE");
-          assert.equal(run.checkpoint.requests, 2);
-          assert.equal(run.checkpoint.tokens, 200);
-          await stop(second);
+          assert.match(
+            done.error ?? "",
+            /canonical Python spend authorization/,
+          );
+          assert.equal(server.calls(), 0);
+          assert.equal((await store.modelAccounting(run.id)).requests, 0);
+          await store.save(run, "FAILED");
+          await stop(worker);
         },
       );
       await t.test("cancelled run rejects new reservations", async () => {
@@ -172,38 +118,30 @@ test(
         await store.save(run, "CANCELLED");
       });
       await t.test(
-        "cancellation interrupts an in-flight model request",
+        "replacement legacy workers cannot reopen the paid path",
         async () => {
           const run = await parent();
-          await queue.enqueue(run, "in-flight", {
-            recipe: "sdk-options",
-            files,
-            allowed: ["src/retail.ts"],
-          });
-          const worker = spawnTaskWorker(store, run.id, 1000);
-          children.push(worker);
-          await until(async () =>
-            server.calls() === 3 &&
-            (await store.modelAccounting(run.id)).requests === 1
-              ? true
-              : undefined,
-          );
-          await store.cancel(run.id);
-          await until(async () =>
-            worker.exitCode !== null || worker.signalCode !== null
-              ? true
-              : undefined,
-          );
-          releaseCancelled();
-          assert.notEqual(
-            (await queue.get(run.id, "in-flight"))?.state,
-            "SUCCEEDED",
-          );
-          const accounting = await store.modelAccounting(run.id);
-          assert.equal(accounting.requests, 1);
-          assert.equal(accounting.spent, 0);
-          assert.ok(accounting.pending > 0);
-          await store.save(run, "CANCELLED");
+          for (const id of ["first", "replacement"]) {
+            await queue.enqueue(run, id, {
+              recipe: "sdk-options",
+              files,
+              allowed: ["src/retail.ts"],
+            });
+            const worker = spawnTaskWorker(store, run.id, 1000);
+            children.push(worker);
+            const failed = await until(async () => {
+              const row = await queue.get(run.id, id);
+              return row?.state === "FAILED" ? row : undefined;
+            });
+            assert.match(
+              failed.error ?? "",
+              /canonical Python spend authorization/,
+            );
+            await stop(worker);
+          }
+          assert.equal(server.calls(), 0);
+          assert.equal((await store.modelAccounting(run.id)).requests, 0);
+          await store.save(run, "FAILED");
         },
       );
       await t.test(
@@ -256,8 +194,6 @@ test(
         },
       );
     } finally {
-      release();
-      releaseCancelled();
       await Promise.all(children.map(stop));
       await server.close();
       for (const [name, value] of Object.entries({

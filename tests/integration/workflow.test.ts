@@ -121,57 +121,12 @@ test("durable workflow integration", { timeout: 300000 }, async (t) => {
       },
     );
     await t.test(
-      "Azure workers share durable request accounting and repair compiler errors",
+      "legacy workflow cannot bypass canonical Azure spending authorization",
       async () => {
-        let repairs = 0,
-          rateLimits = 0;
-        const server = await mockAzure(async (body, call) => {
-          assert.equal(body.parallel_tool_calls, false);
-          assert.equal(body.tools[0].function.strict, true);
-          if (call === 1) {
-            rateLimits++;
-            return { status: 429, headers: { "retry-after": "0" } };
-          }
-          const request = JSON.parse(body.messages[1].content);
-          const values = await reference("sdk-options");
-          const edits = Object.entries(values)
-            .filter(([file]) => request.allowed.includes(file))
-            .map(([file, content]) => ({
-              path: file,
-              content:
-                !request.diagnostics && file.endsWith("wholesale.ts")
-                  ? content.replace(
-                      "{amount, currency, discount}",
-                      '{amount, currency, discount: "invalid"}',
-                    )
-                  : content,
-            }));
-          if (request.diagnostics) repairs++;
-          return {
-            body: {
-              model: "protocol-double",
-              usage: { prompt_tokens: 100, completion_tokens: 100 },
-              choices: [
-                {
-                  finish_reason: "tool_calls",
-                  message: {
-                    tool_calls: [
-                      {
-                        function: {
-                          name: "propose_patch",
-                          arguments: JSON.stringify({
-                            base_hash: request.base_hash,
-                            edits,
-                          }),
-                        },
-                      },
-                    ],
-                  },
-                },
-              ],
-            },
-          };
-        });
+        const server = await mockAzure(async () => ({
+          status: 500,
+          body: { error: "Unexpected legacy Azure inference" },
+        }));
         const saved = {
           paid: process.env.REPOSHIFT_ALLOW_PAID,
           endpoint: process.env.AZURE_OPENAI_ENDPOINT,
@@ -193,21 +148,18 @@ test("durable workflow integration", { timeout: 300000 }, async (t) => {
             store,
             (await store.claim("azure-coordinator", submitted.id))!,
           );
-          assert.equal(result?.state, "COMPLETE", result?.error ?? "");
-          assert.equal(repairs, 1);
-          assert.equal(rateLimits, 1);
-          assert.equal(result?.checkpoint.repairs, 1);
-          assert.equal(result?.checkpoint.requests, server.calls());
-          assert.equal(result?.checkpoint.tokens, (server.calls() - 1) * 200);
-          assert.ok((result?.checkpoint.reservedTokens ?? 0) > 0);
-          const events = await store.events(submitted.id);
-          const workers = new Set(
-            events
-              .filter((e) => e.state === "TASK_CLAIMED")
-              .map((e) => e.detail.worker),
+          assert.equal(result?.state, "FAILED");
+          assert.match(
+            result?.error ?? "",
+            /canonical Python spend authorization/,
           );
-          assert.ok(workers.size >= 1);
-          assert.ok(events.some((e) => e.state === "MODEL_USAGE"));
+          assert.equal(server.calls(), 0);
+          assert.equal(result?.checkpoint.requests, 0);
+          assert.equal(result?.checkpoint.tokens, 0);
+          assert.equal(result?.checkpoint.reservedTokens, 0);
+          const events = await store.events(submitted.id);
+          assert.ok(events.some((e) => e.state === "TASK_CLAIMED"));
+          assert.ok(!events.some((e) => e.state === "MODEL_USAGE"));
         } finally {
           await server.close();
           for (const [name, value] of Object.entries({

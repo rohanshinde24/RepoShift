@@ -11,6 +11,10 @@ import httpx
 from .core import ROOT
 
 
+class ManualReviewRequired(RuntimeError):
+    """Keep a verified publication pending until its exact tree is reviewed."""
+
+
 def _commit_identity() -> dict | None:
     values = []
     for key in ("user.name", "user.email"):
@@ -22,7 +26,7 @@ def _commit_identity() -> dict | None:
 
 
 def transient_publication_error(error):
-    return isinstance(error, httpx.RequestError) or (
+    return isinstance(error, (httpx.RequestError, ManualReviewRequired)) or (
         isinstance(error, httpx.HTTPStatusError)
         and (error.response.status_code == 429 or error.response.status_code >= 500)
     )

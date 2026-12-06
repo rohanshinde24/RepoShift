@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "atUtc": "2026-12-06T08:22:33.967166+00:00",
+  "kind": "offline-validation-not-benchmark",
+  "implementationHash": "f96838c0fbd0946cb7992390acf021b664fad66e996373b16d62f7ad5384ee94",
+  "profileHash": "c7477ea340d2d9d8e294814254042aa5dad797320caa513e3b9ab45008df93b5",
+  "results": {
+    "pythonFull": 237,
+    "nodeUnit": 66,
+    "nodeIntegration": 20,
+    "fixtureControls": 20,
+    "finalAffectedPython": 71,
+    "build": "passed",
+    "lint": "passed",
+    "format": "passed",
+    "ruff": "passed",
+    "whitespace": "passed"
+  },
+  "sequenceNote": "Full Python suite preceded the final timeout-only restriction and legacy test expectation updates; 71 affected Python tests including actual fdir verification passed after the final freeze. No paid inference in validation.",
+  "preparationFindings": [
+    "Initial offline workflow test lacked a test-only GitHub token; corrected fixture before paid inference.",
+    "Restricted Node runner could not open its IPC socket; reran with local execution access.",
+    "Legacy integration tests expected the removed unbudgeted Azure path; updated to require zero requests across worker replacement and legacy workflow.",
+    "Retained the previous stricter 60-second Azure per-request timeout."
+  ],
+  "logSha256": {
+    "reposhift-azure-python-full.log": "19913d4b560434ea811a5133b8c6ad3177e77e9041aa8f276c3c6d147444efe7",
+    "reposhift-azure-node-unit-escalated.log": "e7b84d50becfb41136ae7e99b2c77e442215db18ae1d038fa561bef697d9fcaf",
+    "reposhift-azure-node-integration-pass.log": "2ac33ea4ef0ad9c98fcd12f79f3e09b55d60e5692cc09c372552d806bfdd4685",
+    "reposhift-azure-fixtures.log": "ae8c5accf2f38630f3350ff975d6fe87ca9663ed3df6bcd19e35389db1aa423b",
+    "reposhift-azure-final-affected.log": "0aef19bac053fe811818632a513584d9deb034095d3838b205420a095e66c365"
+  },
+  "paidInferenceCalls": 0,
+  "paidCostUsd": "0.000000",
+  "benchmarks": false,
+  "acceptanceCriteriaChanged": false
+}

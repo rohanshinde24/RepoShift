@@ -68,6 +68,13 @@ CREATE TABLE IF NOT EXISTS model_calls (
 ALTER TABLE model_calls ADD COLUMN IF NOT EXISTS rejected boolean NOT NULL DEFAULT false;
 ALTER TABLE runs ADD COLUMN IF NOT EXISTS engine text;
 ALTER TABLE runs ADD COLUMN IF NOT EXISTS protocol_version integer;
+CREATE TABLE IF NOT EXISTS azure_budgets (
+ id uuid PRIMARY KEY, authorization_key text UNIQUE NOT NULL, policy jsonb NOT NULL,
+ run_id uuid UNIQUE REFERENCES runs(id), created_at timestamptz NOT NULL DEFAULT now());
+ALTER TABLE model_calls ADD COLUMN IF NOT EXISTS azure_budget_id uuid REFERENCES azure_budgets(id);
+ALTER TABLE model_calls ADD COLUMN IF NOT EXISTS reserved_microusd bigint;
+ALTER TABLE model_calls ADD COLUMN IF NOT EXISTS charged_microusd bigint;
+ALTER TABLE model_calls ADD COLUMN IF NOT EXISTS request_bound jsonb;
 """
 
 
@@ -174,6 +181,15 @@ class Store:
                 reservedTokens=usage["pending"],
                 usage=usage["usage"],
             )
+            if run["input"]["provider"] == "azure":
+                spending = conn.execute(
+                    "SELECT COALESCE(sum(COALESCE(charged_microusd,reserved_microusd)),0)::bigint "
+                    "AS committed_microusd, COALESCE(sum(reserved_microusd) FILTER "
+                    "(WHERE charged_microusd IS NULL),0)::bigint AS unknown_microusd "
+                    "FROM model_calls WHERE run_id=%s",
+                    (run["id"],),
+                ).fetchone()
+                run["checkpoint"]["azureSpending"] = spending
             row = conn.execute(
                 "UPDATE runs SET state=%s, checkpoint=%s, updated_at=now(), error=%s, "
                 "lease_until=CASE WHEN %s IN ('COMPLETE','FAILED','CANCELLED') "
@@ -234,7 +250,40 @@ class Store:
     def events(self, run_id):
         return self.all("SELECT state,detail,at FROM events WHERE run_id=%s ORDER BY id", (run_id,))
 
-    def reserve_model(self, run, task, tokens: int):
+    def create_azure_budget(self, key, policy):
+        from .azure_budget import validate_policy
+
+        validate_policy(policy)
+        with self.connect() as conn:
+            conn.execute(
+                "INSERT INTO azure_budgets(id,authorization_key,policy) VALUES(%s,%s,%s) "
+                "ON CONFLICT(authorization_key) DO NOTHING",
+                (uuid.uuid4(), key, Jsonb(policy)),
+            )
+            row = conn.execute("SELECT * FROM azure_budgets WHERE authorization_key=%s", (key,)).fetchone()
+            if row["policy"] != policy:
+                raise ValueError("Spend authorization already exists with a different policy")
+            return row
+
+    def bind_azure_budget(self, budget_id, run_id):
+        with self.connect() as conn:
+            row = conn.execute("SELECT * FROM azure_budgets WHERE id=%s FOR UPDATE", (budget_id,)).fetchone()
+            if not row or row["run_id"] not in (None, run_id):
+                raise ValueError("Azure spend authorization is absent or already bound to another run")
+            assert_compatible(conn.execute("SELECT * FROM runs WHERE id=%s", (run_id,)).fetchone())
+            conn.execute("UPDATE azure_budgets SET run_id=%s WHERE id=%s", (run_id, budget_id))
+            return row["policy"]
+
+    def azure_spending(self, budget_id):
+        return self.one(
+            "SELECT count(*)::int AS calls, COALESCE(sum(COALESCE(charged_microusd,"
+            "reserved_microusd)),0)::bigint AS committed_microusd, "
+            "COALESCE(sum(reserved_microusd) FILTER (WHERE charged_microusd IS NULL),0)::bigint "
+            "AS unknown_microusd FROM model_calls WHERE azure_budget_id=%s",
+            (budget_id,),
+        )
+
+    def reserve_model(self, run, task, tokens: int, paid_request=None):
         if not isinstance(tokens, int) or tokens < 1 or tokens > 100000:
             raise ValueError("Invalid token reservation")
         with self.connect() as conn:
@@ -252,18 +301,69 @@ class Store:
             ).fetchone()
             if not owned:
                 raise RuntimeError("Task lease lost")
+            paid = None
+            budget_id = None
+            if run["input"]["provider"] == "azure":
+                from .azure_budget import CALL_LIMIT, LIMIT_USD_MICROS, request_reservation
+
+                budget_id = run["checkpoint"].get("modelConfig", {}).get("azureBudgetId")
+                if not budget_id or paid_request is None:
+                    raise RuntimeError("Azure inference requires an enforced spend authorization")
+                budget = conn.execute(
+                    "SELECT * FROM azure_budgets WHERE id=%s FOR UPDATE",
+                    (budget_id,),
+                ).fetchone()
+                if not budget or budget["run_id"] != run["id"]:
+                    raise ValueError("Azure spend authorization does not own this run")
+                if budget["policy"] != run["checkpoint"]["modelConfig"].get("azurePolicy"):
+                    raise ValueError("Azure spend policy changed")
+                paid = request_reservation(budget["policy"], paid_request)
+                if tokens != paid["tokenBound"]:
+                    raise ValueError("Azure complete-request reservation mismatch")
+                spent = conn.execute(
+                    "SELECT count(*) AS calls, COALESCE(sum(COALESCE(charged_microusd,"
+                    "reserved_microusd)),0) AS committed FROM model_calls WHERE azure_budget_id=%s",
+                    (budget_id,),
+                ).fetchone()
+                if (
+                    spent["calls"] >= CALL_LIMIT
+                    or spent["committed"] + paid["reservedMicrousd"] > LIMIT_USD_MICROS
+                ):
+                    raise RuntimeError("Azure $1 or four-call ceiling would be exceeded")
+            elif paid_request is not None:
+                raise ValueError("Paid requests require the Azure provider")
             usage = self.accounting(conn, run["id"])
             if usage["requests"] >= 30 or usage["spent"] + usage["pending"] + tokens > 100000:
                 raise RuntimeError("Model budget exhausted")
             model_id = uuid.uuid4()
             conn.execute(
-                "INSERT INTO model_calls(id,run_id,run_fence,task_id,task_fence,reserved) "
-                "VALUES(%s,%s,%s,%s,%s,%s)",
-                (model_id, run["id"], run["fence"], task["id"], task["fence"], tokens),
+                "INSERT INTO model_calls(id,run_id,run_fence,task_id,task_fence,reserved,"
+                "azure_budget_id,reserved_microusd,request_bound) VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+                (
+                    model_id,
+                    run["id"],
+                    run["fence"],
+                    task["id"],
+                    task["fence"],
+                    tokens,
+                    budget_id,
+                    paid["reservedMicrousd"] if paid else None,
+                    Jsonb(paid) if paid else None,
+                ),
             )
             conn.execute(
                 "INSERT INTO events(run_id,state,detail) VALUES(%s,'MODEL_RESERVED',%s)",
-                (run["id"], Jsonb({"request": str(model_id), "task": task["id"], "tokens": tokens})),
+                (
+                    run["id"],
+                    Jsonb(
+                        {
+                            "request": str(model_id),
+                            "task": task["id"],
+                            "tokens": tokens,
+                            **({"azureBudgetId": str(budget_id), **paid} if paid else {}),
+                        }
+                    ),
+                ),
             )
             return model_id
 
@@ -276,14 +376,47 @@ class Store:
                 raise ValueError("Unknown model reservation")
             parent = conn.execute("SELECT * FROM runs WHERE id=%s FOR UPDATE", (prior["run_id"],)).fetchone()
             assert_compatible(parent)
+            prior = conn.execute("SELECT * FROM model_calls WHERE id=%s FOR UPDATE", (model_id,)).fetchone()
             if prior["usage"] is not None:
                 if prior["usage"] != usage:
                     raise ValueError("Model usage already recorded differently")
                 return
-            conn.execute("UPDATE model_calls SET usage=%s WHERE id=%s", (Jsonb(usage), model_id))
+            charged = None
+            if prior["azure_budget_id"]:
+                from .azure_budget import charge
+
+                policy = conn.execute(
+                    "SELECT policy FROM azure_budgets WHERE id=%s FOR UPDATE", (prior["azure_budget_id"],)
+                ).fetchone()["policy"]
+                bound = prior["request_bound"]
+                if (
+                    usage.get("model") != policy["model"] + "-" + policy["version"]
+                    or type(usage.get("reasoning", 0)) is not int
+                    or not 0 <= usage.get("reasoning", 0) <= usage["output"]
+                    or usage["input"] > bound["inputChargeBound"]
+                    or usage["output"] > bound["outputChargeBound"]
+                    or usage["input"] + usage["output"] > prior["reserved"]
+                ):
+                    raise ValueError("Azure usage or model identity exceeds the verified reservation")
+                charged = charge(policy, usage["input"], usage["output"], usage.get("cached", 0))
+                if charged > prior["reserved_microusd"]:
+                    raise ValueError("Azure charge exceeds reservation; further inference forbidden")
+            conn.execute(
+                "UPDATE model_calls SET usage=%s,charged_microusd=%s WHERE id=%s",
+                (Jsonb(usage), charged, model_id),
+            )
             conn.execute(
                 "INSERT INTO events(run_id,state,detail) VALUES(%s,'MODEL_USAGE',%s)",
-                (prior["run_id"], Jsonb({"request": str(model_id), **usage})),
+                (
+                    prior["run_id"],
+                    Jsonb(
+                        {
+                            "request": str(model_id),
+                            **usage,
+                            **({"chargedMicrousd": charged} if charged is not None else {}),
+                        }
+                    ),
+                ),
             )
 
     def reject_model(self, model_id, status_code):
@@ -293,6 +426,10 @@ class Store:
             prior = conn.execute("SELECT run_id FROM model_calls WHERE id=%s", (model_id,)).fetchone()
             if not prior:
                 raise ValueError("Unknown model reservation")
+            if conn.execute("SELECT azure_budget_id FROM model_calls WHERE id=%s", (model_id,)).fetchone()[
+                "azure_budget_id"
+            ]:
+                raise ValueError("Azure unknown or rejected calls retain their full monetary reservation")
             parent = conn.execute("SELECT * FROM runs WHERE id=%s FOR UPDATE", (prior["run_id"],)).fetchone()
             assert_compatible(parent)
             row = conn.execute(
