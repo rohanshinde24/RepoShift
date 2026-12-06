@@ -594,3 +594,31 @@ the frozen-files rerun are recorded in
 All eight historical model failures and the original fdir profile remain intact.
 M1c is still open. This slice performed no inference, benchmark campaign, PR or
 source push. The comprehensive audit handoff remains untracked and unstaged.
+
+## December 5, 2026 — bounded scoped M1c retry
+
+Executed one local `qwen2.5-coder:7b` run with `function-scope-v1` at `018aa57`.
+Source, runner, scope policy, implementation and model identities matched the
+frozen experiment. No execution files changed during the run. Private capture
+retains exact HTTP-client JSON arguments/responses; it delegates unchanged to the
+normal transport and is separately hashed from the canonical implementation.
+
+Run `ff17c12e` reached automated `COMPLETE` in 141.821 seconds, with two requests,
+5,550 tokens, zero repairs and no unknown usage. The unchanged build, 103 original
+tests and existing independent checks passed. Manual review rejected both
+promise-chain catch handlers for consuming visitor exceptions. The pinned-image
+diagnostic reproduced double walker visitation and incorrect error dequeueing;
+reference controls avoid both. The automated pass is a verification false
+positive, not M1c success. The runtime result remains intact with a separate
+manual rejection in the evidence and development ledger.
+
+The eight historical failure rows compare equal before and after this run.
+Observer DB connections timed out three times; this does not prove that canonical
+reads failed or establish a cause. The first process filter omitted llama-server;
+late supplementary samples are retained with the early resource-evidence gap
+explicit. The generated tree and all acceptance files remain unchanged. No second
+model retry, paid call, benchmark, publication or source push occurred.
+
+Next: cover and reject visitor exceptions captured by filesystem-error handlers
+under the existing contract before another model attempt. See
+`docs/evidence/2026-12-05-m1c-scoped-retry.json` and its portable diagnostic.

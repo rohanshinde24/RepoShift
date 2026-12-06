@@ -1,5 +1,33 @@
 # Current state
 
+## December 5 bounded scoped M1c retry
+
+Run `ff17c12e-1868-4bb4-9b73-736907041196` reached automated `COMPLETE` in
+141.821 seconds with two local coding-model requests, 5,550 recorded tokens and
+no repairs. The build, unchanged 103 original tests and existing independent
+checks passed. The scoped adapter preserved imports, types and synchronous
+siblings. **Manual review rejected the migration; M1c remains open.**
+
+Both proposed helpers attach `.catch(...)` after visitor success handlers. A
+throwing visitor is treated as a filesystem failure; the walker invokes it twice.
+A post-run diagnostic in the pinned Node 18/TypeScript 5.3.2 image reproduced both
+defects and confirmed that the reference helpers avoid them. Existing static
+diagnostics check try/catch but miss this promise-chain shape, and independent
+checks do not inject visitor exceptions. This is an automated verification false
+positive against the existing contract. No acceptance file or generated source
+was changed to turn the result into a pass.
+
+The original `COMPLETE` row, two expressions, private client request/response
+records and manual rejection are preserved separately. The eight earlier failure
+rows are unchanged. Three observer DB connections timed out; execution still
+finished. Resource evidence is partial because the primary filter missed the
+`llama-server` name until a supplementary monitor began near the end of request 2;
+it cannot establish the cause of database stalls. See the
+[retry receipt](docs/evidence/2026-12-05-m1c-scoped-retry.json).
+
+No second attempt, paid inference, benchmark, PR or source push occurred. Fix the
+verification gap for this already-required behavior before another model retry.
+
 ## December 5 scoped-edit continuation
 
 The opt-in local `function-scope-v1` adapter now restricts fdir proposals to the

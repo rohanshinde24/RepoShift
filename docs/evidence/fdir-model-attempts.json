@@ -110,6 +110,25 @@
       "model": "qwen2.5-coder:7b",
       "evidence": "fdir-coder-bounded-read-retry.json",
       "acceptanceChanged": false
+    },
+    {
+      "runId": "ff17c12e-1868-4bb4-9b73-736907041196",
+      "model": "qwen2.5-coder:7b",
+      "state": "COMPLETE",
+      "automatedVerificationPassed": true,
+      "deliveryAccepted": false,
+      "error": null,
+      "requests": 2,
+      "completedUsageRecords": 2,
+      "recordedTokens": 5550,
+      "reservedUnknownTokens": 0,
+      "acceptedUnverifiedProposals": 2,
+      "repairs": 0,
+      "published": false,
+      "failureClassification": "Automated verification false positive; manual review rejected visitor-exception consumption and double visitor invocation",
+      "editMode": "function-scope-v1",
+      "evidence": "2026-12-05-m1c-scoped-retry.json",
+      "acceptanceChanged": false
     }
   ]
 }

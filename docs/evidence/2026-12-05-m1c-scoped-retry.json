@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "purpose": "One bounded development retry of M1c using the scoped adapter; not a benchmark",
+  "runId": "ff17c12e-1868-4bb4-9b73-736907041196",
+  "engineCommit": "018aa5781367a91fe0d7e4b84239248ff6cadd9d",
+  "implementationHash": "1e6a5b1073651feeac52a750a74871f4e802bfadfaa63ab05f15677bf0694c0d",
+  "state": "COMPLETE",
+  "automatedVerificationPassed": true,
+  "manualReview": {
+    "accepted": false,
+    "deliveryOutcome": "REJECTED",
+    "reason": "Promise catch handlers consume visitor exceptions as filesystem failures; directory visitor is called twice",
+    "M1cComplete": false,
+    "note": "Canonical COMPLETE row and its verification receipts are preserved, not rewritten as FAILED. The product/manual gate rejects this result."
+  },
+  "sourceCommit": "4a8b167170a049b516fe3aed18dfe1f8ef4a1bdf",
+  "sourceTree": "47e91e9b2d1a91e671ed4362a1c191aa461b85af",
+  "candidateCommit": "c52a4883b2a2d623c32818163531641952675ebb",
+  "candidateTree": "b634716cc5bba6ed4975ab71573e6ac462d96ddc",
+  "runnerImage": "sha256:c87d7221532437ec6bf04504ac6bb3fdb1d29a05c2a59d244f9f1e3be92f453c",
+  "modelConfig": {
+    "model": "qwen2.5-coder:7b",
+    "options": {
+      "num_ctx": 8192,
+      "num_predict": 4096,
+      "temperature": 0
+    },
+    "editMode": "function-scope-v1",
+    "modelDigest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "editScopePolicyHash": "d941c6606777d2bc93d5bf62f64dfb50f4b22f1377767c9bb6534c16fad6286c",
+    "requestTimeoutSeconds": 300
+  },
+  "profileManifestSha256": "3c1a664e5cee2b2c4c65108d052f4bc719e14836ae83ef46dc70990d3663b797",
+  "profileHash": "5b329bc678cb54d336df3adc35fd4f67c9e699a1169b7eceaf255b44376c2f05",
+  "planHash": "e35d84197613c50e9440a8e6d377c584a7f0fcb674020a62779632456b851357",
+  "scopePolicyHash": "d941c6606777d2bc93d5bf62f64dfb50f4b22f1377767c9bb6534c16fad6286c",
+  "constraints": {
+    "originalAcceptanceUnchanged": true,
+    "deadlineSeconds": 900,
+    "requestCeiling": 30,
+    "tokenCeiling": 100000,
+    "workerLimit": 1,
+    "paidInference": false,
+    "benchmarkCampaigns": false,
+    "sourcePushes": false,
+    "publicationRequested": false,
+    "historicalFailureRowsUnchanged": 8,
+    "modelAttemptsThisSlice": 1,
+    "additionalModelRetry": false
+  },
+  "observedRun": {
+    "wallSeconds": 141.821,
+    "requests": 2,
+    "recordedTokens": 5550,
+    "reservedUnknownTokens": 0,
+    "repairs": 0,
+    "note": "Observed elapsed time for this attempt including baseline and verification; no speedup, model superiority or throughput claim."
+  },
+  "automatedChecks": {
+    "baselineBuildCode": 0,
+    "candidateBuildCode": 0,
+    "upstreamOriginalTests": {
+      "baselinePassed": 103,
+      "candidatePassed": 103,
+      "failed": 0,
+      "skipped": 0
+    },
+    "independentCode": 0,
+    "verification": {
+      "hidden": true,
+      "passed": true,
+      "forbidden": [],
+      "migration": true,
+      "regression": null
+    }
+  },
+  "requests": [
+    {
+      "requestedAt": "2026-12-06T03:28:13.260255+00:00",
+      "requestArgumentSha256": "6d8053cb0e7d82886db9313b8014cea931b89be1c6a34e48479e1ac0766b7644",
+      "privateRequestRecordSha256": "8e427c9d69a85b1918df1e1dc3cf20927cb5731322f56e162968f017c16af994",
+      "privateResponseRecordSha256": "a3ab0e65dfb1640ae39979914a6d7b0ac67646d93246c0edc65576513ab2533d",
+      "responseBodySha256": "85eae86d8cea8984a7db7d976644eca34a9b6401b391c04f61cceff1de479ea4",
+      "seconds": 57.847,
+      "timeoutSeconds": 300,
+      "scopeHash": "bc6a36f3d871dbea3a400222f7c3eb5e8a0b4886c6fae6f6235df3325b0b0c21",
+      "targets": [
+        {
+          "path": "src/api/functions/resolve-symlink.ts",
+          "symbol": "resolveSymlinksAsync",
+          "fileHash": "f0e8c6bc785e36ed5ff4d71874aee32e2795fd71686cbdd8d8d303d144b225bc",
+          "expressionHash": "590cf16661483139b3b2508125d38719d745eb6684763b32f7986feda398dc50"
+        }
+      ],
+      "formatSha256": "2e199743acef22f879e18170ee11145160490f803b2d35ba2dcbd00c2bda4f3a",
+      "inputTokens": 2493,
+      "outputTokens": 413,
+      "doneReason": "stop",
+      "providerReportedNanoseconds": {
+        "total_duration": 57725341166,
+        "load_duration": 10381589791,
+        "prompt_eval_duration": 14689441000,
+        "eval_duration": 32517252000
+      }
+    },
+    {
+      "requestedAt": "2026-12-06T03:29:13.398782+00:00",
+      "requestArgumentSha256": "9629649bf85f0c33e2967cbdca658719cc82d62c968c15e4d0368194ca0a3c80",
+      "privateRequestRecordSha256": "a7045f472294e8fdcd11b538ff44855805962b303521c7e59b9232ef3e749554",
+      "privateResponseRecordSha256": "b918dedbf9e9d535ee10055d23c358c53a17bed9e55840d0f973b36342d8e3c7",
+      "responseBodySha256": "ec80c3da85da28b5ec2e19180781c92b923dd166ef1cfdaaf65eaebc4accc870",
+      "seconds": 44.648,
+      "timeoutSeconds": 300,
+      "scopeHash": "9b8e0df95a4c4c2be72214517f31251c1d94c6aa273d8ee32cd0c170dab4fdf7",
+      "targets": [
+        {
+          "path": "src/api/functions/walk-directory.ts",
+          "symbol": "walkAsync",
+          "fileHash": "385116967a63e254ca07b79f35c2bbdc0d47b845580c42960495309b5eac97ac",
+          "expressionHash": "2413513e290985b2d6ae73697901749fb9e214ed5e3918740adf21508b29fd46"
+        }
+      ],
+      "formatSha256": "6457e329efa20567ac3b9eb2965d1508c89976af812bd65c2085d782b0e582bb",
+      "inputTokens": 2232,
+      "outputTokens": 412,
+      "doneReason": "stop",
+      "providerReportedNanoseconds": {
+        "total_duration": 44578542333,
+        "load_duration": 12238417,
+        "prompt_eval_duration": 11539105000,
+        "eval_duration": 32927453000
+      }
+    }
+  ],
+  "scopeProvenance": {
+    "expression-scope-task-0-run-1-task-1": {
+      "receiptHash": "a6e567a1e43a0764c0362dfb264ad5b7f2f706d5a8cca06d11a9bee164f465d7",
+      "proposalOrigin": "model",
+      "application": "deterministic-typescript-expression-replacement-v1",
+      "semanticTransformationByHost": false,
+      "operations": [
+        {
+          "path": "src/api/functions/resolve-symlink.ts",
+          "symbol": "resolveSymlinksAsync",
+          "fileHash": "f0e8c6bc785e36ed5ff4d71874aee32e2795fd71686cbdd8d8d303d144b225bc",
+          "protectedHash": "c3b84556e9affb6a8fb298fc74f06bfe94ba44bad65bff372b20fa3195972b34",
+          "expressionHash": "590cf16661483139b3b2508125d38719d745eb6684763b32f7986feda398dc50",
+          "resultFileHash": "4343c3491425bba8784c53bca5ad1d040667a672f9e7b015fdd4c41c39f50fcc",
+          "appliedExpressionHash": "78c764837dbd3fb9164fae5d2d08477b8e78b32317c6ee61a3b980f232f09f03"
+        }
+      ]
+    },
+    "expression-scope-task-1-run-1-task-1": {
+      "receiptHash": "58637882a3d8884234bdb87ac0a4f53e5e8b2c8e67725a1fe32e245603ae1516",
+      "proposalOrigin": "model",
+      "application": "deterministic-typescript-expression-replacement-v1",
+      "semanticTransformationByHost": false,
+      "operations": [
+        {
+          "path": "src/api/functions/walk-directory.ts",
+          "symbol": "walkAsync",
+          "fileHash": "385116967a63e254ca07b79f35c2bbdc0d47b845580c42960495309b5eac97ac",
+          "protectedHash": "2c4fefe93e3532f2c46fa2d87bf8bb0b3ec24e1ae20321d1d75bc1c72fa38a0d",
+          "expressionHash": "2413513e290985b2d6ae73697901749fb9e214ed5e3918740adf21508b29fd46",
+          "resultFileHash": "d85b32b43975789fd26ebd27230177caa0ac9bd3f139f1d443263390952c1215",
+          "appliedExpressionHash": "92ee52c98b19f030624147fa4d4e4b4f302cfba258263ccdda4ba09fe4d14bc0"
+        }
+      ]
+    }
+  },
+  "postRunVisitorControl": {
+    "kind": "post-run-diagnostic-not-an-acceptance-change",
+    "runtime": "v18.20.8",
+    "transpiler": "5.3.2",
+    "rows": [
+      {
+        "label": "model",
+        "kind": "walk",
+        "callbacks": 2,
+        "dequeues": [
+          "visitor-sentinel"
+        ],
+        "unhandled": [],
+        "visitorTreatedAsFilesystemError": true,
+        "visitorInvokedTwice": true
+      },
+      {
+        "label": "model",
+        "kind": "resolve",
+        "callbacks": 1,
+        "dequeues": [
+          "visitor-sentinel"
+        ],
+        "unhandled": [],
+        "visitorTreatedAsFilesystemError": true,
+        "visitorInvokedTwice": false
+      },
+      {
+        "label": "reference",
+        "kind": "walk",
+        "callbacks": 1,
+        "dequeues": [],
+        "unhandled": [
+          "visitor-sentinel"
+        ],
+        "visitorTreatedAsFilesystemError": false,
+        "visitorInvokedTwice": false
+      },
+      {
+        "label": "reference",
+        "kind": "resolve",
+        "callbacks": 1,
+        "dequeues": [],
+        "unhandled": [
+          "visitor-sentinel"
+        ],
+        "visitorTreatedAsFilesystemError": false,
+        "visitorInvokedTwice": false
+      }
+    ],
+    "portableScript": "docs/evidence/controls/fdir-visitor-error.cjs",
+    "scriptSha256": "004eee6e8aec0543235ab248046b8b3d8dd695acf875614df429f49e14cca43e",
+    "portableRerunMatches": true,
+    "scope": "Isolated helper behavior with stubbed successful filesystem promises and a throwing visitor, transpiled with the pinned image toolchain; not a replacement for the original upstream suite."
+  },
+  "verificationGap": {
+    "staticChecker": "repositoryMigrationDiagnostics checks try/catch around callbacks but does not reject a Promise.catch attached after a visitor success handler",
+    "independentChecks": "Existing hidden checks cover filesystem failures and successful callbacks but never inject a visitor exception",
+    "nextStep": "Add regression coverage and enforce the existing visitor-exception contract before another model attempt; preserve this false-positive run"
+  },
+  "instrumentation": {
+    "requestCapture": "Exact httpx JSON arguments and response bodies stored privately; not packet capture. Capture wrapper delegates unchanged to httpx.post. No prompt or response edits.",
+    "captureHookSha256": "68d9c4c1c7ea9b07f9a020e0aacaeadc1a7b7a0b287a21e2e0f7117c5ed869da",
+    "supervisorSha256": "3e623b680216a82d1fbc8e0c3eab9ce65ffe56a688f4a9e2d053d9eedb5ab24c",
+    "hookSelfTest": true,
+    "monitorSha256": "a4ffbd3f5123637d9b5f07401048ef0cac4b1e467a094d7bb0c117d3d38b5335",
+    "samples": 25,
+    "dbProbeConnectionTimeouts": [
+      {
+        "elapsedSeconds": 15.249,
+        "pollMs": 2027.57
+      },
+      {
+        "elapsedSeconds": 75.651,
+        "pollMs": 2004.3
+      },
+      {
+        "elapsedSeconds": 89.468,
+        "pollMs": 2002.09
+      }
+    ],
+    "maxSuccessfulDatabasePollMs": 1940.09,
+    "databaseWaitsCaptured": true,
+    "primaryProcessFilterMissedRunner": true,
+    "runnerMonitorStart": {
+      "at": "2026-12-06T03:29:56.778806+00:00",
+      "scriptSha256": "6a375a0c0ebf1ea3a41e74bde16a3ebece3d697321a1b3f96f89c50bb6d08b37",
+      "reason": "Primary process filter missed llama-server executable name; supplementary monitor begins during request 2. Earlier runner RSS samples are unavailable; cumulative counters are process lifetime, not interval deltas."
+    },
+    "runnerMonitorSha256": "15d810f7ded3dad5d4586b7e768bc7abcd9991a7a643b51e3a54547ca7ffa914",
+    "runnerSamples": 6,
+    "maxObservedRunnerRssMiB": 4642.73,
+    "limitation": "Runner CPU/RSS/I/O sampling began near the end of request 2; no early inference RSS peak or full resource timeline. Cumulative rusage counters are lifetime totals. GPU utilization not captured. Three observer connection timeouts do not prove a root cause or that canonical task reads failed.",
+    "privateResultSha256": "2550b6f57d4bff9d1711639827812cb642e132b6ee5b922ec03aa53c499d3390",
+    "privateHistoryBeforeSha256": "8dbd5ba6671a05c4aeca8155e986d04fd3f6536e585ef17ea680db225ec36c44",
+    "privateHistoryAfterSha256": "8dbd5ba6671a05c4aeca8155e986d04fd3f6536e585ef17ea680db225ec36c44"
+  }
+}

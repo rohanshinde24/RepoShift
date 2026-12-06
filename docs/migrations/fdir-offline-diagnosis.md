@@ -1,5 +1,40 @@
 # fdir M1c offline diagnosis and next experiment
 
+## Subsequent bounded retry: rejected at manual review
+
+The authorized scoped retry ran once at `018aa57`, using the same installed coder
+digest, original limits and unchanged fdir profile. Run `ff17c12e` reached automated
+`COMPLETE` in 141.821 seconds: two calls, 5,550 recorded tokens, no repairs, build
+and 103 original tests passed, existing independent checks passed. This is one
+development observation, not a benchmark or speedup claim.
+
+The adapter prevented the earlier import/synchronous-sibling damage. The model
+still returned `.then(success).catch(error)` around visitors in both helpers.
+Manual review rejected this against the existing exception-isolation requirement.
+The [portable post-run control](../evidence/controls/fdir-visitor-error.cjs), run
+inside the same pinned image, proves that the walker calls a throwing visitor
+twice and both helpers dequeue its exception as a filesystem error. Reference
+helpers pass the corresponding diagnostic. No model output was repaired or
+replaced by reference contents.
+
+This exposes a verification gap: `repositoryMigrationDiagnostics` inspects
+try/catch around callbacks but misses a promise `.catch` downstream from a
+callback. Existing hidden checks do not inject visitor exceptions. Preserve the
+automated `COMPLETE` and rejected manual outcome separately; M1c remains open.
+The next implementation task is enforcing this existing contract with regression
+coverage before another model attempt. The original acceptance files remain
+unchanged in this retry slice.
+
+Private exact HTTP-client JSON arguments and returned response bodies were
+captured, with digest-only portable metadata. Three observer DB connection
+timeouts recurred. Runner resource monitoring missed the early inference period
+because its process name was `llama-server`; supplementary sampling started near
+the end of request 2. Do not claim complete resource attribution or a resolved DB
+incident. See the [retry receipt](../evidence/2026-12-05-m1c-scoped-retry.json).
+No second attempt, paid inference, benchmark, publication or source push followed.
+
+## Earlier investigation and experiment proposal
+
 Status: December 5, 2026. The subsequently authorized scoped adapter and offline
 controls are implemented; see the [contract](../contracts/function-scope-v1.md).
 The investigation below follows the user's next-stage directive at source
@@ -191,7 +226,7 @@ model change and a representation change in the same first diagnostic experiment
   already authorized `rohanshinde24/reposhift-fdir-demo` fork. No upstream PR.
 - On failure, retain it and review the specific hypothesis before any second run.
 
-**Adapter implementation: completed and tested offline. Live experiment: pending.**
+**Historical readiness before the retry: adapter implemented and tested offline.**
 The canonical local provider now supports the opt-in adapter, with adversarial
 source-boundary, provider, worker and persistence tests. A reference-expression
 control on the pinned source passed the unchanged build, 103 original tests and
