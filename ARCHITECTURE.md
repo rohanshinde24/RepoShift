@@ -122,6 +122,11 @@ receipts before assertions, retaining build/visible diagnostics without exposing
 hidden output. Only reviewed public fixture temporary roots are made readable
 across host/container UIDs. Production sandbox privileges are unchanged.
 
-The proposed model-facing function-scope adapter is not integrated. Existing full
-file patches, provenance guards, leases, checkpoint replay and exact-tree publisher
-remain canonical. See `docs/migrations/fdir-offline-diagnosis.md`.
+The opt-in local `function-scope-v1` adapter selects two trusted fdir function
+initializers with TypeScript, validates expression-only responses and preserves
+surrounding bytes. It produces the existing full-file patch plus a separate
+provenance receipt; the worker stores both in one task-fenced transaction. Mode
+and scope policy are checkpointed. Full-file patches, leases, checkpoint replay
+and the exact-tree publisher remain canonical. See the
+[scope contract](docs/contracts/function-scope-v1.md). Offline reference-expression
+controls pass; no live model success is claimed.

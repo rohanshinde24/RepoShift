@@ -566,3 +566,31 @@ Fixture receipt/readability slice committed locally as `853f92c`. The subsequent
 diagnostic/progress and offline-analysis slice uses the same tested working-tree
 code hashes recorded in the next-stage receipt. Neither slice is pushed. The
 comprehensive audit handoff remains a separate, unchanged untracked artifact.
+
+## December 5, 2026 — scoped-edit adapter
+
+Implemented opt-in local `function-scope-v1` for the two reviewed fdir async-helper
+initializers. The TypeScript compiler owns symbol/range selection, stale-input
+and syntax/shape checks, and exact preservation of surrounding source. Python
+adapts expression responses into the existing full-file patch and records model
+proposal versus deterministic application provenance. Task results and receipts
+share the existing PostgreSQL lease/fence transaction. The checkpoint freezes
+mode and target policy; default full-file behavior remains available.
+
+Added offline adversarial source-boundary tests, mocked provider/accounting
+tests, worker/persistence controls and a reusable pinned-fdir oracle control.
+The oracle uses only explicitly labeled reference expressions and passed the
+unchanged build, 103 original tests, migration assertion, protected files and
+independent checks. No reference fallback was added to runtime generation.
+
+One full-suite Java recovery attempt correctly refused a changed implementation:
+the operator rebuilt `dist/tests/scoped-edits.test.js` after renaming a test while
+the recovery test was paused. Reversing that string in an in-memory snapshot
+reproduced the original saved identity exactly. The failed run/report are retained;
+no identity guard, deadline or acceptance criterion was relaxed. Final checks and
+the frozen-files rerun are recorded in
+`docs/evidence/2026-12-05-scoped-edits.json`.
+
+All eight historical model failures and the original fdir profile remain intact.
+M1c is still open. This slice performed no inference, benchmark campaign, PR or
+source push. The comprehensive audit handoff remains untracked and unstaged.

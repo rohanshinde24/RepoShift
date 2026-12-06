@@ -32,6 +32,7 @@ from .migration import (
 from .planning import validate_plan
 from .provider import local_model_identity, propose
 from .regression import capture_probe, compare_probes
+from .scoped_edits import FULL_FILE, MODE, ScopedProposal, policy_hash, validate_edit_mode
 from .store import TASK_LEASE_MS, Store
 
 logger = logging.getLogger(__name__)
@@ -123,9 +124,14 @@ def task_worker(run_id: str, stop):
         )
         heartbeat.start()
         patch = None
+        provenance = None
         error = None
         try:
-            patch = propose(store, run, task)
+            proposal = propose(store, run, task)
+            if isinstance(proposal, ScopedProposal):
+                patch, provenance = proposal.patch, proposal.provenance
+            else:
+                patch = proposal
             if errors or heartbeat_stop.is_set() or stop.is_set():
                 raise RuntimeError("Task lease lost or cancelled")
         except Exception as exc:
@@ -134,7 +140,10 @@ def task_worker(run_id: str, stop):
             heartbeat_stop.set()
             heartbeat.join(timeout=1)
         try:
-            store.finish_task(task, patch if error is None else None, error=error)
+            if provenance is not None and error is None:
+                store.finish_task(task, patch, provenance=provenance)
+            else:
+                store.finish_task(task, patch if error is None else None, error=error)
         except Exception:
             pass
 
@@ -303,12 +312,21 @@ def execute(store: Store, run: dict):
                 "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 4096},
                 "requestTimeoutSeconds": manifest.get("localRequestTimeoutSeconds", 180),
             }
+            mode = validate_edit_mode(manifest["id"], os.getenv("REPOSHIFT_MODEL_EDIT_MODE", FULL_FILE))
+            config["editMode"] = mode
+            if mode == MODE:
+                config["editScopePolicyHash"] = policy_hash(manifest["id"])
             thinking = os.getenv("REPOSHIFT_OLLAMA_THINK")
             if thinking is not None:
                 if thinking not in {"0", "1"}:
                     raise ValueError("REPOSHIFT_OLLAMA_THINK must be 0 or 1")
                 config["think"] = thinking == "1"
             run["checkpoint"]["modelConfig"] = config
+        if run["input"]["provider"] == "ollama":
+            config = run["checkpoint"]["modelConfig"]
+            mode = validate_edit_mode(manifest["id"], config.get("editMode", FULL_FILE))
+            if mode == MODE and config.get("editScopePolicyHash") != policy_hash(manifest["id"]):
+                raise ValueError("Expression scope policy changed since the checkpoint")
         current_implementation = implementation_identity()
         expected_implementation = run["checkpoint"].get("implementationHash")
         store.artifact(
@@ -732,6 +750,18 @@ def execute(store: Store, run: dict):
                     if before.get(name) != after.get(name)
                 ],
             }
+            if run["checkpoint"].get("modelConfig", {}).get("editMode") == MODE:
+                from .scoped_edits import canonical_hash
+
+                publication["evidence"]["modelEditMode"] = MODE
+                publication["evidence"]["scopeApplication"] = (
+                    "Model-proposed expressions; deterministic host application; surrounding source preserved"
+                )
+                publication["evidence"]["scopeReceiptHashes"] = {
+                    artifact["name"]: canonical_hash(artifact["value"])
+                    for artifact in store.artifacts(run["id"])
+                    if artifact["name"].startswith("expression-scope-")
+                }
             prior_publication = run["checkpoint"].get("publication")
             if prior_publication and prior_publication != publication:
                 raise ValueError("Publication identity changed since the verified checkpoint")

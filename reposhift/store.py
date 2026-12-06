@@ -395,7 +395,19 @@ class Store:
         if not row:
             raise RuntimeError("Task lease lost or cancelled")
 
-    def finish_task(self, task, patch=None, error=None):
+    def finish_task(self, task, patch=None, error=None, provenance=None):
+        if provenance is not None:
+            from .scoped_edits import MODE, canonical_hash
+
+            if (
+                error is not None
+                or not isinstance(provenance, dict)
+                or provenance.get("mode") != MODE
+                or not isinstance(patch, dict)
+                or provenance.get("sourceHash") != patch.get("base_hash")
+                or provenance.get("materializedPatchHash") != canonical_hash(patch)
+            ):
+                raise ValueError("Scoped provenance does not match the accepted proposal")
         with self.connect() as conn:
             parent = conn.execute(
                 f"SELECT id FROM runs WHERE {OWN_RUN} AND id=%s AND fence=%s "
@@ -422,6 +434,15 @@ class Store:
             ).fetchone()
             if not row:
                 raise RuntimeError("Task lease lost")
+            if provenance is not None:
+                conn.execute(
+                    "INSERT INTO artifacts(run_id,name,value) VALUES(%s,%s,%s)",
+                    (
+                        task["run_id"],
+                        f"expression-scope-{task['id']}-run-{task['run_fence']}-task-{task['fence']}",
+                        Jsonb(provenance),
+                    ),
+                )
             conn.execute(
                 "INSERT INTO events(run_id,state,detail) VALUES(%s,%s,%s)",
                 (

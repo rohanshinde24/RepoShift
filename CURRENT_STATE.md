@@ -1,5 +1,28 @@
 # Current state
 
+## December 5 scoped-edit continuation
+
+The opt-in local `function-scope-v1` adapter now restricts fdir proposals to the
+two reviewed async-helper expressions. TypeScript selects and hashes the targets;
+the host validates expression syntax/signatures and preserves surrounding bytes.
+Workers retain the canonical full-file patch and atomically store separate
+provenance under run/task fences. The checkpoint pins the mode and scope policy.
+See the [contract](docs/contracts/function-scope-v1.md).
+
+Offline reference-expression controls passed the unchanged pinned fdir build,
+103 original tests, migration assertion, protected files and independent checks.
+These controls use an explicit reference oracle and make zero model requests.
+M1c remains open; all eight model failures remain intact. Paid inference,
+benchmarks and source pushes remain held. Verification details are recorded in
+[scoped-edit evidence](docs/evidence/2026-12-05-scoped-edits.json).
+
+Validation passed 47 Node unit tests, 20 integration tests and 20 fixture controls.
+The first Python run had 199 passes and one Java recovery refusal caused by an
+operator rebuild during the paused test. The frozen-files rerun passed that Java
+test plus all 16 adapter tests, including an added Unicode/CRLF bridge control:
+201 unique Python tests passed across the runs. The original refusal and report
+are retained; no recovery guard or acceptance check was relaxed.
+
 ## December 5 next-stage continuation
 
 Starting commit: `32d7fcc`; the prior comprehensive handoff is the historical audit
@@ -25,8 +48,9 @@ push occurred. Paid inference and benchmark campaigns remain held.
 Current continuation verification: **185 Python tests passed**, one existing dependency warning; **21 Node unit tests**, **20 integration tests** and **20 fixture controls** passed. Build/lint/format and whitespace checks passed. A fresh fdir reference run passed its unchanged 103 original tests and independent/protected checks with zero model requests and the same `decac5e42a856b3613d6360419f4085aa23f1cba` result tree. See [next-stage evidence](docs/evidence/2026-12-05-next-stage.json). These passes do not resolve the historical Mac incident or make remote CI green; no live model migration or PR was produced.
 
 The plan-v1, isolation and three reference/deterministic deliveries below are
-retained. M1c remains open. Substantive Python/Java source migration, a live scope
-adapter, general rollback and advanced agents remain unimplemented.
+retained. M1c remains open. Substantive Python/Java source migration, general
+rollback and advanced agents remain unimplemented; the scoped adapter added above
+has only offline validation.
 
 Audited December 2, 2026 at `17fab93` (then six reachable commits), with substantial
 uncommitted delivery and v5 evaluation work. That read-only audit changed no source.

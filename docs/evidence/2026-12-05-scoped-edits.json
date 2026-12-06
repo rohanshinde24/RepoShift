@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "startingCommit": "56c11f99eff34736fc76c307ed8c59d728c0be2a",
+  "purpose": "Opt-in scoped-edit adapter and offline tests; no model migration claim",
+  "implementationHash": "1e6a5b1073651feeac52a750a74871f4e802bfadfaa63ab05f15677bf0694c0d",
+  "fileSha256": {
+    "reposhift/scoped_edits.py": "6f24e48b977f9dc7c9f779f6fb8a70bd5f961d150cc9901ef58aca8da4f6581a",
+    "reposhift/provider.py": "eed90a02d0e6a12159d49947d4df70e526f8f5843749cfbf8f9841c774e90e44",
+    "reposhift/workflow.py": "827baa8d38bb63d69b2ee30b60563868ed243da953a5633c8a9deb86881d4231",
+    "reposhift/store.py": "232fa93746fa71c3e9dd699b94479dfc9f0859f61ec1603c1d5f4331db661373",
+    "src/scoped-edits.ts": "c52c77b9825d94addcd1662508b2b8ff248af994b8fb133c75993c3812ec8bf0",
+    "src/python-helper.ts": "cfe9795786c30fb15143dc81e5e7145f88067d5f75955cc75e5b747e75f1815c",
+    "tests/scoped-edits.test.ts": "2522a9796705f8814b206a817d8541939670166688d784ec091b71a349cef33d",
+    "python_tests/test_scoped_edits.py": "09480880d4828ff1c4787a12cd8823b930506fb26d1633d06caaea6d6f8fe92b",
+    "scripts/verify_scoped_fdir.py": "4b5bd3775074c6e84df7171dda10e71a38f7c31bb4d07ad33dd970e868061508"
+  },
+  "preservedAcceptanceAndLedgerSha256": {
+    "profiles/fdir-fs-promises/Dockerfile": "03ed5ee4e861ae7281eed1296f5afbadd910f3f717e4287cbee69355c7106e4a",
+    "profiles/fdir-fs-promises/runner.cjs": "c06fe326fcca4c8774cffedbefaf0020a2be6e4ac7d032cf0847dbfc99d62502",
+    "profiles/fdir-fs-promises/manifest.json": "3c1a664e5cee2b2c4c65108d052f4bc719e14836ae83ef46dc70990d3663b797",
+    "profiles/fdir-fs-promises/LICENSE.upstream": "9a39f2aadab11a3697edd668ff2d8ad885b649737b7ab4d3bf12b34e5ada0c86",
+    "profiles/fdir-fs-promises/hidden.cjs": "7ceaa0999ef4aface30f6c37b8daa23de9b5de000ae40c3f81549f9e728227a6",
+    "profiles/fdir-fs-promises/reference/src/api/functions/resolve-symlink.ts": "b0596e0f123c74584c45af52a8069402e739777d930e1e34250b8db75d7aad0f",
+    "profiles/fdir-fs-promises/reference/src/api/functions/walk-directory.ts": "a6810bfb6467f572abcfb18e42b99f31b14750b70bf053ba0665cc7b4bb5de21",
+    "docs/evidence/fdir-model-attempts.json": "0c572ff6a1f21949dfc123b46b41e4b24daeac3b672f3d19d878b917107c68c9"
+  },
+  "runtimeMode": {
+    "optIn": "function-scope-v1",
+    "default": "full-file-v1",
+    "supportedRecipe": "fdir-fs-promises",
+    "provider": "ollama",
+    "checkpointPins": [
+      "editMode",
+      "editScopePolicyHash",
+      "implementationHash"
+    ]
+  },
+  "checks": {
+    "pythonInitial": {
+      "exitCode": 1,
+      "passed": 199,
+      "failed": 1,
+      "collected": 200,
+      "reason": "Operator rebuilt compiled test output during paused Java recovery; unchanged-code guard correctly refused resume",
+      "rawLogSha256": "f89d5d9eba651cf1af8ab73b8366ab26fd0ace5eed1b3b9c5bfe2ae9ba4b6291",
+      "failedRun": "2f0de1da-4491-42f7-a68a-766c22e74eb5",
+      "retainedFailedReportSha256": "17c7b1bef1c5ccabce405b785f6fe5f264d3ae4104394bfa1a808f8ec077c661",
+      "expectedImplementationHash": "38aae56e476e7eb2cd18c35b107513e63bf9ac14e547d97df7b2d3d7b1395078",
+      "resumedImplementationHash": "1e6a5b1073651feeac52a750a74871f4e802bfadfaa63ab05f15677bf0694c0d",
+      "exactCauseProof": "In-memory reversal of the test-title string in dist/tests/scoped-edits.test.js reproduces the expected implementation hash exactly; no guard or acceptance relaxed"
+    },
+    "frozenFollowup": [
+      {
+        "name": "python-frozen-rerun",
+        "exitCode": 0,
+        "seconds": 135.22
+      },
+      {
+        "name": "node-integration",
+        "exitCode": 0,
+        "seconds": 46.34
+      },
+      {
+        "name": "fixture-controls",
+        "exitCode": 0,
+        "seconds": 86.78
+      }
+    ],
+    "pythonFrozenRerun": {
+      "passed": 17,
+      "includes": "All 16 scoped-edit Python tests and the previously failed Java SIGKILL recovery test",
+      "rawLogSha256": "c05ecab7aae4b2f26061d7d20f1be633872ff1aaff7e2551906890f732ce0e56"
+    },
+    "uniquePythonTestsPassingAcrossRuns": 201,
+    "nodeUnit": {
+      "passed": 47,
+      "rawLogSha256": "8db803e78fc10aa3c03550d7043685b823326e8d812b83e52dc0ad9179a6964e"
+    },
+    "nodeIntegration": {
+      "passed": 20,
+      "rawLogSha256": "403d15b5360f557617d89de3b8c8fc7cb603a1ebd419dfd2e989fec17c9264f9"
+    },
+    "fixtureControls": {
+      "expectedOutcomes": 20,
+      "rawLogSha256": "ae8c5accf2f38630f3350ff975d6fe87ca9663ed3df6bcd19e35389db1aa423b"
+    },
+    "buildLintFormatRuffWhitespace": "passed"
+  },
+  "fdirControl": {
+    "kind": "offline-reference-expression-control",
+    "sourceCommit": "4a8b167170a049b516fe3aed18dfe1f8ef4a1bdf",
+    "sourceTree": "47e91e9b2d1a91e671ed4362a1c191aa461b85af",
+    "runnerImage": "sha256:c87d7221532437ec6bf04504ac6bb3fdb1d29a05c2a59d244f9f1e3be92f453c",
+    "modelRequests": 0,
+    "publication": false,
+    "sourceSnapshot": "90cf859952deec5960d7cc772ad893e0858d7a4d8e4796c880ac560974cb7a6d",
+    "originalFailsMigrationAssertion": true,
+    "onlyAllowedFilesChanged": true,
+    "resultSnapshot": "33d0bd26a8e3f6472b9ed74381a041335f515f5fe068c6b9df48d3daecc7cff9",
+    "migrationAssertion": true,
+    "passed": true,
+    "proposalOrigin": "reference-expression-test-oracle",
+    "scopeReceiptHash": "10b65671f065a92bd588f58c44ed1095681912fe6d359ff9fadc51feeadb0f85",
+    "operations": [
+      {
+        "path": "src/api/functions/resolve-symlink.ts",
+        "symbol": "resolveSymlinksAsync",
+        "fileHash": "f0e8c6bc785e36ed5ff4d71874aee32e2795fd71686cbdd8d8d303d144b225bc",
+        "expressionHash": "590cf16661483139b3b2508125d38719d745eb6684763b32f7986feda398dc50",
+        "appliedExpressionHash": "a6531d46c3fbab0a148d871e8a4d634929c8d381f3a9aa62a5f6182f55e6a35c",
+        "protectedHash": "c3b84556e9affb6a8fb298fc74f06bfe94ba44bad65bff372b20fa3195972b34",
+        "resultFileHash": "b0596e0f123c74584c45af52a8069402e739777d930e1e34250b8db75d7aad0f"
+      },
+      {
+        "path": "src/api/functions/walk-directory.ts",
+        "symbol": "walkAsync",
+        "fileHash": "385116967a63e254ca07b79f35c2bbdc0d47b845580c42960495309b5eac97ac",
+        "expressionHash": "2413513e290985b2d6ae73697901749fb9e214ed5e3918740adf21508b29fd46",
+        "appliedExpressionHash": "b62b5ccc1eabb23e2e12fb61d7fdc5bb0bba122e3a13dce11194a6e19b667d81",
+        "protectedHash": "2c4fefe93e3532f2c46fa2d87bf8bb0b3ec24e1ae20321d1d75bc1c72fa38a0d",
+        "resultFileHash": "a6810bfb6467f572abcfb18e42b99f31b14750b70bf053ba0665cc7b4bb5de21"
+      }
+    ],
+    "checks": {
+      "build": {
+        "code": 0,
+        "outputSha256": "41e57b49cc33100eb58b97331c4dd04170b63833580df3de4cb7d4a8c11ccb04"
+      },
+      "visible": {
+        "code": 0,
+        "outputSha256": "9fecbbf8ab3014b20ace2af7841b718f44aab7c1cf13b7cbf2a4e899d0937692"
+      },
+      "hidden": {
+        "code": 0,
+        "outputSha256": "3d744c1572d4c593f940ef125c896ed5b500466588e465e7c4c663456967d121"
+      }
+    },
+    "originalTests": {
+      "passed": 103,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rawReceiptSha256": "7169b8c6174f8ddc1d0cf014eb3e13589f5c81936ffa88ef68cd3cffe9d2641f"
+  },
+  "scan": {
+    "scope": "Current tracked files, new adapter files and reachable Git blobs; high-confidence prefix, private-key and personal-path patterns only",
+    "historyBlobsExamined": 589,
+    "workingTreeFindings": [],
+    "historyFindings": [],
+    "fdirAcceptanceAndFailureLedgerUnchanged": true
+  },
+  "constraints": {
+    "historicalModelFailuresPreserved": 8,
+    "acceptanceUnchanged": true,
+    "liveInferenceRequests": 0,
+    "paidInference": false,
+    "benchmarkCampaigns": false,
+    "sourcePushes": false,
+    "publication": false,
+    "M1cComplete": false,
+    "historicalMacFixtureIncidentResolved": false
+  }
+}

@@ -1,6 +1,8 @@
 # fdir M1c offline diagnosis and next experiment
 
-Status: December 5, 2026. This follows the user's next-stage directive at source
+Status: December 5, 2026. The subsequently authorized scoped adapter and offline
+controls are implemented; see the [contract](../contracts/function-scope-v1.md).
+The investigation below follows the user's next-stage directive at source
 baseline `32d7fcc`. No live model call, paid inference, benchmark campaign or new
 PR was made for this investigation. M1c remains incomplete. Historical failed
 runs and the December 5 handoff remain intact.
@@ -141,7 +143,7 @@ successful migration.
 | --- | --- | --- |
 | Full-file replacement | Existing proven snapshot/path/checkpoint/publication format; supports contextual edits | Too much edit authority for two small async helpers; model rewrote imports, types and sync functions. Retain as the internal integration format, not necessarily the model-facing request |
 | Arbitrary text ranges | Smaller outputs | Model-chosen offsets and JavaScript UTF-16 versus Python offsets create stale/Unicode risks; do not trust model-selected ranges |
-| Host-selected symbol initializer | Native TS compiler already resolves unique declarations; preserve outside bytes by construction | Requires unique symbol, source/hash binding, syntax/shape validation and no extra declarations. Best next hypothesis for this case; not integrated yet |
+| Host-selected symbol initializer | Native TS compiler resolves unique declarations; preserves outside bytes by construction | Implemented as opt-in `function-scope-v1`, with source/hash binding, syntax/shape validation and separate provenance; live model result remains untested |
 | General AST codemod | Deterministic known mechanics; reuses existing compiler | Callback/error/queue behavior still needs a reviewed rule. Do not invent a general callback-to-promises transform from this example |
 | Deterministic projection plus model body | Host owns source boundaries; model reasons about filesystem/queue/error semantics | Provenance must say model body plus deterministic application. Projecting the old bad body alone is not a valid repair |
 
@@ -189,11 +191,14 @@ model change and a representation change in the same first diagnostic experiment
   already authorized `rohanshinde24/reposhift-fdir-demo` fork. No upstream PR.
 - On failure, retain it and review the specific hypothesis before any second run.
 
-**Readiness: prepared, not executable/authorized by a completed readiness gate.**
-No live experiment was run in this slice. The scope adapter and its adversarial
-replay tests do not yet exist in the canonical provider. The historical local
-fixture cause remains unresolved despite passing rechecks. Those gates must not
-be papered over with a new inference attempt.
+**Adapter implementation: completed and tested offline. Live experiment: pending.**
+The canonical local provider now supports the opt-in adapter, with adversarial
+source-boundary, provider, worker and persistence tests. A reference-expression
+control on the pinned source passed the unchanged build, 103 original tests and
+independent checks. This is an explicitly labeled oracle control, not model
+output or M1c completion. No live experiment was run. The historical local fixture
+cause remains unresolved despite passing rechecks; run instrumentation and the
+remaining experiment-readiness gates above still apply.
 
 A later stronger Azure model experiment remains separate. Before any paid call,
 freeze endpoint/deployment/model version and dated prices, implement transactional
@@ -234,6 +239,6 @@ and delivery.
   reachability/exploitability from a version match. No vulnerability scanner,
   Entra/Key Vault deployment or security-to-execution trigger was implemented.
 
-The next implementation priority is first finishing baseline diagnosis with the
-new retained phase receipts, then the small scope adapter and its controls. No
-additional model or benchmark experiment has been selected beyond the one above.
+The adapter and its offline controls are now available. The next M1c step remains
+the bounded instrumented experiment above after its remaining readiness gates;
+this implementation slice starts no inference or benchmark experiment.
