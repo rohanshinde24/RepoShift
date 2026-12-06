@@ -19,6 +19,7 @@ from .core import (
     snapshot,
     tree,
 )
+from .diagnostics import record_build_progress, typescript_build_diagnostics
 from .engine import assert_compatible
 from .migration import (
     analyze_repository,
@@ -477,6 +478,10 @@ def execute(store: Store, run: dict):
             transition("BUILD")
             build = check(checkout, manifest["id"], "build", image, guard=guard)
             store.artifact(run, f"build-{run['checkpoint']['repairs']}", build)
+            diagnostics = typescript_build_diagnostics(build["output"]) if build["code"] else None
+            if diagnostics is not None:
+                store.artifact(run, f"build-diagnostics-{run['checkpoint']['repairs']}", diagnostics)
+            record_build_progress(run["checkpoint"], diagnostics, build["code"] != 0)
             integrity = {"passed": True, "diagnostic": ""}
             if build["code"] == 0 and configuration_migration(manifest):
                 integrity = compare_profile_builds(

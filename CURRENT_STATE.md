@@ -1,5 +1,33 @@
 # Current state
 
+## December 5 next-stage continuation
+
+Starting commit: `32d7fcc`; the prior comprehensive handoff is the historical audit
+snapshot, not a claim that the baseline was green. The audit found two different
+fixture-control failures. New receipts preserve actual build/visible output before
+assertions and keep every attempt under a unique identity. A Linux UID/mode
+control reproduced a concrete private-root permissions defect; reviewed public
+fixture roots now permit non-root container access independently of host UID.
+The historical Mac failure cause is still unresolved, and the old CI log cannot
+prove its underlying container error. See [baseline diagnosis](docs/operations/fixture-baseline.md).
+
+All eight fdir model attempts were inspected in their original schemas without
+adopting or changing them. Saved initial/repair patches reproduce the same six
+errors in the original pinned compiler; latest prompt bodies were reconstructed
+offline where provenance permits. Structured plain-tsc diagnostics and a repeated
+compiler-error guard now stop an ineffective changed repair before another repair
+task. This is not a general diagnosis/rollback layer or model migration success.
+The [offline analysis and one scoped-edit experiment](docs/migrations/fdir-offline-diagnosis.md)
+record evidence gaps, edit-interface alternatives, required scope-adapter gates,
+and mock-only future work. No new inference, PR, benchmark, Azure setup or source
+push occurred. Paid inference and benchmark campaigns remain held.
+
+Current continuation verification: **185 Python tests passed**, one existing dependency warning; **21 Node unit tests**, **20 integration tests** and **20 fixture controls** passed. Build/lint/format and whitespace checks passed. A fresh fdir reference run passed its unchanged 103 original tests and independent/protected checks with zero model requests and the same `decac5e42a856b3613d6360419f4085aa23f1cba` result tree. See [next-stage evidence](docs/evidence/2026-12-05-next-stage.json). These passes do not resolve the historical Mac incident or make remote CI green; no live model migration or PR was produced.
+
+The plan-v1, isolation and three reference/deterministic deliveries below are
+retained. M1c remains open. Substantive Python/Java source migration, a live scope
+adapter, general rollback and advanced agents remain unimplemented.
+
 Audited December 2, 2026 at `17fab93` (then six reachable commits), with substantial
 uncommitted delivery and v5 evaluation work. That read-only audit changed no source.
 The authorized continuation has now committed frozen assets/evidence as `6047ffa`
@@ -54,7 +82,7 @@ Before implementation, the existing suites and real reference workflow were star
 
 Raw output: `reports/local/audit-*-baseline.*`. Portable summary: [audit evidence](docs/evidence/2026-12-02-audit.json). fdir run: `d113619d-a58e-4388-bc26-1d7d9a584e4f`. Tests use local doubles for Azure and ambiguous GitHub responses; they do not establish production availability or live Azure inference.
 
-Latest regression: **165 Python tests**, **18 Node unit tests**, **20 Node integration tests**, build/lint/format and whitespace checks passed. Thirteen tests use actual Python/Node clients against PostgreSQL to prove engine isolation. The canonical fdir reference regression still completes. [M1b evidence](docs/evidence/2026-12-02-m1b.json) preserves its earlier 85-test checkpoint. The new deterministic Python profile passes all 297 unchanged ItsDangerous tests, distribution parity and installed-wheel checks, including separate early-exit negative controls and accepted-file recovery after coordinator termination. See [Python exit evidence](docs/migrations/python-packaging.md). Java delivery is independently verified in the approved fork. Its Maven profile passes its original suites on JDK 8/17 (621 passes, two original skips each), API/resource parity, API-boundary controls, real coordinator recovery and false-success controls; see its [contract](docs/migrations/java-release.md). Real-model fdir delivery remains open. These counts are validation scope, not performance measurements.
+Historical December 3 plan-contract regression: **165 Python tests**, **18 Node unit tests**, **20 Node integration tests**, build/lint/format and whitespace checks passed. Later December 3 read-recovery evidence records 176 Python tests; see the December 5 section above for current continuation results and the unresolved fixture incident. Thirteen tests use actual Python/Node clients against PostgreSQL to prove engine isolation. The canonical fdir reference regression still completes. [M1b evidence](docs/evidence/2026-12-02-m1b.json) preserves its earlier 85-test checkpoint. The new deterministic Python profile passes all 297 unchanged ItsDangerous tests, distribution parity and installed-wheel checks, including separate early-exit negative controls and accepted-file recovery after coordinator termination. See [Python exit evidence](docs/migrations/python-packaging.md). Java delivery is independently verified in the approved fork. Its Maven profile passes its original suites on JDK 8/17 (621 passes, two original skips each), API/resource parity, API-boundary controls, real coordinator recovery and false-success controls; see its [contract](docs/migrations/java-release.md). Real-model fdir delivery remains open. These counts are validation scope, not performance measurements.
 
 ## Capability inventory
 
@@ -65,7 +93,7 @@ Latest regression: **165 Python tests**, **18 Node unit tests**, **20 Node integ
 | Migration planning | TS graph/DAG planning; Python/Java configuration evidence and preconditions, explicit scoped additions | No general request-to-plan compiler, risk approval, or incremental replanning |
 | Execution/repair | Fenced leases, worktrees, serial integration, bounded repair/no-op retry, Docker checks | Failed repairs remain in attempt history and become the next repair base; no general rollback selection |
 | Full repository validation | Pinned fdir (103 tests), ItsDangerous packaging (297 tests), and JSON-java Maven (621 passes, two original skips per JDK) profiles | Most catalog tasks are fixtures or adapted excerpts; arbitrary repositories are not supported migrations |
-| Delivery | Exact base/tree Python publisher; fdir reference, [Python packaging draft PR](https://github.com/rohanshinde24/reposhift-itsdangerous-demo/pull/1), and [Java Maven draft PR](https://github.com/rohanshinde24/reposhift-json-java-demo/pull/1) | All three fdir local-model attempts failed; no maintainer acceptance or model-success claim |
+| Delivery | Exact base/tree Python publisher; fdir reference, [Python packaging draft PR](https://github.com/rohanshinde24/reposhift-itsdangerous-demo/pull/1), and [Java Maven draft PR](https://github.com/rohanshinde24/reposhift-json-java-demo/pull/1) | All eight retained fdir development attempts failed (including one with no model request); no maintainer acceptance or model-success claim |
 | Reliability | Real DB/Docker cancellation and coordinator replacement; seeded state-store simulation | No live GitHub response-loss experiment, multi-host availability result, or 10–20-job capacity claim |
 | Evaluation | Frozen v1–v5 catalogs, paired summaries, differential probes, retained failures | Synthetic correlation/excerpt limits; no multi-language benchmark, fair agent baseline, or dollar accounting |
 | Security | Allowlisted source pins, constrained patches, offline non-root checks, no credential mounts | Same-user in-container test/code trust, shared host/kernel, host parsing/fetching, no global artifact quota |

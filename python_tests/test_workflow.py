@@ -368,3 +368,44 @@ def test_run_heartbeat_recovers_transient_failure_and_stops_on_cancellation():
     assert not thread.is_alive()
     assert len(calls) == 3
     assert len(errors) == 1 and str(errors[0]) == "Cancelled"
+
+
+def test_changed_repair_with_identical_compiler_errors_stops_before_another_task(monkeypatch, isolated_store):
+    """Inject a persistent compiler error and a changed, ineffective repair."""
+    from reposhift.core import check as actual_check
+    from reposhift.core import snapshot
+
+    store = isolated_store
+    actual_task = store.task
+
+    def checks(root, recipe_id, phase, image, **kwargs):
+        if phase == "build" and "sdk-v2" in (root / "src/retail.ts").read_text():
+            return {
+                "code": 2,
+                "output": "src/retail.ts(1,1): error TS2339: Persistent compiler failure.\n",
+                "durationMs": 0,
+            }
+        return actual_check(root, recipe_id, phase, image, **kwargs)
+
+    def changed_repair(run_id, task_id, **kwargs):
+        task = actual_task(run_id, task_id, **kwargs)
+        if task_id == "repair-1" and task and task["state"] == "SUCCEEDED":
+            files = task["payload"]["files"]
+            task["result"] = {
+                "base_hash": snapshot(files),
+                "edits": [
+                    {"path": "src/retail.ts", "content": files["src/retail.ts"] + "\n// ineffective repair\n"}
+                ],
+            }
+        return task
+
+    monkeypatch.setattr("reposhift.workflow.check", checks)
+    monkeypatch.setattr(store, "task", changed_repair)
+    submitted = store.submit({"recipe": "sdk-options", "provider": "reference"}, str(uuid.uuid4()))
+    result = execute(store, store.claim("diagnostic-no-progress", submitted["id"]))
+    assert result["state"] == "FAILED"
+    assert "no compiler diagnostic progress" in result["error"]
+    assert result["checkpoint"]["repairs"] == 1
+    assert store.task(result["id"], "repair-2") is None
+    artifacts = {a["name"]: a["value"] for a in store.artifacts(result["id"])}
+    assert artifacts["build-diagnostics-0"]["fingerprint"] == artifacts["build-diagnostics-1"]["fingerprint"]

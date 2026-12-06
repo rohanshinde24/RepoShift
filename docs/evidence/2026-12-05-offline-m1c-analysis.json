@@ -1,0 +1,914 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "purpose": "Offline analysis, not inference, a benchmark or migration delivery",
+  "startingCommit": "32d7fccc6fdb082085edaca2fc7b23d0348be6da",
+  "historicalAttempts": [
+    {
+      "runId": "a5c57cfc-f84a-4f92-b02c-cd9908f1bc79",
+      "originalSchema": "public",
+      "state": "FAILED",
+      "payloads": [
+        {
+          "task": "task-0",
+          "state": "RUNNING",
+          "payloadSha256": "a3c10e6621434c4e32a54ff51bb010752369f1275e2ed6b9a6aba2306d3fe512",
+          "resultSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "contextPaths": [
+            "src/types.ts",
+            "src/utils.ts",
+            "src/api/queue.ts",
+            "src/api/walker.ts",
+            "src/api/counter.ts",
+            "src/api/functions/get-array.ts",
+            "src/api/functions/join-path.ts",
+            "src/api/functions/push-file.ts",
+            "src/api/functions/group-files.ts",
+            "src/api/functions/push-directory.ts",
+            "src/api/functions/walk-directory.ts",
+            "src/api/functions/invoke-callback.ts",
+            "src/api/functions/resolve-symlink.ts"
+          ],
+          "diagnosticsCharacters": 0
+        },
+        {
+          "task": "task-1",
+          "state": "QUEUED",
+          "payloadSha256": "0c013053a2b450fadbe3119b9b80d3e55681fb590616464ae464d4de9a2d06ef",
+          "resultSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "contextPaths": [
+            "src/types.ts",
+            "src/utils.ts",
+            "src/api/queue.ts",
+            "src/api/walker.ts",
+            "src/api/counter.ts",
+            "src/api/functions/get-array.ts",
+            "src/api/functions/join-path.ts",
+            "src/api/functions/push-file.ts",
+            "src/api/functions/group-files.ts",
+            "src/api/functions/push-directory.ts",
+            "src/api/functions/walk-directory.ts",
+            "src/api/functions/invoke-callback.ts",
+            "src/api/functions/resolve-symlink.ts"
+          ],
+          "diagnosticsCharacters": 0
+        }
+      ]
+    },
+    {
+      "runId": "84deff66-5068-4b7b-ada2-5b4b68299d43",
+      "originalSchema": "public",
+      "state": "FAILED",
+      "payloads": [
+        {
+          "task": "task-0",
+          "state": "SUCCEEDED",
+          "payloadSha256": "b04b6afd71bbd94b8e7d2aa25b9e32d0201c8da3a4c02b942bc8a99d4b86fbc0",
+          "resultSha256": "f0083344a43deeb3649bd416cc5a0c86ea96849d3f739626237d110083e562d6",
+          "contextPaths": [
+            "src/types.ts",
+            "src/utils.ts",
+            "src/api/queue.ts",
+            "src/api/counter.ts",
+            "src/api/functions/walk-directory.ts",
+            "src/api/functions/resolve-symlink.ts"
+          ],
+          "diagnosticsCharacters": 0
+        },
+        {
+          "task": "task-1",
+          "state": "FAILED",
+          "payloadSha256": "7594072d83ea275e87e92dfd379e43be36d09f2ab7b17d6713bee8c16822dfc9",
+          "resultSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "contextPaths": [
+            "src/types.ts",
+            "src/utils.ts",
+            "src/api/queue.ts",
+            "src/api/counter.ts",
+            "src/api/functions/walk-directory.ts",
+            "src/api/functions/resolve-symlink.ts"
+          ],
+          "diagnosticsCharacters": 0
+        }
+      ]
+    },
+    {
+      "runId": "567518b6-b0c3-49b7-bdaa-7472f8b79dd1",
+      "originalSchema": "public",
+      "state": "FAILED",
+      "payloads": [
+        {
+          "task": "repair-1",
+          "state": "FAILED",
+          "payloadSha256": "6ae5cf943119df9b8a14a47351d3ee2f1d96a19cfa2060058a7353d91da084c1",
+          "resultSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "contextPaths": [
+            "src/types.ts",
+            "src/api/queue.ts",
+            "src/api/functions/walk-directory.ts",
+            "src/api/functions/resolve-symlink.ts"
+          ],
+          "diagnosticsCharacters": 5089
+        },
+        {
+          "task": "task-0",
+          "state": "SUCCEEDED",
+          "payloadSha256": "ca043ba3f7fdd27c97a440f439a2b9dbdd0718794a0e73b4c071fb3bc1e9a402",
+          "resultSha256": "2486df4091c5909e094cbd39de44a15ce1c17613c5bb07454ea29a0ea1461651",
+          "contextPaths": [
+            "src/types.ts",
+            "src/api/queue.ts",
+            "src/api/functions/resolve-symlink.ts"
+          ],
+          "diagnosticsCharacters": 0
+        },
+        {
+          "task": "task-1",
+          "state": "SUCCEEDED",
+          "payloadSha256": "533e0ed3bca2bb52f7ae5862f273fe435e2df6805bb3e649194167d2c3d57bae",
+          "resultSha256": "7f71fcd7777008c0b1b15adfb00a57e415ae5d2331cdfa07ec9a3b4b6a936efb",
+          "contextPaths": [
+            "src/types.ts",
+            "src/api/queue.ts",
+            "src/api/functions/walk-directory.ts"
+          ],
+          "diagnosticsCharacters": 0
+        }
+      ]
+    },
+    {
+      "runId": "7a1332ca-f250-4a93-bd46-26c3db18dbc6",
+      "originalSchema": "reposhift_python_v1",
+      "state": "FAILED",
+      "payloads": [
+        {
+          "task": "repair-1",
+          "state": "SUCCEEDED",
+          "payloadSha256": "4b1897a791107acc252851397658bde13589443b6b8a190420db4394cf03266e",
+          "resultSha256": "6fa422da378e7bfa85e54ac8398b67263fb248c8a405f7a5ca4d420b48f48b0a",
+          "contextPaths": [
+            "src/types.ts",
+            "src/api/queue.ts",
+            "src/api/functions/walk-directory.ts",
+            "src/api/functions/resolve-symlink.ts"
+          ],
+          "diagnosticsCharacters": 1020
+        },
+        {
+          "task": "repair-1-retry",
+          "state": "SUCCEEDED",
+          "payloadSha256": "bc971ea842366dee470330cca5f85a5a267bcaceb99c5db408ee2cfad1198d51",
+          "resultSha256": "6fa422da378e7bfa85e54ac8398b67263fb248c8a405f7a5ca4d420b48f48b0a",
+          "contextPaths": [
+            "src/types.ts",
+            "src/api/queue.ts",
+            "src/api/functions/walk-directory.ts",
+            "src/api/functions/resolve-symlink.ts"
+          ],
+          "diagnosticsCharacters": 1138
+        },
+        {
+          "task": "task-0",
+          "state": "SUCCEEDED",
+          "payloadSha256": "ca043ba3f7fdd27c97a440f439a2b9dbdd0718794a0e73b4c071fb3bc1e9a402",
+          "resultSha256": "273075caa42d37fab5828544e918637c92c1677b466dc2740a22b4f913019dc5",
+          "contextPaths": [
+            "src/types.ts",
+            "src/api/queue.ts",
+            "src/api/functions/resolve-symlink.ts"
+          ],
+          "diagnosticsCharacters": 0
+        },
+        {
+          "task": "task-1",
+          "state": "SUCCEEDED",
+          "payloadSha256": "533e0ed3bca2bb52f7ae5862f273fe435e2df6805bb3e649194167d2c3d57bae",
+          "resultSha256": "b9b07d7796ddf5d776317a187c2b40e6f6a0fd953b5288ae036eeb5855523f24",
+          "contextPaths": [
+            "src/types.ts",
+            "src/api/queue.ts",
+            "src/api/functions/walk-directory.ts"
+          ],
+          "diagnosticsCharacters": 0
+        }
+      ]
+    },
+    {
+      "runId": "cde6f3fb-abf6-4d93-90c1-e9850f083f9f",
+      "originalSchema": "reposhift_python_v1",
+      "state": "FAILED",
+      "payloads": []
+    },
+    {
+      "runId": "ea744d2d-4f22-45a7-8a70-697c82f22ec2",
+      "originalSchema": "reposhift_python_v1",
+      "state": "FAILED",
+      "payloads": [
+        {
+          "task": "task-0",
+          "state": "RUNNING",
+          "payloadSha256": "ca043ba3f7fdd27c97a440f439a2b9dbdd0718794a0e73b4c071fb3bc1e9a402",
+          "resultSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "contextPaths": [
+            "src/types.ts",
+            "src/api/queue.ts",
+            "src/api/functions/resolve-symlink.ts"
+          ],
+          "diagnosticsCharacters": 0
+        },
+        {
+          "task": "task-1",
+          "state": "QUEUED",
+          "payloadSha256": "533e0ed3bca2bb52f7ae5862f273fe435e2df6805bb3e649194167d2c3d57bae",
+          "resultSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "contextPaths": [
+            "src/types.ts",
+            "src/api/queue.ts",
+            "src/api/functions/walk-directory.ts"
+          ],
+          "diagnosticsCharacters": 0
+        }
+      ]
+    },
+    {
+      "runId": "2173841b-fac6-4226-8c4f-69a8ac0a8553",
+      "originalSchema": "reposhift_python_v1",
+      "state": "FAILED",
+      "payloads": [
+        {
+          "task": "repair-1",
+          "state": "SUCCEEDED",
+          "payloadSha256": "48f871ff2f4f71c6f7f30710f8d9fdfd2d7d45777fc7a1d981b7785708f6f8b0",
+          "resultSha256": "01aaa0e7efc1b660eee430d73873140cdeba639cdd91d8c6d9339c2a726dea1f",
+          "contextPaths": [
+            "src/types.ts",
+            "src/api/queue.ts",
+            "src/api/functions/walk-directory.ts",
+            "src/api/functions/resolve-symlink.ts"
+          ],
+          "diagnosticsCharacters": 1105
+        },
+        {
+          "task": "repair-1-retry",
+          "state": "SUCCEEDED",
+          "payloadSha256": "dc72b1d7d8ac212a915a7796e242f15d1e5f5f19da72d939ffa2957ad17a70fc",
+          "resultSha256": "c0f035796f8c1b110256145d300b6d4f753c527ab3a937e71f0419ffcdde495f",
+          "contextPaths": [
+            "src/types.ts",
+            "src/api/queue.ts",
+            "src/api/functions/walk-directory.ts",
+            "src/api/functions/resolve-symlink.ts"
+          ],
+          "diagnosticsCharacters": 1223
+        },
+        {
+          "task": "repair-2",
+          "state": "RUNNING",
+          "payloadSha256": "53386cbe95bed28f8c3f1404ebc52ec21699f3b120570783ffc12f09882de1dd",
+          "resultSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "contextPaths": [
+            "src/types.ts",
+            "src/api/queue.ts",
+            "src/api/functions/walk-directory.ts",
+            "src/api/functions/resolve-symlink.ts"
+          ],
+          "diagnosticsCharacters": 1105
+        },
+        {
+          "task": "task-0",
+          "state": "SUCCEEDED",
+          "payloadSha256": "ca043ba3f7fdd27c97a440f439a2b9dbdd0718794a0e73b4c071fb3bc1e9a402",
+          "resultSha256": "ce26049dcf4692a06b2f1f77add74ac1ad11d708c6f4b9a67c7bf0cf53dc41cd",
+          "contextPaths": [
+            "src/types.ts",
+            "src/api/queue.ts",
+            "src/api/functions/resolve-symlink.ts"
+          ],
+          "diagnosticsCharacters": 0
+        },
+        {
+          "task": "task-1",
+          "state": "SUCCEEDED",
+          "payloadSha256": "533e0ed3bca2bb52f7ae5862f273fe435e2df6805bb3e649194167d2c3d57bae",
+          "resultSha256": "162215206ee7fb2a5fb5466378902b63232232c984158db95ed5206ab2bf3aa7",
+          "contextPaths": [
+            "src/types.ts",
+            "src/api/queue.ts",
+            "src/api/functions/walk-directory.ts"
+          ],
+          "diagnosticsCharacters": 0
+        }
+      ]
+    },
+    {
+      "runId": "fd115784-3a1c-4d28-8e60-ec26dbc8fbb3",
+      "originalSchema": "reposhift_python_v1",
+      "state": "FAILED",
+      "payloads": [
+        {
+          "task": "repair-1",
+          "state": "SUCCEEDED",
+          "payloadSha256": "48f871ff2f4f71c6f7f30710f8d9fdfd2d7d45777fc7a1d981b7785708f6f8b0",
+          "resultSha256": "01aaa0e7efc1b660eee430d73873140cdeba639cdd91d8c6d9339c2a726dea1f",
+          "contextPaths": [
+            "src/types.ts",
+            "src/api/queue.ts",
+            "src/api/functions/walk-directory.ts",
+            "src/api/functions/resolve-symlink.ts"
+          ],
+          "diagnosticsCharacters": 1105
+        },
+        {
+          "task": "repair-1-retry",
+          "state": "SUCCEEDED",
+          "payloadSha256": "dc72b1d7d8ac212a915a7796e242f15d1e5f5f19da72d939ffa2957ad17a70fc",
+          "resultSha256": "c0f035796f8c1b110256145d300b6d4f753c527ab3a937e71f0419ffcdde495f",
+          "contextPaths": [
+            "src/types.ts",
+            "src/api/queue.ts",
+            "src/api/functions/walk-directory.ts",
+            "src/api/functions/resolve-symlink.ts"
+          ],
+          "diagnosticsCharacters": 1223
+        },
+        {
+          "task": "repair-2",
+          "state": "RUNNING",
+          "payloadSha256": "53386cbe95bed28f8c3f1404ebc52ec21699f3b120570783ffc12f09882de1dd",
+          "resultSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "contextPaths": [
+            "src/types.ts",
+            "src/api/queue.ts",
+            "src/api/functions/walk-directory.ts",
+            "src/api/functions/resolve-symlink.ts"
+          ],
+          "diagnosticsCharacters": 1105
+        },
+        {
+          "task": "task-0",
+          "state": "SUCCEEDED",
+          "payloadSha256": "ca043ba3f7fdd27c97a440f439a2b9dbdd0718794a0e73b4c071fb3bc1e9a402",
+          "resultSha256": "ce26049dcf4692a06b2f1f77add74ac1ad11d708c6f4b9a67c7bf0cf53dc41cd",
+          "contextPaths": [
+            "src/types.ts",
+            "src/api/queue.ts",
+            "src/api/functions/resolve-symlink.ts"
+          ],
+          "diagnosticsCharacters": 0
+        },
+        {
+          "task": "task-1",
+          "state": "SUCCEEDED",
+          "payloadSha256": "533e0ed3bca2bb52f7ae5862f273fe435e2df6805bb3e649194167d2c3d57bae",
+          "resultSha256": "162215206ee7fb2a5fb5466378902b63232232c984158db95ed5206ab2bf3aa7",
+          "contextPaths": [
+            "src/types.ts",
+            "src/api/queue.ts",
+            "src/api/functions/walk-directory.ts"
+          ],
+          "diagnosticsCharacters": 0
+        }
+      ]
+    }
+  ],
+  "replayedSourceCommit": "4a8b167170a049b516fe3aed18dfe1f8ef4a1bdf",
+  "sourceSnapshotMatchedStoredPayload": true,
+  "runnerImage": "sha256:c87d7221532437ec6bf04504ac6bb3fdb1d29a05c2a59d244f9f1e3be92f453c",
+  "replayedBuilds": {
+    "initialSavedProposals": {
+      "code": 2,
+      "output": "\n> fdir@6.4.6 build\n> tsc\n\nsrc/api/functions/resolve-symlink.ts(8,23): error TS2724: '\"fs/promises\"' has no exported member named 'Stats'. Did you mean 'stat'?\nsrc/api/functions/resolve-symlink.ts(50,26): error TS1308: 'await' expressions are only allowed within async functions and at the top levels of modules.\nsrc/api/functions/resolve-symlink.ts(51,18): error TS1308: 'await' expressions are only allowed within async functions and at the top levels of modules.\nsrc/api/functions/walk-directory.ts(9,26): error TS2694: Namespace '\"fs/promises\"' has no exported member 'Dirent'.\nsrc/api/functions/walk-directory.ts(52,19): error TS2694: Namespace '\"fs/promises\"' has no exported member 'Dirent'.\nsrc/api/functions/walk-directory.ts(54,18): error TS2339: Property 'readdirSync' does not exist on type 'typeof import(\"fs/promises\")'.\n",
+      "durationMs": 3316
+    },
+    "savedChangedRepair": {
+      "code": 2,
+      "output": "\n> fdir@6.4.6 build\n> tsc\n\nsrc/api/functions/resolve-symlink.ts(8,23): error TS2724: '\"fs/promises\"' has no exported member named 'Stats'. Did you mean 'stat'?\nsrc/api/functions/resolve-symlink.ts(54,26): error TS1308: 'await' expressions are only allowed within async functions and at the top levels of modules.\nsrc/api/functions/resolve-symlink.ts(55,18): error TS1308: 'await' expressions are only allowed within async functions and at the top levels of modules.\nsrc/api/functions/walk-directory.ts(9,26): error TS2694: Namespace '\"fs/promises\"' has no exported member 'Dirent'.\nsrc/api/functions/walk-directory.ts(52,19): error TS2694: Namespace '\"fs/promises\"' has no exported member 'Dirent'.\nsrc/api/functions/walk-directory.ts(54,18): error TS2339: Property 'readdirSync' does not exist on type 'typeof import(\"fs/promises\")'.\n",
+      "durationMs": 2290
+    }
+  },
+  "diagnosticProgress": {
+    "initial": {
+      "schemaVersion": 1,
+      "records": [
+        {
+          "language": "typescript",
+          "tool": "tsc",
+          "stage": "build",
+          "category": "compiler",
+          "file": "src/api/functions/resolve-symlink.ts",
+          "line": 8,
+          "column": 23,
+          "errorIdentity": "TS2724",
+          "message": "'\"fs/promises\"' has no exported member named 'Stats'. Did you mean 'stat'?",
+          "symbols": [],
+          "causes": [],
+          "retryable": false,
+          "repairEligible": true
+        },
+        {
+          "language": "typescript",
+          "tool": "tsc",
+          "stage": "build",
+          "category": "compiler",
+          "file": "src/api/functions/resolve-symlink.ts",
+          "line": 50,
+          "column": 26,
+          "errorIdentity": "TS1308",
+          "message": "'await' expressions are only allowed within async functions and at the top levels of modules.",
+          "symbols": [],
+          "causes": [],
+          "retryable": false,
+          "repairEligible": true
+        },
+        {
+          "language": "typescript",
+          "tool": "tsc",
+          "stage": "build",
+          "category": "compiler",
+          "file": "src/api/functions/resolve-symlink.ts",
+          "line": 51,
+          "column": 18,
+          "errorIdentity": "TS1308",
+          "message": "'await' expressions are only allowed within async functions and at the top levels of modules.",
+          "symbols": [],
+          "causes": [],
+          "retryable": false,
+          "repairEligible": true
+        },
+        {
+          "language": "typescript",
+          "tool": "tsc",
+          "stage": "build",
+          "category": "compiler",
+          "file": "src/api/functions/walk-directory.ts",
+          "line": 9,
+          "column": 26,
+          "errorIdentity": "TS2694",
+          "message": "Namespace '\"fs/promises\"' has no exported member 'Dirent'.",
+          "symbols": [],
+          "causes": [],
+          "retryable": false,
+          "repairEligible": true
+        },
+        {
+          "language": "typescript",
+          "tool": "tsc",
+          "stage": "build",
+          "category": "compiler",
+          "file": "src/api/functions/walk-directory.ts",
+          "line": 52,
+          "column": 19,
+          "errorIdentity": "TS2694",
+          "message": "Namespace '\"fs/promises\"' has no exported member 'Dirent'.",
+          "symbols": [],
+          "causes": [],
+          "retryable": false,
+          "repairEligible": true
+        },
+        {
+          "language": "typescript",
+          "tool": "tsc",
+          "stage": "build",
+          "category": "compiler",
+          "file": "src/api/functions/walk-directory.ts",
+          "line": 54,
+          "column": 18,
+          "errorIdentity": "TS2339",
+          "message": "Property 'readdirSync' does not exist on type 'typeof import(\"fs/promises\")'.",
+          "symbols": [],
+          "causes": [],
+          "retryable": false,
+          "repairEligible": true
+        }
+      ],
+      "fingerprint": "205b086fc7364107d4e860aad9f2247ae32031fb070d18ca1ee37eb89b7ee583"
+    },
+    "afterSavedRepair": {
+      "schemaVersion": 1,
+      "records": [
+        {
+          "language": "typescript",
+          "tool": "tsc",
+          "stage": "build",
+          "category": "compiler",
+          "file": "src/api/functions/resolve-symlink.ts",
+          "line": 8,
+          "column": 23,
+          "errorIdentity": "TS2724",
+          "message": "'\"fs/promises\"' has no exported member named 'Stats'. Did you mean 'stat'?",
+          "symbols": [],
+          "causes": [],
+          "retryable": false,
+          "repairEligible": true
+        },
+        {
+          "language": "typescript",
+          "tool": "tsc",
+          "stage": "build",
+          "category": "compiler",
+          "file": "src/api/functions/resolve-symlink.ts",
+          "line": 54,
+          "column": 26,
+          "errorIdentity": "TS1308",
+          "message": "'await' expressions are only allowed within async functions and at the top levels of modules.",
+          "symbols": [],
+          "causes": [],
+          "retryable": false,
+          "repairEligible": true
+        },
+        {
+          "language": "typescript",
+          "tool": "tsc",
+          "stage": "build",
+          "category": "compiler",
+          "file": "src/api/functions/resolve-symlink.ts",
+          "line": 55,
+          "column": 18,
+          "errorIdentity": "TS1308",
+          "message": "'await' expressions are only allowed within async functions and at the top levels of modules.",
+          "symbols": [],
+          "causes": [],
+          "retryable": false,
+          "repairEligible": true
+        },
+        {
+          "language": "typescript",
+          "tool": "tsc",
+          "stage": "build",
+          "category": "compiler",
+          "file": "src/api/functions/walk-directory.ts",
+          "line": 9,
+          "column": 26,
+          "errorIdentity": "TS2694",
+          "message": "Namespace '\"fs/promises\"' has no exported member 'Dirent'.",
+          "symbols": [],
+          "causes": [],
+          "retryable": false,
+          "repairEligible": true
+        },
+        {
+          "language": "typescript",
+          "tool": "tsc",
+          "stage": "build",
+          "category": "compiler",
+          "file": "src/api/functions/walk-directory.ts",
+          "line": 52,
+          "column": 19,
+          "errorIdentity": "TS2694",
+          "message": "Namespace '\"fs/promises\"' has no exported member 'Dirent'.",
+          "symbols": [],
+          "causes": [],
+          "retryable": false,
+          "repairEligible": true
+        },
+        {
+          "language": "typescript",
+          "tool": "tsc",
+          "stage": "build",
+          "category": "compiler",
+          "file": "src/api/functions/walk-directory.ts",
+          "line": 54,
+          "column": 18,
+          "errorIdentity": "TS2339",
+          "message": "Property 'readdirSync' does not exist on type 'typeof import(\"fs/promises\")'.",
+          "symbols": [],
+          "causes": [],
+          "retryable": false,
+          "repairEligible": true
+        }
+      ],
+      "fingerprint": "205b086fc7364107d4e860aad9f2247ae32031fb070d18ca1ee37eb89b7ee583"
+    },
+    "policy": "stops before another model repair; offline replay only, not a completed migration"
+  },
+  "promptReconstruction": {
+    "wireCapture": false,
+    "basis": "Stored exact task payloads, unchanged manifest and historical provider source; not archived HTTP bytes. Earlier uncommitted prompts cannot all be reconstructed.",
+    "requests": [
+      {
+        "task": "task-0",
+        "requestSha256": "1129d33449e4dcc20980b9006190a3e2de3e251aa13de7d29a096528166da693",
+        "systemCharacters": 874,
+        "userCharacters": 7022,
+        "contextPaths": [
+          "src/types.ts",
+          "src/api/queue.ts",
+          "src/api/functions/resolve-symlink.ts"
+        ],
+        "originalPaths": [],
+        "diagnosticsCharacters": 0
+      },
+      {
+        "task": "task-1",
+        "requestSha256": "0283374dbe7ae2336a0b8deb5b56c47e7cb3ea3929232047d923e6dfdda9b9ec",
+        "systemCharacters": 874,
+        "userCharacters": 6122,
+        "contextPaths": [
+          "src/types.ts",
+          "src/api/queue.ts",
+          "src/api/functions/walk-directory.ts"
+        ],
+        "originalPaths": [],
+        "diagnosticsCharacters": 0
+      },
+      {
+        "task": "repair-1",
+        "requestSha256": "0d5f82e6b04e6ee19556a78b1aa00cdddb4fc49cc8857de6f748fc72507b2a49",
+        "systemCharacters": 874,
+        "userCharacters": 14040,
+        "contextPaths": [
+          "src/types.ts",
+          "src/api/queue.ts",
+          "src/api/functions/walk-directory.ts",
+          "src/api/functions/resolve-symlink.ts"
+        ],
+        "originalPaths": [
+          "src/api/functions/walk-directory.ts",
+          "src/api/functions/resolve-symlink.ts"
+        ],
+        "diagnosticsCharacters": 1105
+      },
+      {
+        "task": "repair-1-retry",
+        "requestSha256": "067244605c59b85544287ef0c674eca51e026cff7954d87d28ee53a76d0f6e31",
+        "systemCharacters": 874,
+        "userCharacters": 14159,
+        "contextPaths": [
+          "src/types.ts",
+          "src/api/queue.ts",
+          "src/api/functions/walk-directory.ts",
+          "src/api/functions/resolve-symlink.ts"
+        ],
+        "originalPaths": [
+          "src/api/functions/walk-directory.ts",
+          "src/api/functions/resolve-symlink.ts"
+        ],
+        "diagnosticsCharacters": 1223
+      },
+      {
+        "task": "repair-2",
+        "requestSha256": "7fdffef5823735373020026cd523eb565d0c4b41f115af4671f656b18ea030dd",
+        "systemCharacters": 874,
+        "userCharacters": 14124,
+        "contextPaths": [
+          "src/types.ts",
+          "src/api/queue.ts",
+          "src/api/functions/walk-directory.ts",
+          "src/api/functions/resolve-symlink.ts"
+        ],
+        "originalPaths": [
+          "src/api/functions/walk-directory.ts",
+          "src/api/functions/resolve-symlink.ts"
+        ],
+        "diagnosticsCharacters": 1105
+      }
+    ]
+  },
+  "scopeAnalysis": [
+    {
+      "runId": "84deff66-5068-4b7b-ada2-5b4b68299d43",
+      "task": "task-0",
+      "path": "src/api/functions/resolve-symlink.ts",
+      "target": "resolveSymlinksAsync",
+      "fullCharacters": 2336,
+      "editableCharacters": 577,
+      "targetFound": true,
+      "protectedSourceChanged": true,
+      "changedFromTaskInput": true
+    },
+    {
+      "runId": "567518b6-b0c3-49b7-bdaa-7472f8b79dd1",
+      "task": "task-0",
+      "path": "src/api/functions/resolve-symlink.ts",
+      "target": "resolveSymlinksAsync",
+      "fullCharacters": 2336,
+      "editableCharacters": 577,
+      "targetFound": true,
+      "protectedSourceChanged": true,
+      "changedFromTaskInput": true
+    },
+    {
+      "runId": "567518b6-b0c3-49b7-bdaa-7472f8b79dd1",
+      "task": "task-1",
+      "path": "src/api/functions/walk-directory.ts",
+      "target": "walkAsync",
+      "fullCharacters": 1468,
+      "editableCharacters": 533,
+      "targetFound": false,
+      "protectedSourceChanged": true,
+      "changedFromTaskInput": true
+    },
+    {
+      "runId": "7a1332ca-f250-4a93-bd46-26c3db18dbc6",
+      "task": "repair-1",
+      "path": "src/api/functions/walk-directory.ts",
+      "target": "walkAsync",
+      "fullCharacters": 1624,
+      "editableCharacters": 692,
+      "targetFound": true,
+      "protectedSourceChanged": false,
+      "changedFromTaskInput": false
+    },
+    {
+      "runId": "7a1332ca-f250-4a93-bd46-26c3db18dbc6",
+      "task": "repair-1",
+      "path": "src/api/functions/resolve-symlink.ts",
+      "target": "resolveSymlinksAsync",
+      "fullCharacters": 2284,
+      "editableCharacters": 525,
+      "targetFound": true,
+      "protectedSourceChanged": false,
+      "changedFromTaskInput": false
+    },
+    {
+      "runId": "7a1332ca-f250-4a93-bd46-26c3db18dbc6",
+      "task": "repair-1-retry",
+      "path": "src/api/functions/walk-directory.ts",
+      "target": "walkAsync",
+      "fullCharacters": 1624,
+      "editableCharacters": 692,
+      "targetFound": true,
+      "protectedSourceChanged": false,
+      "changedFromTaskInput": false
+    },
+    {
+      "runId": "7a1332ca-f250-4a93-bd46-26c3db18dbc6",
+      "task": "repair-1-retry",
+      "path": "src/api/functions/resolve-symlink.ts",
+      "target": "resolveSymlinksAsync",
+      "fullCharacters": 2284,
+      "editableCharacters": 525,
+      "targetFound": true,
+      "protectedSourceChanged": false,
+      "changedFromTaskInput": false
+    },
+    {
+      "runId": "7a1332ca-f250-4a93-bd46-26c3db18dbc6",
+      "task": "task-0",
+      "path": "src/api/functions/resolve-symlink.ts",
+      "target": "resolveSymlinksAsync",
+      "fullCharacters": 2336,
+      "editableCharacters": 577,
+      "targetFound": true,
+      "protectedSourceChanged": false,
+      "changedFromTaskInput": true
+    },
+    {
+      "runId": "7a1332ca-f250-4a93-bd46-26c3db18dbc6",
+      "task": "task-1",
+      "path": "src/api/functions/walk-directory.ts",
+      "target": "walkAsync",
+      "fullCharacters": 1468,
+      "editableCharacters": 533,
+      "targetFound": true,
+      "protectedSourceChanged": true,
+      "changedFromTaskInput": true
+    },
+    {
+      "runId": "2173841b-fac6-4226-8c4f-69a8ac0a8553",
+      "task": "repair-1",
+      "path": "src/api/functions/walk-directory.ts",
+      "target": "walkAsync",
+      "fullCharacters": 1638,
+      "editableCharacters": 694,
+      "targetFound": true,
+      "protectedSourceChanged": false,
+      "changedFromTaskInput": false
+    },
+    {
+      "runId": "2173841b-fac6-4226-8c4f-69a8ac0a8553",
+      "task": "repair-1",
+      "path": "src/api/functions/resolve-symlink.ts",
+      "target": "resolveSymlinksAsync",
+      "fullCharacters": 2370,
+      "editableCharacters": 598,
+      "targetFound": true,
+      "protectedSourceChanged": false,
+      "changedFromTaskInput": false
+    },
+    {
+      "runId": "2173841b-fac6-4226-8c4f-69a8ac0a8553",
+      "task": "repair-1-retry",
+      "path": "src/api/functions/walk-directory.ts",
+      "target": "walkAsync",
+      "fullCharacters": 1638,
+      "editableCharacters": 694,
+      "targetFound": true,
+      "protectedSourceChanged": false,
+      "changedFromTaskInput": false
+    },
+    {
+      "runId": "2173841b-fac6-4226-8c4f-69a8ac0a8553",
+      "task": "repair-1-retry",
+      "path": "src/api/functions/resolve-symlink.ts",
+      "target": "resolveSymlinksAsync",
+      "fullCharacters": 2370,
+      "editableCharacters": 598,
+      "targetFound": true,
+      "protectedSourceChanged": false,
+      "changedFromTaskInput": true
+    },
+    {
+      "runId": "2173841b-fac6-4226-8c4f-69a8ac0a8553",
+      "task": "task-0",
+      "path": "src/api/functions/resolve-symlink.ts",
+      "target": "resolveSymlinksAsync",
+      "fullCharacters": 2336,
+      "editableCharacters": 577,
+      "targetFound": true,
+      "protectedSourceChanged": true,
+      "changedFromTaskInput": true
+    },
+    {
+      "runId": "2173841b-fac6-4226-8c4f-69a8ac0a8553",
+      "task": "task-1",
+      "path": "src/api/functions/walk-directory.ts",
+      "target": "walkAsync",
+      "fullCharacters": 1468,
+      "editableCharacters": 533,
+      "targetFound": true,
+      "protectedSourceChanged": true,
+      "changedFromTaskInput": true
+    },
+    {
+      "runId": "fd115784-3a1c-4d28-8e60-ec26dbc8fbb3",
+      "task": "repair-1",
+      "path": "src/api/functions/walk-directory.ts",
+      "target": "walkAsync",
+      "fullCharacters": 1638,
+      "editableCharacters": 694,
+      "targetFound": true,
+      "protectedSourceChanged": false,
+      "changedFromTaskInput": false
+    },
+    {
+      "runId": "fd115784-3a1c-4d28-8e60-ec26dbc8fbb3",
+      "task": "repair-1",
+      "path": "src/api/functions/resolve-symlink.ts",
+      "target": "resolveSymlinksAsync",
+      "fullCharacters": 2370,
+      "editableCharacters": 598,
+      "targetFound": true,
+      "protectedSourceChanged": false,
+      "changedFromTaskInput": false
+    },
+    {
+      "runId": "fd115784-3a1c-4d28-8e60-ec26dbc8fbb3",
+      "task": "repair-1-retry",
+      "path": "src/api/functions/walk-directory.ts",
+      "target": "walkAsync",
+      "fullCharacters": 1638,
+      "editableCharacters": 694,
+      "targetFound": true,
+      "protectedSourceChanged": false,
+      "changedFromTaskInput": false
+    },
+    {
+      "runId": "fd115784-3a1c-4d28-8e60-ec26dbc8fbb3",
+      "task": "repair-1-retry",
+      "path": "src/api/functions/resolve-symlink.ts",
+      "target": "resolveSymlinksAsync",
+      "fullCharacters": 2370,
+      "editableCharacters": 598,
+      "targetFound": true,
+      "protectedSourceChanged": false,
+      "changedFromTaskInput": true
+    },
+    {
+      "runId": "fd115784-3a1c-4d28-8e60-ec26dbc8fbb3",
+      "task": "task-0",
+      "path": "src/api/functions/resolve-symlink.ts",
+      "target": "resolveSymlinksAsync",
+      "fullCharacters": 2336,
+      "editableCharacters": 577,
+      "targetFound": true,
+      "protectedSourceChanged": true,
+      "changedFromTaskInput": true
+    },
+    {
+      "runId": "fd115784-3a1c-4d28-8e60-ec26dbc8fbb3",
+      "task": "task-1",
+      "path": "src/api/functions/walk-directory.ts",
+      "target": "walkAsync",
+      "fullCharacters": 1468,
+      "editableCharacters": 533,
+      "targetFound": true,
+      "protectedSourceChanged": true,
+      "changedFromTaskInput": true
+    }
+  ],
+  "modelRequestsMade": 0,
+  "paidInference": false,
+  "published": false,
+  "acceptanceChanged": false,
+  "limits": [
+    "Historical exact wire requests and contemporaneous resource traces were not archived.",
+    "Earlier uncommitted prompt/profile versions cannot all be reconstructed.",
+    "The Linux permission defect does not establish the Mac intermittent failures root cause.",
+    "No model speedup, token reduction or migration success follows from offline policy replay."
+  ],
+  "profileManifestSha256": "3c1a664e5cee2b2c4c65108d052f4bc719e14836ae83ef46dc70990d3663b797",
+  "reconstructedProviderSourceSha256": "a2a9b24592e3a7d6feaea26648f4498e471a7489544f7193bd6e1d94aaaa57bb",
+  "scopeAdapterIntegrated": false,
+  "historicalLedgerSha256": "0c572ff6a1f21949dfc123b46b41e4b24daeac3b672f3d19d878b917107c68c9"
+}

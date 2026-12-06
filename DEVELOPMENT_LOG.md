@@ -518,3 +518,51 @@ the same configuration is not evidence of progress. The next core step is a
 review of the model's instruction/repair failure using these preserved responses;
 any subsequent attempt must keep the original acceptance gates. A reference
 delivery is still not an autonomous-model delivery.
+
+## December 5, 2026 — Baseline diagnostics and offline M1c continuation
+
+User authorized the bounded next-stage sequence, retaining all failed records,
+the canonical runtime and original acceptance, and withholding source pushes,
+paid inference and benchmark expansion. The comprehensive handoff remains the
+unchanged historical audit artifact.
+
+Read the actual public CI log for run 45157055584: first original SDK fixture build
+failed, with phase output discarded before the assertion. The two local audit
+failures likewise lacked phase output; neither is retroactively explained by a
+later pass. Added unique per-phase fixture receipts and frozen image identity,
+preserving hidden-output privacy and the last successful summary. A Linux control
+reproduced EACCES for an input root owned by UID 1001, mode 0700, with compiler
+UID 1000; mode 0755 passes unchanged. Public fixture roots now enforce readable
+mode. This addresses a proven portability defect, not a proven Mac root cause.
+The original-flow observer and first instrumented run each passed 20 controls;
+that observation alone does not resolve the historical incident.
+
+Read all eight model runs from their original public/canonical schemas without
+mutation. Replayed the latest exact initial and changed-repair patches against
+the original pinned source/image; each reproduces six compiler errors. Latest
+four completed task results are identical between the last two runs. Five latest
+request bodies can be reconstructed from saved payloads and historical provider
+source; older uncommitted wire bodies/resource traces cannot all be recovered.
+No inference or actual token reservation was made by reconstruction.
+
+Added recognized plain-tsc diagnostic records and multiset progress fingerprints.
+A later changed repair with the same compiler errors now fails before another
+repair task; location shifts are not progress, reduced multiplicity is. Same-round
+recovery and unknown failure formats do not trigger false compiler classification.
+Eight pure cases and a real durable coordinator test passed, including preservation
+of both diagnostics and absence of repair-2. Three new Node cases prove retained
+failed diagnostics, unchanged negative-control assertions and readable fixture roots.
+
+Current continuation verification: **185 Python tests passed**, one existing dependency warning; **21 Node unit tests**, **20 integration tests** and **20 fixture controls** passed. Build/lint/format and whitespace checks passed. A fresh fdir reference run passed its unchanged 103 original tests and independent/protected checks with zero model requests and the same `decac5e42a856b3613d6360419f4085aa23f1cba` result tree. See [next-stage evidence](docs/evidence/2026-12-05-next-stage.json). These passes do not resolve the historical Mac incident or make remote CI green; no live model migration or PR was produced.
+
+Prepared one function-scoped local-model experiment and explicit adapter/security
+prerequisites; did not execute it. Full-file output remains the canonical provider
+format today. A stronger Azure comparison remains a separate future decision with
+monetary reservation enforcement and explicit deployment/spend authorization.
+Substantive Python/Java and mock-only agent/security work are prepared as bounded
+workstreams, not presented as completed source modernization or live agents.
+
+Fixture receipt/readability slice committed locally as `853f92c`. The subsequent
+diagnostic/progress and offline-analysis slice uses the same tested working-tree
+code hashes recorded in the next-stage receipt. Neither slice is pushed. The
+comprehensive audit handoff remains a separate, unchanged untracked artifact.

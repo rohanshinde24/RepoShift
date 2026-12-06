@@ -303,6 +303,8 @@ Python owns the FastAPI service, coordinator, workers, PostgreSQL state, model a
 
 ## Troubleshooting and cleanup
 
+The December 5 baseline investigation adds [retained fixture diagnostics](docs/operations/fixture-baseline.md). `npm run fixtures:verify` writes a unique `reports/local/fixture-controls-<uuid>.json` with actual phase results even on failure. Historical local fixture failures remain unresolved; passing rechecks alone do not clear them. The latest [M1c offline analysis](docs/migrations/fdir-offline-diagnosis.md) preserves all eight model attempts and prepares a scoped-edit experiment without running inference.
+
 - If Docker checks cannot start, run `docker info`, start the Docker daemon, then rebuild the runner image.
 - If Python says the compiler helper is missing, rerun `npm ci` and `npm run build`.
 - If PostgreSQL connection fails on port 55432, run `docker compose up -d --wait` and check whether another service is using that port.

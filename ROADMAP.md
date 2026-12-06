@@ -22,7 +22,7 @@ M1d need not rely on paid models: deterministic Python/Java changes are appropri
 ## Immediate sequence
 
 1. R0 is complete locally; preserve its commits, pinned inputs and all reproduction evidence, including the host-suspend failure. Public source publication remains unauthorized. Use a stable checkout and keep the local host awake for deadline-bound workflows.
-2. Resume M1c with actual local inference and unchanged fdir acceptance. Separate infrastructure, provider-protocol and generated-code failures. Freeze the selected local weight digest/configuration and retain every attempt. Paid Azure inference and benchmark campaigns remain held; Azure needs explicit deployment/budget approval and an enforced cap before a live smoke test. Existing token limits are not a dollar cap.
+2. Diagnose the December 5 fixture incident and M1c offline before any further inference. Capture failed phase output, resolve reproduced defects without relabeling historical failures, and use saved payload/patch/compiler evidence to select one new hypothesis. The scoped-edit experiment is prepared in `docs/migrations/fdir-offline-diagnosis.md`; its compiler-backed scope adapter and controls are prerequisites, not a completed capability. Retain unchanged fdir acceptance, pinned weights/configuration and every attempt. Paid Azure inference and benchmark campaigns remain held; Azure needs explicit deployment/budget approval and an enforced cap before a live smoke test. Existing token limits are not a dollar cap.
 3. Preserve M1b storage isolation and narrow Python/Java deliveries. Current continuation authorizes selecting substantive source migrations; inspect real candidates and tool requirements, define new contracts and pass untouched baselines before changing them. Do not relabel configuration support as source modernization.
 4. Strengthen typed plan validation, diagnostics, bounded repair/rollback and essential execution hardening based on these workflows. Prepare evaluation contracts without running campaigns. No new orchestration framework, enterprise identity or speculative agent layer belongs in this core slice.
 
@@ -44,3 +44,19 @@ as part of this core task.
 ## Milestone report contract
 
 For each completed gate, record source/implementation/environment identities, exact commands and outcomes, failed attempts and pre-existing failures, scope of measured metrics, decisions/tradeoffs, remaining risks, and the next gate in DEVELOPMENT_LOG. A red or unexecuted check cannot become a pass by editing a test, assertion, hidden check, or compiler setting. Changed acceptance requires a new version and an explicit rationale before the next run.
+
+## December 5 continuation status
+
+The historical R0/M0 completions remain recorded, but a new local fixture incident
+and red public CI prevent an all-green current release claim. Per-phase unique
+receipts and a reproduced Linux UID/private-root fix are implemented; the Mac
+intermittent failure cause remains open. M1c offline analysis covers all eight
+original-schema attempts, including exact stored payloads and saved-patch replay.
+Only the latest request bodies with sufficient provenance can be reconstructed.
+
+M3 gains a narrow plain-tsc diagnostic/fingerprint slice and tested no-progress
+termination after an ineffective changed repair. It does not add universal error
+classification, rollback, replanning or a new orchestration engine. M2 scope and
+substantive source migrations remain open. Paid inference, benchmarks, source
+pushes and live advanced-agent integration remain held. See the linked baseline
+and offline-analysis documents for current evidence and one next experiment.

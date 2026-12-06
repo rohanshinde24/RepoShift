@@ -106,3 +106,22 @@ Each capability advertises its demonstrated status. An unknown language or build
 | Delay incremental indexing/cache design | First record correctness, file identities and invalidation needs on real migrations; do not introduce stale semantic caches prematurely |
 
 Production separation of control plane and workers is a deployment goal. Current workers are local processes with control-plane privileges, not separately authenticated remote executors. See [SECURITY.md](SECURITY.md).
+
+## December 5 diagnostic progress slice
+
+`reposhift/diagnostics.py` parses recognized plain TypeScript compiler failures
+into schema-v1 records and a location-independent multiset fingerprint. Unknown
+formats/infrastructure failures remain unclassified. `workflow.execute` persists
+build diagnostics and a checkpointed fingerprint, permits same-round recovery,
+clears it after success and terminates when a later changed repair leaves the
+same compiler errors. Existing tests and final verification remain authoritative.
+This is not semantic root-cause inference or general rollback.
+
+The fixture harness resolves one image per run and writes unique version-2 phase
+receipts before assertions, retaining build/visible diagnostics without exposing
+hidden output. Only reviewed public fixture temporary roots are made readable
+across host/container UIDs. Production sandbox privileges are unchanged.
+
+The proposed model-facing function-scope adapter is not integrated. Existing full
+file patches, provenance guards, leases, checkpoint replay and exact-tree publisher
+remain canonical. See `docs/migrations/fdir-offline-diagnosis.md`.
