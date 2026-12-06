@@ -65,3 +65,22 @@ def test_profile_explains_cycle_completion_and_visitor_error_regressions():
     diagnostics = compiler("repository-diagnostics", files=catches_visitor)
     assert any("visitor exceptions" in message for message in diagnostics)
     assert compiler("repository-diagnostics", files=files) == []
+
+
+def test_profile_rejects_the_preserved_scoped_candidate_without_changing_it():
+    fixture = json.loads((ROOT / "python_tests/fixtures/fdir-scoped-rejected.json").read_text())
+    receipt = json.loads((ROOT / "docs/evidence/2026-12-05-m1c-scoped-retry.json").read_text())
+    from reposhift.core import digest
+
+    files = {edit["path"]: edit["content"] for edit in fixture["edits"]}
+    expected = {
+        operation["path"]: operation["resultFileHash"]
+        for value in receipt["scopeProvenance"].values()
+        for operation in value["operations"]
+    }
+    assert {path: digest(content) for path, content in files.items()} == expected
+    assert fixture["runId"] == receipt["runId"]
+    assert not compiler("assert", files=files, recipe=recipe("fdir-fs-promises"))
+    diagnostics = compiler("repository-diagnostics", files=files)
+    for path in files:
+        assert any(path in message and "visitor exceptions" in message for message in diagnostics)

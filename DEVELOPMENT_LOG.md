@@ -622,3 +622,36 @@ model retry, paid call, benchmark, publication or source push occurred.
 Next: cover and reject visitor exceptions captured by filesystem-error handlers
 under the existing contract before another model attempt. See
 `docs/evidence/2026-12-05-m1c-scoped-retry.json` and its portable diagnostic.
+
+## December 5, 2026 — visitor-exception verification
+
+Closed the concrete verification gap from the scoped attempt without changing
+the migration requirements. Source diagnostics now reject downstream promise
+rejection handlers after visitor callbacks, including local aliases and later
+`.then` rejection handlers. Independent compiled-code controls exercise visitor
+throws on directory success/failure and symlink success with suppression enabled
+and disabled. All six must complete in a child process with a fresh nonce; early
+successful exit fails final verification.
+
+Preserved the exact rejected modules as hash-checked negative fixtures. The old
+checker accepts them; the new checker rejects both. Runner regression controls
+also bypass the source checker and separately reject each saved helper, an
+early-exit variant and a suppression-only swallowing variant. The reference
+remains the positive control. These are offline verification tests, not model
+attempts or benchmarks.
+
+The original manifest, source pin, reference, 103-test suite, runner image and
+limits remain unchanged. The hidden checker implementation and profile hash
+change for new runs. Historical run rows and their old profile identities remain
+untouched. Final verification is recorded in
+`docs/evidence/2026-12-05-visitor-exception-verification.json`. Further inference,
+benchmarks, publication and source pushes remain held.
+
+Final verification passed 203 Python tests (one existing dependency warning),
+66 Node unit tests, 20 integration tests, 20 fixture controls and
+build/lint/format/whitespace checks. Canonical reference run `43f10904` completed
+with zero model requests, unchanged 103-test completion, the independent visitor
+checks, and the reviewed `decac5e42a856b3613d6360419f4085aa23f1cba` tree. All nine
+historical attempt rows compare equal before/after; the ledger and original retry
+receipt are byte-for-byte unchanged. The test database was stopped with its data
+volume preserved.

@@ -1,5 +1,11 @@
 # fdir M1c offline diagnosis and next experiment
 
+The subsequently authorized [verification fix](../contracts/fdir-visitor-exceptions.md)
+now rejects the preserved retry using source diagnostics and independent compiled
+visitor controls. The manifest and original 103 tests are unchanged. The original
+attempt and its manual rejection remain intact; no further model retry is part
+of that fix. The proposal and findings below retain their historical context.
+
 ## Subsequent bounded retry: rejected at manual review
 
 The authorized scoped retry ran once at `018aa57`, using the same installed coder

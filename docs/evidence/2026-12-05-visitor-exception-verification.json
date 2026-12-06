@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "startingCommit": "73099e86c4418862531fdf1eaaf773628ad637f9",
+  "purpose": "Enforce the existing visitor-exception contract without further model inference",
+  "implementationHash": "1b7fc6e15c15953d5c07609cc487abb6ceed7dba914cb38d29b3eb6a77ad4dd1",
+  "fileSha256": {
+    "src/repository-verification.ts": "b2c2b549b7ff64b72d3599c6773631ccf0473a362690bbda219655582df068fb",
+    "profiles/fdir-fs-promises/hidden.cjs": "24956726dd1007a27d02563e1da0413559cd9c64c6bc21ef830f9a9a26b90763",
+    "tests/repository-verification.test.ts": "d663d1b84eab8bd34a36d479c05ffaa907578c5abc26d28fa74fff7f0e7cc7e8",
+    "python_tests/test_repository_profile.py": "f22d57d1b76d564e3cc5a57ffe00932f5439527a15c8e6440a7639b8bc032050",
+    "python_tests/test_fdir_visitor_runner.py": "fcc43709d9fb7d65adb377a676a50d3ace95f0434127be80bf8a382a66b849c3",
+    "python_tests/fixtures/fdir-scoped-rejected.json": "00df46819b9c6dc4dffa760ff036b9fa2ebe4ab11c593844109fd10a8b1ec7ea"
+  },
+  "acceptance": {
+    "requirementsUnchanged": true,
+    "manifestSha256": "3c1a664e5cee2b2c4c65108d052f4bc719e14836ae83ef46dc70990d3663b797",
+    "originalTestCount": 103,
+    "sourceCommit": "4a8b167170a049b516fe3aed18dfe1f8ef4a1bdf",
+    "sourceTree": "47e91e9b2d1a91e671ed4362a1c191aa461b85af",
+    "runnerImage": "sha256:c87d7221532437ec6bf04504ac6bb3fdb1d29a05c2a59d244f9f1e3be92f453c",
+    "referenceUnchanged": true,
+    "runnerAndDockerfileUnchanged": true,
+    "previousProfileHash": "5b329bc678cb54d336df3adc35fd4f67c9e699a1169b7eceaf255b44376c2f05",
+    "newProfileHash": "c7477ea340d2d9d8e294814254042aa5dad797320caa513e3b9ab45008df93b5",
+    "profileChangeReason": "Trusted hidden-check implementation now covers already-required visitor exception isolation; historical checkpoints are not rewritten"
+  },
+  "staticRegression": {
+    "oldCommit": "73099e8",
+    "runId": "ff17c12e-1868-4bb4-9b73-736907041196",
+    "before": true,
+    "after": false,
+    "diagnostics": [
+      "src/api/functions/walk-directory.ts: do not catch visitor exceptions as filesystem errors; use then(success, onFsError)",
+      "src/api/functions/resolve-symlink.ts: do not catch visitor exceptions as filesystem errors; use then(success, onFsError)"
+    ]
+  },
+  "independentControls": {
+    "receiptSha256": "b98ba059d542f105f614c7fdf72a5073740012b838cf07ee0dabee784b916a57",
+    "image": "sha256:c87d7221532437ec6bf04504ac6bb3fdb1d29a05c2a59d244f9f1e3be92f453c",
+    "bypassesStaticChecker": true,
+    "visitorScenariosPerPositiveControl": 6,
+    "results": [
+      {
+        "control": "reference",
+        "code": 0,
+        "outputSha256": "cd6cf5e04f5f3900ef97451c7f5eed88f88128df7997ecd9f1ec000df34524af"
+      },
+      {
+        "control": "src/api/functions/resolve-symlink.ts",
+        "code": 1,
+        "outputSha256": "a2cd1e31e5b56d88a2462ca384dd7da4d2681df249cfb18cca2566d85513243c"
+      },
+      {
+        "control": "src/api/functions/walk-directory.ts",
+        "code": 1,
+        "outputSha256": "f6d835ce121e7b43bcbe984d7fa7616438ab5b5afaa0ee1ee90aadf46ecfdb98"
+      },
+      {
+        "control": "early-exit",
+        "code": 1,
+        "outputSha256": "ec8a62e2e23b9afaeea3eedc2fa43bb97bb5db4fd07358006c3d9aabf3b4a7b5"
+      },
+      {
+        "control": "suppressed-errors-only",
+        "code": 1,
+        "outputSha256": "4d10463ec3e2a74d3d69a5426efe4546be7dcc451302f0aaa218c7d7d5572ee5"
+      }
+    ]
+  },
+  "checks": {
+    "steps": [
+      {
+        "name": "node-unit",
+        "exitCode": 0,
+        "seconds": 1.55
+      },
+      {
+        "name": "python-full",
+        "exitCode": 0,
+        "seconds": 431.38
+      },
+      {
+        "name": "node-integration",
+        "exitCode": 0,
+        "seconds": 51.79
+      },
+      {
+        "name": "fixture-controls",
+        "exitCode": 0,
+        "seconds": 89.39
+      },
+      {
+        "name": "fdir-reference",
+        "exitCode": 0,
+        "seconds": 18.3
+      }
+    ],
+    "pythonPassed": 203,
+    "nodeUnitPassed": 66,
+    "nodeIntegrationPassed": 20,
+    "fixtureControls": 20,
+    "buildLintFormatRuffWhitespace": "passed",
+    "rawLogSha256": {
+      "node-unit": "e4d65d105ffae3163baf56aa6b8562cdb8309b2fc1d0f634708f7b812ef62798",
+      "python-full": "cb079a384532b6465162d81c536f8cafcebb06e2e466422f40cd3d3d85c8400e",
+      "node-integration": "748e8fa7393e0ae73ecfa3f7e115b0c60cfe3bbffb74e672ce1cd928e542f72a",
+      "fixture-controls": "ae8c5accf2f38630f3350ff975d6fe87ca9663ed3df6bcd19e35389db1aa423b",
+      "fdir-reference": "39e904add7527e528848f816769e45586924bd9a133bbb6dd61efdc749976553"
+    }
+  },
+  "canonicalReference": {
+    "runId": "43f10904-9f04-447a-9f44-851ff7b61f56",
+    "provider": "reference",
+    "state": "COMPLETE",
+    "verification": {
+      "hidden": true,
+      "passed": true,
+      "forbidden": [],
+      "migration": true,
+      "regression": null
+    },
+    "requests": 0,
+    "repairs": 0,
+    "upstreamTests": {
+      "passed": 103,
+      "failed": 0,
+      "skipped": 0
+    },
+    "independentHiddenCode": 0,
+    "resultTree": "decac5e42a856b3613d6360419f4085aa23f1cba"
+  },
+  "preservation": {
+    "historicalRowsCompared": 9,
+    "allUnchanged": true,
+    "beforeSha256": "a61fc345ad3ff39b7cc70a9b08edecc7563b2929690988bc941045d4d6d59954",
+    "afterSha256": "a61fc345ad3ff39b7cc70a9b08edecc7563b2929690988bc941045d4d6d59954",
+    "scopedAttempt": "ff17c12e-1868-4bb4-9b73-736907041196",
+    "scopedAutomatedStatePreserved": "COMPLETE",
+    "scopedManualOutcomePreserved": "REJECTED",
+    "attemptLedgerUnchanged": true,
+    "originalRetryReceiptUnchanged": true
+  },
+  "limitations": "Source diagnostics follow local aliases conservatively, not general interprocedural promise analysis. Six behavioral visitor scenarios complement existing real-filesystem checks and manual review; no universal proof is claimed.",
+  "holds": {
+    "furtherInference": true,
+    "benchmarks": true,
+    "sourcePushes": true,
+    "publication": true,
+    "M1cComplete": false
+  }
+}

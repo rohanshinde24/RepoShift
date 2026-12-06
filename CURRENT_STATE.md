@@ -1,5 +1,28 @@
 # Current state
 
+## December 5 visitor-exception verification fix
+
+Verification now rejects the saved scoped candidate's downstream promise catches
+and later `.then` rejection handlers that can consume visitor exceptions. The
+source diagnostic follows local promise/handler aliases; independent compiled
+checks exercise six throwing-visitor cases with error suppression on and off.
+Those checks require a completed child-process receipt, so early exit cannot
+silently pass. See the [verification contract](docs/contracts/fdir-visitor-exceptions.md).
+
+The manifest, original 103 tests, source pin, reference and runner image are
+unchanged. Updating trusted checker coverage changes the profile hash for new
+runs; it does not change the migration's acceptance requirements. The preserved
+automated `COMPLETE` and manual rejection remain intact. No further inference,
+benchmark or source push is part of this slice; M1c remains open.
+
+Validation is recorded in
+[visitor-verification evidence](docs/evidence/2026-12-05-visitor-exception-verification.json).
+All 203 Python tests, 66 Node unit tests, 20 integration tests and 20 fixture
+controls passed, alongside build/lint/format checks. A fresh canonical reference
+run passed the unchanged 103 tests and strengthened independent checks with zero
+model requests and the same `decac5e42a856b3613d6360419f4085aa23f1cba` result tree.
+All nine historical attempt rows compare equal before and after validation.
+
 ## December 5 bounded scoped M1c retry
 
 Run `ff17c12e-1868-4bb4-9b73-736907041196` reached automated `COMPLETE` in

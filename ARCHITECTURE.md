@@ -130,3 +130,10 @@ and scope policy are checkpointed. Full-file patches, leases, checkpoint replay
 and the exact-tree publisher remain canonical. See the
 [scope contract](docs/contracts/function-scope-v1.md). Offline reference-expression
 controls pass; no live model success is claimed.
+
+The fdir verifier also rejects promise rejection handlers downstream from visitor
+callbacks, including local aliases. A separate child of the trusted independent
+checker loads compiled helpers and exercises six throwing-visitor cases. Its
+nonce-bound completion receipt is required in addition to the existing final
+receipt; a zero exit alone is insufficient. The migration contract and original
+tests are unchanged. See [visitor exception verification](docs/contracts/fdir-visitor-exceptions.md).
