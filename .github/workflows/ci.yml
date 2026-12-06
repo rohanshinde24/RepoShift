@@ -21,11 +21,20 @@ jobs:
       - run: ruff check reposhift python_tests scripts profiles && ruff format --check reposhift python_tests scripts profiles
       - run: docker compose up -d --wait
       - run: docker build -t reposhift-runner:dev -f runner/Dockerfile .
+      - run: PYTHONPATH=. python scripts/prepare_repository.py fdir-fs-promises
       - run: PYTHONPATH=. python scripts/prepare_repository.py itsdangerous-pep517
       - run: PYTHONPATH=. python scripts/prepare_repository.py json-java-release
       - run: pytest -q python_tests
       - run: PYTHONPATH=. python scripts/verify_v2_tasks.py --suite v5
-      - run: npm run fixtures:verify && npm run test:integration
+      - name: Verify fixtures and integration with lifecycle diagnostics
+        run: |
+          mkdir -p reports/local
+          events_since="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          docker events --since "$events_since" --filter type=container --filter event=die --filter event=oom --format '{{json .}}' > reports/local/docker-lifecycle.jsonl &
+          events_pid=$!
+          trap 'kill "$events_pid" 2>/dev/null || true; wait "$events_pid" 2>/dev/null || true' EXIT
+          npm run fixtures:verify
+          npm run test:integration
       - if: always()
         uses: actions/upload-artifact@v4
         with:
