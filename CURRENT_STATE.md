@@ -1,7 +1,8 @@
 # Current state
 
 Updated December 6, 2026. This page describes the local implementation and
-retained evidence. Source pushes, inference and benchmark campaigns remain held.
+retained evidence. The baseline was published with explicit authorization;
+inference and benchmark campaigns remain held.
 The preceding status document is preserved byte-for-byte in the
 [historical snapshot](docs/history/CURRENT_STATE.before-2026-12-06-baseline.md).
 Archive links retain their original project-root context. Dated historical
@@ -17,13 +18,14 @@ failures are not superseded by later passing checks.
 | Confirmed Linux fixture defect | A real UID-1000 compiler cannot read a mode-0700 input root owned by UID 1001; identical bytes compile at the prepared 0755 mode. Existing public-fixture permissions fix retained; actual Linux regression added. Production runner user/capabilities and customer repository permissions unchanged. |
 | Current CI preparation | Added the missing fdir image preparation before Python tests; Python and Java images were already prepared. Added fixture/integration die/OOM event capture and an artifact directory created before checks. |
 | Observed fixture replay | All 20 controls passed using the same generic image as the failing audit. All 46 check containers had retained lifecycle events; six exit-1 results are expected negative controls. No OOM event was recorded during this replay. This does not diagnose or clear historical failures. |
-| Remote result for local fixes | **Unvalidated.** No source push or CI rerun was performed. A local pass is not a green GitHub Actions run or a clean Ubuntu installation result. |
+| Published baseline CI | **Passed:** [run 47632639388](https://github.com/rohanshinde24/RepoShift/actions/runs/47632639388), exact source commit `6770145`. Dependency installation, all runner preparations, Python/Node checks, fixtures, integration and artifact upload succeeded. [CI confirmation](docs/evidence/2026-12-06-baseline-ci.json). |
 
 See [baseline investigation](docs/operations/fixture-baseline.md) and
 [the current receipt](docs/evidence/2026-12-06-baseline-closure.json).
-Historical forensic attribution and validation on GitHub remain open. The
-current local validation scope must not be described as complete incident or
-remote-CI closure.
+The published baseline now has both local and GitHub Actions validation.
+Historical forensic attribution remains qualified: a passing current run does
+not establish the exact causes of the older failures. The original baseline
+receipt remains unchanged as a snapshot before publication.
 
 ## Verified delivery status
 
@@ -65,8 +67,8 @@ do not establish substantive Python/Java source modernization.
 
 Preserve the canonical engine and the unchanged fdir contract. Reconcile any new
 baseline incident using the retained phase/lifecycle diagnostics before changing
-resources or acceptance. Future remote-CI validation requires an authorized
-published source revision; source pushes remain held now.
+resources or acceptance. The authorized publication and successful CI run close current remote-baseline
+validation. Additional implementation work remains scoped by user instructions.
 
 The next product workstream remains M2: reusable, source-bound capability
 contracts alongside substantive Python and Java source modernization. Candidate
@@ -77,4 +79,5 @@ that architecture expansion under this baseline-only task.
 M3 rollback/diagnostics and M4 execution hardening remain incremental follow-ups.
 Agentic/security work is limited to the previously defined read-only/mock
 boundary; no competing orchestration engine is authorized. Inference,
-benchmarks, source pushes and additional migration PRs remain held.
+benchmarks and additional migration PRs remain held. Source publication follows
+explicit user instructions.

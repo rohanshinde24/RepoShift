@@ -767,3 +767,14 @@ container and host evidence. Validation on GitHub awaits an authorized published
 revision; source pushes remain held. This baseline task does not start M2
 architecture expansion, advanced agents, enterprise features or another migration
 experiment. See `docs/evidence/2026-12-06-baseline-closure.json`.
+
+## December 6 — published baseline CI confirmation
+
+Following explicit authorization, source commit `6770145` was pushed to GitHub.
+[Run 47632639388](https://github.com/rohanshinde24/RepoShift/actions/runs/47632639388)
+completed successfully, including dependency setup, all three profile-image
+preparations, Python tests, Node checks, fixture/integration validation and artifact
+upload. Current remote-baseline validation is complete. Historical failed runs,
+lost diagnostics and uncertain causes remain preserved; this success does not
+retroactively resolve them. Inference and benchmark campaigns remain held.
+See [the immutable CI confirmation](docs/evidence/2026-12-06-baseline-ci.json).

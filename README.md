@@ -68,7 +68,7 @@ this demonstration. A transient publication failure leaves the run in
 `PUBLISH`; `python -m reposhift.cli worker` reclaims it after a short delay and
 reconciles the remote branch/PR. `COMPLETE` requires successful requested delivery.
 
-M1c model delivery is complete through the explicitly authorized Azure provider: [verified draft PR #2](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/2). Both generated expressions passed all 103 unchanged upstream tests, independent filesystem and visitor-exception checks, protected-byte checks, manual review, and exact-tree publication. The retry used two calls, no repairs, and $0.003204 calculated inference cost. See [delivery evidence](docs/evidence/2026-12-06-m1c-azure-retry-delivery.json). All earlier failures are preserved; local-model delivery remains unproven. Further inference, benchmarks and RepoShift source pushes remain on hold.
+M1c model delivery is complete through the explicitly authorized Azure provider: [verified draft PR #2](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/2). Both generated expressions passed all 103 unchanged upstream tests, independent filesystem and visitor-exception checks, protected-byte checks, manual review, and exact-tree publication. The retry used two calls, no repairs, and $0.003204 calculated inference cost. See [delivery evidence](docs/evidence/2026-12-06-m1c-azure-retry-delivery.json). All earlier failures are preserved; local-model delivery remains unproven. Further inference and benchmarks remain on hold; the source baseline is now published.
 
 ## Deterministic Python packaging delivery
 
@@ -122,10 +122,10 @@ workflow is preserved and unvalidated. See the [contract and delivery evidence](
 
 ## Install from a fresh clone
 
-The current delivery profiles and continuation changes are committed locally.
-They have not been published to the remote default branch. The commands below
-require a checkout containing these files; cloning the older public default branch
-does not yet reproduce this baseline.
+The delivery profiles and continuation changes are published on `master`.
+Baseline commit `6770145` passed the complete configured GitHub Actions workflow.
+See [CI confirmation](docs/evidence/2026-12-06-baseline-ci.json). Dependency and
+runner preparation still require the documented tools and network access.
 
 ```sh
 git clone https://github.com/rohanshinde24/RepoShift.git

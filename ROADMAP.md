@@ -4,7 +4,7 @@ Updated December 6, 2026. This roadmap implements the requested platform in revi
 
 | Milestone | Deliverable and measurable exit criteria | Status |
 | --- | --- | --- |
-| R0 — reproducible release baseline | Reconcile audit fingerprints, scan source/history, organize local commits, reproduce supported workflows from committed source, document prerequisites and canonical engine | Historical R0 completion retained. December 6 local suites and independent committed-checkout fixture reproduction are recorded separately; cached images/same host reused, historical incident attribution and remote CI remain open |
+| R0 — reproducible release baseline | Reconcile audit fingerprints, scan source/history, organize local commits, reproduce supported workflows from committed source, document prerequisites and canonical engine | Historical R0 completion retained. December 6 local suites and independent committed-checkout fixture reproduction are recorded separately; local cached-image reproduction and subsequent [published baseline CI](docs/evidence/2026-12-06-baseline-ci.json) passed; historical incident attribution remains qualified |
 | M0 — audit and baseline | Review code/history/config/tests, reproduce existing suites and real reference run, record five gaps and security risks, publish the six requested documents | Complete locally; see CURRENT_STATE and audit evidence |
 | M1a — safe assessment | Local CLI discovers Java/Python/JS/TS project metadata without model, DB, subprocess, or edits; reports unsupported capabilities and unknown build health; bounded scan and adversarial link/manifest tests | Implemented and tested; no multi-language migration claim |
 | M1b — one supported execution boundary | Legacy command/service entry points delegate or use distinct engine/version storage; a legacy claimant cannot acquire a Python job and vice versa; every supported publication path binds the full verified tree; reject cross-version resume | Complete locally: separate defaults, durable identity guards, legacy publication disabled, thirteen real mixed-engine tests; [upgrade contract](docs/migrations/engine-isolation.md) |
@@ -24,10 +24,10 @@ M1d need not rely on paid models: deterministic Python/Java changes are appropri
 1. Preserve baseline and all failure evidence. December 6 local validation: 273 Python tests, 66 Node unit tests, 21 integration tests and 20 fixture controls passed; build/lint/format checks passed. Independent committed-checkout reproduction is recorded in the baseline receipt.
    The old Mac failure captures overlap recorded host sleep; their exact
    container/compiler exits remain unproven; historical public
-   CI remains red and has not run this local tree. Passing rechecks do not close
+   CI remains failed, while the published baseline passed run `47632639388`. Passing rechecks do not close
    those incidents. See [baseline investigation](docs/operations/fixture-baseline.md)
-   and [current receipt](docs/evidence/2026-12-06-baseline-closure.json). New CI
-   prerequisites and lifecycle retention are local changes, not a remote pass.
+   and [current receipt](docs/evidence/2026-12-06-baseline-closure.json). The subsequent [CI confirmation](docs/evidence/2026-12-06-baseline-ci.json)
+   records successful remote execution of the new prerequisites and checks.
 2. M1c's model-delivery gate is complete. Preserve the Azure deployment/usage/
    cost/verification receipts and all previous failures. Both single-attempt
    authorizations are consumed. No further inference or benchmark is authorized.
@@ -38,7 +38,8 @@ M1d need not rely on paid models: deterministic Python/Java changes are appropri
    syntactic fixtures. Keep existing storage, scheduler and publisher authority.
 4. Strengthen common diagnostics, bounded repair/rollback and execution hardening
    based on those workflows. No architecture expansion starts as part of the
-   baseline-only task. Source pushes and benchmark campaigns remain held.
+   baseline-only task. Further feature publication follows user instructions;
+   benchmark campaigns remain held.
 
 ## Gate for an isolated agentic prototype
 
@@ -84,6 +85,6 @@ image required by Python tests and retains die/OOM events around fixture checks.
 No production runner limits or verification assertions were weakened.
 
 The historical Mac failures and the exact historical CI cause remain
-inconclusive because failed-phase evidence was never retained. Full forensic
-closure and green remote CI are not claimed. No automatic retry, model call,
+inconclusive because failed-phase evidence was never retained. The published baseline passed [CI run 47632639388](https://github.com/rohanshinde24/RepoShift/actions/runs/47632639388)
+at `6770145`; exact historical forensic closure is still not claimed. No automatic retry, model call,
 benchmark campaign or source publication is part of this baseline task.
