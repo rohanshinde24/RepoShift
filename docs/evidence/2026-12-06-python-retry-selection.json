@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-06",
+  "status": "PROPOSED_SELECTION",
+  "baselineStatus": "NOT_RUN",
+  "scope": "Read-only source inspection; no migration, builds, tests, model calls, or delivery. The proposed capability and verification remain unfrozen.",
+  "objective": "Migrate statically attributable urllib3 Retry method keyword and default method constant for compatibility with urllib3 1.26 and 2.x, preserving configured HTTP retry behavior. These two repositories each contain one affected runtime callsite; this is limited evidence and does not establish broad reliability.",
+  "repositories": [
+    {
+      "repository": "https://github.com/databricks/databricks-cli",
+      "commit": "5c3879188322c0dfe94701db1ec8299bad7ccd5f",
+      "tree": "d8661758b0d417fe1f402da9bbf63c28bd136d8c",
+      "cloneCheckoutNote": "Clone HEAD is 58d8e74c854e9a7d85d5929a30ff52894040e863; candidate read with git show and must be materialized separately at exact commit before testing.",
+      "license": "LICENSE.txt says Apache 2.0 work and requires a Databricks account/agreement to use certain connected APIs; tests must not call those services.",
+      "runtimeUsage": "databricks_cli/sdk/api_client.py:102-109 constructs Retry with method_whitelist=set({POST}) union Retry.DEFAULT_METHOD_WHITELIST; total 6, backoff 1, status 429, respect_retry_after_header True, raise_on_status False.",
+      "sourceOccurrences": {
+        "runtimeCallsites": 1,
+        "legacyApiReferences": 2
+      },
+      "originalDependencies": "setup.py and requirements.txt specify requests>=2.17.3 and no direct urllib3 constraint; Python classifiers 2.7 and 3.6.",
+      "upstreamCI": "Ubuntu 20.04 and Python 2.7, 3.6-3.10; unpinned pip-resolved development requirements; pytest tests --cov=./ plus prospector, rstcheck, and separate build and API compatibility jobs.",
+      "testEvidence": "tests/sdk/test_api_client.py constructs ApiClient and uses requests_mock, autouse tests/conftest.py creates a temporary config directory. Existing tests do not establish actual retry behavior. tests/test_compat.py skips unless DATABRICKS_CLI_MAIN_CHECKOUT points to a separate source checkout (and skips on Python 2). CI supplied main; use a pinned explicit reference and document what it proves. Full offline feasibility and any additional skips remain unverified.",
+      "upstreamCorrection": {
+        "commit": "2dd4755786b856ac64e5de8ac48519aa911de4fa",
+        "url": "https://github.com/databricks/databricks-cli/commit/2dd4755786b856ac64e5de8ac48519aa911de4fa",
+        "note": "Changes both source names and pins urllib3>=1.26.7,<2.0.0. This historical fix does not itself prove urllib3 2.x support."
+      }
+    },
+    {
+      "repository": "https://github.com/GeneralMills/pytrends",
+      "commit": "a9984ffdc9b31d853dde2ab614a77ecbf2bf33a1",
+      "tree": "68a36f7586d07000d02c87f825033728cbdf91ba",
+      "license": "Apache-2.0",
+      "runtimeUsage": "pytrends/request.py:124-130 creates Retry only when retries or backoff is positive; method_whitelist=frozenset(GET, POST), other retry settings passed unchanged.",
+      "sourceOccurrences": {
+        "runtimeCallsites": 1,
+        "legacyApiReferences": 1
+      },
+      "originalDependencies": "Python >=3.7; requests>=2.0, pandas>=0.25 and lxml, without direct urllib3 constraint; dev requirements flake8, responses, pytest, pytest-cov, pytest-recording are unpinned.",
+      "upstreamCI": "Ubuntu latest with Python 3.7-3.11; build wheel and install development dependencies; pytest --block-network --cov-report term, flake8; pip and dependencies were not locked.",
+      "testEvidence": "tests/test_request.py uses recorded VCR cassettes and tests/conftest.py provides a responses fixture. CONTRIBUTING says pytest; CI explicitly blocks network. Inspected tests instantiate TrendReq without enabling retries; supplementary independent retry tests are necessary. Full offline feasibility and cassette coverage remain unverified."
+    }
+  ],
+  "tooling": {
+    "libcst": "Suitable concrete syntax tree and scope/qualified-name metadata; preserve comments and formatting, use conservative name resolution, reject ambiguity. Must pin and evaluate version before use. https://libcst.readthedocs.io/en/latest/metadata.html",
+    "pyupgrade": "Published documented scope is Python language syntax modernization; no urllib3-specific rule found in reviewed documentation, not a proof none exists. https://github.com/asottile/pyupgrade",
+    "ruff": "Reviewed published rule catalog; no urllib3 Retry migration rule identified; no execution or exhaustive source audit performed. https://docs.astral.sh/ruff/rules/",
+    "decision": "If a suitable existing rule is not found during pinned tooling review, implement a narrowly scoped LibCST adapter rather than text replacement; do not claim tooling was executed."
+  },
+  "proposedSemantics": {
+    "edits": [
+      "Rename method_whitelist keyword to allowed_methods only on statically resolved urllib3 Retry constructor.",
+      "Rename Retry.DEFAULT_METHOD_WHITELIST reads to Retry.DEFAULT_ALLOWED_METHODS only on statically resolved Retry class.",
+      "Preserve existing expressions, retry values, behavior, comments and protected bytes. Coordinate explicit dependency floor as separate owned operation; do not silently claim urllib3 2 compatibility from syntax alone."
+    ],
+    "unsupported": [
+      "Unresolved or ambiguous imports including conditional or reassigned bindings unless all branches can be proven the same Retry class.",
+      "Arbitrary constructors or subclasses, monkey patches, dynamic getattr, assignments to class constants, Retry instance attribute use, dictionary-expanded keywords, duplicate new/old keywords, vendored urllib3 of uncertain identity, and ambiguous version requirements.",
+      "Requirements for urllib3 older than 1.26; framework or transitive dependency upgrade compatibility outside the selected contract."
+    ]
+  },
+  "baselinePreparation": [
+    "Materialize exact commit and tree separately in clean trusted workspaces; preserve license, test fixtures and original assertions.",
+    "Select and record exact Python patch, package versions, artifact hashes, platform, toolchain and resource limits before running; Python 3.10 is a common historical CI version but no patch or dependency lock has been selected.",
+    "Resolve a compatible untouched original environment with urllib3 1.26.x and run original build and full tests without network, recording all failures and skips; current status NOT_RUN. Isolate databricks compatibility reference by explicit pinned checkout.",
+    "Before transformation freeze source-bound capability, scope, dependency changes, acceptance, verification, and approval, and independently record the 2.x target environment. Upstream historical correction constrained urllib3 <2 and is not sufficient evidence for changing that boundary.",
+    "Use untouched assertions plus independent checks for configured methods, exclusions, 429/500 retry count and exhaustion, and negative controls for missing either rename or accidentally dropping POST. Verify both an allowed and denied method.",
+    "Demonstrate recovery and exact-tree review separately; do not mark reusable until both pinned migrations pass the same frozen capability and verification contract."
+  ],
+  "primarySources": [
+    "https://github.com/urllib3/urllib3/blob/main/CHANGES.rst",
+    "https://urllib3.readthedocs.io/en/stable/reference/urllib3.util.html#urllib3.util.Retry",
+    "https://github.com/databricks/databricks-cli/commit/2dd4755786b856ac64e5de8ac48519aa911de4fa",
+    "https://libcst.readthedocs.io/en/latest/metadata.html"
+  ],
+  "limitations": [
+    "No baseline, build, test, transformation or independent behavior check has been run.",
+    "No evidence that every upstream test is offline or that full original historical environments can currently be resolved.",
+    "Unpinned dependencies and Python patch versions are unresolved; the compatibility policy and selected supported urllib3 2.x version must be frozen before execution.",
+    "Two repositories and three API references at two callsites do not establish a general migration capability."
+  ]
+}
