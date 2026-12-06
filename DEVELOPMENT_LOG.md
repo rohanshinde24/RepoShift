@@ -683,3 +683,87 @@ nine. See `docs/evidence/2026-12-05-m1c-fixed-verifier-retry.json`.
 No second attempt, paid inference, benchmark, source push or publication occurred.
 The database was stopped with its volume preserved. M1c remains open; another
 identical request sequence is not selected as the next step.
+
+## December 6, 2026 — Azure delivery reconciliation
+
+The recorded successors to the December 5 investigation implemented durable
+Azure reservations, pinned prices/model identity, disabled unaccounted retries,
+and preserved a one-call admission failure at $0.001598. Offline replay then
+fixed completed-tool envelope handling and clarified expression-only output.
+The saved request already replaced its full-file response sentence; the earlier
+prompt-conflict diagnosis was corrected without rewriting the failure receipt.
+
+A separately authorized retry at `2d48b44`, run `5603c221`, passed the unchanged
+fdir build/103-test/independent visitor/protected-byte contract and manual review.
+It reached COMPLETE and delivered draft PR #2 in the authorized fork with remote
+tree `964bc8ee6868a85a93096c846ca3c83225381830`. Two calls, zero repairs,
+$0.003204 calculated cost and 109.434 seconds including review/publication are
+single-delivery observations, not a benchmark. M1c is complete through Azure;
+local-model delivery and general source modernization are unproven. All twelve
+model-attempt records remain preserved. See the December 6 delivery receipts.
+
+## December 6, 2026 — baseline investigation and local reproduction
+
+**Scope:** fixture/CI diagnostics and current-state reconciliation only. No
+inference, benchmark campaign, source push, new PR or CI rerun was performed.
+The master directive's existing Python coordinator and verification boundaries
+were preserved. No production runner limits, customer directory permissions,
+fixture assertions or fdir acceptance criteria changed.
+
+**Forensic findings:** both original Mac failure logs were retained byte-for-byte.
+Power logs record Sleep during both capture windows, with each failure log
+finalized about two seconds after DarkWake. This establishes host interruption
+and supports it as a contributor; logfile lifetime is not an independently
+recorded container timeline. Exact Docker/compiler exits remain unproven because
+the old harness discarded phase output and containers. Rotated backend logs and
+unattributed kernel records cannot establish or exclude historical OOM.
+
+Historical public CI `45157055584` failed at its first original fixture; the
+integration suite never ran. It explicitly uploaded no artifacts. Its underlying
+error and relationship to the Mac incidents remain unproven. The current CI
+configuration separately lacked fdir image preparation required by Python tests;
+that prerequisite is now added. CI also starts a timestamped die/OOM event
+collector and pre-creates its artifact directory around fixture/integration
+checks. A controlled mocked failure retained exit 17 and the lifecycle file,
+stopped the collector and skipped integration. No remote pass is claimed.
+
+**Code/test changes:** local commit `365238b` adds the CI preparation/diagnostic
+steps and an actual Linux UID mismatch regression. The unchanged compiler fails
+with EACCES at a UID-1001 root's mode 0700 and passes at the existing public-input
+helper's 0755 mode after dropping to UID 1000. Additional setup capabilities
+exist only in this trusted diagnostic test. A separate hypothesis about pytest
+root permissions was disproved: unchanged shutil.copytree already copies mode
+0755. The proposed Python test change was removed and is not part of the commit.
+
+**Validation:** 273 Python tests passed with one existing dependency warning,
+66 Node unit tests and 21 integration tests passed, and all 20 fixture controls
+passed serially. Build, ESLint, Prettier, Ruff lint/format, whitespace and CI shell
+syntax checks passed. The diagnostic fixture replay retained lifecycle events
+for 46 containers; its six exit-1 results are expected negative controls and it
+recorded zero OOM events. Sparse samples are not true resource peaks or capacity
+evidence. No generic runner/source bytes or resource limits were changed.
+
+An independent local clone of `365238b` used a fresh Node dependency tree from
+the unchanged lockfile, rebuilt the helpers and passed all 20 fixture controls
+plus both sandbox/ownership tests with a clean Git tree. Its implementation
+fingerprint exactly matches the main checkout. Existing Docker images and the
+same host were reused; this is not a cold-image build or GitHub Ubuntu CI run.
+The first offline dependency install failed ENOTCACHED; that failure is preserved
+and the normal locked install succeeded without dependency-version changes.
+All 166 installed Node package versions match the lockfile and pip check found
+no broken requirements.
+
+**Preservation/status:** all twelve historical model-run rows compare unchanged;
+the attempt ledger and all three existing paid records remain unchanged. The
+old CURRENT_STATE file is archived byte-for-byte before replacement with the
+current inventory. ROADMAP and README now identify verified Azure M1c delivery
+and distinguish configuration-only Python/Java support from source modernization.
+The baseline receipt records exact checks, artifacts, source/environment identities,
+rejected hypotheses and residual limits.
+
+**Remaining gate:** local reproducibility is verified, but full historical forensic
+closure and green remote CI are not claimed. Recurrences need retained phase,
+container and host evidence. Validation on GitHub awaits an authorized published
+revision; source pushes remain held. This baseline task does not start M2
+architecture expansion, advanced agents, enterprise features or another migration
+experiment. See `docs/evidence/2026-12-06-baseline-closure.json`.

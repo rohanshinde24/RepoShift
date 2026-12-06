@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "atUtc": "2026-12-06T09:13:25.636938+00:00",
+  "purpose": "Baseline investigation and local committed-source reproduction; not inference or a benchmark",
+  "startingCommit": "1e69663",
+  "codeCommit": "365238b596b68c0287d645c442f1cbec09eece67",
+  "implementationHash": "754be278120218128727f0cdd39a085fccce7b66defc04f05a7490003c1e0fe1",
+  "fdirProfileHash": "c7477ea340d2d9d8e294814254042aa5dad797320caa513e3b9ab45008df93b5",
+  "gateStatus": {
+    "localBaseline": "verified in recorded macOS/Docker Desktop environment",
+    "historicalMacIncident": "Host sleep during log capture established; exact Docker/compiler failure unproven",
+    "historicalCiIncident": "Failed first fixture; underlying phase output and artifacts absent, exact cause unproven",
+    "remoteCiForCurrentTree": "not run; source push hold preserved",
+    "fullForensicAndRemoteClosureClaimed": false
+  },
+  "preservedOriginalInputs": {
+    "fixture-first.log": {
+      "sha256": "81c0134c1c174372e8bd14bfca86d582b83604d9630d3d5c07f9e001001b865e",
+      "bytes": 1863
+    },
+    "fixture-second.log": {
+      "sha256": "052fc91f1884db90c59524378511fd50cec61ab5a6589676ee330ac784c278f1",
+      "bytes": 1175
+    },
+    "ci-45157055584.log": {
+      "sha256": "466e33e137a2f9fe4a249c1dbabbae708d11bdf177b3aa8f96efc69565e027f0",
+      "bytes": 69304
+    },
+    "targeted-legacy-rechecks.json": {
+      "sha256": "522f9a773d14843004430c5bb986692283e4779e0ac5560c5e3613ad776fef52",
+      "bytes": 481
+    }
+  },
+  "historicalFindings": {
+    "historicalMacFailures": {
+      "status": "inconclusive; not relabeled passed or resolved",
+      "causesNotEstablished": [
+        "resource contention",
+        "OOM",
+        "PID exhaustion",
+        "timeout",
+        "permissions",
+        "source defect",
+        "nondeterminism"
+      ],
+      "evidenceLimit": "Original harness discarded phase output and removed temporary sources/containers; backend logs rotated beyond incident times; no attributable kernel incident diagnostics retained.",
+      "confirmedEnvironmentEvidence": "Original logfile capture windows overlap macOS Sleep transitions; each log finalized approximately two seconds after DarkWake.",
+      "interpretation": "Host interruption is evidenced and a plausible contributor; exact failing Docker/compiler exit remains unproven because no per-phase stderr or container timeline was retained.",
+      "powerCorrelation": [
+        {
+          "file": "fixture-controls.log",
+          "createdUtc": "2026-12-05T22:59:33.202471+00:00",
+          "lastWrittenUtc": "2026-12-05T23:05:17.948276+00:00",
+          "elapsedWallSeconds": 344.746,
+          "secondsAfterPowerEvent": 1.948,
+          "precedingLogFinalizationEvent": {
+            "atUtc": "2026-12-05T23:05:16+00:00",
+            "type": "DarkWake"
+          },
+          "sleepTransitionsDuringLogLifetime": [
+            {
+              "atUtc": "2026-12-05T23:00:26+00:00",
+              "type": "Sleep"
+            },
+            {
+              "atUtc": "2026-12-05T23:05:16+00:00",
+              "type": "DarkWake"
+            }
+          ],
+          "causalLimit": "File lifetime brackets log capture, not an independently timestamped failed container. Host power interruption is evidenced; exact subprocess/container exit cause is not recoverable."
+        },
+        {
+          "file": "fixture-controls-retry.log",
+          "createdUtc": "2026-12-06T00:21:57.435642+00:00",
+          "lastWrittenUtc": "2026-12-06T00:26:57.959504+00:00",
+          "elapsedWallSeconds": 300.524,
+          "secondsAfterPowerEvent": 1.96,
+          "precedingLogFinalizationEvent": {
+            "atUtc": "2026-12-06T00:26:56+00:00",
+            "type": "DarkWake"
+          },
+          "sleepTransitionsDuringLogLifetime": [
+            {
+              "atUtc": "2026-12-06T00:22:04+00:00",
+              "type": "Sleep"
+            },
+            {
+              "atUtc": "2026-12-06T00:22:08+00:00",
+              "type": "DarkWake"
+            },
+            {
+              "atUtc": "2026-12-06T00:22:14+00:00",
+              "type": "Sleep"
+            },
+            {
+              "atUtc": "2026-12-06T00:22:20+00:00",
+              "type": "DarkWake"
+            },
+            {
+              "atUtc": "2026-12-06T00:22:26+00:00",
+              "type": "Sleep"
+            },
+            {
+              "atUtc": "2026-12-06T00:22:35+00:00",
+              "type": "DarkWake"
+            },
+            {
+              "atUtc": "2026-12-06T00:22:40+00:00",
+              "type": "Sleep"
+            },
+            {
+              "atUtc": "2026-12-06T00:23:18+00:00",
+              "type": "DarkWake"
+            },
+            {
+              "atUtc": "2026-12-06T00:23:33+00:00",
+              "type": "Sleep"
+            },
+            {
+              "atUtc": "2026-12-06T00:26:56+00:00",
+              "type": "DarkWake"
+            }
+          ],
+          "causalLimit": "File lifetime brackets log capture, not an independently timestamped failed container. Host power interruption is evidenced; exact subprocess/container exit cause is not recoverable."
+        }
+      ],
+      "baselineReadiness": "Current local regression checks use caffeinate with the laptop awake; do not accept sleep-interrupted runs as an uninterrupted baseline."
+    },
+    "historicalCi": {
+      "runId": 45157055584,
+      "head": "17fab93166e88b5fefdb817eba8a736acccb5853",
+      "conclusion": "failure",
+      "firstFailure": "sdk-options/original must build",
+      "integrationExecuted": false,
+      "artifactsAvailable": 0,
+      "artifactUploadLog": "No files were found with the provided path: reports/local/. No artifacts will be uploaded.",
+      "rootCause": "unproven; original underlying Docker/compiler output absent",
+      "relationshipToMacFailures": "no common root cause established",
+      "newCiRunRequested": false
+    },
+    "confirmedDefects": [
+      {
+        "defect": "Node fixture mkdtemp root mode 0700 is unreadable to Linux container UID 1000 when owned by UID 1001",
+        "fix": "Existing public-fixture root chmod 0755 retained",
+        "newRegression": "Actual unchanged compiler fails EACCES at 0700 and passes at prepared 0755 under real Linux ownership mismatch"
+      },
+      {
+        "defect": "Current CI prepares Python/Java runner images but not fdir, now required by collected Python tests",
+        "fix": "Prepare fdir image before Python tests"
+      },
+      {
+        "defect": "Historical failure discarded underlying phase diagnostics and uploaded no artifact",
+        "fix": "Existing unique incremental fixture receipts retained; new CI die/OOM event capture and pre-created artifact directory"
+      }
+    ],
+    "rejectedHypotheses": [
+      {
+        "hypothesis": "Two Python regression tests leave the mounted pytest root mode 0700",
+        "observation": "Direct unchanged shutil.copytree test: before 0700, source 0755, after 0755",
+        "conclusion": "False; proposed fix removed before regression validation"
+      }
+    ],
+    "closurePolicy": "Report local reproducibility, historical attribution and remote CI as separate statuses. New passes cannot resolve old failures. No baseline or CI-green claim beyond actual evidence."
+  },
+  "validation": {
+    "pythonFull": {
+      "passed": 273,
+      "warnings": 1,
+      "note": "Existing Starlette/httpx deprecation warning"
+    },
+    "nodeUnitPassed": 66,
+    "nodeIntegrationPassed": 21,
+    "serialObservedFixtureControls": 20,
+    "linuxTargetedPassed": 2,
+    "independentCommittedCheckoutFixtureControls": 20,
+    "independentCommittedCheckoutSandboxChecks": 2,
+    "build": "passed",
+    "eslint": "passed",
+    "prettier": "passed",
+    "ruffLintAndFormat": "passed for reposhift, python_tests, scripts and profiles",
+    "ciShellSyntax": "passed",
+    "ciShellFailureControl": {
+      "exitCode": 17,
+      "fixtureFailurePreserved": true,
+      "integrationSkippedAfterFailure": true,
+      "lifecycleFileRetained": true,
+      "scriptExitedWithoutWaitingForCollectorSleep": true,
+      "dockerMocked": true,
+      "actualCiRun": false
+    },
+    "pipCheck": "No broken requirements found",
+    "dependencies": {
+      "installedNodePackagesChecked": 166,
+      "versionMismatches": [],
+      "pythonVersions": {
+        "fastapi": "0.142.2",
+        "uvicorn": "0.54.0",
+        "psycopg": "3.3.6",
+        "httpx": "0.28.1",
+        "pytest": "9.1.1",
+        "ruff": "0.16.10"
+      }
+    },
+    "logSha256": {
+      "pythonFull": "d18b29fad8e2d3eef97e593bc6336b3c6f97d6dc788f3feed365cc011333c0fd",
+      "nodeUnit": "4cddf4cfb3257fee5eae2c867712a53067674c78bf6bc0e14906e09a8324146d",
+      "nodeIntegration": "dcdeb2cfff524320947f66ba42f0f6e4f9fb9e612b5fd6216780a0525681a00b",
+      "linuxTargeted": "90cfb463ef37097f570077c45760a8548b30131b7541f6546b930daa57776240"
+    }
+  },
+  "observedFixtureReplay": {
+    "image": "sha256:b8eeb8b01e4d585480fc609b223a0a5d645725bf7db0a7f0d211fb7f2c4c33ce",
+    "receipt": "fixture-controls-1bbee0f5-8d2c-47a7-8179-9c412befe86f.json",
+    "receiptSha256": "fa50966ef514b6e1db4f6cad0630584a93efc438cc0f800901379228cb52d082",
+    "containersWithCreateStartDieDestroyEvents": 46,
+    "expectedExitZero": 40,
+    "expectedNegativeControlExitOne": 6,
+    "oomEventsObserved": 0,
+    "resourceSamples": {
+      "sampledContainerObservations": 9,
+      "highestSampledMemoryMiB": 126.8,
+      "highestSampledPids": 7,
+      "samplingLimit": "Approximately five-second sampling; these are observations, not true peaks, performance or capacity claims.",
+      "causalLimit": "No historical resource cause inferred."
+    },
+    "limitsUnchanged": {
+      "memory": "512m",
+      "cpus": "1",
+      "pids": 64,
+      "user": "1000:1000"
+    },
+    "causalLimit": "These observations do not exclude a historical resource failure or establish the original phase error."
+  },
+  "independentReproduction": {
+    "commit": "365238b596b68c0287d645c442f1cbec09eece67",
+    "freshNodeDependenciesFromUnchangedLockfile": true,
+    "sharedNodeModulesSymlink": false,
+    "steps": [
+      {
+        "name": "fresh-npm-locked",
+        "exitCode": 0,
+        "logSha256": "7854efe5638ecfe1d1acbdb4abf34327efe448776a816aa80195e3cc769f2d17"
+      },
+      {
+        "name": "fresh-build",
+        "exitCode": 0,
+        "logSha256": "25af31026a40ef430516a5e33d0a02a6ea475628fde19c1208e2de2a84175cc8"
+      },
+      {
+        "name": "fresh-fixtures",
+        "exitCode": 0,
+        "logSha256": "ae8c5accf2f38630f3350ff975d6fe87ca9663ed3df6bcd19e35389db1aa423b"
+      },
+      {
+        "name": "fresh-linux-ownership",
+        "exitCode": 0,
+        "logSha256": "a382c7396dc561d52957dafbdf4e2cc8c1517334c636b3b59ce361406bb53d07"
+      }
+    ],
+    "gitCleanAfterValidation": true,
+    "implementationFingerprintMatchesMainCheckout": true,
+    "dockerImagesReused": true,
+    "coldImageBuildClaim": false,
+    "host": "same macOS/Docker Desktop host; not GitHub Ubuntu CI",
+    "offlineCacheMiss": {
+      "code": "ENOTCACHED",
+      "logSha256": "5f5760f109389e0c8ea722529767de41dacc46265ca02b8a1d0d691a069ec017",
+      "preserved": true
+    }
+  },
+  "documentation": {
+    "previousCurrentStateArchive": {
+      "archive": "docs/history/CURRENT_STATE.before-2026-12-06-baseline.md",
+      "sha256": "315c2d2657a007687acf3dcb788f782162abc20c4b8d44f1f7ea1bfe92f32f73",
+      "bytes": 20765
+    },
+    "newCurrentStateIsCurrentInventory": true,
+    "roadmapM1cUpdatedToVerifiedAzureDelivery": true,
+    "M2SourceModernizationNotClaimed": true
+  },
+  "preservation": {
+    "priorModelAttemptRowsCompared": 12,
+    "priorModelAttemptRowsUnchanged": true,
+    "attemptLedgerUnchanged": true,
+    "existingPaidRecords": 3,
+    "existingCalculatedPaidTotalMicrousd": 4802,
+    "newInferenceCalls": 0,
+    "newBenchmarks": 0,
+    "sourcePushes": 0,
+    "ciReruns": 0,
+    "acceptanceCriteriaChanged": false,
+    "productionRunnerLimitsChanged": false,
+    "customerDirectoryPermissionsChanged": false,
+    "untrackedHandoffLeftUntouched": true,
+    "newProductionMigrationAttempts": 0
+  },
+  "remainingEvidenceNeeded": [
+    "Any recurrence requires retained phase diagnostics plus container lifecycle and host power evidence. Original lost phase output cannot be recreated retroactively.",
+    "An authorized future publication and GitHub Actions run are needed before claiming remote CI green. No such action is requested or performed under the source-push hold."
+  ],
+  "privateEvidenceDirectory": "reports/local/baseline-closure-2026-12-06"
+}

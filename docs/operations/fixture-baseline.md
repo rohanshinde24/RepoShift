@@ -74,3 +74,63 @@ in the December 5 next-stage receipt after completion.
 Local CI status remains separate from remote CI: a new local pass cannot make the
 public red run green, and publishing the existing local commits remains outside
 this authorization.
+
+## December 6 follow-up: current baseline and remaining uncertainty
+
+The two original logs were copied byte-for-byte into the private baseline
+investigation directory and their hashes compared with the earlier evidence.
+The historical CI console log was downloaded read-only. Its artifact inventory
+is empty, and the console explicitly says no `reports/local/` files existed to
+upload. There is no hidden failed-phase artifact to recover.
+
+New macOS power-log evidence records Sleep during both original log-capture
+windows. The first log spans 22:59:33–23:05:17 UTC on December 5, includes Sleep
+at 23:00:26, and finalizes 1.948 seconds after DarkWake at 23:05:16. The retry
+spans 00:21:57–00:26:57 UTC on December 6, includes repeated Sleep/DarkWake
+transitions, and finalizes 1.960 seconds after its last DarkWake. These are
+logfile creation/write times, not independently timestamped container exits.
+Host interruption is evidenced and is a plausible contributor; **the precise
+Docker/compiler failure mechanism is still unproven**. Do not relabel these
+runs as successful or claim a fixed source defect from this correlation.
+
+Docker Desktop backend logs now begin after those incident windows. Reviewed
+kernel logs contain no attributable incident diagnostics; completeness was not
+established, so absence does not exclude historical OOM or other failures.
+No memory/PID/resource setting was increased to obtain a pass.
+
+The new Linux regression runs the unchanged SDK compiler against a UID-1001
+input root after dropping to compiler UID 1000. Mode 0700 produces the actual
+`EACCES` error; the public-fixture helper's mode 0755 succeeds. The extra
+ownership/setup capabilities exist only in this controlled integration test.
+Production runner flags, non-root execution and customer directories are unchanged.
+
+Inspection also found a current CI prerequisite defect: fdir-dependent Python
+tests require `reposhift-fdir:dev`, but the workflow prepared only Python/Java
+profile images. The workflow now prepares fdir before Python tests. This is a
+current clean-runner defect, **not the cause of the older CI failure**, whose
+code predates those tests. CI additionally creates the report directory and
+captures Docker `die`/`oom` events before fixture/integration checks, with a start
+timestamp and cleanup trap. A mocked failure control preserved exit 17 and the
+lifecycle file, stopped the collector and skipped integration; no remote CI ran.
+
+A suspected Python pytest-root permission issue was rejected experimentally:
+`shutil.copytree` already copies the source's 0755 root mode over the initial
+0700 destination. The proposed change was removed. Those Python tests are unchanged.
+
+The serial current fixture replay retained all 20 expected controls and lifecycle
+events for 46 containers, including all six expected negative-control exit-1
+results. No OOM event was recorded during this replay. Sparse resource samples
+are diagnostic observations, not true resource peaks or a capacity benchmark.
+All generic fixture bytes, runner code/image and execution limits match the
+failing audit baseline. Later passing checks do not resolve historical causes.
+
+Current local test/reproduction results and immutable log identities are in
+[the baseline receipt](../evidence/2026-12-06-baseline-closure.json). The current
+status page separates local reproducibility, historical forensic attribution and
+remote CI. Remote run `45157055584` remains failed; the unpublished changes have
+no GitHub Actions result. Full incident/remote-CI closure is not claimed.
+
+For local macOS validation, keep the lid open and use `caffeinate -i -s` around
+long-running checks. This does not override a closed lid and is not a guarantee
+against host interruption. Do not intentionally suspend the host to validate this
+baseline. Run Docker/recovery suites serially and retain each named receipt.
