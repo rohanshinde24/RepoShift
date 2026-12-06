@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "startingCommit": "32d7fccc6fdb082085edaca2fc7b23d0348be6da",
+  "historicalAuditFailures": [
+    {
+      "fixture": "sdk-wrapper/original",
+      "phase": "build",
+      "completedControls": 10,
+      "rootCause": "not recoverable from missing phase logs",
+      "logSha256": "81c0134c1c174372e8bd14bfca86d582b83604d9630d3d5c07f9e001001b865e"
+    },
+    {
+      "fixture": "fs-promises/original",
+      "phase": "visible",
+      "completedControls": 5,
+      "rootCause": "not recoverable from missing phase logs",
+      "logSha256": "052fc91f1884db90c59524378511fd50cec61ab5a6589676ee330ac784c278f1"
+    }
+  ],
+  "remoteCi": {
+    "run": "https://github.com/rohanshinde24/RepoShift/actions/runs/45157055584",
+    "commit": "17fab93166e88b5fefdb817eba8a736acccb5853",
+    "firstFailedAssertion": "sdk-options/original must build",
+    "underlyingPhaseOutputRetained": false,
+    "relationship": "Linux private-root defect reproduced; exact historical CI cause unproven",
+    "logSha256": "9289e59913f992b320935f6aa16241401d20b8899cdaf48df5a555e9aff4a92f"
+  },
+  "linuxOwnershipControl": [
+    {
+      "mode": "700",
+      "uid": 1000,
+      "inputUid": 1001,
+      "status": 1,
+      "signal": null,
+      "output": "node:fs:1590\n  const result = binding.readdir(\n                         ^\n\nError: EACCES: permission denied, scandir '/input'\n    at Object.readdirSync (node:fs:1590:26)\n    at files (/opt/reposhift/check.cjs:10:6)\n    at Object.<anonymous> (/opt/reposhift/check.cjs:31:34)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49 {\n  errno: -13,\n  code: 'EACCES',\n  syscall: 'scandir',\n  path: '/input'\n}\n\nNode.js v22.23.3\n"
+    },
+    {
+      "mode": "755",
+      "uid": 1000,
+      "inputUid": 1001,
+      "status": 0,
+      "signal": null,
+      "output": ""
+    }
+  ],
+  "dockerDesktopMappingControl": [
+    {
+      "hostMode": "0o700",
+      "hostUid": 501,
+      "code": 0,
+      "output": "{\"uid\":1000,\"inputUid\":1000,\"mode\":\"700\",\"files\":[\"fixture.ts\"]}",
+      "error": ""
+    },
+    {
+      "hostMode": "0o755",
+      "hostUid": 501,
+      "code": 0,
+      "output": "{\"uid\":1000,\"inputUid\":1000,\"mode\":\"755\",\"files\":[\"fixture.ts\"]}",
+      "error": ""
+    }
+  ],
+  "originalHarnessCopyMode": {
+    "originalHarnessRootModeBeforeCopy": "700",
+    "originalHarnessRootModeAfterCopy": "700",
+    "hostUid": 501
+  },
+  "preFixInstrumentedControls": {
+    "receiptSha256": "2a1f8add80783af747addbcf76a3f996ead85cdbc6c348542b94ced3584e17f6",
+    "state": "COMPLETE",
+    "completedControls": 20,
+    "image": "sha256:b8eeb8b01e4d585480fc609b223a0a5d645725bf7db0a7f0d211fb7f2c4c33ce",
+    "interpretation": "Passing diagnostic run does not resolve historical failures"
+  },
+  "originalFlowObserved": {
+    "logSha256": "10097ba797ab8f57c998dbc9cb77bd4eee1a7d3fd0ba27d744b89063ce817048",
+    "expectedControls": 20,
+    "interpretation": "All completed; nonzero incomplete controls are expected, not the original incident",
+    "completedControls": 20
+  },
+  "postFixControls": {
+    "state": "COMPLETE",
+    "receiptSha256": "7b929b2c693135cd8259a3b3c1ba99c61ed4ca8eedd6b596a40e1571454135f2",
+    "receiptId": "182913f5-0a4c-4852-b574-c642af879110",
+    "image": "sha256:b8eeb8b01e4d585480fc609b223a0a5d645725bf7db0a7f0d211fb7f2c4c33ce",
+    "sourceSnapshotsMatchPreFixControls": true,
+    "allOriginalAcceptanceAssertionsRetained": true
+  },
+  "status": {
+    "baselineIncident": "Historical Mac root cause unresolved; phase diagnostics retained for future recurrence",
+    "linuxPortabilityDefect": "Reproduced and fixed for reviewed fixture roots",
+    "remoteCi": "Historical red run unchanged; patch not pushed",
+    "M1c": "Incomplete; no new inference or PR",
+    "scopedExperiment": "Prepared; scope adapter not integrated or ready for live execution"
+  },
+  "tests": {
+    "fixtureUnit": 3,
+    "postFixControls": 20
+  },
+  "fileSha256": {
+    "scripts/fixture-control.ts": "a3ebf5e8f1578788a2668bfab09f5eb10f1e6fcdb01dcd46dbf0abc8c4500804",
+    "scripts/verify-fixtures.ts": "2dc70faa6a9e8338830bab2d5e000794de90056e3e6af45f2dcde2b2187232a2",
+    "tests/fixture-control.test.ts": "b1afa28e92e5677cb453fe507d54c53b3a19b62bf35c81564ada4ce28cd7ad67"
+  }
+}
