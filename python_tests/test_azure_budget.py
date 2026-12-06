@@ -278,10 +278,11 @@ def test_azure_provider_is_scoped_and_never_retries_without_accounting(monkeypat
                     "message": {
                         "tool_calls": [
                             {
+                                "type": "function",
                                 "function": {
                                     "name": "propose_patch",
                                     "arguments": json.dumps({} if failure == "bad-patch" else answer),
-                                }
+                                },
                             }
                         ]
                     },
@@ -493,10 +494,13 @@ def test_offline_azure_workflow_reaches_verified_manual_review_hold(monkeypatch,
                 "usage": {"prompt_tokens": 10, "completion_tokens": 20},
                 "choices": [
                     {
-                        "finish_reason": "tool_calls",
+                        "finish_reason": "stop",  # Match the retained Azure completion envelope.
                         "message": {
                             "tool_calls": [
-                                {"function": {"name": "propose_patch", "arguments": json.dumps(answer)}}
+                                {
+                                    "type": "function",
+                                    "function": {"name": "propose_patch", "arguments": json.dumps(answer)},
+                                }
                             ]
                         },
                     }

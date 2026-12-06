@@ -1,14 +1,15 @@
 # Function-scoped model edits, version 1
 
-The local provider can now accept replacements for two trusted fdir function
-expressions. The host selects the expressions and preserves every surrounding
+The canonical Ollama and budgeted Azure providers can accept replacements for
+two trusted fdir function expressions. The host selects the expressions and preserves every surrounding
 byte. The model still owns the migration logic inside those expressions; syntax
 and scope validation do not establish behavioral correctness.
 
 The mode is opt-in: `REPOSHIFT_MODEL_EDIT_MODE=function-scope-v1` when creating a
 new local-model run. The default remains `full-file-v1`. This document does not
-authorize a live experiment. Only the `fdir-fs-promises` recipe and local provider
-are supported. Other combinations fail before a model reservation or request.
+authorize a live experiment. Only the `fdir-fs-promises` recipe supports scoped edits. Azure requires a
+frozen policy and a durable spend authorization; the previous single-attempt
+authorization is consumed. Other combinations fail before a model request.
 
 | Module | Trusted const initializer |
 | --- | --- |
@@ -30,9 +31,14 @@ retained alongside the successful frozen-files rerun.
 
 The request retains the selected complete modules and shared types/queue context
 as read-only data. It adds the host-selected symbol, original expression, module
-hash, expression hash and scope digest. Only the output-presentation sentence is
-changed in the request copy of the migration constraints. The profile and all
-acceptance checks remain unchanged.
+hash, expression hash and scope digest. The request copy of the migration
+constraints specifies expression-only output and omits the option to add a
+promises import, because existing imports are
+read-only. All other migration constraints, the profile and acceptance checks
+remain unchanged. A shared response contract in the system and user messages
+requires the initializer expression, without its const binding, binding type
+annotation, equals sign or enclosing statement semicolon. Full-file mode keeps
+its original output instructions.
 
 The response has exactly `base_hash`, `scope_hash` and `edits`. Each edit has
 exactly `path`, `symbol`, `expected_hash` and `content`. Content is one complete
@@ -98,3 +104,18 @@ can express the reviewed migration while preserving surrounding source. It does
 not establish that a model will generate correct replacements. M1c remains open;
 the eight historical failures remain intact. Live inference, paid inference,
 benchmarks and source pushes were not performed for this implementation slice.
+
+## Azure completion compatibility
+
+The retained Azure response used `finish_reason: stop` with one completed
+`propose_patch` function call. Both `stop` and `tool_calls` can reach patch
+validation, provided there is exactly one choice and one named function call,
+its arguments decode to an object, and there is no refusal, filtered content,
+truncation, competing text or legacy function call. Malformed envelopes remain
+rejected as `completion_validation`; invalid edits remain `patch_validation`.
+Known usage is recorded before either rejection, with no automatic retry.
+
+The saved response passes envelope parsing but its full const declaration still
+fails expression validation. The adapter does not strip that declaration or
+substitute another body. These are offline compatibility controls, not a passed
+model migration. See [offline evidence](../operations/azure-scoped-response-offline.md).

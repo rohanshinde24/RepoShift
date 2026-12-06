@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "dateUtc": "2026-12-06",
+  "kind": "offline-compatibility-fix-not-migration-attempt",
+  "originalRunId": "a0206cde-82cf-468e-9f92-d0b3633b7cdb",
+  "implementationHash": "69dae5beeb3f1a3f46adef0d8370b9bff747bc8003000e85508aadba0ce9286b",
+  "profileHash": "c7477ea340d2d9d8e294814254042aa5dad797320caa513e3b9ab45008df93b5",
+  "savedResponseFixtureSha256": "14dcf8d5b4f6704b05dc334b8436714dccd97670af56e226f0464f687fedb810",
+  "results": {
+    "focusedPythonTestsPassed": 108,
+    "newCompletionTestsPassed": 36,
+    "ruff": "passed",
+    "format": "passed",
+    "whitespace": "passed"
+  },
+  "verificationScope": [
+    "Exact saved Azure envelope with stop and a named propose_patch function",
+    "Unmodified returned declaration remains rejected; whole-repository hash rebound only for minimal offline source fixture",
+    "Valid synthetic expression through the saved envelope; no repaired real migration claim",
+    "Truncation, filtering, refusal, ambiguous calls, wrong tools and malformed arguments rejected",
+    "Usage recorded exactly once before accepted or rejected proposals; no automatic retries",
+    "Shared scoped instructions for Azure and Ollama, initial proposals and repairs; full-file instructions retained",
+    "Actual fdir verification to the manual-review hold with explicitly labeled test-oracle responses",
+    "Independent visitor-exception and early-exit controls"
+  ],
+  "gitTransport": "file only; pinned local checkout substituted through per-process Git configuration, no profile change",
+  "preservation": {
+    "priorRunRowsCompared": 11,
+    "priorRunRowsUnchanged": true,
+    "ledgerUnchanged": true,
+    "originalAttemptReceiptUnchanged": true,
+    "profileUnchanged": true,
+    "implementationUnchangedDuringVerification": true,
+    "newPaidCalls": 0,
+    "newMigrationAttempts": 0,
+    "inference": "held",
+    "benchmarks": "held",
+    "pushes": "held",
+    "originalBudgetSpendingUnchanged": {
+      "calls": 1,
+      "committed_microusd": 1598,
+      "unknown_microusd": 0
+    }
+  },
+  "correction": "The saved outgoing request already replaced the full-file output sentence. Earlier receipt promptConflict diagnosis was inaccurate. The remaining import-changing option in scoped mode is now removed from the prompt copy; initializer-only output is explicit. Original receipt preserved.",
+  "regressionLogSha256": "febfe2993849b7368ab80126faf2cc97114e48fb78b4ce26e25f89e35521991b"
+}

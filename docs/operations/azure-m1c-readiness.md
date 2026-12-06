@@ -98,7 +98,7 @@ attempt outcome is recorded separately.
 ## Attempt blocker and next offline work
 
 Azure returned a complete named tool call with `finish_reason: stop`; the
-provider requires `tool_calls` and rejected it before inspecting the edit.
+provider at that attempt required `tool_calls` and rejected it before inspecting the edit.
 Independently replaying the raw proposed edit through the scoped adapter also
 failed: it contained a complete `const` declaration, where the contract requires
 only a function expression. Newlines were encoded correctly. No patch was
@@ -106,11 +106,17 @@ integrated and no candidate verification ran. The original baseline passed all
 103 tests. This does not establish that the proposed migration behavior was
 correct or incorrect, or that model capacity alone caused the failure.
 
-The prompt had competing response instructions: scoped system/context required
-function expressions, while inherited constraints asked for complete files.
+A subsequent exact-request review corrected the initial prompt diagnosis: the
+outgoing request had already replaced the full-file output sentence with
+function-expression instructions. The historical receipt's `promptConflict`
+field is inaccurate on that point and remains preserved with the original
+attempt. The remaining prompt ambiguity was an import-changing option despite
+imports being read-only in scoped mode, plus an insufficiently explicit
+expression/declaration distinction.
+
 The initial provider failure also bypassed the compiler-driven repair loop.
-Next work should replay this exact envelope offline, define safe completion
-handling, remove the conflicting format instruction, and retain all expression
-and protected-file validation. No inference retry was launched and remaining
-dollars do not authorize another attempt. All ten earlier attempt rows are
-unchanged; this failure is appended as attempt eleven.
+The [offline completion fix](azure-scoped-response-offline.md) now handles the
+saved completed envelope, keeps raw declarations rejected, and aligns scoped
+instructions across providers. No inference retry was launched and remaining
+dollars do not authorize another attempt. All eleven attempt records remain
+unchanged by the offline fix.
