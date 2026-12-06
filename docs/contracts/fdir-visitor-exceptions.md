@@ -65,3 +65,8 @@ The original automated `COMPLETE` record and manual rejection remain intact.
 Correcting verification does not retroactively make that candidate acceptable.
 No live inference, benchmark campaign or source push is part of this change.
 M1c remains open until a fresh candidate satisfies the complete delivery contract.
+
+Subsequent delivery: the independently authorized Azure retry passed this gate
+and delivered [draft PR #2](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/2).
+See [the delivery receipt](../evidence/2026-12-06-m1c-azure-retry-delivery.json).
+The historical findings above remain preserved; no additional inference is authorized.

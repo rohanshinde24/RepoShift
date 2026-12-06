@@ -68,7 +68,7 @@ this demonstration. A transient publication failure leaves the run in
 `PUBLISH`; `python -m reposhift.cli worker` reclaims it after a short delay and
 reconciles the remote branch/PR. `COMPLETE` requires successful requested delivery.
 
-Model-generated attempts use `ollama` instead of `reference`, with `REPOSHIFT_OLLAMA_MODEL` selecting an installed model. No local model has passed this migration yet. Azure is configured behind a durable per-attempt spend guard. The one authorized $1 trial failed at proposal admission after one call ($0.001598 calculated cost); further inference is on hold. See the [attempt receipt](docs/evidence/2026-12-06-m1c-azure-usd1.json) and subsequent [offline compatibility fix](docs/operations/azure-scoped-response-offline.md). Historical synthetic/excerpt results below do not satisfy this delivery gate.
+M1c model delivery is complete through the explicitly authorized Azure provider: [verified draft PR #2](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/2). Both generated expressions passed all 103 unchanged upstream tests, independent filesystem and visitor-exception checks, protected-byte checks, manual review, and exact-tree publication. The retry used two calls, no repairs, and $0.003204 calculated inference cost. See [delivery evidence](docs/evidence/2026-12-06-m1c-azure-retry-delivery.json). All earlier failures are preserved; local-model delivery remains unproven. Further inference, benchmarks and RepoShift source pushes remain on hold.
 
 ## Deterministic Python packaging delivery
 

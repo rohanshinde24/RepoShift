@@ -1,6 +1,19 @@
 # First real repository delivery: fdir
 
-Milestones 1 and 2 are complete. A verified reference migration was delivered to [draft PR #1](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/1), completing the delivery mechanism in milestone 5. All 103 unchanged upstream tests and independent checks passed; the remote base, head, and full tree were read back and matched. Milestone 3 remains incomplete: the retained local-model attempts have not produced a verified migration. This PR proves reference-patch delivery, not autonomous model migration. See [delivery evidence](../evidence/fdir-delivery.json) and the [failed-attempt ledger](../evidence/fdir-model-attempts.json).
+M1c model-generated delivery is complete via the explicitly authorized Azure
+provider: [draft PR #2](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/2).
+Run `5603c221-7641-4cf5-9ded-4889c1004e51` reached `COMPLETE` after passing all
+103 unchanged upstream tests, independent filesystem and six visitor-exception
+controls, protected-byte checks, manual review, and exact-tree publication.
+It used two model calls, no repairs and $0.003204 calculated inference cost.
+See [model delivery evidence](../evidence/2026-12-06-m1c-azure-retry-delivery.json).
+
+The earlier [reference PR #1](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/1)
+proved the delivery mechanism. All eleven previous model-attempt records remain
+unchanged in the [attempt ledger](../evidence/fdir-model-attempts.json). The
+original local-only model variant remains unproven; the user explicitly
+authorized Azure for this M1c attempt. No behavior, verification or protected-file
+criterion was relaxed. RepoShift release/source pushes and benchmarks remain held.
 
 ## Frozen source
 
@@ -32,10 +45,10 @@ This is a two-module migration across the real traversal and symlink paths. Unli
 | --- | --- |
 | 1. Source freeze | Exact commit/tree and license recorded; complete untouched build and test pass retained. Complete. |
 | 2. Trusted runner | Complete. Actual commands run offline, non-root, from read-only input. Reference run `6cb60db1-209c-4053-b8a8-468f3bbf618c` passed build, upstream tests, migration/protected-file checks, and independent verification. Unit checks reject incomplete migrations and forbidden edits. |
-| 3. Model migration | **Incomplete.** A recorded local-model run completes without human patch edits, passes all 103 upstream tests, migration assertions, protected-file checks, and additional native-filesystem error/order checks. Retain all failed development attempts. |
+| 3. Model migration | **Complete through the explicitly authorized Azure path:** run `5603c221` passed all 103 upstream tests, migration assertions, protected-file checks, independent error/order checks and manual review without human patch edits. All previous attempts retained. The original local-model-only variant remains unproven. |
 | 4. Recovery | Regression checks exercise active check cancellation within 10 seconds; deadline enforcement; coordinator and worker interruption recover without duplicate accepted integration; stale results are rejected. |
-| 5. Delivery | **Complete for the reference provider:** [PR #1](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/1). Draft PR in the selected user-owned fork; exact pinned base and verified Git tree; automatic reconciliation after response loss; inspect remote PR identity. No upstream PR. |
-| 6. Release | **Partial; model delivery remains incomplete.** Fresh instructions reproduce delivery. PR/report identify base/head/tree, runner, checks, repairs, and one actual recovery trace. Final required checks pass. |
+| 5. Delivery | **Complete for reference and Azure providers:** [PR #1](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/1), [PR #2](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/2). Draft PR in the selected user-owned fork; exact pinned base and verified Git tree; automatic reconciliation after response loss; inspect remote PR identity. No upstream PR. |
+| 6. Release | **Partial; RepoShift source release remains held.** Fresh instructions reproduce delivery. PR/report identify base/head/tree, runner, checks, repairs, and one actual recovery trace. Final required checks pass. |
 
 Publication must never substitute a current default-branch tree for the verified base. A pending publication remains recoverable after network errors. Cancellation may race with an in-flight remote creation; record and reconcile any resulting PR rather than claiming cancellation undid it.
 
@@ -60,7 +73,13 @@ The first Ollama delivery uses one model worker while retaining DAG planning and
 
 The 7B-model attempt (`a5c57cfc-f84a-4f92-b02c-cd9908f1bc79`) failed during database pressure before a completed model response. The 4B attempt (`84deff66-5068-4b7b-ada2-5b4b68299d43`) returned an unverified proposal, then timed out; its resolver skipped queue completion on symlink cycles. A visible-test replay exposed five recursive-symlink timeouts. The 2B attempt (`567518b6-b0c3-49b7-bdaa-7472f8b79dd1`) returned incomplete files and failed during repair when its response omitted token counts. All attempts are retained; no failed attempt was published. These runs used evolving development settings and cannot support before/after performance claims.
 
-The next gate is one model-generated migration passing the existing contract and being delivered through the same publisher. Azure is now configured with an enforced one-run $1/four-call guard. The single authorized [Azure attempt](../evidence/2026-12-06-m1c-azure-usd1.json) failed at proposal admission after one call, at a calculated cost of $0.001598. No patch was integrated and M1c remains open. Further inference is on hold; unused dollars do not authorize another attempt. The [offline compatibility fix](../operations/azure-scoped-response-offline.md) handles the captured completion envelope and clarifies expression-only output; the saved declaration remains rejected. No new inference attempt is authorized. Do not weaken checks, substitute the reference patch, or add another benchmark suite to bypass this gate.
+The authorized Azure retry completed the model-generated delivery gate. The
+[earlier paid failure](../evidence/2026-12-06-m1c-azure-usd1.json) and
+[offline compatibility fix](../operations/azure-scoped-response-offline.md)
+remain preserved. The retry's separate $1/four-call authorization is consumed;
+no further inference attempt is authorized. Benchmarks and RepoShift source
+pushes remain held. This single delivery does not establish general model
+reliability or performance.
 
 The final runner separately verifies the upstream JSON report (103 passed, zero failed/skipped) and an independent evaluator completion receipt. Both positive controls passed; both successful-exit-without-completion negative controls were rejected. See `docs/evidence/fdir-reference-completion.json` and `docs/evidence/fdir-negative-controls.json`.
 
@@ -70,4 +89,4 @@ The final runner separately verifies the upstream JSON report (103 passed, zero 
 
 Follow the real-repository section near the top of README to prepare the pinned runner and reproduce reference delivery. Credentials come from the configured environment, not repository files. RepoShift implementation changes are committed locally but have not been pushed or released. The reference PR contains only the two migrated fdir files.
 
-The installed `qwen2.5-coder:7b` retry on December 3, 2026 also failed to deliver. After a bounded read-only database recovery fix, run `fd115784-3a1c-4d28-8e60-ec26dbc8fbb3` recovered transient reads without a coordinator restart, but both builds rejected its generated code. The unchanged 900-second deadline stopped the next repair. No branch or PR was created. This is a retained development failure, not a benchmark or a verified model migration; see [attempt evidence](../evidence/fdir-coder-bounded-read-retry.json). M1c remains incomplete, and paid inference and benchmark campaigns remain on hold.
+The installed `qwen2.5-coder:7b` retry on December 3, 2026 also failed to deliver. After a bounded read-only database recovery fix, run `fd115784-3a1c-4d28-8e60-ec26dbc8fbb3` recovered transient reads without a coordinator restart, but both builds rejected its generated code. The unchanged 900-second deadline stopped the next repair. No branch or PR was created. This is a retained development failure, not a benchmark or a verified model migration; see [attempt evidence](../evidence/fdir-coder-bounded-read-retry.json). At that historical checkpoint M1c was incomplete. The subsequent authorized Azure delivery above completes the model-delivery gate; further inference and benchmark campaigns remain on hold.

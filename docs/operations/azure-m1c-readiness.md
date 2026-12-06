@@ -1,14 +1,21 @@
 # Bounded Azure M1c delivery
 
-Status: December 6, 2026 (UTC). Azure student login and deployment setup succeeded.
-Preparation completed before paid inference. The single authorized attempt then
-failed after one call; M1c remains open. Calculated cost: **$0.001598**, unknown
-usage: **$0**, elapsed attempt time: **18.626 seconds**. No draft PR was created.
-See [the attempt receipt](../evidence/2026-12-06-m1c-azure-usd1.json).
+Status: December 6, 2026 (UTC). The newly authorized Azure M1c retry completed
+and delivered [verified draft PR #2](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/2).
+It used two model calls, zero repairs, $0.003204 calculated cost and zero unknown
+usage. Automated verification reached manual review in 33.042 seconds; the run
+reached COMPLETE in 109.434 seconds including manual review and publication.
+These are observations from one delivery, not benchmark results.
 
-The consumed authorization covered one migration attempt, at most four calls,
-900 seconds and $1 USD, with the existing 100,000-token ceiling and 60-second
-Azure request timeout retained. No benchmarks are authorized.
+The first paid attempt failed after one call at $0.001598 and is preserved in
+[its original receipt](../evidence/2026-12-06-m1c-azure-usd1.json). The latest
+attempt used a separate authorization; all eleven earlier attempt rows are
+unchanged. See [successful delivery evidence](../evidence/2026-12-06-m1c-azure-retry-delivery.json).
+
+Each consumed authorization covered exactly one migration attempt, at most four
+calls, 900 seconds and $1 USD, retaining the 100,000-token ceiling and 60-second
+Azure request timeout. Both are consumed. Further inference, benchmarks and
+RepoShift source pushes remain held.
 
 ## Deployment and verified prices
 
@@ -95,7 +102,7 @@ suite preceded this final timeout-only restriction and legacy test expectation
 updates; application runtime behavior otherwise remained the same. The actual
 attempt outcome is recorded separately.
 
-## Attempt blocker and next offline work
+## Preserved first-attempt blocker and offline fix
 
 Azure returned a complete named tool call with `finish_reason: stop`; the
 provider at that attempt required `tool_calls` and rejected it before inspecting the edit.

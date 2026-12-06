@@ -59,3 +59,8 @@ were zero new paid calls, migration attempts, benchmarks or pushes.
 See the [validation receipt](../evidence/2026-12-06-azure-completion-offline.json).
 The initial-proposal failure policy still terminates on invalid scope content;
 this change does not add a format-repair loop or authorize another paid run.
+
+Subsequent delivery: the independently authorized Azure retry passed this gate
+and delivered [draft PR #2](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/2).
+See [the delivery receipt](../evidence/2026-12-06-m1c-azure-retry-delivery.json).
+The historical findings above remain preserved; no additional inference is authorized.

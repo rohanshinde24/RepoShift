@@ -119,3 +119,8 @@ The saved response passes envelope parsing but its full const declaration still
 fails expression validation. The adapter does not strip that declaration or
 substitute another body. These are offline compatibility controls, not a passed
 model migration. See [offline evidence](../operations/azure-scoped-response-offline.md).
+
+Subsequent delivery: the independently authorized Azure retry passed this gate
+and delivered [draft PR #2](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/2).
+See [the delivery receipt](../evidence/2026-12-06-m1c-azure-retry-delivery.json).
+The historical findings above remain preserved; no additional inference is authorized.

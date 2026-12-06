@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "dateUtc": "2026-12-06",
+  "purpose": "One newly authorized bounded Azure M1c retry with verified draft PR delivery; not a benchmark",
+  "runId": "5603c221-7641-4cf5-9ded-4889c1004e51",
+  "state": "COMPLETE",
+  "error": null,
+  "engineCommit": "2d48b444b633a6b3e6de5a1aff88e2594eb83d9a",
+  "implementationHash": "69dae5beeb3f1a3f46adef0d8370b9bff747bc8003000e85508aadba0ce9286b",
+  "manifestSha256": "3c1a664e5cee2b2c4c65108d052f4bc719e14836ae83ef46dc70990d3663b797",
+  "profileHash": "c7477ea340d2d9d8e294814254042aa5dad797320caa513e3b9ab45008df93b5",
+  "sourceCommit": "4a8b167170a049b516fe3aed18dfe1f8ef4a1bdf",
+  "sourceTree": "47e91e9b2d1a91e671ed4362a1c191aa461b85af",
+  "runnerImage": "sha256:c87d7221532437ec6bf04504ac6bb3fdb1d29a05c2a59d244f9f1e3be92f453c",
+  "model": {
+    "name": "gpt-4.1-mini",
+    "version": "2025-04-14",
+    "deployment": "reposhift-coder",
+    "deploymentType": "GlobalStandard",
+    "region": "swedencentral",
+    "priceVerifiedAtUtc": "2026-12-06T08:35:45.432232+00:00",
+    "pricesUsdPerMillionTokens": {
+      "input": "0.40",
+      "cachedInput": "0.10",
+      "output": "1.60"
+    }
+  },
+  "authorization": {
+    "budgetId": "86fcd973-bc78-4244-8c57-4a73be45adcd",
+    "maximumUsd": "1.00",
+    "maximumModelCalls": 4,
+    "maximumAttemptSeconds": 900,
+    "maximumTokens": 100000,
+    "azureRequestTimeoutSeconds": 60,
+    "automaticHttpRetries": 0,
+    "attemptsAuthorized": 1,
+    "attemptsConsumed": 1,
+    "newAuthorizationIndependentOfPreviousFailedAttempt": true
+  },
+  "spending": {
+    "paidRequests": 2,
+    "setupInferenceProbes": 0,
+    "completedUsageRecords": 2,
+    "inputTokens": 5292,
+    "outputTokens": 679,
+    "cachedInputTokens": 0,
+    "reasoningTokens": 0,
+    "recordedTotalTokens": 5971,
+    "perRequestMaximumReservationMicrousd": 431831,
+    "reconciledChargeMicrousd": 3204,
+    "unknownUsageMicrousd": 0,
+    "conservativelyRoundedUsd": "0.003204",
+    "calculatedUnroundedUsd": "0.0032032",
+    "remainingCapMicrousd": 996796,
+    "rounding": "Ceiling to integer micro-USD per request; calculated from returned usage, not an invoice claim",
+    "inferenceDuringPublication": 0
+  },
+  "timings": {
+    "automatedAttemptToManualReviewHoldSeconds": 32.756,
+    "createdToCompleteIncludingManualReviewAndDeliverySeconds": 109.434,
+    "publicationSeconds": 4.773,
+    "modelHttpSeconds": 6.651,
+    "note": "One development delivery observation, not a speedup or comparative benchmark."
+  },
+  "outcome": {
+    "M1cComplete": true,
+    "verifiedMigration": true,
+    "manualReviewPassed": true,
+    "published": true,
+    "draft": true,
+    "acceptedModelProposals": 2,
+    "repairs": 0,
+    "localModelSuccessClaim": false,
+    "referenceSubstitution": false,
+    "hostSemanticRepair": false
+  },
+  "verification": {
+    "baselineUpstreamTests": {
+      "passed": 103,
+      "failed": 0,
+      "skipped": 0
+    },
+    "candidateUpstreamTests": {
+      "passed": 103,
+      "failed": 0,
+      "skipped": 0
+    },
+    "build": true,
+    "hidden": true,
+    "passed": true,
+    "forbidden": [],
+    "migration": true,
+    "regression": null,
+    "independentVisitorCases": 6,
+    "independentCompletionReceiptRequired": true,
+    "manualReview": {
+      "runId": "5603c221-7641-4cf5-9ded-4889c1004e51",
+      "decision": "approved",
+      "targetTree": "964bc8ee6868a85a93096c846ca3c83225381830",
+      "implementationHash": "69dae5beeb3f1a3f46adef0d8370b9bff747bc8003000e85508aadba0ce9286b",
+      "profileHash": "c7477ea340d2d9d8e294814254042aa5dad797320caa513e3b9ab45008df93b5",
+      "scopeChecks": [
+        {
+          "path": "src/api/functions/resolve-symlink.ts",
+          "onlySelectedExpressionChanged": true,
+          "beforeFileSha256": "f0e8c6bc785e36ed5ff4d71874aee32e2795fd71686cbdd8d8d303d144b225bc",
+          "afterFileSha256": "e99730f78784ad09a526aa612fc2536286a4599f589eb7565353057112f20d43"
+        },
+        {
+          "path": "src/api/functions/walk-directory.ts",
+          "onlySelectedExpressionChanged": true,
+          "beforeFileSha256": "385116967a63e254ca07b79f35c2bbdc0d47b845580c42960495309b5eac97ac",
+          "afterFileSha256": "b01a3a1d6bf88a2e69ca430898d31a491ae99d683f8d9783afe7b8cc703a36cd"
+        }
+      ],
+      "reviewFindings": [
+        "walkAsync retains the negative-depth path, enqueues/counts once, visits entries before dequeue, and visits [] before dequeuing the original filesystem error or suppressed null.",
+        "resolveSymlinksAsync enqueues once, sequences realpath then stat, preserves recursion detection, skips the callback for cycles and filesystem failures, and dequeues once per filesystem result.",
+        "Separate then(success, onFsError) handlers do not catch callback/visitor exceptions as filesystem errors; no catch/finally or duplicate visitor path was introduced.",
+        "Not returning the nested stat promise preserves the void callback contract; completion is tracked through the existing queue.",
+        "Only the two selected expressions changed; imports, declarations, signatures, synchronous siblings, tests, metadata and all other files are preserved.",
+        "Original and candidate upstream test receipts each show 103 passed, zero failed/skipped; build, migration assertions, protected-file checks and independent hidden controls passed.",
+        "The exact reviewed Git tree matches the pending publication tree; no edits were made during review."
+      ],
+      "credentialPatternScanPassed": true,
+      "referenceSubstitution": false
+    },
+    "remote": {
+      "url": "https://github.com/rohanshinde24/reposhift-fdir-demo/pull/2",
+      "draft": true,
+      "state": "open",
+      "head": "bf93bc91d5442c41dd2c5499edf0c58e81af062e",
+      "base": "4a8b167170a049b516fe3aed18dfe1f8ef4a1bdf",
+      "tree": "964bc8ee6868a85a93096c846ca3c83225381830",
+      "files": [
+        "src/api/functions/resolve-symlink.ts",
+        "src/api/functions/walk-directory.ts"
+      ],
+      "exactReviewedTree": true,
+      "repository": "rohanshinde24/reposhift-fdir-demo"
+    }
+  },
+  "requests": [
+    {
+      "reservationId": "4f4b9b73-4283-421a-a34a-b631292ce0a4",
+      "task": "task-0",
+      "requestedAtUtc": "2026-12-06T08:36:16.512980+00:00",
+      "requestArgumentHash": "5bc99a8f248123c7e58ef6f6b7843a4035abe6e49e68922c44bc8fec7bf4a8ee",
+      "requestBytes": 11576,
+      "reservedTokens": 70688,
+      "reservedMicrousd": 431831,
+      "chargedMicrousd": 1698,
+      "inputChargeBoundTokens": 1047576,
+      "outputChargeBoundTokens": 8000,
+      "usage": {
+        "input": 2783,
+        "model": "gpt-4.1-mini-2025-04-14",
+        "cached": 0,
+        "output": 365,
+        "reasoning": 0,
+        "requestId": "6e68f42a-b90b-479e-8645-52660b5bcaf3"
+      },
+      "httpStatus": 200,
+      "finishReason": "stop",
+      "seconds": 3.148,
+      "requestCaptureSha256": "e02c57c9f73e1b98180648abeda80485f07c17d10eb97dc72cd4033371b32af9",
+      "responseCaptureSha256": "72a9d233d16e549869c93569dc3c1f752ca2c28e4d23629231da3a181d4779db",
+      "responseBodySha256": "e1058513060cd73831a1b334d65930eac281d06b57c561d0045cf6b473beab11",
+      "modelResponseHash": "464139b517e6ad087ce1b16884042129c9f4dfc1a50d4f9a2f20eae01c4989b8",
+      "materializedPatchHash": "03127bed9ef2174f21228fbc4ba031e57baff0891da128de56929ad233b3f374",
+      "semanticTransformationByHost": false
+    },
+    {
+      "reservationId": "6a8d7ce7-339a-43a0-ac02-f23a758de286",
+      "task": "task-1",
+      "requestedAtUtc": "2026-12-06T08:36:23.421688+00:00",
+      "requestArgumentHash": "cea5b2df77fa53ba2afbd3fbe3adaabe724a79cafaeea76d5db53767d0230b83",
+      "requestBytes": 10580,
+      "reservedTokens": 66704,
+      "reservedMicrousd": 431831,
+      "chargedMicrousd": 1506,
+      "inputChargeBoundTokens": 1047576,
+      "outputChargeBoundTokens": 8000,
+      "usage": {
+        "input": 2509,
+        "model": "gpt-4.1-mini-2025-04-14",
+        "cached": 0,
+        "output": 314,
+        "reasoning": 0,
+        "requestId": "c93a5a50-1f78-4a99-99e7-9d5d06dc2aaa"
+      },
+      "httpStatus": 200,
+      "finishReason": "stop",
+      "seconds": 3.503,
+      "requestCaptureSha256": "b83243fb1e7dc5a4cdc7f172a1f9067a4f937395f8a6a3e208be6bdbbcd4446a",
+      "responseCaptureSha256": "2abc0f2059c705aad9c06eb60f88b52517928d97493c5347239c5ca8c43e9e79",
+      "responseBodySha256": "0b186e00f92734708a6d94e8ee5cb61e52f4049f0b00e2808018d358b3e6e60c",
+      "modelResponseHash": "332fb5e8c74bd9c4a197e124a23ab41506b2e25feecfd8eadc2aeafd538e294e",
+      "materializedPatchHash": "885aecd457c49786bc34b9c6a71d39bd92c53b8e7ba6d42ddee7789ce4fa8332",
+      "semanticTransformationByHost": false
+    }
+  ],
+  "preservation": {
+    "previousAttempts": 11,
+    "previousRunRowsUnchanged": true,
+    "acceptanceCriteriaUnchanged": true,
+    "profileUnchanged": true,
+    "implementationUnchangedDuringAttemptAndDelivery": true,
+    "exactReviewedTreePublished": true,
+    "allRequestsMatchDurableReservations": true,
+    "modelResponseHashesMatchAcceptedProvenance": true,
+    "privateEvidenceDirectory": "reports/local/m1c-azure-usd1-retry-2026-12-06",
+    "captureIncludesAuthenticationHeaders": false,
+    "noBenchmarks": true,
+    "noRepoShiftSourcePushes": true,
+    "upstreamMaintainerPrCreated": false
+  },
+  "scope": "This completes one model-generated fdir delivery via the explicitly authorized Azure provider. It does not establish local-model success, general migration reliability or benchmark performance. Further inference and source pushes remain held."
+}

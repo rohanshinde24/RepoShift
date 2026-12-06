@@ -168,6 +168,29 @@
       "failureClassification": "Azure completion finish_reason=stop rejected before materialization; raw proposal independently invalid because it supplied a const declaration instead of a function expression",
       "evidence": "2026-12-06-m1c-azure-usd1.json",
       "acceptanceChanged": false
+    },
+    {
+      "runId": "5603c221-7641-4cf5-9ded-4889c1004e51",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "state": "COMPLETE",
+      "error": null,
+      "requests": 2,
+      "completedUsageRecords": 2,
+      "recordedTokens": 5971,
+      "reservedUnknownTokens": 0,
+      "acceptedUnverifiedProposals": 2,
+      "completedWorkerProposals": 2,
+      "repairs": 0,
+      "published": true,
+      "automatedVerificationPassed": true,
+      "deliveryAccepted": true,
+      "editMode": "function-scope-v1",
+      "inferenceCostUsd": "0.003204",
+      "reservedUnknownMicrousd": 0,
+      "url": "https://github.com/rohanshinde24/reposhift-fdir-demo/pull/2",
+      "tree": "964bc8ee6868a85a93096c846ca3c83225381830",
+      "evidence": "2026-12-06-m1c-azure-retry-delivery.json",
+      "acceptanceChanged": false
     }
   ]
 }
