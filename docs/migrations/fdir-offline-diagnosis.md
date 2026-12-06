@@ -1,5 +1,34 @@
 # fdir M1c offline diagnosis and next experiment
 
+## Latest authorized retry with the fixed verifier
+
+Run `1a3f3459` used the frozen scoped adapter and fixed verifier at `aab14e9`.
+Its initial outputs exactly match the saved rejected candidate. The build and
+original 103 tests passed, but the fixed migration assertion rejected the visitor
+handlers and supplied both diagnostic messages to the first repair. That repair
+and its permitted no-change retry returned exact unchanged contents for both
+owned files. The run terminated `FAILED` with
+`Repair produced no effective change after retry` before final independent
+verification or delivery.
+
+The single attempt made four calls, recorded 16,314 tokens with no unknown usage,
+and took about 371 seconds including baseline and checks. It did not exhaust the
+900-second deadline. Eight observer DB connections timed out; no causal resource
+explanation follows from the samples, and the terminal failure is the observed
+no-change repair. The corrected process filter sampled llama-server during all
+four requests. Exact client JSON arguments and response bodies remain private;
+the [portable receipt](../evidence/2026-12-05-m1c-fixed-verifier-retry.json) records
+digests, identities, diagnostics and operational observations.
+
+All nine earlier attempt rows and their outcomes remain unchanged. The tenth is
+appended to the ledger. No execution/profile/acceptance file changed, no reference
+body replaced model output, and no second attempt, paid inference, benchmark or
+source push followed. The verifier now prevents the known false pass; the local
+model did not perform the required repair. Review those unchanged outputs before
+selecting another hypothesis rather than repeating the same request sequence.
+
+## Earlier verification fix and investigation
+
 The subsequently authorized [verification fix](../contracts/fdir-visitor-exceptions.md)
 now rejects the preserved retry using source diagnostics and independent compiled
 visitor controls. The manifest and original 103 tests are unchanged. The original

@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "purpose": "One bounded local M1c retry with the scoped adapter and fixed visitor verifier; not a benchmark",
+  "runId": "1a3f3459-0579-4b1b-bf18-6046f5285b60",
+  "state": "FAILED",
+  "error": "Repair produced no effective change after retry",
+  "engineCommit": "aab14e98db9d1491603140cec6428f8d73630830",
+  "implementationHash": "1b7fc6e15c15953d5c07609cc487abb6ceed7dba914cb38d29b3eb6a77ad4dd1",
+  "profileHash": "c7477ea340d2d9d8e294814254042aa5dad797320caa513e3b9ab45008df93b5",
+  "manifestSha256": "3c1a664e5cee2b2c4c65108d052f4bc719e14836ae83ef46dc70990d3663b797",
+  "sourceCommit": "4a8b167170a049b516fe3aed18dfe1f8ef4a1bdf",
+  "sourceTree": "47e91e9b2d1a91e671ed4362a1c191aa461b85af",
+  "runnerImage": "sha256:c87d7221532437ec6bf04504ac6bb3fdb1d29a05c2a59d244f9f1e3be92f453c",
+  "modelConfig": {
+    "model": "qwen2.5-coder:7b",
+    "options": {
+      "num_ctx": 8192,
+      "num_predict": 4096,
+      "temperature": 0
+    },
+    "editMode": "function-scope-v1",
+    "modelDigest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "editScopePolicyHash": "d941c6606777d2bc93d5bf62f64dfb50f4b22f1377767c9bb6534c16fad6286c",
+    "requestTimeoutSeconds": 300
+  },
+  "planHash": "e35d84197613c50e9440a8e6d377c584a7f0fcb674020a62779632456b851357",
+  "outcome": {
+    "accepted": false,
+    "verifiedMigration": false,
+    "published": false,
+    "M1cComplete": false,
+    "classification": "Fixed verifier rejected unchanged visitor-catching proposals; diagnostic-directed repair and its bounded no-change retry returned exact unchanged file contents",
+    "initialOutputsMatchPriorRejectedAttempt": true,
+    "priorRejectedRun": "ff17c12e-1868-4bb4-9b73-736907041196",
+    "repairChangedFiles": {
+      "repair-1": [],
+      "repair-1-retry": []
+    },
+    "finalSourceDiagnostics": [
+      "src/api/functions/walk-directory.ts: do not catch visitor exceptions as filesystem errors; use then(success, onFsError)",
+      "src/api/functions/resolve-symlink.ts: do not catch visitor exceptions as filesystem errors; use then(success, onFsError)"
+    ],
+    "workerProposalSuccessIsNotMigrationSuccess": true
+  },
+  "observedRun": {
+    "wallSeconds": 370.914,
+    "cliExitCode": 1,
+    "modelRequests": 4,
+    "recordedTokens": 16314,
+    "completedUsageRecords": 4,
+    "reservedUnknownTokens": 0,
+    "repairRoundsStarted": 1,
+    "repairRoundNoChangeRetries": 1,
+    "requestsWithDiagnostics": 2,
+    "workerProposalsCompleted": 4,
+    "integratedInitialPatches": 2,
+    "note": "Single development attempt; elapsed time includes baseline and checks. No speedup or general model-quality claim."
+  },
+  "unchangedLimits": {
+    "deadlineSeconds": 900,
+    "requestTimeoutSeconds": 300,
+    "requestCeiling": 30,
+    "tokenCeiling": 100000,
+    "workerLimit": 1,
+    "acceptanceCriteriaUnchanged": true,
+    "executionAndProfileUnchangedDuringRun": true
+  },
+  "verification": {
+    "baselineBuildCode": 0,
+    "baselineOriginalTestsPassed": 103,
+    "candidateBuildCode": 0,
+    "candidateOriginalTestsPassed": 103,
+    "originalTestsFailed": 0,
+    "originalTestsSkipped": 0,
+    "migrationAssertionPassed": false,
+    "finalHiddenChecksExecuted": false,
+    "finalVerificationCompleted": false,
+    "reason": "The public migration assertion failed; no-change repair termination occurred before independent final verification or publication"
+  },
+  "candidate": {
+    "headCommit": "c225901b45950e3a6fd3461e373b9fb00f40e850",
+    "tree": "b634716cc5bba6ed4975ab71573e6ac462d96ddc",
+    "verified": false
+  },
+  "requests": [
+    {
+      "requestedAt": "2026-12-06T04:07:42.372912+00:00",
+      "requestArgumentSha256": "6d8053cb0e7d82886db9313b8014cea931b89be1c6a34e48479e1ac0766b7644",
+      "privateRequestSha256": "dee1fd1ffed83beb5565fc4e1bd312631df65a998826e758ad6122eb632f8185",
+      "privateResponseSha256": "2e5ca9f3b559b17e04c8d3c29ee9d0f33c2917c1c7d79a35a89f2f79b5758643",
+      "responseBodySha256": "4f01742ecfd8a68dfe25b498a6325fd11dd8c68c0912740d6d83ee0191c404e2",
+      "seconds": 49.681,
+      "timeoutSeconds": 300,
+      "inputTokens": 2493,
+      "outputTokens": 413,
+      "doneReason": "stop",
+      "scopeHash": "bc6a36f3d871dbea3a400222f7c3eb5e8a0b4886c6fae6f6235df3325b0b0c21",
+      "schemaHash": "2e199743acef22f879e18170ee11145160490f803b2d35ba2dcbd00c2bda4f3a",
+      "targets": [
+        {
+          "path": "src/api/functions/resolve-symlink.ts",
+          "symbol": "resolveSymlinksAsync",
+          "fileHash": "f0e8c6bc785e36ed5ff4d71874aee32e2795fd71686cbdd8d8d303d144b225bc",
+          "expressionHash": "590cf16661483139b3b2508125d38719d745eb6684763b32f7986feda398dc50"
+        }
+      ],
+      "visitorDiagnosticsPresent": false,
+      "noChangeRetryInstructionPresent": false,
+      "runnerSamplesDuringRequest": 9,
+      "providerReportedNanoseconds": {
+        "total_duration": 49650182084,
+        "load_duration": 8178595834,
+        "prompt_eval_duration": 14106717000,
+        "eval_duration": 27242800000
+      }
+    },
+    {
+      "requestedAt": "2026-12-06T04:08:33.714718+00:00",
+      "requestArgumentSha256": "9629649bf85f0c33e2967cbdca658719cc82d62c968c15e4d0368194ca0a3c80",
+      "privateRequestSha256": "ef87ebcc9839166cd997b85f8ea02c25fdba442acd4f521c8146a380a650e5d1",
+      "privateResponseSha256": "a4e81a70e66542cf81e7f5bde65588e37299a5d75dbab78882354b900c987c4a",
+      "responseBodySha256": "7000f174f3ba214e4773d2b9b909d29e16018bb48ceceec593d43b6015290b6d",
+      "seconds": 41.605,
+      "timeoutSeconds": 300,
+      "inputTokens": 2232,
+      "outputTokens": 412,
+      "doneReason": "stop",
+      "scopeHash": "9b8e0df95a4c4c2be72214517f31251c1d94c6aa273d8ee32cd0c170dab4fdf7",
+      "schemaHash": "6457e329efa20567ac3b9eb2965d1508c89976af812bd65c2085d782b0e582bb",
+      "targets": [
+        {
+          "path": "src/api/functions/walk-directory.ts",
+          "symbol": "walkAsync",
+          "fileHash": "385116967a63e254ca07b79f35c2bbdc0d47b845580c42960495309b5eac97ac",
+          "expressionHash": "2413513e290985b2d6ae73697901749fb9e214ed5e3918740adf21508b29fd46"
+        }
+      ],
+      "visitorDiagnosticsPresent": false,
+      "noChangeRetryInstructionPresent": false,
+      "runnerSamplesDuringRequest": 7,
+      "providerReportedNanoseconds": {
+        "total_duration": 41582319708,
+        "load_duration": 5299417,
+        "prompt_eval_duration": 10812944000,
+        "eval_duration": 30628167000
+      }
+    },
+    {
+      "requestedAt": "2026-12-06T04:09:32.680415+00:00",
+      "requestArgumentSha256": "2b2bc7279380fdbec02e45632fb231d4e066af9462c5b46db5a81dfbd33e8d96",
+      "privateRequestSha256": "cd1ee98d90693e81ce0b500448079e056bab7085342ff8843aa82424b32eacf0",
+      "privateResponseSha256": "e552603517f85c12117f495ff5550db8b0848a47e6f4b9464f8a5b99f58ee76b",
+      "responseBodySha256": "4247ec87173042e186d28dd93bd3bba2f8a9b13545c6fec716ce810450b55f64",
+      "seconds": 136.843,
+      "timeoutSeconds": 300,
+      "inputTokens": 4689,
+      "outputTokens": 683,
+      "doneReason": "stop",
+      "scopeHash": "9c02ae332cef1a69f2098aec427572da65173f195fb977908b486c3ecb67b357",
+      "schemaHash": "d7d7360e730bb021f5670a2e6502f934f1ca063837e0a825b568e6394a1b039f",
+      "targets": [
+        {
+          "path": "src/api/functions/resolve-symlink.ts",
+          "symbol": "resolveSymlinksAsync",
+          "fileHash": "4343c3491425bba8784c53bca5ad1d040667a672f9e7b015fdd4c41c39f50fcc",
+          "expressionHash": "78c764837dbd3fb9164fae5d2d08477b8e78b32317c6ee61a3b980f232f09f03"
+        },
+        {
+          "path": "src/api/functions/walk-directory.ts",
+          "symbol": "walkAsync",
+          "fileHash": "d85b32b43975789fd26ebd27230177caa0ac9bd3f139f1d443263390952c1215",
+          "expressionHash": "92ee52c98b19f030624147fa4d4e4b4f302cfba258263ccdda4ba09fe4d14bc0"
+        }
+      ],
+      "visitorDiagnosticsPresent": true,
+      "noChangeRetryInstructionPresent": false,
+      "runnerSamplesDuringRequest": 19,
+      "providerReportedNanoseconds": {
+        "total_duration": 136739134625,
+        "load_duration": 19081500,
+        "prompt_eval_duration": 46129253000,
+        "eval_duration": 90461155000
+      }
+    },
+    {
+      "requestedAt": "2026-12-06T04:11:54.255543+00:00",
+      "requestArgumentSha256": "9025b88b3aa615fba10e14497bb4374a616d233d2e6081dc56969995437d1293",
+      "privateRequestSha256": "dcd4f29d68b80b4db1a97d32aa554100b1522a30a7e7eb802ab221ab22f91a4f",
+      "privateResponseSha256": "6321693f4a8893829e81f7313e1aa3b61d9ee3dd35b5693115e5fc51da88dd9a",
+      "responseBodySha256": "9d973f14b5bd1c710e0c7c655e017b2b5d91b34e1dc6375cc8a7c3e1760fbc73",
+      "seconds": 103.597,
+      "timeoutSeconds": 300,
+      "inputTokens": 4709,
+      "outputTokens": 683,
+      "doneReason": "stop",
+      "scopeHash": "9c02ae332cef1a69f2098aec427572da65173f195fb977908b486c3ecb67b357",
+      "schemaHash": "d7d7360e730bb021f5670a2e6502f934f1ca063837e0a825b568e6394a1b039f",
+      "targets": [
+        {
+          "path": "src/api/functions/resolve-symlink.ts",
+          "symbol": "resolveSymlinksAsync",
+          "fileHash": "4343c3491425bba8784c53bca5ad1d040667a672f9e7b015fdd4c41c39f50fcc",
+          "expressionHash": "78c764837dbd3fb9164fae5d2d08477b8e78b32317c6ee61a3b980f232f09f03"
+        },
+        {
+          "path": "src/api/functions/walk-directory.ts",
+          "symbol": "walkAsync",
+          "fileHash": "d85b32b43975789fd26ebd27230177caa0ac9bd3f139f1d443263390952c1215",
+          "expressionHash": "92ee52c98b19f030624147fa4d4e4b4f302cfba258263ccdda4ba09fe4d14bc0"
+        }
+      ],
+      "visitorDiagnosticsPresent": true,
+      "noChangeRetryInstructionPresent": true,
+      "runnerSamplesDuringRequest": 18,
+      "providerReportedNanoseconds": {
+        "total_duration": 103471139875,
+        "load_duration": 39984791,
+        "prompt_eval_duration": 20726281000,
+        "eval_duration": 82359995000
+      }
+    }
+  ],
+  "scopeReceipts": {
+    "expression-scope-repair-1-retry-run-1-task-1": {
+      "receiptHash": "02cf3d4592c68d4cd4e35a8bb15635eda434778235de8e43593bebe2731e79a7",
+      "proposalOrigin": "model",
+      "application": "deterministic-typescript-expression-replacement-v1",
+      "materializedPatchHash": "b29cf69bfe8b29d5f1570d60e5023b43349fd4489fd612b34184757324442a2f",
+      "semanticTransformationByHost": false
+    },
+    "expression-scope-repair-1-run-1-task-1": {
+      "receiptHash": "02cf3d4592c68d4cd4e35a8bb15635eda434778235de8e43593bebe2731e79a7",
+      "proposalOrigin": "model",
+      "application": "deterministic-typescript-expression-replacement-v1",
+      "materializedPatchHash": "b29cf69bfe8b29d5f1570d60e5023b43349fd4489fd612b34184757324442a2f",
+      "semanticTransformationByHost": false
+    },
+    "expression-scope-task-0-run-1-task-1": {
+      "receiptHash": "a6e567a1e43a0764c0362dfb264ad5b7f2f706d5a8cca06d11a9bee164f465d7",
+      "proposalOrigin": "model",
+      "application": "deterministic-typescript-expression-replacement-v1",
+      "materializedPatchHash": "95dbe15da77eeb1541d0b4cd2e9dd5a6b633cb06ec6de094b2dc302daa007848",
+      "semanticTransformationByHost": false
+    },
+    "expression-scope-task-1-run-1-task-1": {
+      "receiptHash": "58637882a3d8884234bdb87ac0a4f53e5e8b2c8e67725a1fe32e245603ae1516",
+      "proposalOrigin": "model",
+      "application": "deterministic-typescript-expression-replacement-v1",
+      "materializedPatchHash": "5ac805abbb58670b2ba6855c4ded02f17d83411a74346a2dea8f8f942253906d",
+      "semanticTransformationByHost": false
+    }
+  },
+  "instrumentation": {
+    "privateRequestCapture": "Exact httpx JSON arguments and response bodies; not packet capture. The capture hook delegates unchanged to the existing transport.",
+    "hookSelfTest": true,
+    "captureHookSha256": "68d9c4c1c7ea9b07f9a020e0aacaeadc1a7b7a0b287a21e2e0f7117c5ed869da",
+    "supervisorSha256": "08281f2f9c2df686973d9a089f5c7fd3831ac66be09b786f6195b0c315ff2440",
+    "runnerFilterSelfTest": true,
+    "runnerSampledDuringAllFourRequests": true,
+    "sampleCount": 62,
+    "samplePeriodSeconds": 5,
+    "monitorSha256": "c919e79f6dd14750aecbcc9f066b0fd108b0c9b59b6b5963eec379dde0b3c857",
+    "observedRunnerPids": [
+      46910
+    ],
+    "maxSampledRunnerRssMiB": 4657.09,
+    "dbProbeTimeouts": [
+      {
+        "elapsedSeconds": 137.172,
+        "milliseconds": 2014.61,
+        "error": "ConnectionTimeout"
+      },
+      {
+        "elapsedSeconds": 150.604,
+        "milliseconds": 2020.26,
+        "error": "ConnectionTimeout"
+      },
+      {
+        "elapsedSeconds": 157.915,
+        "milliseconds": 2002.76,
+        "error": "ConnectionTimeout"
+      },
+      {
+        "elapsedSeconds": 185.384,
+        "milliseconds": 2003.41,
+        "error": "ConnectionTimeout"
+      },
+      {
+        "elapsedSeconds": 192.541,
+        "milliseconds": 2005.49,
+        "error": "ConnectionTimeout"
+      },
+      {
+        "elapsedSeconds": 219.819,
+        "milliseconds": 2007.79,
+        "error": "ConnectionTimeout"
+      },
+      {
+        "elapsedSeconds": 226.97,
+        "milliseconds": 2003.41,
+        "error": "ConnectionTimeout"
+      },
+      {
+        "elapsedSeconds": 234.195,
+        "milliseconds": 2006.16,
+        "error": "ConnectionTimeout"
+      }
+    ],
+    "maxSuccessfulDbProbeMilliseconds": 4526.99,
+    "databaseWaitsCaptured": true,
+    "resourceFields": "ps CPU/RSS plus Darwin rusage v2 CPU, footprint, page-in and disk I/O lifetime counters; timestamped samples retained privately",
+    "limitations": "Five-second samples are not exact peaks. GPU utilization is not measured; Docker-internal per-process CPU/I/O is not captured. Observer timeouts recur but did not produce the terminal failure; no causal attribution or claim of resolved DB reliability.",
+    "privateResultSha256": "3c680da45f08533c2c0def57dae0af3229b9376cf6402998d4c77449428ef196"
+  },
+  "preservation": {
+    "earlierAttemptRows": 9,
+    "allUnchanged": true,
+    "beforeSha256": "3b9c14987cf71f26d7f231957bf5132a623d5dd2d9da424e6b462e1fd6c895a5",
+    "afterSha256": "3b9c14987cf71f26d7f231957bf5132a623d5dd2d9da424e6b462e1fd6c895a5",
+    "earlierAttemptLedgerEntriesUnchanged": true,
+    "previousRetryAndVerifierReceiptsUnchanged": true
+  },
+  "holds": {
+    "paidInference": true,
+    "benchmarks": true,
+    "sourcePushes": true,
+    "publication": true,
+    "secondAttemptStarted": false
+  },
+  "nextStep": "Do not repeat the identical request sequence. Review why the local model returns unchanged scoped repairs despite explicit visitor diagnostics before selecting a new hypothesis; no further inference is authorized by this result."
+}

@@ -1,5 +1,35 @@
 # Current state
 
+## December 5 fixed-verifier M1c retry
+
+The one authorized retry at `aab14e9`, run
+`1a3f3459-0579-4b1b-bf18-6046f5285b60`, ended `FAILED` with
+`Repair produced no effective change after retry`. It used four local model
+requests and 16,314 recorded tokens, with no unknown reserved usage, over about
+371 seconds including baseline and checks. These are observations of one
+development attempt, not a benchmark or speedup claim.
+
+The initial outputs exactly match the previously rejected scoped candidate. The
+unchanged build and 103 original tests passed, while the fixed public migration
+assertion rejected both downstream visitor-catching handlers. The model received
+the explicit diagnostics but returned exact unchanged file contents in both the
+repair and its allowed no-change retry. The workflow stopped before final hidden
+verification or publication. M1c remains open; the verifier correctly prevented
+the previous false pass.
+
+The engine, profile, scope policy, image, limits and acceptance criteria stayed
+frozen. All nine earlier attempt rows compare equal before and after this run;
+the ledger appends the tenth attempt without altering earlier entries. Private
+capture retains all requests/responses. Runner CPU/RSS/I/O samples cover every
+request; eight observer database connections timed out. Those interruptions did
+not cause the terminal no-change failure and do not establish a resource-related
+root cause. See the [retry evidence](docs/evidence/2026-12-05-m1c-fixed-verifier-retry.json).
+
+No second attempt, paid inference, benchmark, publication or source push followed.
+The test database was stopped with all attempt data preserved. Review the
+unchanged repair outputs before choosing a new hypothesis; do not repeat the
+same request sequence automatically.
+
 ## December 5 visitor-exception verification fix
 
 Verification now rejects the saved scoped candidate's downstream promise catches

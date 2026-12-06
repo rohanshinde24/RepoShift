@@ -655,3 +655,31 @@ checks, and the reviewed `decac5e42a856b3613d6360419f4085aa23f1cba` tree. All ni
 historical attempt rows compare equal before/after; the ledger and original retry
 receipt are byte-for-byte unchanged. The test database was stopped with its data
 volume preserved.
+
+## December 5, 2026 — fixed-verifier M1c retry
+
+Executed one local scoped attempt at `aab14e9` with the tested implementation
+`1b7fc6e...`, profile `c7477ea3...`, unchanged manifest/source/image/model pins and
+the original limits. A separately hashed private transport capture delegates
+unchanged to httpx; the corrected monitor includes llama-server from the start.
+No execution or profile files changed during the run.
+
+Run `1a3f3459` terminated `FAILED`: `Repair produced no effective change after retry`.
+The initial outputs exactly repeat the preserved rejected modules. Build and all
+103 original tests passed; the fixed source assertion rejected the visitor
+handlers. Both diagnostic messages reached the repair request. The repair and
+its permitted no-change retry returned exact unchanged contents, so the
+coordinator stopped before independent final verification or publication. Worker
+proposal completion is not a successful migration.
+
+Four completed usage records total 16,314 tokens; no usage is unknown. Observed
+wall time was 370.914 seconds including baseline/checks, not a performance
+comparison. Eight observer connection timeouts are retained with actual model
+CPU/RSS/I/O samples; they do not establish causality or explain away unchanged
+model responses. All nine earlier database rows compare equal before and after;
+the ledger appends this tenth development attempt without changing the previous
+nine. See `docs/evidence/2026-12-05-m1c-fixed-verifier-retry.json`.
+
+No second attempt, paid inference, benchmark, source push or publication occurred.
+The database was stopped with its volume preserved. M1c remains open; another
+identical request sequence is not selected as the next step.

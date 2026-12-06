@@ -129,6 +129,25 @@
       "editMode": "function-scope-v1",
       "evidence": "2026-12-05-m1c-scoped-retry.json",
       "acceptanceChanged": false
+    },
+    {
+      "runId": "1a3f3459-0579-4b1b-bf18-6046f5285b60",
+      "model": "qwen2.5-coder:7b",
+      "state": "FAILED",
+      "error": "Repair produced no effective change after retry",
+      "requests": 4,
+      "completedUsageRecords": 4,
+      "recordedTokens": 16314,
+      "reservedUnknownTokens": 0,
+      "acceptedUnverifiedProposals": 2,
+      "completedWorkerProposals": 4,
+      "repairs": 1,
+      "noChangeRetries": 1,
+      "published": false,
+      "editMode": "function-scope-v1",
+      "failureClassification": "Fixed verifier rejected visitor-catching code; repair and no-change retry returned exact unchanged contents",
+      "evidence": "2026-12-05-m1c-fixed-verifier-retry.json",
+      "acceptanceChanged": false
     }
   ]
 }
