@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "kind": "offline-exact-request-and-response-review",
+  "runId": "1a3f3459-0579-4b1b-bf18-6046f5285b60",
+  "capturedBytesValidatedAgainstExistingReceipt": true,
+  "implementationHash": "1b7fc6e15c15953d5c07609cc487abb6ceed7dba914cb38d29b3eb6a77ad4dd1",
+  "repairs": [
+    {
+      "task": "repair-1",
+      "requestHash": "2b2bc7279380fdbec02e45632fb231d4e066af9462c5b46db5a81dfbd33e8d96",
+      "responseContentSha256": "1f786cfae8a14971e4301c2cd7184e1330e22af9c892f8e2548f5a6f33c960a0",
+      "parsedResponseHash": "69dd94b18af647e2d76c5b4403aed63cd2dc28d9f2177bf33ed4ba740be83220",
+      "materializedPatchHash": "b29cf69bfe8b29d5f1570d60e5023b43349fd4489fd612b34184757324442a2f",
+      "rawExpressionsEqualCurrent": true,
+      "replayedPatchMatchesStored": true,
+      "canonicalChangeCheck": false,
+      "oracleChangedResponseAccepted": true,
+      "oracleChangedResponsePassesMigrationAssertion": true,
+      "inputTokens": 4689,
+      "outputTokens": 683,
+      "doneReason": "stop",
+      "userCharacters": 15883,
+      "contextPaths": [
+        "src/types.ts",
+        "src/api/queue.ts",
+        "src/api/functions/walk-directory.ts",
+        "src/api/functions/resolve-symlink.ts"
+      ],
+      "originalPaths": [
+        "src/api/functions/walk-directory.ts",
+        "src/api/functions/resolve-symlink.ts"
+      ],
+      "eachCurrentExpressionPresentTwice": true,
+      "diagnosticsCharacters": 947,
+      "schemaContentType": {
+        "type": "string",
+        "maxLength": 64000
+      },
+      "responseTimestamp": "2026-12-06T04:11:49.444524Z",
+      "reportedCachedInputTokens": 491
+    },
+    {
+      "task": "repair-1-retry",
+      "requestHash": "9025b88b3aa615fba10e14497bb4374a616d233d2e6081dc56969995437d1293",
+      "responseContentSha256": "1f786cfae8a14971e4301c2cd7184e1330e22af9c892f8e2548f5a6f33c960a0",
+      "parsedResponseHash": "69dd94b18af647e2d76c5b4403aed63cd2dc28d9f2177bf33ed4ba740be83220",
+      "materializedPatchHash": "b29cf69bfe8b29d5f1570d60e5023b43349fd4489fd612b34184757324442a2f",
+      "rawExpressionsEqualCurrent": true,
+      "replayedPatchMatchesStored": true,
+      "canonicalChangeCheck": false,
+      "oracleChangedResponseAccepted": true,
+      "oracleChangedResponsePassesMigrationAssertion": true,
+      "inputTokens": 4709,
+      "outputTokens": 683,
+      "doneReason": "stop",
+      "userCharacters": 16002,
+      "contextPaths": [
+        "src/types.ts",
+        "src/api/queue.ts",
+        "src/api/functions/walk-directory.ts",
+        "src/api/functions/resolve-symlink.ts"
+      ],
+      "originalPaths": [
+        "src/api/functions/walk-directory.ts",
+        "src/api/functions/resolve-symlink.ts"
+      ],
+      "eachCurrentExpressionPresentTwice": true,
+      "diagnosticsCharacters": 1065,
+      "schemaContentType": {
+        "type": "string",
+        "maxLength": 64000
+      },
+      "responseTimestamp": "2026-12-06T04:13:37.768637Z",
+      "reportedCachedInputTokens": 2807
+    }
+  ],
+  "retryDifference": {
+    "systemMessageChanged": false,
+    "requestOptionsOrSchemaChanged": false,
+    "userObjectChangedFields": [
+      "diagnostics"
+    ],
+    "appendedDiagnosticCharacters": 118,
+    "appendedInstruction": "\nThe previous repair proposal made no effective change. Return a changed allowed file that fixes the reported failure.",
+    "reportedInputTokenIncrease": 20
+  },
+  "responseTextsByteIdentical": true,
+  "observedPromptWeaknesses": [
+    "Passing build/test logs and ANSI deprecation warning precede the failed migration diagnostics in one unstructured string",
+    "Second file diagnostic is concatenated directly with Repository migration assertion failed, without a newline",
+    "Each rejected expression occurs both in current module context and the scope descriptor; original callback modules are also included",
+    "Retry keeps both files, all context and all model settings; it only appends a generic no-change warning"
+  ],
+  "oracleControl": "Reference expressions used only as an offline interface positive control; never supplied to runtime generation, no new accepted run or source edits",
+  "conclusion": {
+    "directCause": "The model returned the current expressions verbatim in both raw responses",
+    "hostIntegrationBugFound": false,
+    "repairStrategyWeakness": "The retry repeats the same migration-shaped two-function request with a generic warning instead of a focused failure-specific repair task",
+    "capabilityVsPromptSeparated": false,
+    "inference": "Copying/anchoring or insufficient instruction-following under this prompt is plausible. These records cannot establish an intrinsic model capability ceiling or prove that a different prompt/model will succeed."
+  },
+  "liveInferenceRequests": 0,
+  "benchmarks": false,
+  "pushes": false
+}
