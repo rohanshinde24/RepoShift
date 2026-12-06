@@ -68,7 +68,7 @@ this demonstration. A transient publication failure leaves the run in
 `PUBLISH`; `python -m reposhift.cli worker` reclaims it after a short delay and
 reconciles the remote branch/PR. `COMPLETE` requires successful requested delivery.
 
-Model-generated attempts use `ollama` instead of `reference`, with `REPOSHIFT_OLLAMA_MODEL` selecting an installed model. No local model has passed this migration yet. Azure remains unconfigured and paid calls remain disabled. Historical synthetic/excerpt results below do not satisfy this delivery gate.
+Model-generated attempts use `ollama` instead of `reference`, with `REPOSHIFT_OLLAMA_MODEL` selecting an installed model. No local model has passed this migration yet. Azure is configured behind a durable per-attempt spend guard. The one authorized $1 trial failed at proposal admission after one call ($0.001598 calculated cost); further inference is on hold. See the [attempt receipt](docs/evidence/2026-12-06-m1c-azure-usd1.json). Historical synthetic/excerpt results below do not satisfy this delivery gate.
 
 ## Deterministic Python packaging delivery
 

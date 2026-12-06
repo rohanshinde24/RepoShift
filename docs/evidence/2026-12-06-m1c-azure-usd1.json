@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "dateUtc": "2026-12-06",
+  "purpose": "One authorized $1 Azure M1c attempt, not a benchmark",
+  "runId": "a0206cde-82cf-468e-9f92-d0b3633b7cdb",
+  "state": "FAILED",
+  "error": "{\"category\": \"patch_validation\", \"provider\": \"azure\", \"usageRecorded\": true, \"version\": 1}",
+  "engineCommit": "b26cde5ff718956296e55c81da0f1701035cf8a4",
+  "implementationHash": "f96838c0fbd0946cb7992390acf021b664fad66e996373b16d62f7ad5384ee94",
+  "profileHash": "c7477ea340d2d9d8e294814254042aa5dad797320caa513e3b9ab45008df93b5",
+  "manifestSha256": "3c1a664e5cee2b2c4c65108d052f4bc719e14836ae83ef46dc70990d3663b797",
+  "sourceCommit": "4a8b167170a049b516fe3aed18dfe1f8ef4a1bdf",
+  "sourceTree": "47e91e9b2d1a91e671ed4362a1c191aa461b85af",
+  "runnerImage": "sha256:c87d7221532437ec6bf04504ac6bb3fdb1d29a05c2a59d244f9f1e3be92f453c",
+  "model": {
+    "name": "gpt-4.1-mini",
+    "version": "2025-04-14",
+    "deployment": "reposhift-coder",
+    "deploymentType": "GlobalStandard",
+    "region": "swedencentral",
+    "responseIdentity": "gpt-4.1-mini-2025-04-14",
+    "pricesUsdPerMillionTokens": {
+      "input": "0.40",
+      "cachedInput": "0.10",
+      "output": "1.60"
+    },
+    "priceVerifiedAtUtc": "2026-12-06T08:02:23.712581+00:00"
+  },
+  "authorization": {
+    "budgetId": "ad4c110f-3872-4746-8973-b4e071a69cfc",
+    "maximumUsd": "1.00",
+    "maximumModelCalls": 4,
+    "maximumAttemptSeconds": 900,
+    "maximumTokens": 100000,
+    "azureRequestTimeoutSeconds": 60,
+    "automaticHttpRetries": 0,
+    "attemptsAuthorized": 1,
+    "attemptsConsumed": 1,
+    "remainingMoneyDoesNotAuthorizeAnotherAttempt": true
+  },
+  "spending": {
+    "paidRequests": 1,
+    "setupInferenceProbes": 0,
+    "completedUsageRecords": 1,
+    "inputTokens": 2550,
+    "outputTokens": 361,
+    "cachedInputTokens": 0,
+    "reasoningTokens": 0,
+    "recordedTotalTokens": 2911,
+    "reservedBeforeRequestMicrousd": 431831,
+    "reconciledChargeMicrousd": 1598,
+    "unknownUsageMicrousd": 0,
+    "remainingCapMicrousd": 998402,
+    "calculatedUnroundedUsd": "0.0015976",
+    "conservativelyRoundedUsd": "0.001598",
+    "rounding": "Ceiling to integer micro-USD per request; calculated from returned usage, not an invoice claim"
+  },
+  "timings": {
+    "attemptWallSeconds": 18.4,
+    "modelHttpSeconds": 3.634,
+    "baselineBuildMs": 1862,
+    "baselineVisibleMs": 2596
+  },
+  "outcome": {
+    "M1cComplete": false,
+    "verifiedMigration": false,
+    "published": false,
+    "acceptedPatches": 0,
+    "repairCalls": 0,
+    "originalBaselineTests": {
+      "passed": 103,
+      "failed": 0,
+      "skipped": 0
+    },
+    "candidateVerificationExecuted": false,
+    "candidateTree": "47e91e9b2d1a91e671ed4362a1c191aa461b85af",
+    "candidateTreeUnchanged": true,
+    "classification": "Response protocol mismatch and independently invalid scoped replacement form; not a verified semantic migration failure"
+  },
+  "offlineDiagnosis": {
+    "immediateGate": "Provider requires finish_reason=tool_calls; Azure returned finish_reason=stop with one complete named tool call. This condition is checked before materialization.",
+    "observedFinishReason": "stop",
+    "toolCallCount": 1,
+    "toolName": "propose_patch",
+    "rawArgumentsParseAsJson": true,
+    "independentScopeReplayAccepted": false,
+    "independentScopeReplayDiagnostic": "Invalid TypeScript syntax in scoped source",
+    "replacementStartsWithConstDeclaration": true,
+    "replacementActualNewlines": 30,
+    "replacementLiteralBackslashN": 0,
+    "expectedForm": "Only the replacement function expression, without its const binding/type annotation/statement semicolon",
+    "promptConflict": "System and editScope request function expressions, but inherited migrationConstraints also request complete file contents.",
+    "repairLoopBehavior": "A rejected initial provider proposal fails the task and run; it never reaches the compiler-driven repair loop. No repair or second migration attempt was launched.",
+    "modelQualityConclusion": "One malformed proposal does not establish relative model capability; integration handling and response-contract clarity both need offline fixes."
+  },
+  "requests": [
+    {
+      "reservationId": "6bc0b840-36ec-4df0-a462-d0d8aefeb2ed",
+      "task": "task-0",
+      "requestedAtUtc": "2026-12-06 08:23:06.272591+00:00",
+      "requestArgumentHash": "b6fec30c4f409fd143de709b9caf19302b26410c4bbc36df84789b3d07d0cf8d",
+      "completeRequestBytes": 10312,
+      "tokenReservation": 65632,
+      "financialInputBoundTokens": 1047576,
+      "financialOutputBoundTokens": 8000,
+      "reservedMicrousd": 431831,
+      "chargedMicrousd": 1598,
+      "usage": {
+        "input": 2550,
+        "model": "gpt-4.1-mini-2025-04-14",
+        "cached": 0,
+        "output": 361,
+        "reasoning": 0,
+        "requestId": "c6838dbb-7d63-473d-9b95-12c466072ce0"
+      },
+      "httpStatus": 200,
+      "requestCaptureSha256": "ae16caf6b72cf76eb21d19b5d84ffe86ce7fae754493d7cfbf8ef9c1ac357df0",
+      "responseCaptureSha256": "15274a6afff2514c144f21c4eb44927c65992ca20c0f4965ea6d9b4a3908f9aa",
+      "responseBodySha256": "14dcf8d5b4f6704b05dc334b8436714dccd97670af56e226f0464f687fedb810",
+      "rawProposalHash": "4572eb5f448abd0be5261e62eeccf96ddfb2c715a7a39d640998a0cd3c8d191f"
+    }
+  ],
+  "preservation": {
+    "previousAttempts": 10,
+    "previousRunRowsUnchanged": true,
+    "profileUnchanged": true,
+    "implementationUnchangedDuringAttempt": true,
+    "requestCaptureMatchesReservation": true,
+    "privateEvidenceDirectory": "reports/local/m1c-azure-usd1-2026-12-06",
+    "captureIncludesAuthenticationHeaders": false,
+    "originalRequestsResponsesAndErrorsRetained": true,
+    "noBenchmarks": true,
+    "noSourcePushes": true,
+    "noPullRequestCreated": true
+  },
+  "nextStep": "Offline response-envelope regression fixtures for this exact Azure shape; remove contradictory full-file response instructions in scoped mode; preserve AST/protected-file checks and improve validation diagnostics. Any future paid migration requires a new explicit attempt authorization."
+}

@@ -148,6 +148,26 @@
       "failureClassification": "Fixed verifier rejected visitor-catching code; repair and no-change retry returned exact unchanged contents",
       "evidence": "2026-12-05-m1c-fixed-verifier-retry.json",
       "acceptanceChanged": false
+    },
+    {
+      "runId": "a0206cde-82cf-468e-9f92-d0b3633b7cdb",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "state": "FAILED",
+      "error": "{\"category\": \"patch_validation\", \"provider\": \"azure\", \"usageRecorded\": true, \"version\": 1}",
+      "requests": 1,
+      "completedUsageRecords": 1,
+      "recordedTokens": 2911,
+      "reservedUnknownTokens": 0,
+      "acceptedUnverifiedProposals": 0,
+      "completedWorkerProposals": 0,
+      "repairs": 0,
+      "published": false,
+      "editMode": "function-scope-v1",
+      "inferenceCostUsd": "0.001598",
+      "reservedUnknownMicrousd": 0,
+      "failureClassification": "Azure completion finish_reason=stop rejected before materialization; raw proposal independently invalid because it supplied a const declaration instead of a function expression",
+      "evidence": "2026-12-06-m1c-azure-usd1.json",
+      "acceptanceChanged": false
     }
   ]
 }

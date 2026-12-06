@@ -1,9 +1,14 @@
 # Bounded Azure M1c delivery
 
 Status: December 6, 2026 (UTC). Azure student login and deployment setup succeeded.
-No paid request has been made at this preparation checkpoint. The authorization
-covers one migration attempt, at most four calls, 900 seconds and $1 USD,
-with the existing 100,000-token ceiling and 60-second Azure request timeout retained. No benchmarks are authorized.
+Preparation completed before paid inference. The single authorized attempt then
+failed after one call; M1c remains open. Calculated cost: **$0.001598**, unknown
+usage: **$0**, elapsed attempt time: **18.626 seconds**. No draft PR was created.
+See [the attempt receipt](../evidence/2026-12-06-m1c-azure-usd1.json).
+
+The consumed authorization covered one migration attempt, at most four calls,
+900 seconds and $1 USD, with the existing 100,000-token ceiling and 60-second
+Azure request timeout retained. No benchmarks are authorized.
 
 ## Deployment and verified prices
 
@@ -89,3 +94,23 @@ configuration, including fdir verification to manual review. The full Python
 suite preceded this final timeout-only restriction and legacy test expectation
 updates; application runtime behavior otherwise remained the same. The actual
 attempt outcome is recorded separately.
+
+## Attempt blocker and next offline work
+
+Azure returned a complete named tool call with `finish_reason: stop`; the
+provider requires `tool_calls` and rejected it before inspecting the edit.
+Independently replaying the raw proposed edit through the scoped adapter also
+failed: it contained a complete `const` declaration, where the contract requires
+only a function expression. Newlines were encoded correctly. No patch was
+integrated and no candidate verification ran. The original baseline passed all
+103 tests. This does not establish that the proposed migration behavior was
+correct or incorrect, or that model capacity alone caused the failure.
+
+The prompt had competing response instructions: scoped system/context required
+function expressions, while inherited constraints asked for complete files.
+The initial provider failure also bypassed the compiler-driven repair loop.
+Next work should replay this exact envelope offline, define safe completion
+handling, remove the conflicting format instruction, and retain all expression
+and protected-file validation. No inference retry was launched and remaining
+dollars do not authorize another attempt. All ten earlier attempt rows are
+unchanged; this failure is appended as attempt eleven.

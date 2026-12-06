@@ -1,5 +1,9 @@
 # Azure smoke-test preparation
 
+Historical preparation note. The current enforced setup and consumed single-attempt
+authorization are documented in [bounded Azure M1c delivery](azure-m1c-readiness.md).
+Do not use this note to make a separate paid probe or bypass the durable budget.
+
 Status: December 2, 2026. **Authorized cloud spend: $0. No live call is authorized.**
 Local Ollama delivery remains the immediate path. This document describes the
 existing adapter and an explicit gate for a later controlled Azure check; it does
