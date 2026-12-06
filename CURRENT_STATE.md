@@ -1,8 +1,11 @@
 # Current state
 
 Updated December 6, 2026. This page describes the local implementation and
-retained evidence. The baseline was published with explicit authorization;
-inference and benchmark campaigns remain held.
+retained evidence. The baseline was published with explicit authorization. The
+[December 6 directive](docs/directives/2026-12-06-autonomous-core.md) now governs
+continued work: one cumulative $10 inference allowance, at most $1/four calls/
+15 minutes per experiment, and measurements only after correctness. This
+publication batch adds offline accounting enforcement; no inference was used.
 The preceding status document is preserved byte-for-byte in the
 [historical snapshot](docs/history/CURRENT_STATE.before-2026-12-06-baseline.md).
 Archive links retain their original project-root context. Dated historical
@@ -12,7 +15,7 @@ failures are not superseded by later passing checks.
 
 | Question | Evidence-backed status |
 | --- | --- |
-| Current local checks | 273 Python tests, 66 Node unit tests, 21 integration tests and 20 fixture controls passed; build/lint/format checks passed. Independent committed-checkout reproduction is recorded in the baseline receipt |
+| Published baseline local checks | 273 Python tests, 66 Node unit tests, 21 integration tests and 20 fixture controls passed; build/lint/format checks passed. Independent committed-checkout reproduction is recorded in the baseline receipt |
 | December 5 Mac fixture failures | **Inconclusive, not resolved.** Original phase output and containers were discarded. Both failure logs are preserved with matching hashes. macOS records Sleep transitions during their capture windows; both logs finalized about two seconds after DarkWake. Host interruption is evidenced, but exact container/compiler exits remain unproven. Backend logs have rotated and no attributable kernel failure was recovered. |
 | Historical public CI | Run `45157055584`, commit `17fab93`, remains failed. Its first failure was `sdk-options/original must build`; integration did not execute. The log explicitly reports no artifacts uploaded. Underlying compiler/container error is missing, so its exact cause and relationship to the Mac failures are unproven. |
 | Confirmed Linux fixture defect | A real UID-1000 compiler cannot read a mode-0700 input root owned by UID 1001; identical bytes compile at the prepared 0755 mode. Existing public-fixture permissions fix retained; actual Linux regression added. Production runner user/capabilities and customer repository permissions unchanged. |
@@ -59,25 +62,54 @@ do not establish substantive Python/Java source modernization.
 | Transformations | Model-generated fdir source migration; deterministic Python packaging and Java Maven rules; scoped TS expressions preserve surrounding bytes | Source scope currently fdir-specific; configuration rules do not establish general source transformation |
 | Diagnosis/repair | Bounded TS repairs, tsc fingerprints and no-progress detection; Azure completion/scope failure distinction | Common diagnostic schema, format-repair policy, oscillation handling and selected-checkpoint rollback remain open |
 | Verification/delivery | Pinned build/tests, independent checks and completion receipts, protected boundaries, tree-bound manual review and exact-tree draft PR publication | Test contracts bound the claim; no arbitrary-program correctness or maintainer acceptance claim |
-| Azure accounting | One-run durable authorization, atomic pre-request worst-case reservations, four-call/$1 ceilings, unknown-usage retention, actual-usage reconciliation and no HTTP retries for the pinned deployment | Narrow verified model/price policy, not general billing or global multi-user quotas; both paid attempt authorizations consumed |
+| Inference accounting | One durable $10 parent grant with atomic pre-request reservations across runs/processes; each experiment shares at most $1/four calls/900 seconds across trials, unknown usage stays fully reserved, valid usage reconciles once; explicit run binding and dispatch ownership checks | Offline cumulative validation; narrow existing Azure deployment/price policy, not arbitrary-provider billing or multi-user quotas. Two historical one-run authorizations remain consumed and excluded from the new grant |
 | Reliability/security | Leases/fences, cancellation, real recovery schedules, offline non-root checks and source pins | Host intake/resource/retention limits, worker credential separation, verifier trust and global admission remain open |
 | Evaluation | Retained catalogs, development attempts, failures and delivery evidence | No new benchmark campaign, broad success rate, fair agent comparison, capacity or adoption claim |
 
+## Cumulative-ledger publication validation
+
+The complete Python run recorded 295 passes, two failures and one fixture setup
+error. The 15-case targeted rerun passed all engine-isolation tests and all three
+affected cases. Combined latest outcomes cover all 298 cases; this is not a clean
+single-invocation full-suite pass. Raw failed logs and JUnit reports are retained
+locally with content hashes in the [sanitized receipt](docs/evidence/2026-12-06-cumulative-ledger.json).
+
+The isolation harness now renews its legitimate owners using real clients while
+checking foreign-engine rejection; no lease duration or assertion changed.
+Database setup and untouched Java baseline timeouts passed their unchanged limits
+on rerun. All 20 fixture controls, 21 integration tests and three v5 verifier tasks
+passed serially; Node's 66 unit tests, build, lint and formatting checks passed.
+Runtime and compiled output remained fixed during recovery validation. Historical
+26 runs, 24 model calls and two paid authorizations compare unchanged. The new
+parent grant has zero calls and zero exposure, with all $10 remaining. No inference
+or benchmark was run. M2 source modernization and agentic exits remain open.
+
 ## Next work and constraints
 
-Preserve the canonical engine and the unchanged fdir contract. Reconcile any new
-baseline incident using the retained phase/lifecycle diagnostics before changing
-resources or acceptance. The authorized publication and successful CI run close current remote-baseline
-validation. Additional implementation work remains scoped by user instructions.
+The [current directive](docs/directives/2026-12-06-autonomous-core.md) supersedes
+the earlier baseline-only scope and holds. Preserve the canonical engine,
+unchanged fdir contract and historical evidence. The cumulative prerequisite is
+implemented in the existing model-call ledger; see the
+[enforcement contract](docs/operations/cumulative-inference.md) and
+[validation receipt](docs/evidence/2026-12-06-cumulative-ledger.json).
 
-The next product workstream remains M2: reusable, source-bound capability
-contracts alongside substantive Python and Java source modernization. Candidate
-screening is not a passing baseline. Existing codemod tooling must be evaluated
-before custom transforms; reuse must cross repository boundaries. Do not start
-that architecture expansion under this baseline-only task.
+Next is M2a: establish untouched passing baselines, then freeze a substantive
+Python source capability and independent verification before transformation.
+[Candidate screening](docs/evidence/2026-12-06-python-retry-selection.json)
+proposes a bounded urllib3 Retry API migration. Neither candidate baseline has
+been run or accepted; compatibility with urllib3 2.x is not established. Evaluate
+existing tooling and demonstrate the same frozen capability on a second
+independent repository before declaring reuse. M2b follows with a substantive
+Java source migration and OpenRewrite evaluation.
 
-M3 rollback/diagnostics and M4 execution hardening remain incremental follow-ups.
-Agentic/security work is limited to the previously defined read-only/mock
-boundary; no competing orchestration engine is authorized. Inference,
-benchmarks and additional migration PRs remain held. Source publication follows
-explicit user instructions.
+Read-only typed agent tools can advance alongside these capabilities. Live
+model-dependent experiments require recorded hypotheses, pinned inputs and
+host-enforced limits. Agent-directed mutation remains gated on versioned,
+tested planning/diagnostic/rollback/budget/verification contracts. RepoShift owns
+state, validation, scheduling and publication. Coding assistants' engineering
+work is not evidence of RepoShift agentic decisions.
+
+This user request authorizes reviewed implementation commits and a normal push.
+Future implementation publication still follows explicit user instructions.
+Verified, manually reviewed migration draft PRs may go to rohanshinde24 forks;
+no upstream contribution, merge, release, force push or history rewrite is authorized.

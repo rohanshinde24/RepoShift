@@ -329,6 +329,11 @@ def execute(store: Store, run: dict):
                 budget_id = os.getenv("REPOSHIFT_AZURE_BUDGET_ID")
                 if not budget_id:
                     raise RuntimeError("Azure inference requires an enforced spend authorization")
+                assigned = store.one("SELECT run_id FROM azure_budgets WHERE id=%s", (budget_id,))
+                if not assigned or assigned["run_id"] != run["id"]:
+                    raise ValueError(
+                        "Azure authorization must be prebound to the intended run before dispatch"
+                    )
                 policy = store.bind_azure_budget(budget_id, run["id"])
                 config = {
                     "azureBudgetId": budget_id,
@@ -353,6 +358,8 @@ def execute(store: Store, run: dict):
             }
             mode = validate_edit_mode(manifest["id"], os.getenv("REPOSHIFT_MODEL_EDIT_MODE", FULL_FILE))
             config["editMode"] = mode
+            if os.getenv("REPOSHIFT_INFERENCE_EXPERIMENT_ID"):
+                config["inferenceExperimentId"] = os.environ["REPOSHIFT_INFERENCE_EXPERIMENT_ID"]
             if mode == MODE:
                 config["editScopePolicyHash"] = policy_hash(manifest["id"])
             thinking = os.getenv("REPOSHIFT_OLLAMA_THINK")
@@ -366,6 +373,29 @@ def execute(store: Store, run: dict):
             mode = validate_edit_mode(manifest["id"], config.get("editMode", FULL_FILE))
             if mode == MODE and config.get("editScopePolicyHash") != policy_hash(manifest["id"]):
                 raise ValueError("Expression scope policy changed since the checkpoint")
+            if config.get("inferenceExperimentId"):
+                assigned = store.one(
+                    "SELECT experiment_id FROM inference_experiment_runs WHERE run_id=%s", (run["id"],)
+                )
+                if not assigned or str(assigned["experiment_id"]) != config["inferenceExperimentId"]:
+                    raise ValueError(
+                        "Inference experiment must be prebound to the intended run before dispatch"
+                    )
+            else:
+                raise ValueError("Local inference requires a prebound inferenceExperimentId before dispatch")
+        if run["input"]["provider"] in {"azure", "ollama"}:
+            binding = store.one(
+                "SELECT b.experiment_id,e.grant_id FROM inference_experiment_runs b "
+                "JOIN inference_experiments e ON e.id=b.experiment_id WHERE b.run_id=%s",
+                (run["id"],),
+            )
+            if binding:
+                config = run["checkpoint"]["modelConfig"]
+                expected = str(binding["experiment_id"])
+                if config.get("inferenceExperimentId", expected) != expected:
+                    raise ValueError("Inference experiment changed since the checkpoint")
+                config.update(inferenceExperimentId=expected, inferenceGrantId=str(binding["grant_id"]))
+                deadline = min(deadline, time.monotonic() + store.inference_deadline_seconds(run["id"]))
         current_implementation = implementation_identity()
         expected_implementation = run["checkpoint"].get("implementationHash")
         store.artifact(

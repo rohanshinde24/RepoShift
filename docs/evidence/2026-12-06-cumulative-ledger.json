@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-06",
+  "scope": "Cumulative ledger and dispatch enforcement; offline publication validation, no new migration attempt",
+  "status": "ALL_CASES_HAVE_PASSING_LATEST_OUTCOME_AFTER_TARGETED_RERUN",
+  "revisionBinding": {
+    "baselineCommit": "e41187c70dc350745c4ca2a1973998e6daa5cedc",
+    "directiveCommit": "27fec4b",
+    "implementationHash": "3d1aca85687179b8b923316592eb01a18767390e67fb4df01e4de6822426ad6b",
+    "fileSha256": {
+      "reposhift/spending.py": "8f6382a2141b492ade20138335607e16429d89d42cf546739b206c34c8e7ea8c",
+      "reposhift/store.py": "6de9c0b672317cf48ec25f050db9d7e6cd2e0353eda283d501b68385526ec8e3",
+      "reposhift/provider.py": "613a9a6704f6ac3c18a68b81fe1e1d56a8f42b5fed68d0f527e5ca86e2a1c72f",
+      "reposhift/workflow.py": "28386b7153dc1b55121089d7c605d049a48d6c4cc7cf9bba06521b0b3a535d32",
+      "python_tests/test_spending.py": "c077c09865f2e7cc1ed96bd34d0f067c01992c22f2d7b28cd727c28c07d2fec3",
+      "python_tests/test_budget_dispatch.py": "954c861fcde18e9975e90c26197b27ac33f3576b476c54a6d33f235a40bd5807",
+      "python_tests/test_azure_budget.py": "4b88ff76cbb4a2ea05d08f4ae5181b2cf9d53abd05d108b1ccc9b8cd5819b508",
+      "python_tests/test_scoped_edits.py": "3220b44586452bdfa8c0f7e70a8dfa485d7fd538a162bb300a3c71b7ee28041e",
+      "python_tests/test_engine_isolation.py": "309f8fa3da0dfd492c8f81452f5515182168c0f119ac5da398d36cad5c109429"
+    },
+    "note": "This receipt is committed with the source. Test-harness renewal changes no runtime or compiled bytes."
+  },
+  "authorization": {
+    "receipt": "2026-12-06-inference-authorization.json",
+    "grantId": "acf50bb4-02bb-4970-b34b-45fe3815a894",
+    "actualTotals": {
+      "limit_microusd": 10000000,
+      "calls": 0,
+      "committed_microusd": 0,
+      "unknown_microusd": 0,
+      "remaining_microusd": 10000000
+    },
+    "previousSeparatelyAuthorizedCostMicrousd": 4802,
+    "newInferenceCalls": 0,
+    "newInferenceCostMicrousd": 0,
+    "benchmarkRuns": 0
+  },
+  "checks": {
+    "python": {
+      "completeRun": {
+        "passed": 295,
+        "failed": 2,
+        "errors": 1,
+        "seconds": 827.51,
+        "log": {
+          "localPath": "reports/local/cumulative-ledger/python-uncontended.log",
+          "sha256": "25892364902a21784edb2c3d96d631127d14dbb40feaa0d229ab0a37f23eb25c",
+          "rawFilePublished": false
+        },
+        "junit": {
+          "localPath": "reports/local/cumulative-ledger/python-uncontended.xml",
+          "sha256": "393f36e61fa2947957bd53c04df593023e6fb9e7338a7bc327e3a24c0b174423",
+          "rawFilePublished": false
+        }
+      },
+      "affectedRerun": {
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "seconds": 142.09,
+        "scope": "All 13 engine-isolation tests plus the database-error case and real Java delivery/early-exit case",
+        "log": {
+          "localPath": "reports/local/cumulative-ledger/affected-rerun.log",
+          "sha256": "1e5329e642d3534c198c938f9df756f2eb62576c83092985511cd11d559b2b26",
+          "rawFilePublished": false
+        },
+        "junit": {
+          "localPath": "reports/local/cumulative-ledger/affected-rerun.xml",
+          "sha256": "e540675c965e59b5966de8934ea3410b7d14ff186ac1de7f79ea5b2e18ce8a4d",
+          "rawFilePublished": false
+        }
+      },
+      "combinedLatestCases": 298,
+      "latestNonpassingCases": 0,
+      "limitation": "Passing latest case outcomes across complete and targeted runs; not a clean single-invocation full-suite pass."
+    },
+    "nodeUnit": {
+      "passed": 66,
+      "failed": 0,
+      "capture": "Earlier tool transcript in this publication session; unchanged Node source and compiled output, not rerun unnecessarily"
+    },
+    "buildLintFormat": {
+      "passed": true,
+      "checks": [
+        "npm run build",
+        "npm run lint",
+        "npm run format:check",
+        "ruff check reposhift python_tests scripts profiles",
+        "ruff format --check reposhift python_tests scripts profiles",
+        "git diff --check"
+      ],
+      "pythonFilesFormatted": 58
+    },
+    "serialChecks": [
+      {
+        "check": "fixtures",
+        "command": [
+          "npm",
+          "run",
+          "fixtures:verify"
+        ],
+        "code": 0,
+        "durationSeconds": 74.40821237495402,
+        "log": "reports/local/cumulative-ledger/fixtures-uncontended.log",
+        "rawLogSha256": "ae8c5accf2f38630f3350ff975d6fe87ca9663ed3df6bcd19e35389db1aa423b"
+      },
+      {
+        "check": "integration",
+        "command": [
+          "npm",
+          "run",
+          "test:integration"
+        ],
+        "code": 0,
+        "durationSeconds": 41.9926953749964,
+        "log": "reports/local/cumulative-ledger/integration-uncontended.log",
+        "rawLogSha256": "4d7e3264dcf1e9ffcf8956cc938f6deb807d0fb3a0304d681ad44fd329efb8ae"
+      },
+      {
+        "check": "v5-verifiers",
+        "command": [
+          ".venv/bin/python",
+          "scripts/verify_v2_tasks.py",
+          "--suite",
+          "v5"
+        ],
+        "code": 0,
+        "durationSeconds": 72.93401983298827,
+        "log": "reports/local/cumulative-ledger/v5-verifiers-uncontended.log",
+        "rawLogSha256": "f05d85a1f4700926effe85156d5fac286601681c1a3ea64338dbc35f6bac633b"
+      }
+    ],
+    "fixtureControls": 20,
+    "integrationTests": 21,
+    "v5TasksValidated": 3,
+    "dockerLifecycle": {
+      "localPath": "reports/local/cumulative-ledger/docker-lifecycle-uncontended.jsonl",
+      "sha256": "7ce2eae5a1b67baed9edabc859b4ab9620f47ab693dff5ab2d4eeba400babc65",
+      "rawFilePublished": false
+    }
+  },
+  "preservedFailures": [
+    {
+      "run": "Initial interrupted full suite",
+      "outcome": "3 failed, 212 passed, 1 error; gracefully interrupted leftover process",
+      "log": {
+        "localPath": "reports/local/cumulative-ledger/python-full.log",
+        "sha256": "df5612677db9980a50868bcdd3bd90d07601005f3688751df361dadf6c08293f",
+        "rawFilePublished": false
+      },
+      "observations": [
+        "Docker check exceeded unchanged 120-second limit",
+        "Docker cleanup exceeded unchanged 15-second limit",
+        "PostgreSQL connection timeouts including teardown"
+      ],
+      "causalStatus": "Concurrent resource pressure observed; exact attribution not proven"
+    },
+    {
+      "run": "Complete rerun",
+      "outcome": "295 passed, 2 failed, 1 setup error",
+      "details": [
+        {
+          "case": "test_expired_task_and_concurrent_different_usage_cannot_corrupt_ledger",
+          "failure": "PostgreSQL connect timed out at unchanged five-second limit during fixture setup, before the test body",
+          "resolution": "Same case passed in targeted rerun; no connection limit or retry change"
+        },
+        {
+          "case": "test_foreign_task_claims_and_mutations_are_fenced_even_with_known_ids",
+          "failure": "17.429-second case outlasted legacy ten-second task lease; legitimate final completion rejected with Task lease lost",
+          "resolution": "Real legitimate clients now heartbeat before adversarial checks and positive completion; all original assertions and lease durations retained"
+        },
+        {
+          "case": "test_real_java_delivery_and_early_exit_controls",
+          "failure": "Untouched baseline Maven clean package -DskipTests exceeded existing 95-second subprocess limit while generating Javadocs",
+          "resolution": "Full case passed isolated with same image, source, timeout, resource limits and acceptance; no verifier or baseline change"
+        }
+      ]
+    },
+    {
+      "run": "Initial restricted Node unit invocation",
+      "failure": "Temporary IPC socket listen EPERM before test execution",
+      "resolution": "Existing required local IPC permission used; 66 tests passed",
+      "capture": "Tool transcript; no separate raw log file"
+    }
+  ],
+  "accountingProof": {
+    "kind": "OFFLINE_SIMULATION_ONLY_NO_SPEND",
+    "tests": "python_tests/test_spending.py",
+    "parentContention": {
+      "processes": 4,
+      "experiments": 12,
+      "attemptedReservations": 24,
+      "acceptedReservations": 23,
+      "retainedMicrousd": 9932113,
+      "refusedReservations": 1
+    },
+    "childContention": {
+      "processes": 4,
+      "distinctRuns": 4,
+      "acceptedReservations": 2,
+      "retainedMicrousd": 863662
+    },
+    "alsoVerified": [
+      "Four calls including local/free and rejected calls",
+      "Unknown usage retained after process restart",
+      "Valid settlement releases capacity once; conflicting settlement refused",
+      "Immutable experiment binding and durable shared clocks",
+      "Refusal of stale snapshot isolation",
+      "Historical standalone authorizations cannot be reactivated",
+      "Wrong queued runs cannot adopt environment-selected authority",
+      "Ownership, fences, leases, cancellation and active reservation rechecked before dispatch"
+    ]
+  },
+  "preservation": {
+    "historicalRows": {
+      "azure_budgets": {
+        "oldRows": 2,
+        "changedOldRows": [],
+        "currentRows": 2
+      },
+      "model_calls": {
+        "oldRows": 24,
+        "changedOldRows": [],
+        "currentRows": 24
+      },
+      "runs": {
+        "oldRows": 26,
+        "changedOldRows": [],
+        "currentRows": 26
+      }
+    },
+    "fdirAcceptanceManifestSha256": "3c1a664e5cee2b2c4c65108d052f4bc719e14836ae83ef46dc70990d3663b797",
+    "attemptLedgerSha256": "2c94a59c1a48f5b82b278b87afeec189c3edde07ba76e7d2e0f4ce7b20825e42",
+    "acceptanceCriteriaChanged": false,
+    "runtimeAndCompiledOutputsFrozen": true,
+    "privateHandoffPublished": false
+  },
+  "environment": {
+    "competingContainer": "Stopped with explicit user approval; container and volumes not removed, restart policy unchanged; left stopped",
+    "policyObserved": "on-failure, maximum retry count 1; restartCount 0, started November 24",
+    "dockerDesktopRestarted": false,
+    "healthEvidence": [
+      {
+        "localPath": "reports/local/cumulative-ledger/docker-health.json",
+        "sha256": "ac593b33e24d1161f8aa6a13740380d0e170dee8095664361f306892814cbbea",
+        "rawFilePublished": false
+      },
+      {
+        "localPath": "reports/local/cumulative-ledger/docker-health-after-clearing.json",
+        "sha256": "d72cba974062aee009ef88962b2deec988b0da52ccac8c59e533d11cc206295a",
+        "rawFilePublished": false
+      },
+      {
+        "localPath": "reports/local/cumulative-ledger/workload-stop.json",
+        "sha256": "15b4dac620db8d39678df3a03c6814635b71ed8ef0a4b5b0b282ef4afc9bce50",
+        "rawFilePublished": false
+      },
+      {
+        "localPath": "reports/local/cumulative-ledger/workload-stop-followup.json",
+        "sha256": "667f698ce73e9337d207914ca80970c22d7aa6e069a7fa49395d53047d9d448f",
+        "rawFilePublished": false
+      },
+      {
+        "localPath": "reports/local/cumulative-ledger/pre-rerun-health.json",
+        "sha256": "338608a1f8d748e9ee82393a0cf29019ca8a892d599a21e9a01a5b81a50699ad",
+        "rawFilePublished": false
+      }
+    ],
+    "limitation": "Health observations are diagnostics, not a comparative performance benchmark or proof of one cause for every historical failure."
+  },
+  "review": {
+    "reviewer": "Codex Sol coding subagent plus primary engineering review",
+    "scope": "Ledger/dispatch code, lock ordering, tests, heartbeat harness and documentation; engineering assistance, not RepoShift runtime agent behavior",
+    "outcome": "No remaining blocker identified; raw logs and private handoff excluded from Git"
+  },
+  "limitations": [
+    "No new live inference integration or source modernization demonstrated",
+    "Existing narrow Azure deployment/pricing boundary retained; arbitrary-provider pricing unsupported",
+    "Trusted host owns authorization creation; direct database administrator tampering is outside application enforcement",
+    "HTTP timeouts are inactivity bounds; canonical coordinator enforces total elapsed deadline with bounded cleanup and full reservation retained for uncertain remote effects",
+    "Fresh remote CI is not claimed by this pre-publication receipt"
+  ],
+  "nextTask": "Establish untouched M2a baselines before freezing a reusable source migration contract; M2a/M2b and live agentic behavior remain open"
+}

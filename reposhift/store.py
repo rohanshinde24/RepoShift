@@ -9,6 +9,7 @@ from psycopg.conninfo import conninfo_to_dict
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
+from . import spending
 from .core import digest
 from .engine import DEFAULT_SCHEMA, ENGINE, OWN_RUN, PROTOCOL_VERSION, assert_compatible, has_search_path
 
@@ -76,6 +77,15 @@ ALTER TABLE model_calls ADD COLUMN IF NOT EXISTS reserved_microusd bigint;
 ALTER TABLE model_calls ADD COLUMN IF NOT EXISTS charged_microusd bigint;
 ALTER TABLE model_calls ADD COLUMN IF NOT EXISTS request_bound jsonb;
 """
+
+SCHEMA += (
+    spending.SCHEMA
+    + """
+ALTER TABLE azure_budgets ADD COLUMN IF NOT EXISTS experiment_id uuid REFERENCES inference_experiments(id);
+ALTER TABLE model_calls ADD COLUMN IF NOT EXISTS experiment_id uuid REFERENCES inference_experiments(id);
+CREATE INDEX IF NOT EXISTS model_calls_experiment_idx ON model_calls(experiment_id);
+"""
+)
 
 
 class Store:
@@ -250,29 +260,93 @@ class Store:
     def events(self, run_id):
         return self.all("SELECT state,detail,at FROM events WHERE run_id=%s ORDER BY id", (run_id,))
 
-    def create_azure_budget(self, key, policy):
+    def create_azure_budget(self, key, policy, experiment_id=None):
         from .azure_budget import validate_policy
 
         validate_policy(policy)
+        if experiment_id is not None:
+            experiment_id = uuid.UUID(str(experiment_id))
         with self.connect() as conn:
+            existing = conn.execute(
+                "SELECT * FROM azure_budgets WHERE authorization_key=%s", (key,)
+            ).fetchone()
+            if existing:
+                if existing["policy"] != policy or (
+                    experiment_id is not None and existing["experiment_id"] != experiment_id
+                ):
+                    raise ValueError(
+                        "Spend authorization already exists with a different policy or experiment"
+                    )
+                if existing["experiment_id"] is None:
+                    raise ValueError("Historical standalone Azure authorizations cannot be reactivated")
+                return existing
+            if experiment_id is None:
+                raise ValueError("A cumulative inference experiment is required")
+            spending.lock_experiment(conn, experiment_id)
             conn.execute(
-                "INSERT INTO azure_budgets(id,authorization_key,policy) VALUES(%s,%s,%s) "
+                "INSERT INTO azure_budgets(id,authorization_key,policy,experiment_id) VALUES(%s,%s,%s,%s) "
                 "ON CONFLICT(authorization_key) DO NOTHING",
-                (uuid.uuid4(), key, Jsonb(policy)),
+                (uuid.uuid4(), key, Jsonb(policy), experiment_id),
             )
             row = conn.execute("SELECT * FROM azure_budgets WHERE authorization_key=%s", (key,)).fetchone()
-            if row["policy"] != policy:
+            if row["policy"] != policy or row["experiment_id"] != experiment_id:
                 raise ValueError("Spend authorization already exists with a different policy")
             return row
 
     def bind_azure_budget(self, budget_id, run_id):
         with self.connect() as conn:
+            run = conn.execute("SELECT * FROM runs WHERE id=%s FOR UPDATE", (run_id,)).fetchone()
+            assert_compatible(run)
+            initial = conn.execute("SELECT * FROM azure_budgets WHERE id=%s", (budget_id,)).fetchone()
+            if not initial or initial["experiment_id"] is None:
+                raise ValueError(
+                    "A cumulative inference experiment is required; historical budgets are read-only"
+                )
+            spending.bind_run(conn, initial["experiment_id"], run_id)
             row = conn.execute("SELECT * FROM azure_budgets WHERE id=%s FOR UPDATE", (budget_id,)).fetchone()
             if not row or row["run_id"] not in (None, run_id):
                 raise ValueError("Azure spend authorization is absent or already bound to another run")
-            assert_compatible(conn.execute("SELECT * FROM runs WHERE id=%s", (run_id,)).fetchone())
+            if row["experiment_id"] != initial["experiment_id"]:
+                raise ValueError("Azure experiment binding changed")
             conn.execute("UPDATE azure_budgets SET run_id=%s WHERE id=%s", (run_id, budget_id))
             return row["policy"]
+
+    def bind_inference_experiment(self, experiment_id, run_id):
+        with self.connect() as conn:
+            run = conn.execute("SELECT * FROM runs WHERE id=%s FOR UPDATE", (run_id,)).fetchone()
+            assert_compatible(run)
+            return spending.bind_run(conn, experiment_id, run_id)
+
+    def inference_deadline_seconds(self, run_id):
+        row = self.one(
+            "SELECT LEAST(900-EXTRACT(EPOCH FROM clock_timestamp()-r.created_at),"
+            "e.deadline_seconds-EXTRACT(EPOCH FROM clock_timestamp()-e.started_at)) AS remaining "
+            "FROM runs r JOIN inference_experiment_runs b ON b.run_id=r.id "
+            "JOIN inference_experiments e ON e.id=b.experiment_id WHERE r.id=%s",
+            (run_id,),
+        )
+        if not row or row["remaining"] is None or row["remaining"] <= 0:
+            raise RuntimeError("Inference experiment deadline expired or unbound")
+        return float(row["remaining"])
+
+    def inference_dispatch_seconds(self, run, task, reservation):
+        """Recheck ownership immediately before a reserved request leaves this process."""
+        ownership = OWN_RUN.replace("engine", "r.engine").replace("protocol_version", "r.protocol_version")
+        row = self.one(
+            "SELECT m.id FROM model_calls m JOIN runs r ON r.id=m.run_id "
+            "JOIN tasks t ON t.run_id=m.run_id AND t.id=m.task_id "
+            f"WHERE {ownership} "
+            "AND r.id=%s AND r.fence=%s AND r.lease_until>clock_timestamp() "
+            "AND NOT r.cancel_requested AND r.state IN ('EXECUTE','REPAIR') "
+            "AND t.id=%s AND t.fence=%s AND t.run_fence=r.fence "
+            "AND t.state='RUNNING' AND t.lease_until>clock_timestamp() "
+            "AND m.id=%s AND m.run_fence=r.fence AND m.task_fence=t.fence "
+            "AND m.usage IS NULL AND NOT m.rejected",
+            (run["id"], run["fence"], task["id"], task["fence"], reservation),
+        )
+        if not row:
+            raise RuntimeError("Model dispatch ownership lost or reservation inactive")
+        return self.inference_deadline_seconds(run["id"])
 
     def azure_spending(self, budget_id):
         return self.one(
@@ -289,7 +363,8 @@ class Store:
         with self.connect() as conn:
             parent = conn.execute(
                 f"SELECT id FROM runs WHERE {OWN_RUN} AND id=%s AND fence=%s AND lease_until>now() "
-                "AND NOT cancel_requested AND state IN ('EXECUTE','REPAIR') FOR UPDATE",
+                "AND NOT cancel_requested AND state IN ('EXECUTE','REPAIR') "
+                "AND created_at > clock_timestamp()-interval '900 seconds' FOR UPDATE",
                 (run["id"], run["fence"]),
             ).fetchone()
             if not parent:
@@ -303,20 +378,30 @@ class Store:
                 raise RuntimeError("Task lease lost")
             paid = None
             budget_id = None
+            experiment_id = None
             if run["input"]["provider"] == "azure":
                 from .azure_budget import CALL_LIMIT, LIMIT_USD_MICROS, request_reservation
 
                 budget_id = run["checkpoint"].get("modelConfig", {}).get("azureBudgetId")
                 if not budget_id or paid_request is None:
                     raise RuntimeError("Azure inference requires an enforced spend authorization")
-                budget = conn.execute(
-                    "SELECT * FROM azure_budgets WHERE id=%s FOR UPDATE",
+                initial = conn.execute(
+                    "SELECT * FROM azure_budgets WHERE id=%s",
                     (budget_id,),
+                ).fetchone()
+                if not initial or initial["experiment_id"] is None:
+                    raise RuntimeError("Azure inference requires a cumulative spend authorization")
+                experiment_id = initial["experiment_id"]
+                spending.lock_experiment(conn, experiment_id)
+                budget = conn.execute(
+                    "SELECT * FROM azure_budgets WHERE id=%s FOR UPDATE", (budget_id,)
                 ).fetchone()
                 if not budget or budget["run_id"] != run["id"]:
                     raise ValueError("Azure spend authorization does not own this run")
                 if budget["policy"] != run["checkpoint"]["modelConfig"].get("azurePolicy"):
                     raise ValueError("Azure spend policy changed")
+                if budget["experiment_id"] != experiment_id:
+                    raise ValueError("Azure experiment binding changed")
                 paid = request_reservation(budget["policy"], paid_request)
                 if tokens != paid["tokenBound"]:
                     raise ValueError("Azure complete-request reservation mismatch")
@@ -332,13 +417,22 @@ class Store:
                     raise RuntimeError("Azure $1 or four-call ceiling would be exceeded")
             elif paid_request is not None:
                 raise ValueError("Paid requests require the Azure provider")
+            elif run["input"]["provider"] == "ollama":
+                experiment_id = run["checkpoint"].get("modelConfig", {}).get("inferenceExperimentId")
+                if not experiment_id:
+                    raise RuntimeError("Local inference requires a bounded inference experiment")
+            if experiment_id is not None:
+                spending.check_reservation(
+                    conn, experiment_id, run["id"], paid["reservedMicrousd"] if paid else 0
+                )
             usage = self.accounting(conn, run["id"])
             if usage["requests"] >= 30 or usage["spent"] + usage["pending"] + tokens > 100000:
                 raise RuntimeError("Model budget exhausted")
             model_id = uuid.uuid4()
             conn.execute(
                 "INSERT INTO model_calls(id,run_id,run_fence,task_id,task_fence,reserved,"
-                "azure_budget_id,reserved_microusd,request_bound) VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+                "azure_budget_id,reserved_microusd,request_bound,experiment_id) "
+                "VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
                 (
                     model_id,
                     run["id"],
@@ -347,8 +441,9 @@ class Store:
                     task["fence"],
                     tokens,
                     budget_id,
-                    paid["reservedMicrousd"] if paid else None,
+                    paid["reservedMicrousd"] if paid else 0 if experiment_id else None,
                     Jsonb(paid) if paid else None,
+                    experiment_id,
                 ),
             )
             conn.execute(
@@ -368,7 +463,7 @@ class Store:
             return model_id
 
     def complete_model(self, model_id, usage):
-        if any(not isinstance(usage.get(key), int) or usage[key] < 0 for key in ("input", "output")):
+        if any(type(usage.get(key)) is not int or usage[key] < 0 for key in ("input", "output")):
             raise ValueError("Invalid model usage")
         with self.connect() as conn:
             prior = conn.execute("SELECT * FROM model_calls WHERE id=%s", (model_id,)).fetchone()
@@ -382,6 +477,9 @@ class Store:
                     raise ValueError("Model usage already recorded differently")
                 return
             charged = None
+            if prior["experiment_id"] is not None:
+                spending.lock_experiment(conn, prior["experiment_id"])
+                charged = 0
             if prior["azure_budget_id"]:
                 from .azure_budget import charge
 

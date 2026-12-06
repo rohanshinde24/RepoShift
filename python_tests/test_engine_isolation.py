@@ -130,6 +130,16 @@ def test_foreign_task_claims_and_mutations_are_fenced_even_with_known_ids(mixed)
     assert legacy(url, "claim-task", id=str(a["id"])) is None
     ta = store.claim_task(a["id"], "python-task")
     tb = legacy(url, "claim-task", id=b["id"])
+
+    def heartbeat_owners():
+        # Exercise ownership rejection while both legitimate owners stay live.
+        # The legacy task's unchanged ten-second lease can expire across the
+        # separate Node processes used here, unlike a real heartbeating worker.
+        store.heartbeat(a)
+        legacy(url, "heartbeat", run=b)
+        store.heartbeat_task(ta)
+        legacy(url, "heartbeat-task", task=tb)
+
     for action in (
         lambda: store.heartbeat(b),
         lambda: store.save(b, "COMPLETE"),
@@ -140,6 +150,7 @@ def test_foreign_task_claims_and_mutations_are_fenced_even_with_known_ids(mixed)
         lambda: store.finish_task(tb, PATCH),
         lambda: store.reserve_model(b, tb, 100),
     ):
+        heartbeat_owners()
         with pytest.raises((ValueError, RuntimeError)):
             action()
     for action, data in (
@@ -152,7 +163,9 @@ def test_foreign_task_claims_and_mutations_are_fenced_even_with_known_ids(mixed)
         ("finish-task", {"task": ta, "patch": PATCH}),
         ("reserve", {"run": a, "task": ta}),
     ):
+        heartbeat_owners()
         assert not node(url, action, **data)["ok"], action
+    heartbeat_owners()
     ca = store.reserve_model(a, ta, 100)
     cb = legacy(url, "reserve", run=b, task=tb)
     assert not node(url, "complete", id=str(ca), usage=USAGE)["ok"]
@@ -162,6 +175,7 @@ def test_foreign_task_claims_and_mutations_are_fenced_even_with_known_ids(mixed)
         store.reject_model(cb, 429)
     store.complete_model(ca, USAGE)
     legacy(url, "complete", id=cb, usage=USAGE)
+    heartbeat_owners()
     store.finish_task(ta, PATCH)
     legacy(url, "finish-task", task=tb, patch=PATCH)
     assert (

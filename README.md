@@ -68,7 +68,7 @@ this demonstration. A transient publication failure leaves the run in
 `PUBLISH`; `python -m reposhift.cli worker` reclaims it after a short delay and
 reconciles the remote branch/PR. `COMPLETE` requires successful requested delivery.
 
-M1c model delivery is complete through the explicitly authorized Azure provider: [verified draft PR #2](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/2). Both generated expressions passed all 103 unchanged upstream tests, independent filesystem and visitor-exception checks, protected-byte checks, manual review, and exact-tree publication. The retry used two calls, no repairs, and $0.003204 calculated inference cost. See [delivery evidence](docs/evidence/2026-12-06-m1c-azure-retry-delivery.json). All earlier failures are preserved; local-model delivery remains unproven. Further inference and benchmarks remain on hold; the source baseline is now published.
+M1c model delivery is complete through the explicitly authorized Azure provider: [verified draft PR #2](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/2). Both generated expressions passed all 103 unchanged upstream tests, independent filesystem and visitor-exception checks, protected-byte checks, manual review, and exact-tree publication. The retry used two calls, no repairs, and $0.003204 calculated inference cost. See [delivery evidence](docs/evidence/2026-12-06-m1c-azure-retry-delivery.json). All earlier failures are preserved; local-model delivery remains unproven. The source baseline is published. The [current directive](docs/directives/2026-12-06-autonomous-core.md) authorizes bounded continuation under a shared $10 inference allowance; this publication batch uses no inference.
 
 ## Deterministic Python packaging delivery
 
@@ -210,21 +210,25 @@ The response contains a run ID. Use `GET /runs/<id>` to read its state, artifact
 
 ## Choose a patch provider
 
-`reference` uses checked-in reference patches and is the best first run. It makes no model calls. `ollama` uses the Ollama API at `127.0.0.1:11434` and defaults to `qwen2.5:7b`. After installing Ollama and that model separately, run `python -m reposhift.cli demo sdk-options ollama`. If generation fails, RepoShift records the error and stops after its repair budget.
+`reference` uses checked-in reference patches and makes no model calls. `ollama`
+uses the local Ollama API and counts against an explicitly prebound experiment's
+four-call ceiling. Installing a model alone does not authorize an unbounded run.
 
-`azure` requires `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT`, and `AZURE_OPENAI_API_KEY`. Paid calls are blocked unless `REPOSHIFT_ALLOW_PAID=1` is set. The request and token ceilings are safeguards, not a dollar cap.
-
-Paid inference remains held. The [smoke-test preparation](docs/operations/azure-smoke.md)
-provides an offline configuration check and a proposed spending limit, and records
-the enforcement work required before any live approval request.
+`azure` currently supports only the reviewed scoped fdir profile with a verified
+model/version/deployment/price policy. It requires a prebound Azure budget under
+a cumulative experiment and explicit `REPOSHIFT_ALLOW_PAID=1`. The host enforces
+both the $10 cumulative and $1 per-experiment ceilings, including full unknown
+reservations. See [authorization setup and enforcement](docs/operations/cumulative-inference.md).
+Credentials stay local; a separate paid smoke probe is unnecessary.
 
 Allowlisted public GitHub sources may be used for local fixture experiments by setting `REPOSHIFT_ALLOWED_REPOSITORIES=owner/repo` and supplying an immutable `baseRef`. Fixture checks do not validate an arbitrary repository's actual build and tests. Draft PR delivery requires a trusted full-repository profile; see the real repository delivery instructions below. Publication binds the pinned base and complete verified Git tree, and never merges the PR.
 
 ## Run the evaluation harness
 
-Benchmark campaigns remain on hold. The commands in this section document the
-existing harness for later authorized use; fixture/reference correctness checks
-do not establish model migration success.
+The current directive permits justified measurements after correctness, with a
+predeclared question, comparable workload and complete failure evidence. The
+commands below document the existing harness; fixture/reference correctness
+checks do not establish model migration success or comparative performance.
 
 The original recipes are `sdk-options`, `fs-promises`, `sdk-wrapper`, and `fs-settings`. The versioned v2 benchmark has 20 synthetic instances across four migration archetypes. The v3 suite has six synthetic archetypes. The v4 suite has 12 distinct program behaviors, with four development and eight held-out tasks. The v5 suite adds three adapted source excerpts from separate public repositories, with one development and two held-out tasks. The verifier recognizes these migration patterns. It does not validate arbitrary migration goals.
 
@@ -303,9 +307,9 @@ Python owns the FastAPI service, coordinator, workers, PostgreSQL state, model a
 
 ## Troubleshooting and cleanup
 
-The December 5 baseline investigation adds [retained fixture diagnostics](docs/operations/fixture-baseline.md). `npm run fixtures:verify` writes a unique `reports/local/fixture-controls-<uuid>.json` with actual phase results even on failure. Historical local fixture failures remain unresolved; passing rechecks alone do not clear them. The [M1c offline analysis](docs/migrations/fdir-offline-diagnosis.md) preserves all eight model attempts. The opt-in local [function-scope adapter](docs/contracts/function-scope-v1.md) now restricts fdir proposals to two trusted expressions while keeping canonical full-file patches and separate fenced provenance. Offline reference-expression controls pass the unchanged 103 original tests and independent checks. No live model migration is claimed; paid inference, benchmarks and source pushes remain held.
+The December 5 baseline investigation adds [retained fixture diagnostics](docs/operations/fixture-baseline.md). `npm run fixtures:verify` writes a unique `reports/local/fixture-controls-<uuid>.json` with actual phase results even on failure. Historical local fixture failures remain unresolved; passing rechecks alone do not clear them. The [M1c offline analysis](docs/migrations/fdir-offline-diagnosis.md) preserves all eight model attempts. The opt-in local [function-scope adapter](docs/contracts/function-scope-v1.md) now restricts fdir proposals to two trusted expressions while keeping canonical full-file patches and separate fenced provenance. Offline reference-expression controls pass the unchanged 103 original tests and independent checks. The later verified Azure M1c delivery is recorded above. These dated offline controls do not establish additional live model success.
 
-The subsequent [bounded scoped retry](docs/evidence/2026-12-05-m1c-scoped-retry.json) passed the existing automated checks but was rejected at manual review: generated catch handlers consume visitor exceptions and can invoke a visitor twice. The automated `COMPLETE` record is retained as a verification false positive. [Verification coverage](docs/contracts/fdir-visitor-exceptions.md) now rejects that saved candidate using both source diagnostics and independent throwing-visitor checks. One [authorized retry with the fixed verifier](docs/evidence/2026-12-05-m1c-fixed-verifier-retry.json) then failed safely: the model repeated the rejected initial edits and returned unchanged repairs. M1c remains open; no PR was published.
+The subsequent [bounded scoped retry](docs/evidence/2026-12-05-m1c-scoped-retry.json) passed the existing automated checks but was rejected at manual review: generated catch handlers consume visitor exceptions and can invoke a visitor twice. The automated `COMPLETE` record is retained as a verification false positive. [Verification coverage](docs/contracts/fdir-visitor-exceptions.md) now rejects that saved candidate using both source diagnostics and independent throwing-visitor checks. One [authorized retry with the fixed verifier](docs/evidence/2026-12-05-m1c-fixed-verifier-retry.json) then failed safely: the model repeated the rejected initial edits and returned unchanged repairs. That attempt published no PR; the later Azure M1c delivery is recorded above.
 
 - If Docker checks cannot start, run `docker info`, start the Docker daemon, then rebuild the runner image.
 - If Python says the compiler helper is missing, rerun `npm ci` and `npm run build`.

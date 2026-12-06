@@ -255,16 +255,22 @@ def test_receipt_insert_failure_rolls_back_task_result(isolated_store):
 
 @pytest.mark.parametrize("resume", [False, True])
 def test_coordinator_freezes_scope_mode_before_inference(monkeypatch, isolated_store, resume):
+    from test_azure_budget import experiment_for
+
     from reposhift.workflow import execute
 
     store = isolated_store
     submitted = store.submit({"recipe": "fdir-fs-promises", "provider": "ollama"}, str(uuid.uuid4()))
     run = store.claim("mode-control", submitted["id"])
+    experiment = experiment_for(store)
+    store.bind_inference_experiment(experiment["id"], run["id"])
+    monkeypatch.setenv("REPOSHIFT_INFERENCE_EXPERIMENT_ID", str(experiment["id"]))
     if resume:
         run["checkpoint"]["modelConfig"] = {
             "editMode": MODE,
             "editScopePolicyHash": policy_hash("fdir-fs-promises"),
             "model": "frozen",
+            "inferenceExperimentId": str(experiment["id"]),
         }
         store.save(run, run["state"])
     monkeypatch.setenv("REPOSHIFT_MODEL_EDIT_MODE", "unknown" if resume else MODE)

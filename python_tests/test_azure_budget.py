@@ -20,6 +20,12 @@ from reposhift.azure_budget import (
 )
 from reposhift.provider import ProviderFailure, propose
 from reposhift.scoped_edits import MODE, ScopedProposal
+from reposhift.spending import create_experiment, create_grant
+
+
+def experiment_for(store):
+    grant = create_grant(store, str(uuid.uuid4()), uuid.uuid4().hex * 2)
+    return create_experiment(store, grant["id"], str(uuid.uuid4()), "Offline accounting control", {})
 
 
 def policy():
@@ -75,9 +81,10 @@ def usage(**changes):
     }
 
 
-def prepared(store):
+def prepared(store, experiment=None):
     p = policy()
-    budget = store.create_azure_budget(str(uuid.uuid4()), p)
+    experiment = experiment or experiment_for(store)
+    budget = store.create_azure_budget(str(uuid.uuid4()), p, experiment["id"])
     row = store.submit({"recipe": "fdir-fs-promises", "provider": "azure"}, str(uuid.uuid4()))
     run = store.claim("budget-test", row["id"])
     store.bind_azure_budget(budget["id"], run["id"])
@@ -462,7 +469,7 @@ def test_offline_azure_workflow_reaches_verified_manual_review_hold(monkeypatch,
 
     p = policy()
     store = isolated_store
-    budget = store.create_azure_budget(str(uuid.uuid4()), p)
+    budget = store.create_azure_budget(str(uuid.uuid4()), p, experiment_for(store)["id"])
     manifest = recipe("fdir-fs-promises")
     oracle = ExpressionScope(
         manifest["id"], tree(ROOT / "profiles/fdir-fs-promises/reference"), manifest["allowedFiles"]
@@ -530,6 +537,7 @@ def test_offline_azure_workflow_reaches_verified_manual_review_hold(monkeypatch,
         },
         str(uuid.uuid4()),
     )
+    store.bind_azure_budget(budget["id"], submitted["id"])
     result = execute(store, store.claim("offline-budgeted-control", submitted["id"]))
     assert result["state"] == "PUBLISH", result["error"]
     assert result["checkpoint"]["verification"]["passed"]

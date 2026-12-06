@@ -26,6 +26,12 @@ SCOPED_RESPONSE_INSTRUCTIONS = (
 )
 
 
+def inference_timeout(store, run, task, reservation, maximum):
+    """Recheck durable ownership/clocks; coordinator termination enforces total elapsed time."""
+    remaining = getattr(store, "inference_dispatch_seconds", None)
+    return min(maximum, remaining(run, task, reservation)) if remaining else maximum
+
+
 def azure_patch_arguments(data):
     """Accept completed named-tool envelopes; keep patch/scope validation separate."""
     choices = data.get("choices") if isinstance(data, dict) else None
@@ -287,7 +293,9 @@ def propose(store, run, task):
         assert_local_model_identity(config)
         reservation = store.reserve_model(run, task, len(serialized.encode()) + 8000)
         response = local_model_request(
-            timeout=config.get("requestTimeoutSeconds", 180),
+            timeout=inference_timeout(
+                store, run, task, reservation, config.get("requestTimeoutSeconds", 180)
+            ),
             json={
                 "model": model,
                 "stream": False,
@@ -382,7 +390,7 @@ def propose(store, run, task):
     try:
         response = httpx.post(
             policy["endpoint"].rstrip("/") + "/openai/v1/chat/completions",
-            timeout=60,
+            timeout=inference_timeout(store, run, task, reservation, 60),
             headers=headers,
             json=body,
         )

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "authorizationKey": "directive-2026-12-06-autonomous-core",
+  "directiveSha256": "1d392bb9eeac6cc42f58838a7ee0512bb45ee4b381b8b0f74c6e888741619105",
+  "grantId": "acf50bb4-02bb-4970-b34b-45fe3815a894",
+  "createdAt": "2026-12-06 18:18:19.406514+00:00",
+  "limitMicrousd": 10000000,
+  "scope": "RepoShift-managed inference only; Codex assistant and built-in subagents excluded",
+  "previousSeparatelyAuthorizedCostMicrousd": 4802,
+  "priorPaidCalls": 3,
+  "budgetBoundary": "Historical calls have no experiment binding; no historical spend charged to this grant",
+  "totals": {
+    "limit_microusd": 10000000,
+    "calls": 0,
+    "committed_microusd": 0,
+    "unknown_microusd": 0,
+    "remaining_microusd": 10000000
+  }
+}

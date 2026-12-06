@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-06",
+  "claims": [
+    {
+      "proposedClaim": "Delivered a model-generated TypeScript modernization through independent behavioral verification and exact-tree draft PR publication.",
+      "status": "SUPPORTED_SINGLE_DELIVERY",
+      "scopeAndAttribution": "RepoShift canonical Azure M1c run 5603c221-7641-4cf5-9ded-4889c1004e51; engineering assistants selected the target and built the scoped adapter/verifier; the runtime model generated both expressions. Manual review was required.",
+      "evidence": ["2026-12-06-m1c-azure-retry-delivery.json", "fdir-model-attempts.json", "https://github.com/rohanshinde24/reposhift-fdir-demo/pull/2"],
+      "method": "Frozen fdir input and acceptance; 103 original tests, independent filesystem and visitor checks, protected-byte checks, manual review, exact-tree remote readback.",
+      "observations": {"calls": 2, "repairs": 0, "calculatedCostMicrousd": 3204, "elapsedSecondsIncludingReviewAndPublication": 109.434},
+      "limitations": "One successful delivery after preserved failures, not a general success rate, cost average, latency comparison or unattended delivery claim. Earlier false success/manual rejection and local-model failures remain in the attempt ledger."
+    },
+    {
+      "proposedClaim": "Added durable shared inference spending limits with atomic reservations, conservative unknown-usage handling and restart-safe accounting.",
+      "status": "OFFLINE_VALIDATION_ONLY",
+      "scopeAndAttribution": "Engineering implementation in the existing canonical PostgreSQL model-call ledger, with code review; not a RepoShift agentic decision.",
+      "evidence": ["2026-12-06-cumulative-ledger.json", "../../python_tests/test_spending.py", "../../python_tests/test_budget_dispatch.py"],
+      "method": "Independent spawned processes compete across runs and experiments; exercise both dollar ceilings, four-call ceiling, pending reservation restart, immutable reconciliation, shared clocks and dispatch ownership. All dollar amounts in these tests are simulated accounting reservations; no inference.",
+      "limitations": "Correctness controls, not production throughput, tamper-proof billing enforcement or cloud charge measurements. Direct database administrator changes are outside the application boundary. No new live provider or modernization result established by these tests."
+    },
+    {
+      "proposedClaim": "Reusable Python and Java source modernization across independent repositories.",
+      "status": "NOT_ESTABLISHED",
+      "scopeAndAttribution": "M2a/M2b remain open; existing Python and Java deliveries are configuration migrations.",
+      "evidence": ["2026-12-06-python-retry-selection.json"],
+      "method": "Must freeze passing untouched baselines, a source capability, independent controls and recovery, then deliver reviewed trees on two independent repositories per capability.",
+      "limitations": "Screening is not a passing baseline or migration. No broad reuse, adoption or generalization claim."
+    }
+  ],
+  "unsupportedComparativeClaims": ["62% to 84% success", "41% latency improvement"],
+  "measurementPolicy": "Predeclare question, baseline, workload, correctness and method; retain failures and denominators, repeat where variability matters, separate development from held-out tasks."
+}

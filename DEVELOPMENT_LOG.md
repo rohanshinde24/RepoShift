@@ -778,3 +778,75 @@ upload. Current remote-baseline validation is complete. Historical failed runs,
 lost diagnostics and uncertain causes remain preserved; this success does not
 retroactively resolve them. Inference and benchmark campaigns remain held.
 See [the immutable CI confirmation](docs/evidence/2026-12-06-baseline-ci.json).
+
+## December 6 — autonomous directive and cumulative accounting
+
+The uploaded Autonomous Core and Agentic Development Directive is retained
+verbatim in `docs/directives/2026-12-06-autonomous-core.md`. The same user request
+explicitly authorizes reviewed implementation publication. It supersedes the
+previous baseline-only scope and blanket inference/measurement holds; historical
+receipts and failures remain intact. M2a, then M2b, then demonstrated agentic
+contracts remain the sequence, with read-only tools alongside source capabilities.
+
+Extended the existing canonical model-call ledger with one immutable-by-host-API
+parent authorization and named experiments. Atomic grant/experiment reservations
+serialize across runs/processes. Unknown Azure usage retains its full exposure;
+valid usage reconciles once. Local/free calls also consume the four-call ceiling.
+Experiments share their earliest durable run clock, and neither resume nor another
+trial resets it. Workers require explicit host prebinding to the intended run and
+recheck fences, cancellation, leases and open reservations before model dispatch.
+Existing paid provider/context/token guards and exact-tree delivery remain.
+
+The $10 parent and zero-use receipt are recorded in
+`docs/evidence/2026-12-06-inference-authorization.json`. Previous separately
+authorized calculated cost of $0.004802 is excluded and its three paid calls stay
+unchanged. No inference, paid setup probes, benchmarks or new migration attempt
+were made in this publication batch. Grant creation only writes local state.
+
+Terra investigation screened Python alternatives and proposed a narrow urllib3
+Retry API migration on pinned Databricks CLI and pytrends inputs. Neither baseline
+has run; compatibility with urllib3 2.x remains unproven. Sol implementation and
+review helped build/check the ledger. These are engineering contributions, not
+RepoShift runtime reasoning or agentic success. The candidate receipt preserves
+unsupported patterns and the historical upstream correction's <2 constraint.
+
+The new accounting and dispatch controls use offline transports and independent
+processes. Full results, local failures and preservation checks are recorded in
+`docs/evidence/2026-12-06-cumulative-ledger.json`. A heuristic Git object/history
+and current-file scan checks token/private-key patterns and forbidden local paths;
+it is not proof that no possible secret exists. The private untracked handoff is
+excluded from staging. Runtime and compiled outputs stayed fixed during recovery
+validation; resource-sensitive checks ran serially. The evidence-backed résumé
+log separates the existing single delivery, new offline controls and unproven
+source-reuse/comparative claims.
+
+Next product task: establish untouched M2a baselines, then freeze the source
+capability/verification contract before any transformation or new live experiment.
+
+Publication validation preserved an interrupted earlier run (212 passed, three
+failures and a teardown error) and a complete rerun (295 passed, two failures,
+one setup error). The latter identified a five-second PostgreSQL connection
+setup timeout, a 95-second untouched Java baseline Javadoc timeout, and an
+isolation-test harness that outlasted the legacy task's ten-second lease.
+The test now renews both legitimate owners through their real clients before
+adversarial checks and completion; every rejection and result assertion remains,
+and no lease, timeout, scope, verifier or acceptance limit changed. Runtime and
+compiled fingerprints stayed unchanged. Separate rerun outcomes are retained;
+these full-run failures are not relabeled as clean passes.
+
+With user approval, the unrelated high-load background container was stopped
+without deleting it or its volumes or changing its restart policy. It reported
+on-failure with one allowed retry and zero recorded container restarts since
+November 24. Host/Docker contention was observed; that does not establish a
+single exact cause for every timeout. No Docker Desktop restart was performed.
+
+**Final local outcomes:** all 15 affected-rerun cases passed, including all thirteen
+engine-isolation cases, the database setup-error case, and full Java delivery with
+its early-exit controls. Latest outcomes cover all 298 Python cases across the
+complete and targeted runs; no clean single-invocation full pass is claimed.
+Twenty fixture controls, 21 integration tests and three v5 verifier tasks passed
+serially with retained lifecycle events. Node unit tests (66), build/lint/format,
+Ruff (58 files) and whitespace checks passed. No inference calls or benchmarks
+were made; the authorized grant remains unused at $10. The sanitized receipt
+publishes hashes/outcomes, not raw logs or local database URLs. The user-authorized
+background container remains stopped; its restart policy and volumes remain.

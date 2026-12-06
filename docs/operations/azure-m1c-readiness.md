@@ -14,8 +14,10 @@ unchanged. See [successful delivery evidence](../evidence/2026-12-06-m1c-azure-r
 
 Each consumed authorization covered exactly one migration attempt, at most four
 calls, 900 seconds and $1 USD, retaining the 100,000-token ceiling and 60-second
-Azure request timeout. Both are consumed. Further inference, benchmarks and
-RepoShift source pushes remain held.
+Azure request timeout. Both are consumed. The [new cumulative directive](../directives/2026-12-06-autonomous-core.md)
+authorizes future work separately; old costs are excluded from its $10 allowance.
+See [current enforcement](cumulative-inference.md). Historical deployment/pricing
+below is evidence from that delivery, not a substitute for live price validation.
 
 ## Deployment and verified prices
 
