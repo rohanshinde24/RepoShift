@@ -624,9 +624,21 @@ def test_decision_wire_requires_model_authored_nonnull_proposal_and_has_no_tools
     assert set(schema["properties"]) == {"proposal"}
     assert schema["required"] == ["proposal"]
     assert schema["properties"]["proposal"] == {
-        "anyOf": [{"$ref": "#/$defs/SourceProposal"}, {"$ref": "#/$defs/NoPlanDecision"}]
+        "anyOf": [
+            {"$ref": "#/$defs/SourceProposal"},
+            {"$ref": "#/$defs/AbstentionDecision"},
+            {"$ref": "#/$defs/ClarificationDecision"},
+        ]
     }
-    assert set(schema["$defs"]) == {"SourceProposal", "NoPlanDecision", "GroundedClaim"}
+    assert set(schema["$defs"]) == {
+        "SourceProposal",
+        "AbstentionDecision",
+        "ClarificationDecision",
+        "SemanticGround",
+        "DependencyGround",
+        "CapabilityGround",
+        "GroundedClaim",
+    }
     assert schema["additionalProperties"] is False
     assert "source_paths" in schema["$defs"]["SourceProposal"]["required"]
 

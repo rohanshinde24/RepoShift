@@ -92,6 +92,10 @@ class PlanningStore:
     def enqueue(self, run, task_id, payload):
         assert task_id not in self.tasks
         assert payload["kind"] == "read-only-reasoning"
+        assert (
+            payload["sourceCapabilities"]
+            == json.loads(payload["messages"][-1]["content"])["sourceCapabilities"]
+        )
         assert payload["decisionOnly"] == json.loads(payload["messages"][-1]["content"])["decisionRequired"]
         self.enqueued.append(task_id)
         self.tasks[task_id] = {
@@ -141,23 +145,34 @@ def test_recovers_durable_final_checkpoint_and_artifact_without_resending(planni
         dispatched.append(task_id)
         request = json.loads(task["payload"]["messages"][-1]["content"])
         if task_id == "planning-0":
-            step = {"actions": [{"name": "inspect_repository", "arguments": {}}], "proposal": None}
+            step = {
+                "actions": [
+                    {
+                        "name": "inspect_capability",
+                        "arguments": {"capability_id": "java-guava-standard-charsets"},
+                    }
+                ],
+                "proposal": None,
+            }
         else:
-            evidence = next(item["toolResult"] for item in request["trajectory"] if "toolResult" in item)
+            evidence = next(
+                item["toolResult"]
+                for item in request["trajectory"]
+                if "toolResult" in item
+                and item["toolResult"]["tool"] == "inspect_capability"
+                and item["toolResult"]["data"]["id"] == "java-guava-standard-charsets"
+            )
             step = {
                 "actions": [],
                 "proposal": {
                     "status": "unsupported",
                     "source_snapshot": request["sourceSnapshot"],
-                    "evidence_ids": [evidence["evidenceId"]],
-                    "claims": [
+                    "grounds": [
                         {
-                            "claim": "Inventory shows a synthetic source file.",
-                            "evidence_ids": [evidence["evidenceId"]],
+                            "reason": "capability-unavailable",
+                            "capability_evidence_id": evidence["evidenceId"],
                         }
                     ],
-                    "uncertainties": ["The source lacks a supported Java/Python example."],
-                    "questions": [],
                 },
             }
         task.update(state="SUCCEEDED", result=step)

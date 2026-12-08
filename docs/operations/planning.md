@@ -45,13 +45,41 @@ reports unknown totals and observed lower bounds; reading source can explain a
 limitation but cannot extend the registered compiler. Only the final call requires
 a typed decision, leaving earlier calls available for corrective investigation.
 
-Unsupported and clarification decisions contain no capability or edit authority.
-Their references are validated, but free-form explanations remain untrusted.
-Host acceptance does not prove arbitrary natural-language goal satisfaction.
+Unsupported and clarification decisions contain no edit authority or free-form
+factual claims. The model selects reason-specific grounds and evidence references:
+
+- Semantic grounds cite a capability and its matching analysis receipt. Complete
+  zero-match results apply only within that analyzer's declared scope; partial
+  analysis cannot prove absence. A verified semantic prerequisite can cover sibling
+  adapters only when their registered analysis contracts are identical.
+- Dependency grounds also cite the frozen manifest authorities. The host checks the
+  actual adapter effect or rejection, every distinct sibling, and user policy.
+  Missing a direct dependency is not itself an unsupported case when the adapter
+  can add it. Clarification does not re-request explicit permission or a known range.
+- Capability-unavailable grounds cite registry evidence. A planning-only execution
+  status does not make a source compiler unavailable for planning.
+
+Grounding protocol version 3 separates abstention from clarification. An abstention model payload
+has no questions field; the public result renders an empty questions list. Reference choices are typed by their actual receipt tool;
+clarification questions are restricted by the existing user policy. The model
+selects from those choices, and the host still verifies the selected facts.
+
+The host reports checked facts and fixed explanations, not unchecked model prose.
+The wire's source alternatives reflect known semantic and observed-metadata/policy prerequisites: once frozen
+analysis rules out a compiler, reading more source cannot authorize its plan type.
+The model still chooses tools, evidence, grounds and the final decision. A blocked
+wire alternative is host policy enforcement, not evidence of an agent-discovered
+solution. Source proposal narratives remain untrusted, and broader objective
+suitability still requires independent review.
+
 The current planner supports narrow direct-import urllib3 Retry migrations;
 other capabilities may require reviewed profiles or remain investigation-only.
-Live results and known rationale defects are recorded in the
-[planning evidence](../evidence/2026-12-07-runtime-decisions.json).
+[Current grounding evidence](../evidence/2026-12-07-grounded-abstention.json) records
+the live controls and preserved failures. [Earlier evidence](../evidence/2026-12-07-runtime-decisions.json)
+retains the original citation and rationale defects. These constraints do
+not establish universal natural-language entailment or arbitrary migration support.
+The checked reason families are deliberately finite; other unsupported conditions
+can still fail closed rather than produce a verified abstention.
 
 ## Inspect a completed proposal
 

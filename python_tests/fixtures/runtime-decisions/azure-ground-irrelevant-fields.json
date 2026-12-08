@@ -1,0 +1,22 @@
+{
+  "sourceRun": "d0d04067-5567-4eba-a0e8-dd6c7c402ad9",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "arguments": {
+    "actions": [],
+    "proposal": {
+      "status": "unsupported",
+      "grounds": [
+        {
+          "reason": "incomplete-semantic-analysis",
+          "analysis_evidence_id": "ev6",
+          "manifest_evidence_ids": [
+            "ev5"
+          ],
+          "capability_evidence_id": "ev3"
+        }
+      ],
+      "questions": [],
+      "source_snapshot": "c500bf6cdec6bcb27fb7e1da0b5c77aaaa5440201496f8db661a45b41010ce7a"
+    }
+  }
+}

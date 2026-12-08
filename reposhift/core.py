@@ -18,6 +18,7 @@ V4_ROOT = ROOT / "benchmarks" / "v4"
 V5_ROOT = ROOT / "benchmarks" / "v5"
 PROBE_ROOT = ROOT / "benchmarks" / "probes"
 RETRY_FAMILY = "urllib3-retry-api"
+RETRY_ANALYSIS_CONTRACT = "urllib3-retry-static-v1"
 RETRY_PROFILE_IDS = {"databricks-urllib3-retry", "pytrends-urllib3-retry"}
 RETRY_SHARED_PROFILE = "python-retry-shared"
 RETRY_SHARED_FILES = {"Dockerfile", "runner.py", "behavior.py", "cookie_clock.py", "cassette_guard.py"}

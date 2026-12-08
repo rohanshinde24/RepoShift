@@ -15,7 +15,7 @@ from .investigation import (
     RepositorySession,
     SourceDriftError,
 )
-from .planning_decisions import POLICIES, RuntimeDecision, compile_decision
+from .planning_decisions import POLICIES, RuntimeDecision, admissible_source_capabilities, compile_decision
 
 TOOLS = {
     "inspect_repository",
@@ -56,10 +56,29 @@ or an evidence-backed unsupported result if a safe plan cannot be established. N
 Final proposal fields:
 Proposed: status=proposed, source_snapshot, capability_id, source_paths, dependency_paths
 (only files needing changes), evidence_ids, claims (claim,evidence_ids), uncertainties.
-Unsupported or needs-clarification: status, source_snapshot, evidence_ids, claims,
-uncertainties, questions. These decisions contain NO capability or file-scope fields.
-Questions must be nonempty for needs-clarification. Explain limitations using actual evidence;
-partial or unsupported usage analysis never proves absence of usages. Inspect support limits.
+Unsupported: status, source_snapshot, grounds. NO questions field.
+Needs-clarification: status, source_snapshot, grounds, questions.
+Select evidence references from evidenceChoicesByTool; never guess their numbering.
+Ground shapes are closed and reason-specific:
+- capability-unavailable: reason, capability_evidence_id (inspect_capability).
+- incomplete-semantic-analysis or no-matching-legacy-usage: reason, capability_evidence_id,
+  analysis_evidence_id (matching find_dependency_usages). NO manifest fields.
+- dependency-policy or unsupported-dependency-metadata: reason, capability_evidence_id,
+  analysis_evidence_id, manifest_evidence_ids (read_manifest for all dependency authorities).
+Reasons mean respectively: no general source compiler; partial semantic analysis; complete
+analysis with zero legacy matches in its declared scope; actual metadata edits forbidden by
+user policy; or a compiler-rejected metadata contract. Negative decisions contain NO free-form
+claims, uncertainties, capability id or edit scope. Select reasons yourself from evidence.
+Questions are codes: dependency-change-permission only if policy is unspecified;
+supported-dependency-range only if the retained range is unresolved. A known preserved range
+conflict may be unsupported. Unsupported decisions have no questions field.
+For negatives, rule out source-planning siblings in the selected planningGroup. One semantic
+ground covers siblings with the same analysisContract. The host independently checks every
+metadata sibling against the same frozen authorities and policy; a viable sibling rejects abstention.
+Never infer absence from incomplete analysis.
+Missing direct
+dependencies are not inherently unsupported: a capability may add them when permitted.
+Do not classify planning-only execution status as unavailable source planning.
 A source proposal requires find_dependency_usages status=supported. Partial semantic analysis
 blocks source compilation even after read_source: reading explains limitations but cannot
 extend a capability. Investigate eligible alternatives or return a grounded negative decision.
@@ -68,6 +87,10 @@ The user-owned dependencyPolicy is an additional restriction, never inferred aut
 If unspecified or preserve, do not change dependency declarations; seek clarification or abstain
 if no compatible plan can be established. An allowed range change does not authorize violating
 other goal constraints. Check transitive constraints and explicitly retain unverified risks.
+The host-owned sourceCapabilities list advertises only admissible source-plan types under known
+semantic evidence, observed metadata and user permissions. When empty, investigate further where
+useful or select grounded negative reasons;
+manual source reading cannot override the compiler prerequisite.
 Host source/scope acceptance is not proof of arbitrary natural-language goal satisfaction.
 """
 
@@ -177,6 +200,8 @@ class ReasoningSession:
                     "identity",
                     "version",
                     "planningStatus",
+                    "planningGroup",
+                    "analysisContract",
                     "executionStatus",
                     "generalPlanningLimits",
                     "compatibility",
@@ -202,6 +227,28 @@ class ReasoningSession:
             )
         return result
 
+    def evidence_choices(self):
+        by_identity = {r["evidenceId"]: r["tool"] for r in self.receipts}
+        choices = {}
+        for alias, identity in self.evidence_aliases().items():
+            choices.setdefault(by_identity[identity], []).append(alias)
+        return choices
+
+    def question_choices(self):
+        if self.dependency_policy == "allow-range-change":
+            return []
+        choices = ["dependency-change-permission"] if self.dependency_policy == "unspecified" else []
+        declarations = [
+            d
+            for r in self.receipts
+            if r["tool"] == "read_manifest" and r["data"].get("path") in {"requirements.txt", "setup.py"}
+            for d in r["data"].get("declaredDependencies", [])
+            if d["name"].lower() == "urllib3"
+        ]
+        if not declarations or any(not d.get("constraint") for d in declarations):
+            choices.append("supported-dependency-range")
+        return choices
+
     def request(self):
         if self.calls >= 4 or time.monotonic() - self.started >= 900:
             raise RuntimeError("Reasoning call/deadline limit reached")
@@ -211,6 +258,12 @@ class ReasoningSession:
             "dependencyPolicy": self.dependency_policy,
             "sourceSnapshot": self.repository.source_snapshot,
             "permittedTools": sorted(TOOLS),
+            "evidenceChoicesByTool": self.evidence_choices(),
+            "sourceCapabilities": admissible_source_capabilities(
+                self.receipts,
+                files=self.repository.snapshot_files(),
+                dependency_policy=self.dependency_policy,
+            ),
             "trajectory": self.context_trace(),
             "callsRemaining": 4 - self.calls,
             "decisionRequired": self.calls >= 3,
@@ -359,14 +412,16 @@ class ReasoningSession:
         return None
 
 
-def wire_schema(*, decision_only=False):
+def wire_schema(
+    *, decision_only=False, source_capabilities=None, evidence_choices=None, question_choices=None
+):
     from .azure_budget import tool_schema
 
     def close(value):
         if isinstance(value, list):
             return [close(item) for item in value]
         if isinstance(value, dict):
-            result = {key: close(item) for key, item in value.items() if key != "default"}
+            result = {key: close(item) for key, item in value.items() if key not in {"default", "title"}}
             if "const" in result:
                 result["enum"] = [result.pop("const")]
             if result.get("type") == "object":
@@ -375,32 +430,78 @@ def wire_schema(*, decision_only=False):
             return result
         return value
 
+    if evidence_choices is not None:
+        if not isinstance(evidence_choices, dict) or any(
+            tool not in TOOLS
+            or not isinstance(refs, list)
+            or any(not isinstance(ref, str) or not ref for ref in refs)
+            or len(refs) != len(set(refs))
+            for tool, refs in evidence_choices.items()
+        ):
+            raise ValueError("Invalid host-owned typed evidence choices")
+    if question_choices is not None and (
+        not isinstance(question_choices, list)
+        or any(
+            question not in {"dependency-change-permission", "supported-dependency-range"}
+            for question in question_choices
+        )
+        or len(question_choices) != len(set(question_choices))
+    ):
+        raise ValueError("Invalid host-owned clarification choices")
+    registered = [
+        item["id"] for item in list_capabilities() if item["planningStatus"] == "source-discoverable"
+    ]
+    available = registered if source_capabilities is None else source_capabilities
+    if not isinstance(available, list) or any(not isinstance(item, str) for item in available):
+        raise ValueError("Invalid host-owned source capability set")
+    if len(set(available)) != len(available) or not set(available) <= set(registered):
+        raise ValueError("Unknown or duplicate host-owned source capability")
     schema = close(tool_schema(ReasoningStep.model_json_schema()))
-    schema["$defs"]["SourceProposal"]["properties"]["capability_id"] = {
-        "type": ["string", "null"],
-        "enum": [
-            *[item["id"] for item in list_capabilities() if item["planningStatus"] == "source-discoverable"],
-            None,
-        ],
-        "description": (
-            "Registered capability id selected from the available planning tools, "
-            "never a capability identity hash; null for unsupported."
-        ),
-    }
+    alternatives = [{"$ref": "#/$defs/AbstentionDecision"}]
+    if question_choices is None or question_choices:
+        alternatives.append({"$ref": "#/$defs/ClarificationDecision"})
+        if question_choices is not None:
+            schema["$defs"]["ClarificationDecision"]["properties"]["questions"]["items"]["enum"] = (
+                question_choices
+            )
+    else:
+        schema["$defs"].pop("ClarificationDecision")
+    if evidence_choices is not None:
+        fields = {
+            "capability_evidence_id": "inspect_capability",
+            "analysis_evidence_id": "find_dependency_usages",
+        }
+        for name in ("SemanticGround", "CapabilityGround", "DependencyGround"):
+            properties = schema["$defs"][name]["properties"]
+            for field, tool in fields.items():
+                if field in properties and evidence_choices.get(tool):
+                    properties[field]["enum"] = evidence_choices[tool]
+            if "manifest_evidence_ids" in properties and evidence_choices.get("read_manifest"):
+                properties["manifest_evidence_ids"]["items"]["enum"] = evidence_choices["read_manifest"]
+    if available:
+        alternatives.insert(0, {"$ref": "#/$defs/SourceProposal"})
+        schema["$defs"]["SourceProposal"]["properties"]["capability_id"] = {
+            "type": ["string", "null"],
+            "enum": [*available, None],
+            "description": "Registered admissible capability id, never an identity hash.",
+        }
+    else:
+        schema["$defs"].pop("SourceProposal")
+        schema["$defs"].pop("GroundedClaim")
+    proposal_schema = {"anyOf": alternatives} if len(alternatives) > 1 else alternatives[0]
     if decision_only:
         return {
             "type": "object",
             "additionalProperties": False,
-            "properties": {
-                "proposal": {
-                    "anyOf": [{"$ref": "#/$defs/SourceProposal"}, {"$ref": "#/$defs/NoPlanDecision"}]
-                }
-            },
+            "properties": {"proposal": proposal_schema},
             "required": ["proposal"],
             "$defs": {
-                key: schema["$defs"][key] for key in ("SourceProposal", "NoPlanDecision", "GroundedClaim")
+                key: value
+                for key, value in schema["$defs"].items()
+                if key not in {"ToolAction", "ToolArguments"}
             },
         }
+    schema["properties"]["proposal"] = {"anyOf": [*alternatives, {"type": "null"}]}
     actions = []
     for name in sorted(TOOLS):
         properties = {}
@@ -526,7 +627,12 @@ def azure_reasoning_step(store, run, task, messages, guard):
                     "name": "reasoning_step",
                     "strict": True,
                     "description": "Investigate using read-only tools or submit an evidence-backed plan.",
-                    "parameters": wire_schema(decision_only=decision_only),
+                    "parameters": wire_schema(
+                        decision_only=decision_only,
+                        source_capabilities=task.get("payload", {}).get("sourceCapabilities"),
+                        evidence_choices=task.get("payload", {}).get("evidenceChoices"),
+                        question_choices=task.get("payload", {}).get("questionChoices"),
+                    ),
                 },
             }
         ],
@@ -672,7 +778,18 @@ def execute_planning(store, run, guard, transition, implementation_hash, pool):
         store.enqueue(
             run,
             task_id,
-            {"kind": "read-only-reasoning", "messages": messages, "decisionOnly": session.calls >= 4},
+            {
+                "kind": "read-only-reasoning",
+                "messages": messages,
+                "decisionOnly": session.calls >= 4,
+                "evidenceChoices": session.evidence_choices(),
+                "questionChoices": session.question_choices(),
+                "sourceCapabilities": admissible_source_capabilities(
+                    session.receipts,
+                    files=session.repository.snapshot_files(),
+                    dependency_policy=session.dependency_policy,
+                ),
+            },
         )
         try:
             while True:

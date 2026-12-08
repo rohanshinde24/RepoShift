@@ -43,13 +43,13 @@ are needed in repository files or chat.
 The planner uses bounded read-only tools and registered capabilities. Its host
 checks source/evidence/scope and explicit dependency-change permission before accepting
 a proposed plan. It does **not** execute generalized proposals or publish PRs.
-An unfamiliar repository now produced a live host-valid scoped source plan, and
-another correctly requested compatibility clarification. The unsupported case
-failed first, then abstained with inaccurate extra rationale; M2c-A remains open.
-See [current decision evidence](docs/evidence/2026-12-07-runtime-decisions.json),
-[prior trials](docs/evidence/2026-12-07-live-planning.json),
-[the planning guide](docs/operations/planning.md) and
-[initial evaluation outcomes](docs/evidence/2026-12-06-planning-evaluation.json).
+Live checks demonstrate a host-valid source/dependency plan, checked abstentions,
+and compatibility clarification within the registered urllib3 Retry planning scope.
+Negative decisions use typed evidence grounds; they do not present unchecked model
+prose as verified facts. Broader goal suitability and application compatibility
+still require independent review. See [current grounding evidence](docs/evidence/2026-12-07-grounded-abstention.json),
+[earlier preserved failures](docs/evidence/2026-12-07-runtime-decisions.json), and
+[the planning guide](docs/operations/planning.md).
 
 To derive a read-only preview and pending execution gates from a completed
 host-valid planning run:

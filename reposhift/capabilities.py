@@ -8,7 +8,7 @@ from copy import deepcopy
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import python_retry, retry_upgrade
-from .core import RETRY_FAMILY, digest
+from .core import RETRY_ANALYSIS_CONTRACT, RETRY_FAMILY, digest
 from .investigation import InvestigationBudgetError, is_python_dependency_authority, is_test_path
 from .planning import validate_plan
 from .transformations import RETRY_ADAPTERS, requires_requests_alias_probe
@@ -57,6 +57,8 @@ _REGISTRY = {
         **python_retry.CAPABILITY,
         "ecosystems": ["python", "pip"],
         "planningStatus": "source-discoverable",
+        "planningGroup": RETRY_FAMILY,
+        "analysisContract": RETRY_ANALYSIS_CONTRACT,
         "generalPlanningLimits": [
             "Direct urllib3 imports only; Requests alias identity requires an environment-bound profile",
             "Literal root requirements/setup declarations; unsupported authorities fail closed",
@@ -90,6 +92,8 @@ _REGISTRY = {
         **retry_upgrade.CAPABILITY,
         "ecosystems": ["python", "pip"],
         "planningStatus": "source-discoverable",
+        "planningGroup": RETRY_FAMILY,
+        "analysisContract": RETRY_ANALYSIS_CONTRACT,
         "generalPlanningLimits": [
             "Direct urllib3 imports only",
             "Upgrade ordinary stable pins or bounds only when the objective permits changing the range",
@@ -170,6 +174,8 @@ def list_capabilities():
                 "version",
                 "ecosystems",
                 "planningStatus",
+                "planningGroup",
+                "analysisContract",
                 "executionStatus",
                 "intent",
                 "generalPlanningLimits",

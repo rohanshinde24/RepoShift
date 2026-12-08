@@ -24,7 +24,7 @@ from packaging.requirements import InvalidRequirement, Requirement
 from packaging.utils import canonicalize_name
 
 from . import assessment, python_retry
-from .core import digest
+from .core import RETRY_ANALYSIS_CONTRACT, digest
 
 TOOLS = (
     "inspect_repository",
@@ -880,6 +880,7 @@ class RepositorySession:
             **result,
             "status": "partial" if uncertainty else "supported",
             "analyzer": "LibCST",
+            "analysisContract": RETRY_ANALYSIS_CONTRACT,
             "scope": "resolved Retry method-selection keywords and default-method attributes",
             "byteOffsetUnit": "utf8-bytes",
             "lineRangeUnit": "one-based-inclusive",

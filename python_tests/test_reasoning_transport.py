@@ -10,10 +10,11 @@ from reposhift import azure_budget, reasoning
 from reposhift.provider import ProviderFailure
 
 
+@pytest.mark.parametrize("source_capabilities", [None, []])
 @pytest.mark.parametrize("outcome", ["valid", "unknown_usage", "ambiguous", "transport"])
 @pytest.mark.parametrize("decision_only", [False, True])
 def test_reasoning_uses_canonical_reservation_and_conservative_failures(
-    isolated_store, monkeypatch, outcome, decision_only
+    isolated_store, monkeypatch, outcome, decision_only, source_capabilities
 ):
     store = isolated_store
     policy, budget, run, task, _, _ = prepared(store)
@@ -23,18 +24,19 @@ def test_reasoning_uses_canonical_reservation_and_conservative_failures(
     messages = [{"role": "system", "content": "offline accounting only"}]
     result = {"actions": [{"name": "list_capabilities", "arguments": {}}], "proposal": None}
     task["payload"]["decisionOnly"] = decision_only
+    task["payload"]["sourceCapabilities"] = source_capabilities
     if decision_only:
         result = {
             "actions": [],
             "proposal": {
                 "status": "unsupported",
                 "source_snapshot": "a" * 64,
-                "capability_id": None,
-                "source_paths": [],
-                "dependency_paths": [],
-                "evidence_ids": ["ev1"],
-                "claims": [],
-                "uncertainties": ["Offline transport-only fixture."],
+                "grounds": [
+                    {
+                        "reason": "capability-unavailable",
+                        "capability_evidence_id": "ev1",
+                    }
+                ],
             },
         }
     wire_result = {"proposal": result["proposal"]} if decision_only else result
@@ -42,7 +44,9 @@ def test_reasoning_uses_canonical_reservation_and_conservative_failures(
 
     def post(url, **kwargs):
         calls.append(kwargs["json"])
-        fields = set(kwargs["json"]["tools"][0]["function"]["parameters"]["properties"])
+        schema = kwargs["json"]["tools"][0]["function"]["parameters"]
+        assert ("SourceProposal" in schema["$defs"]) is (source_capabilities is None)
+        fields = set(schema["properties"])
         assert fields == ({"proposal"} if decision_only else {"actions", "proposal"})
         assert store.azure_spending(budget["id"])["calls"] == 1
         assert store.azure_spending(budget["id"])["unknown_microusd"] == 431831

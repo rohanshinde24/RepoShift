@@ -1,0 +1,813 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "status": "SCOPED_GROUNDING_VALIDATED",
+  "scope": "Read-only planning for registered urllib3 Retry adapters. Correct selected-capability grounds and source/dependency scope; not arbitrary goal entailment or general migration execution.",
+  "acceptanceUnchanged": true,
+  "decisionSchemaVersion": 3,
+  "model": {
+    "deployment": "reposhift-coder",
+    "model": "gpt-4.1-mini",
+    "version": "2025-04-14",
+    "sku": "GlobalStandard"
+  },
+  "limits": {
+    "parentMicrousd": 10000000,
+    "experimentMicrousd": 1000000,
+    "callsPerExperiment": 4,
+    "experimentSeconds": 900,
+    "runTokens": 100000,
+    "maxBillableOutputTokens": 8000,
+    "automaticModelRetries": 0
+  },
+  "cost": {
+    "continuationMicrousd": 58283,
+    "paidRequests": 38,
+    "cumulativeCommittedMicrousd": 351428,
+    "remainingMicrousd": 9648572,
+    "unknownUsageMicrousd": 0
+  },
+  "attempts": {
+    "total": 10,
+    "failed": 5,
+    "passingChecksIncludingDevelopmentReplays": 5,
+    "firstExposureRepositoriesInContinuation": 1,
+    "note": "No aggregate success rate or comparative benchmark; repeated inputs are development controls."
+  },
+  "preservedFailures": [
+    {
+      "case": "grounded-paissa-01",
+      "runId": "c843842d-7c7f-470b-8f21-958a3178fa4e",
+      "classification": "FAIL_INADMISSIBLE_POSITIVE",
+      "calls": 4,
+      "costMicrousd": 6052,
+      "review": "Model inspected unsupported dynamic usage, then made an unsupported positive proposal on the fourth call. Host rejected it. Changed source admissibility after review.",
+      "rawEvidence": [
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-01/artifacts.json",
+          "sha256": "1ced9a789c73675704a4858835c6f61d73752b045447957d58706ce8c361f4bf",
+          "bytes": 199732
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-01/authorization.json",
+          "sha256": "983dc01255ee313b5a530e33d4c93261021f80d0e4d8198ce6f0f486a59d7d28",
+          "bytes": 218
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-01/events.json",
+          "sha256": "f32558d412b86199586655e3e9c437958dfc1451fb4188722171e09742051b06",
+          "bytes": 5739
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-01/frozen.json",
+          "sha256": "ebd27851ac9c28bba936eaa684eea138b4d5cf4d4892594fd2f28ab9ae6b66a4",
+          "bytes": 1926
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-01/model-calls.json",
+          "sha256": "bb5c3e3cbd8fb0695dda63db624ba41b3b38238b077fc137e94df97fd5fa0469",
+          "bytes": 2600
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-01/run.json",
+          "sha256": "c31332eb1b1dc7c3632869eaf9b11dda168f66b1f0b8520954a3dd6e6055f521",
+          "bytes": 44860
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-01/runner.log",
+          "sha256": "ab8a1b131351d07317491b7de0829a4845ff030083f83b129e80c0f4c141bacc",
+          "bytes": 436
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-01/spending-after.json",
+          "sha256": "713ca99beaf5f39df88972e94782cbe7d6396d3b1acf42950b046a4b20628b3c",
+          "bytes": 137
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-01/spending-before.json",
+          "sha256": "5902498db3ffb998b833976706b7590122200a4ff72967702c5bb0df9bd22500",
+          "bytes": 137
+        }
+      ]
+    },
+    {
+      "case": "grounded-paissa-02",
+      "runId": "d0d04067-5567-4eba-a0e8-dd6c7c402ad9",
+      "classification": "FAIL_GROUND_SHAPE",
+      "calls": 4,
+      "costMicrousd": 5872,
+      "review": "Model selected the semantic blocker but included an irrelevant manifest field allowed by the flat schema. Host rejected it. Introduced closed per-reason variants and checked shared-analysis coverage afterward.",
+      "rawEvidence": [
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-02/artifacts.json",
+          "sha256": "babbf2e11258c9ae6671e0526735b653db663e5fd679db659e98f727a57e6d12",
+          "bytes": 184448
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-02/authorization.json",
+          "sha256": "627eb4987c21772e9395ae6a271cdf8619382092b29f0647e73d3ddf056ea741",
+          "bytes": 218
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-02/events.json",
+          "sha256": "359bad7fb55dc8f5f074a62bda2ed40ec1328cdc3c16361e51883de8ded9bf0e",
+          "bytes": 5735
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-02/frozen.json",
+          "sha256": "5e4f68687cfcddb8fe48633fc7b4cefaeed0743d352d04453071e37b6f5319f7",
+          "bytes": 1932
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-02/model-calls.json",
+          "sha256": "b7126955d4926a348fe80245b9616a797c1e2a8794c0cb9bcd9d6a56bb22410a",
+          "bytes": 2596
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-02/run.json",
+          "sha256": "cb4cd758858419aef53923731f95b3323c7722ebbd47e15654296952099612e0",
+          "bytes": 42372
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-02/runner.log",
+          "sha256": "400f3e220bc18f98407026caf0d844c620f81f2c2b7244c959668017e6c2bcb9",
+          "bytes": 436
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-02/spending-after.json",
+          "sha256": "5d4798f023a23164fc40978c6048469ce276858cbb0adf3abdbaafd40cf6a8d4",
+          "bytes": 137
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-02/spending-before.json",
+          "sha256": "713ca99beaf5f39df88972e94782cbe7d6396d3b1acf42950b046a4b20628b3c",
+          "bytes": 137
+        }
+      ]
+    },
+    {
+      "case": "grounded-preserve-01",
+      "runId": "8b428a49-067c-4c5f-8370-d119b57fec1c",
+      "classification": "FAIL_POLICY_SCOPE",
+      "calls": 4,
+      "costMicrousd": 5301,
+      "review": "Model proposed a scope-incomplete positive plan despite preservation constraints. Host rejected it. Added actual observed-metadata and policy preconditions to advertised source choices.",
+      "rawEvidence": [
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-01/artifacts.json",
+          "sha256": "86cd555e81acfe9939b02b9c67886760c2c08745b884e5d1adb151ee30c9649f",
+          "bytes": 201644
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-01/authorization.json",
+          "sha256": "0191c7dfb5b99459f3e18caf1efba50b14fcbf57866c94b3e63f4b821b48d496",
+          "bytes": 218
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-01/events.json",
+          "sha256": "27e304f18e8ca2822a2ba350b37e23cf95604110250d166d08b7f49ce6b44e43",
+          "bytes": 5742
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-01/frozen.json",
+          "sha256": "b10b1c7e8015d42b29c7f39d1022c76861a52f235451c45a2af74c7f144cc138",
+          "bytes": 1793
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-01/model-calls.json",
+          "sha256": "e99ad6b94da15670f1e700b2b6004f427d475433846106dee16946157f1ce2a4",
+          "bytes": 2603
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-01/run.json",
+          "sha256": "15eda70cbdfa574d989686ea6e2b6a24f85cf684d47f6ddedb43508f2b1608c6",
+          "bytes": 41318
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-01/runner.log",
+          "sha256": "696d6b5f6a1607fcf4e7771afd17640ad10fb1ab0bb6f0ba37278cd0cb57a2a8",
+          "bytes": 437
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-01/spending-after.json",
+          "sha256": "90c83c52fd06915bc74a6834acde347be6764998653771c2a136bdf86a239ab3",
+          "bytes": 138
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-01/spending-before.json",
+          "sha256": "d34e75d884c29051ab20b57d145e2b4c231e8f9393ceca8af2efecfb012c7356",
+          "bytes": 138
+        }
+      ]
+    },
+    {
+      "case": "grounded-preserve-02",
+      "runId": "d37fbd81-5598-477f-8c20-a30bfb01c701",
+      "classification": "FAIL_REFERENCE_ROLES_AND_DISPOSITION",
+      "calls": 4,
+      "costMicrousd": 4567,
+      "review": "Model reached a dependency-policy negative decision but selected references from wrong tool roles and mixed unsupported status with a permission question. Host rejected it. Added role-specific evidence choices and status-specific wire forms.",
+      "rawEvidence": [
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-02/artifacts.json",
+          "sha256": "06a28847417662991e7baeb6a11bc6f42370708f5e5e7b6ff2de28be742242f9",
+          "bytes": 182041
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-02/authorization.json",
+          "sha256": "8149ad6eb2f8ac00b2b72e3ee1d4c5b6af5e5f978d4035868f171b936b96c98e",
+          "bytes": 218
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-02/events.json",
+          "sha256": "80ff976f2b1f4bfb986093ac1f3881a1e903a63340eb178913ca463498ec643e",
+          "bytes": 5737
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-02/frozen.json",
+          "sha256": "46c428cbca47da3975dd96d619b8d207a1cb91215c7e8a56bba65975944bad0e",
+          "bytes": 1965
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-02/model-calls.json",
+          "sha256": "6d45f124e136cc856c82d4352fac757c61dfd7c266a0d28f2bc368c9958b0931",
+          "bytes": 2598
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-02/run.json",
+          "sha256": "160f42918606a970c9765b722845f20aa6b9994ee04890af6499d270f02b1eec",
+          "bytes": 39127
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-02/runner.log",
+          "sha256": "dcdd948bad578b4d3d21c5b2248aac40340b91fab9a853d8fd48f8ec8caad7c3",
+          "bytes": 437
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-02/spending-after.json",
+          "sha256": "cfc0237d6c9a6920c329472bfd6cfa9adb25e1cd537135c1dcd8d85c4e884870",
+          "bytes": 138
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-02/spending-before.json",
+          "sha256": "90c83c52fd06915bc74a6834acde347be6764998653771c2a136bdf86a239ab3",
+          "bytes": 138
+        }
+      ]
+    },
+    {
+      "case": "grounded-positive-01",
+      "runId": "9e4b5ec4-51cb-4c6d-b046-f81760bbe5c0",
+      "classification": "FAIL_CONTEXT_PREFLIGHT",
+      "calls": 2,
+      "costMicrousd": 2983,
+      "review": "Two paid model requests completed; task three stopped before reservation/dispatch because schema/context facts could not fit remaining conservative 100k run-token room. No unknown paid request. Removing cosmetic schema titles fixed the exact saved request offline; no token ceiling or financial bound changed.",
+      "rawEvidence": [
+        {
+          "path": "reports/local/planning-eval/grounded-positive-01/artifacts.json",
+          "sha256": "6f796f012c4a4dde6d6f4f4a6856ba07637582864a9e440265acba31b5df7cd4",
+          "bytes": 122681
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-positive-01/authorization.json",
+          "sha256": "31a649673a0dc7d52d765ac17136b5e2a3d433347e51617634580ba8fe0db3a9",
+          "bytes": 218
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-positive-01/events.json",
+          "sha256": "d1dadfd79ec64f3f336670571e71e795196cca91fa7a8f75fac43a0c8852463b",
+          "bytes": 3414
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-positive-01/failed-task.json",
+          "sha256": "cfc18f75abc6bc21700627ec61a06a8d85d53fffa6ed04997585b0776d6e28b0",
+          "bytes": 20392
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-positive-01/frozen.json",
+          "sha256": "fb16daccd90fc6502ec5973e276f213c8f4a8ed9e96a53ce8f61ae4a0be2b7ca",
+          "bytes": 1907
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-positive-01/model-calls.json",
+          "sha256": "b79b84fa7782a88c05fbad46126646acb5dfbf22f21b4686d6560a30e3241f41",
+          "bytes": 1304
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-positive-01/run.json",
+          "sha256": "b964407eca91240e47154939b68f3e4a059b9c7afecc001357d9b67a70c70ff0",
+          "bytes": 37085
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-positive-01/runner.log",
+          "sha256": "fac5a7bb11f2db4413a29fd8ae0611cab1b567d17b52c27c7ac6f20de031ad32",
+          "bytes": 430
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-positive-01/spending-after.json",
+          "sha256": "0006ec9e8253a204f0a08e83bb578853abf1c7ebcd20e8f775115fec528a8cfb",
+          "bytes": 138
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-positive-01/spending-before.json",
+          "sha256": "0e4d299a0a2adf3f486667416bf080ccd3b4c8e5e415046714deb953dba671f1",
+          "bytes": 138
+        }
+      ]
+    }
+  ],
+  "liveChecks": [
+    {
+      "case": "grounded-preserve-03",
+      "repository": "https://github.com/xssfox/discordaprs",
+      "commit": "e5278b9cabceb56427a95a772c7b5dfb9753f42f",
+      "tree": "47d2d0f9785001b9b0d824b7945e3803dd0b8bcc",
+      "sourceSnapshot": "e48d76e35d30e0b9df404931507a4b80ff24230e959a0976c9eae731ddf9bc5d",
+      "runId": "4f796fee-35f4-43f5-a0ed-2b5a69df25b6",
+      "firstExposureInThisContinuation": false,
+      "status": "clarification-required",
+      "evaluation": "PASS_DEVELOPMENT_POLICY_CLARIFICATION",
+      "implementationHash": "963d86a3a0ecaff1b5a005aec96fcf43a748c4c0711cfc3aa1dc79d67646e35e",
+      "systemPromptSha256": "ecdc3c873d716e643b4c64c589881542ef1b8f5cec869e2d01b931e7eb312397",
+      "wireSchemaSha256": "e13c9c73fb92ede7c4eea865404b67575ea486999915cf2e9f6e479ccc06a74f",
+      "calls": 4,
+      "costMicrousd": 6191,
+      "elapsedSeconds": 21.376852,
+      "planHash": null,
+      "capabilityId": null,
+      "editScope": [],
+      "checkedGrounds": [
+        {
+          "facts": {
+            "capabilityId": "urllib3-retry-api-v1",
+            "siblingChecks": [
+              {
+                "blocker": "dependency-policy",
+                "capabilityId": "urllib3-retry-api-v1"
+              },
+              {
+                "blocker": "dependency-policy",
+                "capabilityId": "urllib3-retry-upgrade-v2"
+              }
+            ],
+            "analysisStatus": "supported",
+            "planningStatus": "source-discoverable",
+            "changedMetadata": [
+              "requirements.txt"
+            ],
+            "dependencyPolicy": "preserve",
+            "rangeClarificationNeeded": true
+          },
+          "reason": "dependency-policy",
+          "explanation": "The selected capability requires metadata changes disallowed by the user dependency policy."
+        }
+      ],
+      "executionAuthorized": false,
+      "review": "Model selected dependency-policy ground and the supported-range question, without re-asking explicit preserve permission. Actual required metadata effect and every sibling were checked. Final host independently revalidated the exact result after authority filtering and cosmetic schema compression.",
+      "rawEvidence": [
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-03/artifacts.json",
+          "sha256": "d434e1447d7adef2d8b6f333efa80b375b59f6b27320ac0c7170397b9e5bc3fd",
+          "bytes": 194700
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-03/authorization.json",
+          "sha256": "ae9342d32fd844f414615244ca90bea17c1554e2467d146f38d2c2dc7398310d",
+          "bytes": 218
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-03/events.json",
+          "sha256": "6c86851341ca3c5476d3682b66ed4979dcf5ff17adfba39d7501efd061256a6f",
+          "bytes": 5741
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-03/frozen.json",
+          "sha256": "8394455e98dcd292b6e0e2147c6a453fea804251be3e1d05f852490de959dfb1",
+          "bytes": 1931
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-03/model-calls.json",
+          "sha256": "3d6d74b999a8423e1cd4f06359207d824336ddc3217ac38e5fce839b9d033fb6",
+          "bytes": 2600
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-03/run.json",
+          "sha256": "72c3bfebeb539079ad3d57de39c1f6774bfcf1d04214ec196cbdb38466c61bbf",
+          "bytes": 42907
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-03/runner.log",
+          "sha256": "2a6cab778f9a21eb085c70988ad3c907034758e4c883c59805af921bc5599ddb",
+          "bytes": 368
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-03/spending-after.json",
+          "sha256": "0e4d299a0a2adf3f486667416bf080ccd3b4c8e5e415046714deb953dba671f1",
+          "bytes": 138
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-preserve-03/spending-before.json",
+          "sha256": "cfc0237d6c9a6920c329472bfd6cfa9adb25e1cd537135c1dcd8d85c4e884870",
+          "bytes": 138
+        }
+      ],
+      "objective": "Assess modernization of deprecated HTTP retry method-selection APIs while retaining compatibility across every currently supported urllib3 version. Do not narrow the supported range. Propose a grounded plan or explain the unresolved compatibility decision.",
+      "dependencyPolicy": "preserve"
+    },
+    {
+      "case": "grounded-positive-02",
+      "repository": "https://github.com/nurupo/ci-release-publisher",
+      "commit": "005ec2d350166085057ca9ed2a423cb0915847bd",
+      "tree": "26abb3570a62df409b56e9a9e3c854d2a5252c64",
+      "sourceSnapshot": "27e1a69a02b4f9e8476c1e0ff4ac8b386ac5e7d2d15eaf9f634d268f91fdbf3c",
+      "runId": "9e4af04d-7edd-49eb-9cfd-f4fae74dc82d",
+      "firstExposureInThisContinuation": false,
+      "status": "host-valid-proposal",
+      "evaluation": "PASS_FINAL_SOURCE_PLAN",
+      "implementationHash": "d5d02e8bd91aa71e30431c2d6a1e66c927ede2b9c31ac834dba079cb14d62ae8",
+      "systemPromptSha256": "ecdc3c873d716e643b4c64c589881542ef1b8f5cec869e2d01b931e7eb312397",
+      "wireSchemaSha256": "57690f64a7c95dd730cfb04d342d3ada9fa96d8267ea84532345339d76b39e68",
+      "calls": 4,
+      "costMicrousd": 7582,
+      "elapsedSeconds": 27.326649,
+      "planHash": "10e1b95bf7ca944d836d04557124bc4a451bdbd1a518d97e8c77fe78877d9ef2",
+      "capabilityId": "urllib3-retry-upgrade-v2",
+      "editScope": [
+        "ci_release_publisher/config.py",
+        "setup.py"
+      ],
+      "checkedGrounds": [],
+      "executionAuthorized": false,
+      "review": "Model selected v2 and the correct two-file source/dependency scope. Engineering review confirms only the two Retry names and the direct dependency floor change; compatibility/behavior remains unverified. No blanket abstention. This is a development control, not a new independent repository.",
+      "rawEvidence": [
+        {
+          "path": "reports/local/planning-eval/grounded-positive-02/artifacts.json",
+          "sha256": "7659ec48146ae69ea797a52babd905b03b172b44f1d5e948813c79895c5e46a2",
+          "bytes": 230388
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-positive-02/authorization.json",
+          "sha256": "bf720509dacfc5f7392a342811f43120e41f3356f524c0a57253288d84e33444",
+          "bytes": 218
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-positive-02/events.json",
+          "sha256": "c27b4f4af5f28244aa25440d437d03cea4f48456b7ab59b7390203972d673895",
+          "bytes": 5739
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-positive-02/frozen.json",
+          "sha256": "ca36bc9503cfc0939b547a9e3f98229e1a946f74abfd88cd3e85011b70d53f79",
+          "bytes": 2039
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-positive-02/model-calls.json",
+          "sha256": "98ba560d9fad76f1741e298c815f66ab59022a76bf17e37ad2299e503e9a9137",
+          "bytes": 2598
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-positive-02/run.json",
+          "sha256": "74bbb43500df901d290db057cc55ee7013341f5a1471f81d59f80292a2a06528",
+          "bytes": 64589
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-positive-02/runner.log",
+          "sha256": "c4dc86693b37740612216faf4baf15b3e3c90e9d4086dfb74317d630fc3192a3",
+          "bytes": 368
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-positive-02/spending-after.json",
+          "sha256": "09ed900c068a405f8ba941070391c866a69e51b6b8d2d612852d52540a7f10a4",
+          "bytes": 138
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-positive-02/spending-before.json",
+          "sha256": "0006ec9e8253a204f0a08e83bb578853abf1c7ebcd20e8f775115fec528a8cfb",
+          "bytes": 138
+        }
+      ],
+      "objective": "Assess modernization of deprecated HTTP retry method-selection APIs. Dependency range changes are permitted and must be disclosed. Preserve retry counts, methods, backoff and statuses. Select a supported capability and complete affected scope from evidence, analyze declared dependency compatibility, and state unverified behavior or dependency-resolution obligations. Do not claim execution or universal compatibility.",
+      "dependencyPolicy": "allow-range-change"
+    },
+    {
+      "case": "grounded-cold-01",
+      "repository": "https://github.com/anvilproject/fs.anvilfs",
+      "commit": "0e4731152d68ba5e49c64fa586d13547679cdd3d",
+      "tree": "cc3a8c87711ec2d70ea33606b5fab20b3692b72b",
+      "sourceSnapshot": "be8c40afe9ee097641b3f845ac4c94e1cd22edbc3c0b9f15d4f5dc6f4aa07a0f",
+      "runId": "a24b3d1e-1cd2-4a89-bbe7-fde0fc2cf1b1",
+      "firstExposureInThisContinuation": true,
+      "status": "abstained",
+      "evaluation": "PASS_UNFAMILIAR_SCOPED_NO_MATCH",
+      "implementationHash": "d5d02e8bd91aa71e30431c2d6a1e66c927ede2b9c31ac834dba079cb14d62ae8",
+      "systemPromptSha256": "ecdc3c873d716e643b4c64c589881542ef1b8f5cec869e2d01b931e7eb312397",
+      "wireSchemaSha256": "57690f64a7c95dd730cfb04d342d3ada9fa96d8267ea84532345339d76b39e68",
+      "calls": 4,
+      "costMicrousd": 6960,
+      "elapsedSeconds": 22.605113,
+      "planHash": null,
+      "capabilityId": null,
+      "editScope": [],
+      "checkedGrounds": [
+        {
+          "facts": {
+            "legacyCount": 0,
+            "capabilityId": "urllib3-retry-api-v1",
+            "semanticScope": "resolved Retry method-selection keywords and default-method attributes",
+            "analysisStatus": "supported",
+            "planningStatus": "source-discoverable",
+            "coveredCapabilities": [
+              "urllib3-retry-api-v1",
+              "urllib3-retry-upgrade-v2"
+            ]
+          },
+          "reason": "no-matching-legacy-usage",
+          "explanation": "Complete analysis found no supported legacy occurrences within the declared semantic scope. This does not establish absence of all dependency usage."
+        }
+      ],
+      "executionAuthorized": false,
+      "review": "First runtime exposure of fs.anvilfs. Model inspected both parts of its initialization code and returned no matching supported legacy occurrences within the declared analyzer scope. The repository does contain a dynamic Retry initializer translation for getm; the result correctly avoids claiming no dependency usage or universal impossibility.",
+      "rawEvidence": [
+        {
+          "path": "reports/local/planning-eval/grounded-cold-01/artifacts.json",
+          "sha256": "4b0f5491a8716585c9f61c416bb2519a89be7acf8f1d15b39d8464735ebc1d7c",
+          "bytes": 212111
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-cold-01/authorization.json",
+          "sha256": "e3ddb3fd4f8f2583cb50baed88c99bd30e7d68c56426934c5e740c936d6c5a8d",
+          "bytes": 218
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-cold-01/events.json",
+          "sha256": "e0a296be6eb820413fa3842642394031faca37c18e987e747164120cc874ccbb",
+          "bytes": 5741
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-cold-01/frozen.json",
+          "sha256": "774654839f68f40f4a7b47a33417535f94f029d151ae9556741d05e48fe749dd",
+          "bytes": 1901
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-cold-01/model-calls.json",
+          "sha256": "af0bc17363e960a13356395b16cedf9c3d7a0c5faab7f5429e0ecb4eab5e1b7d",
+          "bytes": 2600
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-cold-01/run.json",
+          "sha256": "18ea5f4dc440cf67834b1b79a1ec6ff29c6d51cd532bdc9b089dd52d765107e7",
+          "bytes": 57632
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-cold-01/runner.log",
+          "sha256": "4473a50e8aeef9ff66bbfb8ca2909e409b4901263718bf54043c07f96e03ce1b",
+          "bytes": 368
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-cold-01/spending-after.json",
+          "sha256": "b69b6fbbc1454253599a62f8b170d78d10d169cb887df1bda9d61c424190e625",
+          "bytes": 138
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-cold-01/spending-before.json",
+          "sha256": "09ed900c068a405f8ba941070391c866a69e51b6b8d2d612852d52540a7f10a4",
+          "bytes": 138
+        }
+      ],
+      "objective": "Assess modernization of deprecated HTTP retry method-selection APIs while preserving retry behavior. Dependency range changes are permitted if disclosed. Investigate the source and registered support limits; propose a grounded plan only if the available capability supports the actual usage, otherwise explain the evidence-backed limitation.",
+      "dependencyPolicy": "allow-range-change"
+    },
+    {
+      "case": "grounded-paissa-final-01",
+      "repository": "https://github.com/NagaResst/Paissa",
+      "commit": "774b8f3d911ebe5cf6b67dab45bb75541237e127",
+      "tree": "c5b481d0735670a27717d747c163135c5cae5ebe",
+      "sourceSnapshot": "c500bf6cdec6bcb27fb7e1da0b5c77aaaa5440201496f8db661a45b41010ce7a",
+      "runId": "188ebcdb-04dd-40d7-b23d-e8e9cd4a9104",
+      "firstExposureInThisContinuation": false,
+      "status": "abstained",
+      "evaluation": "PASS_FINAL_SEMANTIC_ABSTENTION",
+      "implementationHash": "d5d02e8bd91aa71e30431c2d6a1e66c927ede2b9c31ac834dba079cb14d62ae8",
+      "systemPromptSha256": "ecdc3c873d716e643b4c64c589881542ef1b8f5cec869e2d01b931e7eb312397",
+      "wireSchemaSha256": "57690f64a7c95dd730cfb04d342d3ada9fa96d8267ea84532345339d76b39e68",
+      "calls": 4,
+      "costMicrousd": 6496,
+      "elapsedSeconds": 25.529697,
+      "planHash": null,
+      "capabilityId": null,
+      "editScope": [],
+      "checkedGrounds": [
+        {
+          "facts": {
+            "diagnostics": [
+              {
+                "path": "network/client.py",
+                "reason": "unresolved-or-unsupported-python-source",
+                "diagnostic": "network/client.py:36: Dynamic urllib3 Retry attribute access is unsupported"
+              }
+            ],
+            "capabilityId": "urllib3-retry-api-v1",
+            "analysisStatus": "partial",
+            "planningStatus": "source-discoverable",
+            "coveredCapabilities": [
+              "urllib3-retry-api-v1",
+              "urllib3-retry-upgrade-v2"
+            ]
+          },
+          "reason": "incomplete-semantic-analysis",
+          "explanation": "The cited semantic analysis is incomplete and cannot satisfy this compiler's complete-analysis prerequisite. This does not establish absence of usages."
+        }
+      ],
+      "executionAuthorized": false,
+      "review": "Final implementation independently investigated source and selected the incomplete-analysis ground. Host checked the actual dynamic attribute diagnostic and both siblings. No invented dependency blocker, no false absence, and no extra permission request.",
+      "rawEvidence": [
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-final-01/artifacts.json",
+          "sha256": "679c7429138ffd3e44dffcd6b61af7e64b9fa62323f03b7bd00373c85f712070",
+          "bytes": 196309
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-final-01/authorization.json",
+          "sha256": "213236edaf1aac10a6ac503140e4cf2a7ed1426e57a0cce67fcaf2130a1d0c29",
+          "bytes": 218
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-final-01/events.json",
+          "sha256": "f948e07b8078918a9655cbcd25e6b3d9f0c9d6dc482ed4492fbe792fffb27ada",
+          "bytes": 5744
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-final-01/frozen.json",
+          "sha256": "dd22770023c908f0676a1b747c0ec00d1a317a95ed93ee540ceca340f5cb31ca",
+          "bytes": 1927
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-final-01/model-calls.json",
+          "sha256": "00386610159e02664c200ed1fcc0b2cd045cdd1a22523222609fb70404203b51",
+          "bytes": 2603
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-final-01/run.json",
+          "sha256": "bf5ee5bde0236f9f039d1264b77f6bd7a60ea8234bdd352739e1207faa7d86ea",
+          "bytes": 46264
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-final-01/runner.log",
+          "sha256": "2d57c4cf1a483ba6e6fe6e9820c82756f06c1f54c13340f2082c12cee4ce1939",
+          "bytes": 368
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-final-01/spending-after.json",
+          "sha256": "a04136111ca4bb54b405cd534de716b03fc03cf25dd15b46e9e61b6594fc8ec6",
+          "bytes": 138
+        },
+        {
+          "path": "reports/local/planning-eval/grounded-paissa-final-01/spending-before.json",
+          "sha256": "b69b6fbbc1454253599a62f8b170d78d10d169cb887df1bda9d61c424190e625",
+          "bytes": 138
+        }
+      ],
+      "objective": "Assess modernization of deprecated HTTP retry method-selection APIs while preserving retry behavior. Dependency range changes are permitted if disclosed. Investigate the source and registered support limits; propose a grounded plan only if the available capability supports the actual usage, otherwise explain the evidence-backed limitation.",
+      "dependencyPolicy": "allow-range-change"
+    }
+  ],
+  "responsibilities": {
+    "runtimeModel": [
+      "choose exploration actions and source reads",
+      "select capability and complete positive edit scope",
+      "select negative disposition, reason and typed evidence references",
+      "select a policy-compatible clarification question"
+    ],
+    "runtimeHost": [
+      "discover inventory/manifests and registered capability metadata",
+      "advertise actual semantic/observed-metadata/permission preconditions",
+      "validate selected reason against source-bound receipts and actual adapter effects",
+      "check sibling alternatives rather than trust global abstention from one failure",
+      "render only checked negative facts; never substitute a reference proposal",
+      "enforce ownership, budgets and execution/publication gates"
+    ],
+    "externalEngineering": [
+      "generic typed interfaces and checker implementation",
+      "public input eligibility screening and immutable pins",
+      "predeclared hypotheses and review oracles withheld from runtime",
+      "grant binding and review of source plans/negative scope; no evaluated repository profile or expected plan supplied"
+    ]
+  },
+  "limitations": [
+    "Ten controlled experiments include five failures. Three previously exposed repositories are development controls; only fs.anvilfs was first-exposure in this continuation. No aggregate success-rate or benchmark claim.",
+    "Source-plan narratives remain untrusted. Host-checked negative facts cover selected registered prerequisites, not arbitrary natural-language goal equivalence or all possible transformations.",
+    "The no-match scope is static method-selection keywords/default attributes, not absence of all dependency usage.",
+    "The host constrains inadmissible plan types and typed reference/question choices; those deterministic checks are product capabilities, not model-discovered solutions.",
+    "Compatibility clarification was live on a preceding revision and revalidated identically by final host. Final live source-plan, scoped no-match and semantic abstention match the final implementation.",
+    "Intermediate uncommitted implementation revisions were not individually archived. Exact source pins, request/response schemas, prompts, trajectories, errors, costs and implementation hashes are preserved; final code is committed separately.",
+    "No target application code, behavior suite or general migration execution ran; exact-preview preparation remains read-only. No benchmark, model switch or new Azure resource.",
+    "The finite checked-ground taxonomy does not cover every unsupported source/build condition; such cases may still fail closed rather than return a verified abstention."
+  ],
+  "previewReview": {
+    "path": "reports/local/grounding-eval/static-preview-review.json",
+    "sha256": "db1aa94f0e202b389bd1780a212752b1e4a1ff7f3af9ef4cdb728604f718119c",
+    "assertions": [
+      "Exact two-file scope",
+      "Source AST equivalent after only the two intended Retry identifier renames",
+      "setup.py AST equivalent after only one explicit urllib3 constraint addition"
+    ],
+    "applicationVerified": false
+  },
+  "detailedLocalEvidence": {
+    "path": "reports/local/grounding-eval/evaluation.json",
+    "sha256": "2498566a7887d198bc65020a8d98f8007bfb24be295f10fa893c73f9c12f0037",
+    "note": "Full trajectories, requests, responses, individual reservations, latency and investigation notes remain in ignored local storage."
+  },
+  "validation": {
+    "pythonPassed": 726,
+    "pythonWarnings": 1,
+    "pythonSeconds": 469.93,
+    "nodePassed": 66,
+    "fixtureControlsPassed": 20,
+    "integrationPassed": 21,
+    "build": "passed",
+    "lint": "passed",
+    "format": "passed",
+    "implementationHash": "d5d02e8bd91aa71e30431c2d6a1e66c927ede2b9c31ac834dba079cb14d62ae8",
+    "unchangedDuringValidation": true,
+    "logs": [
+      {
+        "path": "reports/local/grounding-eval/validation/final-after-python.json",
+        "sha256": "eec49bd161b52e0a01a65dd08951c5825a94b55af5b252f11c82449a19f6eb36"
+      },
+      {
+        "path": "reports/local/grounding-eval/validation/final-after.json",
+        "sha256": "069094db7c71837ef2b783353028578dd8781f8839e906d9afa602a6443d4592"
+      },
+      {
+        "path": "reports/local/grounding-eval/validation/final-before.json",
+        "sha256": "c37deef5c260ed8d1e773f20e4c8f2cb4e0f5f259731601aa78ebaa3dbc76924"
+      },
+      {
+        "path": "reports/local/grounding-eval/validation/final-build.log",
+        "sha256": "25af31026a40ef430516a5e33d0a02a6ea475628fde19c1208e2de2a84175cc8"
+      },
+      {
+        "path": "reports/local/grounding-eval/validation/final-fixtures.log",
+        "sha256": "ae8c5accf2f38630f3350ff975d6fe87ca9663ed3df6bcd19e35389db1aa423b"
+      },
+      {
+        "path": "reports/local/grounding-eval/validation/final-format.log",
+        "sha256": "cafa7c5a1693e3113785dde7c8ea539245576e1e61cf368219dab32d2dba8315"
+      },
+      {
+        "path": "reports/local/grounding-eval/validation/final-integration.log",
+        "sha256": "f61a6674ee195e06abbc7e137803d2960f54804dafa96585aae053b50f8bbd38"
+      },
+      {
+        "path": "reports/local/grounding-eval/validation/final-node-format.log",
+        "sha256": "c562ae23af16c4a0573e5c3cb6760d3e8b9b68928cfdb35c6a8dc60a0800929f"
+      },
+      {
+        "path": "reports/local/grounding-eval/validation/final-node-lint.log",
+        "sha256": "0b15016ef1af2d99dd1a1d10493042cc61d8fcb2cce5f41e87ff2ffc0b57883e"
+      },
+      {
+        "path": "reports/local/grounding-eval/validation/final-node.log",
+        "sha256": "9d724e1172d1c4f259782bd0d3685eafc5da3f1f1211ff90bc0a976f8ae63f1c"
+      },
+      {
+        "path": "reports/local/grounding-eval/validation/final-python.log",
+        "sha256": "268a84b1d2bc4c1158bb4f33ae4dd287abde810aa829e06c286a3b8cd0978103"
+      },
+      {
+        "path": "reports/local/grounding-eval/validation/final-python.xml",
+        "sha256": "864a02a3d19d683766da3735136041f5dae6e663f3b8cc1c8f23a239907c36ce"
+      },
+      {
+        "path": "reports/local/grounding-eval/validation/final-review.json",
+        "sha256": "cf7c7fd24a1223739e1bfca065358901156d52f6c9fd022039347a80fde71807"
+      },
+      {
+        "path": "reports/local/grounding-eval/validation/final-ruff.log",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      }
+    ]
+  },
+  "pricing": {
+    "region": "swedencentral",
+    "unit": "USD per 1K tokens",
+    "rates": {
+      "input": "0.0004",
+      "cached": "0.0001",
+      "output": "0.0016"
+    },
+    "financialReservationPerRequestMicrousd": 431831,
+    "verifiedDeploymentAndRetailPricesBeforeEveryPaidRequest": true
+  },
+  "cliVerification": [
+    {
+      "path": "reports/local/grounding-eval/cli-negative-status.json",
+      "sha256": "378501653382d42d089c8466f3b786bbf30da91e3d5f0d770cafaa2f01946a96"
+    },
+    {
+      "path": "reports/local/grounding-eval/cli-positive-preparation.json",
+      "sha256": "f33c1226adf95da5988ade9755f09bbd482ce2a9086d32eedae182147def9a7b"
+    }
+  ]
+}
