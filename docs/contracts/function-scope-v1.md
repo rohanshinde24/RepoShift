@@ -118,7 +118,7 @@ Known usage is recorded before either rejection, with no automatic retry.
 The saved response passes envelope parsing but its full const declaration still
 fails expression validation. The adapter does not strip that declaration or
 substitute another body. These are offline compatibility controls, not a passed
-model migration. See [offline evidence](../operations/azure-scoped-response-offline.md).
+model migration. See [completion-handling regression tests](../../python_tests/test_azure_completion.py).
 
 Subsequent delivery: the independently authorized Azure retry passed this gate
 and delivered [draft PR #2](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/2).

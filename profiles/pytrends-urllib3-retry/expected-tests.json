@@ -1,0 +1,141 @@
+{
+  "cases": [
+    {
+      "class": "tests.test_request",
+      "name": "test_initial_data",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_build_payload",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_tokens",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_interest_over_time_ok",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_interest_over_time_images",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_interest_over_time_news",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_interest_over_time_youtube",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_interest_over_time_froogle",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_interest_over_time_bad_gprop",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_multirange_interest_over_time_ok",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_multirange_interest_over_time_same_keyword_ok",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_interest_by_region_ok",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_interest_by_region_city_resolution",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_related_topics_result_keys",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_related_topics_result_top",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_related_topics_result_rising",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_related_queries_result_keys",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_related_queries_result_top",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_related_queries_result_rising",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_trending_searches_ok",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_realtime_trending_searches_ok",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_top_charts_ok",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_suggestions_ok",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_interest_over_time_partial",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_request_args_passing",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_request",
+      "name": "test_interest_over_time_multiple_regions",
+      "skipped": false
+    }
+  ],
+  "counts": {
+    "tests": 26,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "harness": "recorded-cookie-parser-clock-for-one-test"
+}

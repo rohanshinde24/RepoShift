@@ -1,0 +1,1981 @@
+{
+  "cases": [
+    {
+      "class": "tests.test_compat",
+      "name": "test_compatibility",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_utils",
+      "name": "test_eat_exceptions_normal_case",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_utils",
+      "name": "test_eat_exceptions_401",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_utils",
+      "name": "test_pipelines_exception_eater_normal_case",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_utils",
+      "name": "test_pipelines_exception_eater_http_error_401",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_utils",
+      "name": "test_pipelines_exception_eater_non_401_http_error",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_utils",
+      "name": "test_pipelines_exception_eater_non_http_error_exceptions",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_utils",
+      "name": "test_json_cli_base_both_args",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_utils",
+      "name": "test_json_cli_base_no_args",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_utils",
+      "name": "test_backoff_with_jitter",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_utils",
+      "name": "test_truncate_string",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_version",
+      "name": "test_is_release_version_defaults_to_current_version",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_version",
+      "name": "test_is_release_version",
+      "skipped": false
+    },
+    {
+      "class": "tests.test_version",
+      "name": "test_next_development_version",
+      "skipped": false
+    },
+    {
+      "class": "tests.cluster_policies.test_api",
+      "name": "test_format_policy_for_api[policy0-expected0]",
+      "skipped": false
+    },
+    {
+      "class": "tests.cluster_policies.test_api",
+      "name": "test_format_policy_for_api[policy1-expected1]",
+      "skipped": false
+    },
+    {
+      "class": "tests.cluster_policies.test_api",
+      "name": "test_create_and_edit_cluster_policy[create_cluster_policy-POST-create]",
+      "skipped": false
+    },
+    {
+      "class": "tests.cluster_policies.test_api",
+      "name": "test_create_and_edit_cluster_policy[edit_cluster_policy-POST-edit]",
+      "skipped": false
+    },
+    {
+      "class": "tests.cluster_policies.test_cli",
+      "name": "test_create_cli_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.cluster_policies.test_cli",
+      "name": "test_edit_cli_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.cluster_policies.test_cli",
+      "name": "test_delete_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.cluster_policies.test_cli",
+      "name": "test_get_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.cluster_policies.test_cli",
+      "name": "test_list_cluster_policies",
+      "skipped": false
+    },
+    {
+      "class": "tests.cluster_policies.test_cli",
+      "name": "test_list_cluster_policies_output_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.clusters.test_api",
+      "name": "test_get_cluster_id_for_name",
+      "skipped": false
+    },
+    {
+      "class": "tests.clusters.test_api",
+      "name": "test_get_cluster_id_for_name_multiple_same_name",
+      "skipped": false
+    },
+    {
+      "class": "tests.clusters.test_api",
+      "name": "test_get_cluster_id_for_name_none_found",
+      "skipped": false
+    },
+    {
+      "class": "tests.clusters.test_cli",
+      "name": "test_create_cli_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.clusters.test_cli",
+      "name": "test_edit_cli_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.clusters.test_cli",
+      "name": "test_edit_cli_json_file",
+      "skipped": false
+    },
+    {
+      "class": "tests.clusters.test_cli",
+      "name": "test_edit_cli_no_args",
+      "skipped": false
+    },
+    {
+      "class": "tests.clusters.test_cli",
+      "name": "test_start_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.clusters.test_cli",
+      "name": "test_restart_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.clusters.test_cli",
+      "name": "test_resize_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.clusters.test_cli",
+      "name": "test_delete_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.clusters.test_cli",
+      "name": "test_permanent_delete_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.clusters.test_cli",
+      "name": "test_get_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.clusters.test_cli",
+      "name": "test_get_cli_cluster_name",
+      "skipped": false
+    },
+    {
+      "class": "tests.clusters.test_cli",
+      "name": "test_get_cli_cluster_id",
+      "skipped": false
+    },
+    {
+      "class": "tests.clusters.test_cli",
+      "name": "test_list_jobs",
+      "skipped": false
+    },
+    {
+      "class": "tests.clusters.test_cli",
+      "name": "test_list_clusters_output_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.clusters.test_cli",
+      "name": "test_cluster_events_output_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.clusters.test_cli",
+      "name": "test_cluster_events_output_table",
+      "skipped": false
+    },
+    {
+      "class": "tests.clusters.test_cli",
+      "name": "test_list_zones",
+      "skipped": false
+    },
+    {
+      "class": "tests.clusters.test_cli",
+      "name": "test_list_node_types",
+      "skipped": false
+    },
+    {
+      "class": "tests.clusters.test_cli",
+      "name": "test_spark_versions",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_cli",
+      "name": "test_configure_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_cli",
+      "name": "test_configure_cli_token",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_cli",
+      "name": "test_configure_two_sections",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_cli",
+      "name": "test_configure_cli_insecure",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_cli",
+      "name": "test_configure_cli_jobs_api_version",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_cli",
+      "name": "test_configure_cli_jobs_api_version_aad_token",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_cli",
+      "name": "test_configure_cli_jobs_api_version_file",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_cli",
+      "name": "test_configure_cli_jobs_api_version_password",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_cli",
+      "name": "test_configure_cli_oauth",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_config",
+      "name": "test_debug_option",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_config",
+      "name": "test_provide_api_client",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_config",
+      "name": "test_provide_api_client_invalid",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_config",
+      "name": "test_provide_profile_twice",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_config",
+      "name": "test_command_headers",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_provider",
+      "name": "test_update_and_persist_config",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_provider",
+      "name": "test_update_and_persist_config_two_sections",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_provider",
+      "name": "test_update_and_persist_config_case_sensitive",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_provider",
+      "name": "test_get_config_for_profile_empty",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_provider",
+      "name": "test_get_config_if_token_environment_set",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_provider",
+      "name": "test_get_config_if_password_environment_set",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_provider",
+      "name": "test_get_config_uses_default_profile",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_provider",
+      "name": "test_get_config_uses_task_context_variable",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_provider",
+      "name": "test_task_context_provider_does_not_break_stuff",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_provider",
+      "name": "test_get_config_uses_env_variable",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_provider",
+      "name": "test_get_config_uses_path_env_variable",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_provider",
+      "name": "test_get_config_throw_exception_if_profile_invalid",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_provider",
+      "name": "test_get_config_throw_exception_if_profile_absent",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_provider",
+      "name": "test_get_config_override_profile",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_provider",
+      "name": "test_get_config_override_custom",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_provider",
+      "name": "test_get_config_bad_override",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_provider",
+      "name": "test_mlflow_config_constructor",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_provider",
+      "name": "test_overwrite_config_creates_file_with_correct_permission",
+      "skipped": false
+    },
+    {
+      "class": "tests.configure.test_provider",
+      "name": "test_overwrite_config_overwrites_permissions_to_600",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_api.TestFileInfo",
+      "name": "test_to_row_not_long_form_not_absolute",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_api.TestFileInfo",
+      "name": "test_to_row_long_form_not_absolute",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_api.TestFileInfo",
+      "name": "test_from_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_api.TestDbfsApi",
+      "name": "test_list_files_exists",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_api.TestDbfsApi",
+      "name": "test_list_files_does_not_exist",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_api.TestDbfsApi",
+      "name": "test_file_exists_true",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_api.TestDbfsApi",
+      "name": "test_file_exists_false",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_api.TestDbfsApi",
+      "name": "test_get_status",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_api.TestDbfsApi",
+      "name": "test_get_status_fail",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_api.TestDbfsApi",
+      "name": "test_put_file",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_api.TestDbfsApi",
+      "name": "test_put_large_file",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_api.TestDbfsApi",
+      "name": "test_get_file_check_overwrite",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_api.TestDbfsApi",
+      "name": "test_get_file",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_api.TestDbfsApi",
+      "name": "test_cat",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_api.TestDbfsApi",
+      "name": "test_partial_delete",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_api.TestDbfsApi",
+      "name": "test_partial_delete_exception_message_parse_error",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_api.TestDbfsApi",
+      "name": "test_get_num_files_deleted",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_api.TestDbfsApi",
+      "name": "test_get_num_files_deleted_parse_error",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_dbfs_path.TestDbfsPath",
+      "name": "test_from_api_path_valid",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_dbfs_path.TestDbfsPath",
+      "name": "test_from_api_path_invalid",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_dbfs_path.TestDbfsPath",
+      "name": "test_is_valid_true",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_dbfs_path.TestDbfsPath",
+      "name": "test_is_valid_false",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_dbfs_path.TestDbfsPath",
+      "name": "test_join",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_dbfs_path.TestDbfsPath",
+      "name": "test_relpath",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_dbfs_path.TestDbfsPath",
+      "name": "test_basename",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_dbfs_path.TestDbfsPath",
+      "name": "test_is_absolute_path",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_dbfs_path.TestDbfsPath",
+      "name": "test_is_root",
+      "skipped": false
+    },
+    {
+      "class": "tests.dbfs.test_dbfs_path.TestDbfsPath",
+      "name": "test_eq",
+      "skipped": false
+    },
+    {
+      "class": "tests.groups.test_cli",
+      "name": "test_add_member_validation",
+      "skipped": false
+    },
+    {
+      "class": "tests.groups.test_cli",
+      "name": "test_add_user_to_group",
+      "skipped": false
+    },
+    {
+      "class": "tests.groups.test_cli",
+      "name": "test_add_group_to_parent_group",
+      "skipped": false
+    },
+    {
+      "class": "tests.groups.test_cli",
+      "name": "test_create_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.groups.test_cli",
+      "name": "test_list_members_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.groups.test_cli",
+      "name": "test_list_all_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.groups.test_cli",
+      "name": "test_list_group_parents_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.groups.test_cli",
+      "name": "test_list_user_groups_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.groups.test_cli",
+      "name": "test_remove_user_from_group_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.groups.test_cli",
+      "name": "test_remove_group_from_parent_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.groups.test_cli",
+      "name": "test_delete_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.instance_pools.test_cli",
+      "name": "test_create_cli_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.instance_pools.test_cli",
+      "name": "test_edit_cli_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.instance_pools.test_cli",
+      "name": "test_delete_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.instance_pools.test_cli",
+      "name": "test_get_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.instance_pools.test_cli",
+      "name": "test_list_jobs",
+      "skipped": false
+    },
+    {
+      "class": "tests.instance_pools.test_cli",
+      "name": "test_list_instance_pool_output_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_api",
+      "name": "test_list_jobs_by_name",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_api",
+      "name": "test_delete_job",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_api",
+      "name": "test_get_job",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_api",
+      "name": "test_reset_job",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_api",
+      "name": "test_list_jobs",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_api",
+      "name": "test_run_now",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_cli",
+      "name": "test_create_cli_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_cli",
+      "name": "test_create_cli_json_file",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_cli",
+      "name": "test_reset_cli_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_cli",
+      "name": "test_reset_cli_json_new_settings",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_cli",
+      "name": "test_reset_cli_json_new_settings_no_job_id",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_cli",
+      "name": "test_list_jobs",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_cli",
+      "name": "test_list_jobs_output_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_cli",
+      "name": "test_list_jobs_api_21",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_cli",
+      "name": "test_list_jobs_api_21_output_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_cli",
+      "name": "test_list_jobs_type_pipeline",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_cli",
+      "name": "test_run_now_no_params",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_cli",
+      "name": "test_run_now_with_params",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_cli",
+      "name": "test_configure",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_cli",
+      "name": "test_list_throws_if_invalid_option_for_version_20",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_cli",
+      "name": "test_list_all",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_cli",
+      "name": "test_list_expand_tasks",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_cli",
+      "name": "test_list_offset",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_cli",
+      "name": "test_list_name",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_cli",
+      "name": "test_list_limit",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_cli",
+      "name": "test_get_job_21",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_cli",
+      "name": "test_delete_job_21",
+      "skipped": false
+    },
+    {
+      "class": "tests.jobs.test_cli",
+      "name": "test_check_version",
+      "skipped": false
+    },
+    {
+      "class": "tests.libraries.test_cli",
+      "name": "test_all_cluster_statuses_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.libraries.test_cli",
+      "name": "test_list_cli_without_cluster_id",
+      "skipped": false
+    },
+    {
+      "class": "tests.libraries.test_cli",
+      "name": "test_cluster_status_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.libraries.test_cli",
+      "name": "test_list_cli_with_cluster_id",
+      "skipped": false
+    },
+    {
+      "class": "tests.libraries.test_cli",
+      "name": "test_install_cli_with_multiple_oneof",
+      "skipped": false
+    },
+    {
+      "class": "tests.libraries.test_cli",
+      "name": "test_install_cli_jar",
+      "skipped": false
+    },
+    {
+      "class": "tests.libraries.test_cli",
+      "name": "test_install_cli_egg",
+      "skipped": false
+    },
+    {
+      "class": "tests.libraries.test_cli",
+      "name": "test_install_cli_wheel",
+      "skipped": false
+    },
+    {
+      "class": "tests.libraries.test_cli",
+      "name": "test_install_cli_maven",
+      "skipped": false
+    },
+    {
+      "class": "tests.libraries.test_cli",
+      "name": "test_install_cli_pypi",
+      "skipped": false
+    },
+    {
+      "class": "tests.libraries.test_cli",
+      "name": "test_install_cli_cran",
+      "skipped": false
+    },
+    {
+      "class": "tests.libraries.test_cli",
+      "name": "test_uninstall_cli_with_multiple_oneof",
+      "skipped": false
+    },
+    {
+      "class": "tests.libraries.test_cli",
+      "name": "test_uninstall_cli_all",
+      "skipped": false
+    },
+    {
+      "class": "tests.libraries.test_cli",
+      "name": "test_uninstall_cli_all_for_no_libraries",
+      "skipped": false
+    },
+    {
+      "class": "tests.libraries.test_cli",
+      "name": "test_uninstall_cli_jar",
+      "skipped": false
+    },
+    {
+      "class": "tests.libraries.test_cli",
+      "name": "test_uninstall_cli_egg",
+      "skipped": false
+    },
+    {
+      "class": "tests.libraries.test_cli",
+      "name": "test_uninstall_cli_whl",
+      "skipped": false
+    },
+    {
+      "class": "tests.libraries.test_cli",
+      "name": "test_uninstall_cli_maven",
+      "skipped": false
+    },
+    {
+      "class": "tests.libraries.test_cli",
+      "name": "test_uninstall_cli_pypi",
+      "skipped": false
+    },
+    {
+      "class": "tests.libraries.test_cli",
+      "name": "test_uninstall_cli_cran",
+      "skipped": false
+    },
+    {
+      "class": "tests.libraries.test_cli",
+      "name": "test_list_cli_with_cluster_name",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_api",
+      "name": "test_create_pipeline_and_upload_libraries",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_api",
+      "name": "test_deploy_pipeline_and_upload_libraries",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_api",
+      "name": "test_create",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_api",
+      "name": "test_deploy",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_api",
+      "name": "test_delete",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_api",
+      "name": "test_get",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_api",
+      "name": "test_start_without_refresh",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_api",
+      "name": "test_start_with_refresh",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_api",
+      "name": "test_stop",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_api",
+      "name": "test_partition_local_remote",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_api",
+      "name": "test_library_object_serialization_deserialization",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_api",
+      "name": "test_list",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_api",
+      "name": "test_list_with_page_token",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_api",
+      "name": "test_list_with_paginated_responses",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_api",
+      "name": "test_list_with_no_returned_pipelines",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_api",
+      "name": "test_list_without_pagination",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_cli",
+      "name": "test_create_pipeline_settings_arg",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_cli",
+      "name": "test_create_pipeline_settings_option",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_cli",
+      "name": "test_edit_and_deploy_cli_settings_arg",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_cli",
+      "name": "test_create_cli_settings_arg",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_cli",
+      "name": "test_deploy_settings_option",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_cli",
+      "name": "test_deploy_cli_incorrect_parameters",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_cli",
+      "name": "test_only_one_of_settings_or_settings_should_be_provided",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_cli",
+      "name": "test_delete_cli_id",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_cli",
+      "name": "test_delete_cli_correct_parameters",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_cli",
+      "name": "test_deploy_settings_pipeline_id_is_not_changed_if_provided_in_spec",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_cli",
+      "name": "test_correct_settings_extensions",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_cli",
+      "name": "test_invalid_settings_extension",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_cli",
+      "name": "test_gen_start_update_msg",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_cli",
+      "name": "test_cli_id",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_cli",
+      "name": "test_cli_no_id",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_cli",
+      "name": "test_get_cli_id",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_cli",
+      "name": "test_get_cli_no_id",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_cli",
+      "name": "test_duplicate_name_check_error",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_cli",
+      "name": "test_allow_duplicate_names_flag",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_cli",
+      "name": "test_create_pipeline_no_update_spec",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_cli",
+      "name": "test_create_with_id",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_cli",
+      "name": "test_pipeline_conflicting_ids",
+      "skipped": false
+    },
+    {
+      "class": "tests.pipelines.test_cli",
+      "name": "test_with_missing_settings",
+      "skipped": false
+    },
+    {
+      "class": "tests.repos.test_api.TestGetRepoId",
+      "name": "test_get_repo_id",
+      "skipped": false
+    },
+    {
+      "class": "tests.repos.test_api.TestGetRepoId",
+      "name": "test_get_id_wrong_path",
+      "skipped": false
+    },
+    {
+      "class": "tests.repos.test_api.TestGetRepoId",
+      "name": "test_get_id_path_not_in_repos",
+      "skipped": false
+    },
+    {
+      "class": "tests.repos.test_api.TestGetRepoId",
+      "name": "test_get_id_not_a_repo",
+      "skipped": false
+    },
+    {
+      "class": "tests.repos.test_api.TestGetRepoId",
+      "name": "test_get_id_other_error",
+      "skipped": false
+    },
+    {
+      "class": "tests.repos.test_api.TestCreateRepo",
+      "name": "test_get",
+      "skipped": false
+    },
+    {
+      "class": "tests.repos.test_cli",
+      "name": "test_list_validation",
+      "skipped": false
+    },
+    {
+      "class": "tests.repos.test_cli",
+      "name": "test_create_validation",
+      "skipped": false
+    },
+    {
+      "class": "tests.repos.test_cli",
+      "name": "test_create_validation_partial",
+      "skipped": false
+    },
+    {
+      "class": "tests.repos.test_cli",
+      "name": "test_get_validation",
+      "skipped": false
+    },
+    {
+      "class": "tests.repos.test_cli",
+      "name": "test_get_id_validation",
+      "skipped": false
+    },
+    {
+      "class": "tests.repos.test_cli",
+      "name": "test_update_branch_validation",
+      "skipped": false
+    },
+    {
+      "class": "tests.repos.test_cli",
+      "name": "test_update_tag_validation",
+      "skipped": false
+    },
+    {
+      "class": "tests.repos.test_cli",
+      "name": "test_update_parameter_validation",
+      "skipped": false
+    },
+    {
+      "class": "tests.repos.test_cli",
+      "name": "test_delete_validation",
+      "skipped": false
+    },
+    {
+      "class": "tests.runs.test_api",
+      "name": "test_get_run",
+      "skipped": false
+    },
+    {
+      "class": "tests.runs.test_api",
+      "name": "test_get_run_output",
+      "skipped": false
+    },
+    {
+      "class": "tests.runs.test_api",
+      "name": "test_cancel_run",
+      "skipped": false
+    },
+    {
+      "class": "tests.runs.test_api",
+      "name": "test_list_runs",
+      "skipped": false
+    },
+    {
+      "class": "tests.runs.test_api",
+      "name": "test_submit_run",
+      "skipped": false
+    },
+    {
+      "class": "tests.runs.test_cli",
+      "name": "test_submit_cli_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.runs.test_cli",
+      "name": "test_submit_wait_success",
+      "skipped": false
+    },
+    {
+      "class": "tests.runs.test_cli",
+      "name": "test_submit_wait_failure[TERMINATED]",
+      "skipped": false
+    },
+    {
+      "class": "tests.runs.test_cli",
+      "name": "test_submit_wait_failure[SKIPPED]",
+      "skipped": false
+    },
+    {
+      "class": "tests.runs.test_cli",
+      "name": "test_submit_wait_failure[INTERNAL_ERROR]",
+      "skipped": false
+    },
+    {
+      "class": "tests.runs.test_cli",
+      "name": "test_list_runs",
+      "skipped": false
+    },
+    {
+      "class": "tests.runs.test_cli",
+      "name": "test_list_runs_output_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.runs.test_cli",
+      "name": "test_get_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.runs.test_cli",
+      "name": "test_cancel_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_api_client",
+      "name": "test_api_client_constructor",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_api_client",
+      "name": "test_simple_request",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_api_client",
+      "name": "test_no_content_from_server_on_error",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_api_client",
+      "name": "test_content_from_server_on_error",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_api_client",
+      "name": "test_get_request_with_true_param",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_api_client",
+      "name": "test_get_request_with_false_param",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_api_client",
+      "name": "test_get_request_with_int_param",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_api_client",
+      "name": "test_get_request_with_float_param",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_api_client",
+      "name": "test_get_request_with_list_param",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_api_client",
+      "name": "test_get_url",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_api_client",
+      "name": "test_api_client_url_parsing",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_api_client",
+      "name": "test_api_client_auth_netrc_and_user_password",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_api_client",
+      "name": "test_api_client_auth_only_valid_netrc",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_api_client",
+      "name": "test_api_client_auth_invalid_netrc",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_api_client",
+      "name": "test_api_client_auth_no_netrc",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_repos_service",
+      "name": "test_provider_inference",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_repos_service",
+      "name": "test_list",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_repos_service",
+      "name": "test_create",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_repos_service",
+      "name": "test_get",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_repos_service",
+      "name": "test_update",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_repos_service",
+      "name": "test_delete",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_service",
+      "name": "test_delete_job",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_service",
+      "name": "test_get_job",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_service",
+      "name": "test_update_job",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_service",
+      "name": "test_list_jobs",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_service",
+      "name": "test_get_run_output",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_service",
+      "name": "test_get_run",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_service",
+      "name": "test_delete_run",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_service",
+      "name": "test_cancel_run",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_service",
+      "name": "test_create_job",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_service",
+      "name": "test_create_dbt_task",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_service",
+      "name": "test_run_now_dbt_task",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_service",
+      "name": "test_create_job_invalid_types",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_service",
+      "name": "test_update_job_invalid_types",
+      "skipped": false
+    },
+    {
+      "class": "tests.sdk.test_service",
+      "name": "test_submit_run_invalid_types",
+      "skipped": false
+    },
+    {
+      "class": "tests.secrets.test_cli",
+      "name": "test_create_scope",
+      "skipped": false
+    },
+    {
+      "class": "tests.secrets.test_cli",
+      "name": "test_delete_scope",
+      "skipped": false
+    },
+    {
+      "class": "tests.secrets.test_cli",
+      "name": "test_list_scope",
+      "skipped": false
+    },
+    {
+      "class": "tests.secrets.test_cli",
+      "name": "test_put_secret_string_value",
+      "skipped": false
+    },
+    {
+      "class": "tests.secrets.test_cli",
+      "name": "test_put_secret_multiple_value",
+      "skipped": false
+    },
+    {
+      "class": "tests.secrets.test_cli",
+      "name": "test_put_secret_editor_input_correct_split",
+      "skipped": false
+    },
+    {
+      "class": "tests.secrets.test_cli",
+      "name": "test_put_secret_editor_input_no_value",
+      "skipped": false
+    },
+    {
+      "class": "tests.secrets.test_cli",
+      "name": "test_put_secret_editor_input_edited_marker",
+      "skipped": false
+    },
+    {
+      "class": "tests.secrets.test_cli",
+      "name": "test_put_secrets_binary_file",
+      "skipped": false
+    },
+    {
+      "class": "tests.secrets.test_cli",
+      "name": "test_list_secrets",
+      "skipped": false
+    },
+    {
+      "class": "tests.secrets.test_cli",
+      "name": "test_delete_secret",
+      "skipped": false
+    },
+    {
+      "class": "tests.secrets.test_cli",
+      "name": "test_list_acls",
+      "skipped": false
+    },
+    {
+      "class": "tests.secrets.test_cli",
+      "name": "test_get_acl",
+      "skipped": false
+    },
+    {
+      "class": "tests.secrets.test_cli",
+      "name": "test_delete_acl",
+      "skipped": false
+    },
+    {
+      "class": "tests.secrets.test_cli",
+      "name": "test_put_acl",
+      "skipped": false
+    },
+    {
+      "class": "tests.stack.test_api.TestStackApi",
+      "name": "test_deploy_job",
+      "skipped": false
+    },
+    {
+      "class": "tests.stack.test_api.TestStackApi",
+      "name": "test_deploy_workspace",
+      "skipped": false
+    },
+    {
+      "class": "tests.stack.test_api.TestStackApi",
+      "name": "test_deploy_dbfs",
+      "skipped": false
+    },
+    {
+      "class": "tests.stack.test_api.TestStackApi",
+      "name": "test_deploy_resource",
+      "skipped": false
+    },
+    {
+      "class": "tests.stack.test_api.TestStackApi",
+      "name": "test_download_workspace",
+      "skipped": false
+    },
+    {
+      "class": "tests.stack.test_api.TestStackApi",
+      "name": "test_download_resource",
+      "skipped": false
+    },
+    {
+      "class": "tests.stack.test_api.TestStackApi",
+      "name": "test_deploy_config",
+      "skipped": false
+    },
+    {
+      "class": "tests.stack.test_cli",
+      "name": "test_deploy_kwargs",
+      "skipped": false
+    },
+    {
+      "class": "tests.stack.test_cli",
+      "name": "test_download_kwargs",
+      "skipped": false
+    },
+    {
+      "class": "tests.stack.test_cli",
+      "name": "test_deploy_default_kwargs",
+      "skipped": false
+    },
+    {
+      "class": "tests.stack.test_cli",
+      "name": "test_download_default_kwargs",
+      "skipped": false
+    },
+    {
+      "class": "tests.stack.test_cli",
+      "name": "test_deploy_relative_paths",
+      "skipped": false
+    },
+    {
+      "class": "tests.stack.test_cli",
+      "name": "test_download_relative_paths",
+      "skipped": false
+    },
+    {
+      "class": "tests.stack.test_cli",
+      "name": "test_load_json_config",
+      "skipped": false
+    },
+    {
+      "class": "tests.stack.test_cli",
+      "name": "test_generate_stack_status_path",
+      "skipped": false
+    },
+    {
+      "class": "tests.stack.test_cli",
+      "name": "test_save_load_stack_status",
+      "skipped": false
+    },
+    {
+      "class": "tests.tokens.test_cli",
+      "name": "test_create_token_cli_defaults",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_catalog_cli",
+      "name": "test_get_catalog_bindings_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_catalog_cli",
+      "name": "test_update_catalog_bindings_cli_with_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_cred_cli",
+      "name": "test_create_credential_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_cred_cli",
+      "name": "test_create_credential_cli_with_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_cred_cli",
+      "name": "test_list_credentials_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_cred_cli",
+      "name": "test_get_credential_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_cred_cli",
+      "name": "test_update_credential_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_cred_cli",
+      "name": "test_update_credential_cli_with_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_create_share_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_list_shares_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_get_share_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_get_share_cli_exclude_shared_data",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_update_share_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_add_share_schema_with_comment_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_add_share_schema_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_update_share_schema_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_remove_share_schema_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_add_share_table_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_update_share_table_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_remove_share_table_cli_by_table",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_remove_share_table_cli_by_shared_as",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_remove_share_table_cli_asserts_error_if_both_specified",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_update_share_cli_with_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_update_share_cli_fails_with_params_and_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_delete_share_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_list_share_permissions_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_update_share_permissions_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_create_recipient_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_create_recipient_cli_invalid_custom_property",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_create_recipient_cli_with_sharing_id",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_list_recipients_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_get_recipient_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_update_recipient_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_update_recipient_cli_with_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_update_recipient_cli_fails_with_params_and_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_rotate_recipient_token_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_list_recipient_permissions_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_delete_recipient_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_create_provider_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_create_provider_cli_fails_without_recipient_profile",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_list_providers_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_get_provider_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_update_provider_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_update_provider_cli_with_recipient_profile",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_update_provider_cli_with_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_update_provider_cli_fails_with_params_and_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_list_provider_shares_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_delta_sharing_cli",
+      "name": "test_delete_provider_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_ext_loc_cli",
+      "name": "test_create_location_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_ext_loc_cli",
+      "name": "test_create_location_cli_with_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_ext_loc_cli",
+      "name": "test_list_locations_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_ext_loc_cli",
+      "name": "test_get_location_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_ext_loc_cli",
+      "name": "test_update_location_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_ext_loc_cli",
+      "name": "test_update_location_cli_null_read_only",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_ext_loc_cli",
+      "name": "test_update_location_cli_with_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_ext_loc_cli",
+      "name": "test_delete_location_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_ext_loc_cli",
+      "name": "test_validate_location_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_lineage_cli",
+      "name": "test_get_table_lineage",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_lineage_cli",
+      "name": "test_get_table_lineage_with_empty_result",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_lineage_cli",
+      "name": "test_get_column_lineage",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_metastore_cli",
+      "name": "test_create_metastore_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_metastore_cli",
+      "name": "test_list_metastores_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_metastore_cli",
+      "name": "test_get_metastore_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_metastore_cli",
+      "name": "test_update_metastore_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_metastore_cli",
+      "name": "test_update_metastore_cli_with_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_metastore_cli",
+      "name": "test_delete_metastore_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_metastore_cli",
+      "name": "test_metastore_summary_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_metastore_cli",
+      "name": "test_get_metastore_assignment_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_metastore_cli",
+      "name": "test_assign_metastore_assignment_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.unity_catalog.test_metastore_cli",
+      "name": "test_unassign_metastore_assignment_cli",
+      "skipped": false
+    },
+    {
+      "class": "tests.workspace.test_api.TestWorkspaceFileInfo",
+      "name": "test_to_row_not_long_form_not_absolute",
+      "skipped": false
+    },
+    {
+      "class": "tests.workspace.test_api.TestWorkspaceFileInfo",
+      "name": "test_to_row_not_long_form_absolute",
+      "skipped": false
+    },
+    {
+      "class": "tests.workspace.test_api.TestWorkspaceFileInfo",
+      "name": "test_to_row_long_form_absolute",
+      "skipped": false
+    },
+    {
+      "class": "tests.workspace.test_api.TestWorkspaceFileInfo",
+      "name": "test_basename",
+      "skipped": false
+    },
+    {
+      "class": "tests.workspace.test_api.TestWorkspaceFileInfo",
+      "name": "test_from_json",
+      "skipped": false
+    },
+    {
+      "class": "tests.workspace.test_api.TestWorkspaceApi",
+      "name": "test_get_status",
+      "skipped": false
+    },
+    {
+      "class": "tests.workspace.test_api.TestWorkspaceApi",
+      "name": "test_list_objects",
+      "skipped": false
+    },
+    {
+      "class": "tests.workspace.test_api.TestWorkspaceApi",
+      "name": "test_mkdirs",
+      "skipped": false
+    },
+    {
+      "class": "tests.workspace.test_api.TestWorkspaceApi",
+      "name": "test_import_workspace",
+      "skipped": false
+    },
+    {
+      "class": "tests.workspace.test_api.TestWorkspaceApi",
+      "name": "test_export_workspace",
+      "skipped": false
+    },
+    {
+      "class": "tests.workspace.test_api.TestWorkspaceApi",
+      "name": "test_delete",
+      "skipped": false
+    },
+    {
+      "class": "tests.workspace.test_api.TestWorkspaceApi",
+      "name": "test_export_workspace_dir",
+      "skipped": false
+    },
+    {
+      "class": "tests.workspace.test_api.TestWorkspaceApi",
+      "name": "test_import_workspace_dir",
+      "skipped": false
+    },
+    {
+      "class": "tests.workspace.test_api.TestWorkspaceApi",
+      "name": "test_import_dir_rstrip",
+      "skipped": false
+    },
+    {
+      "class": "tests.workspace.test_api.TestWorkspaceApi",
+      "name": "test_import_dir_hidden",
+      "skipped": false
+    },
+    {
+      "class": "tests.workspace.test_cli",
+      "name": "test_export_workspace_cli",
+      "skipped": false
+    }
+  ],
+  "counts": {
+    "tests": 394,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "harness": "pinned-original-API-reference"
+}

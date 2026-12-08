@@ -1,0 +1,51 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "id": "call_QwyDaAwlmtqcsQhKnTyvEnuQ",
+            "type": "function",
+            "function": {
+              "name": "reasoning_step",
+              "arguments": "{\"actions\":[{\"name\":\"inspect_repository\",\"arguments\":{}},{\"name\":\"read_manifest\",\"arguments\":{\"path\":\"requirements.txt\",\"startLine\":0,\"endLine\":30}},{\"name\":\"find_dependency_usages\",\"arguments\":{\"dependency\":\"urllib3\",\"symbol\":\"Retry\"}},{\"name\":\"discover_tests\",\"arguments\":{}}],\"proposal\":null}"
+            }
+          }
+        ],
+        "annotations": []
+      },
+      "logprobs": null,
+      "finish_reason": "stop",
+      "content_filter_results": {
+        "hate": {
+          "filtered": false,
+          "severity": "safe"
+        },
+        "sexual": {
+          "filtered": false,
+          "severity": "safe"
+        },
+        "violence": {
+          "filtered": false,
+          "severity": "safe"
+        },
+        "self_harm": {
+          "filtered": false,
+          "severity": "safe"
+        },
+        "protected_material_code": {
+          "detected": false,
+          "filtered": false
+        },
+        "protected_material_text": {
+          "detected": false,
+          "filtered": false
+        }
+      }
+    }
+  ]
+}

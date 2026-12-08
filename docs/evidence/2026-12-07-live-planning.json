@@ -1,0 +1,1887 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "baseCommit": "3c97427",
+  "status": "ONE_DEVELOPMENT_SOURCE_PLAN_M2C_A_OPEN",
+  "grantId": "acf50bb4-02bb-4970-b34b-45fe3815a894",
+  "openingCommittedMicrousd": 849,
+  "closingLedger": {
+    "limit_microusd": 10000000,
+    "calls": 59,
+    "committed_microusd": 253310,
+    "unknown_microusd": 0,
+    "remaining_microusd": 9746690
+  },
+  "limits": {
+    "cumulativeMicrousd": 10000000,
+    "perExperimentMicrousd": 1000000,
+    "modelCallsPerExperiment": 4,
+    "secondsPerExperiment": 900,
+    "tokensPerRun": 100000,
+    "toolCallsPerRun": 16
+  },
+  "trials": [
+    {
+      "case": "feedback-development-01",
+      "runId": "d0d79e02-dfb7-45c9-942a-487a1ce9eee2",
+      "kind": "development",
+      "repository": "biomedicalinformaticsgroup/cadmus",
+      "commit": "8dc4d619904b323728383d8f8ffe6a9dff06b9de",
+      "tree": "e511368b3c04353600e5534b4eacbd252071e465",
+      "objective": "Assess bounded urllib3 Retry method-selection compatibility preserving behavior and dependency constraints; return an evidence-backed typed migration proposal or an explicit unsupported explanation.",
+      "objectiveSha256": "2e9b5303e78a4b59c7c0d0048fc95fedf720a2331ba235c98175fa2db3c4e52c",
+      "sourceSnapshot": "1de450cf5a604273258055918526e1caba4cf4a1f07785cc987a50db0608e81b",
+      "hypothesis": "Post-failure generic bootstrap, provenance-preserving compact context and recoverable exploration feedback let the runtime discover and compile a plan without a repository profile or solution hints. This is a development replay, not fresh held-out success.",
+      "implementationHash": "5cb39ac6d268eaf94c5fcf60fa5c68d3cd97015dfdda3cc69a840e725adbc738",
+      "systemPromptSha256": "f3ca6eadeec7619f9afefb23d44892c054472501d352382cc7e4aeb71df5ef17",
+      "wireSchemaSha256": "687d3608dc40aea8d6c841e41b27a71dc6919ed0d893bdc7e7eff6edc41855c0",
+      "deployment": "reposhift-coder",
+      "model": "gpt-4.1-mini",
+      "version": "2025-04-14",
+      "deploymentType": "GlobalStandard",
+      "region": "swedencentral",
+      "pricesUsdPerThousand": {
+        "input": 0.0004,
+        "cached": 0.0001,
+        "output": 0.0016
+      },
+      "state": "FAILED",
+      "error": "Planning task failed or lost ownership; inspect preserved evidence",
+      "planningStatus": null,
+      "planHash": null,
+      "executionAuthorized": false,
+      "modelCalls": 3,
+      "tokens": {
+        "input": 7042,
+        "output": 184,
+        "cached": 3840,
+        "reasoning": 0
+      },
+      "reservationsMicrousd": [
+        431831,
+        431831,
+        431831
+      ],
+      "settledCostMicrousd": 1960,
+      "unknownReservationMicrousd": 0,
+      "elapsedSeconds": 24.501247,
+      "toolTrajectory": [
+        {
+          "tool": "inspect_build_configuration",
+          "evidenceId": "247025f504343f91c841ac3b288cbc938077a206dc42a0f4bc6a06410fbbd5d3",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "list_capabilities",
+          "evidenceId": "59d48986dfffa33661c1c7983b58fa268bb1f35542467257a85ae556b01b2824",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "toolRejected": {
+            "code": "exploration_error",
+            "name": "read_manifest",
+            "fatal": false,
+            "advice": "Use discovered paths and typed arguments; inspect inventory.",
+            "reason": "endLine is outside the source text or before startLine"
+          }
+        },
+        {
+          "tool": "find_dependency_usages",
+          "evidenceId": "ec86308efa70a30a2742cb9fdfd97fb8a8c7a832d1dbd08b6ab2f392d2868006",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "0c3861dee5d42e3ba4ebc0f02ebcf6d737192847e886546717efe3c93aaf41b0",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "b86dbe96578643d659db42d68446495460755dba0a50ee36c11d14e98eca9ade",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "94827aea22aa3767bb16a478bbd5ba2d5cde25141460e80a94ff3d463609b46d",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "retrieve_migration_documentation",
+          "evidenceId": "813c255978a2585a0bbc844ad8e36ec3fcf9b798c69f0a3c85100016f1991257",
+          "selectedBy": "model-selected-tool"
+        }
+      ],
+      "artifacts": {
+        "run.json": "ba8e059e993aca058a30a9b35b0b23d074ab1b11d5daf32142d3159a423622fc",
+        "artifacts.json": "b544428dcf88a1e14eb2d08c6e4a36c8146000f58d692aa7fc3d9a5fef9f44c4",
+        "frozen.json": "b2a88d13792badcfeed8c85dab395872c8577363555b6f22cf898c76c78c727d",
+        "model-calls.json": "774451570f5598fc4c6349b8943bf000cb0db3268733b367f680d6d039a2f8c7",
+        "accounting-timeline.json": "4f83b686b8814b57c1b9df30fbfd0e3df7a13430bf26871fe6f8bd4c11442f82"
+      },
+      "evaluation": "Failed before finalization: conservative context/token reservation exhausted. Missing-read feedback allowed bounded continuation."
+    },
+    {
+      "case": "feedback-development-02",
+      "runId": "31aab0b5-ff34-4079-bc3f-3684749676e1",
+      "kind": "development",
+      "repository": "biomedicalinformaticsgroup/cadmus",
+      "commit": "8dc4d619904b323728383d8f8ffe6a9dff06b9de",
+      "tree": "e511368b3c04353600e5534b4eacbd252071e465",
+      "objective": "Assess bounded urllib3 Retry method-selection compatibility preserving behavior and dependency constraints; return an evidence-backed typed migration proposal or an explicit unsupported explanation.",
+      "objectiveSha256": "2e9b5303e78a4b59c7c0d0048fc95fedf720a2331ba235c98175fa2db3c4e52c",
+      "sourceSnapshot": "1de450cf5a604273258055918526e1caba4cf4a1f07785cc987a50db0608e81b",
+      "hypothesis": "Generic initial manifest/capability disclosure, bounded EOF reads and complete-wire context fitting resolve observed wasted reads and token-reservation failure without raising caps. Development replay only; previous failed three-call attempt preserved.",
+      "implementationHash": "7066bb69e78d03b301cf138427cc96066f7ff42485e6fef79dbeb81022008f44",
+      "systemPromptSha256": "f3ca6eadeec7619f9afefb23d44892c054472501d352382cc7e4aeb71df5ef17",
+      "wireSchemaSha256": "687d3608dc40aea8d6c841e41b27a71dc6919ed0d893bdc7e7eff6edc41855c0",
+      "deployment": "reposhift-coder",
+      "model": "gpt-4.1-mini",
+      "version": "2025-04-14",
+      "deploymentType": "GlobalStandard",
+      "region": "swedencentral",
+      "pricesUsdPerThousand": {
+        "input": 0.0004,
+        "cached": 0.0001,
+        "output": 0.0016
+      },
+      "state": "FAILED",
+      "error": "Planning task failed or lost ownership; inspect preserved evidence",
+      "planningStatus": null,
+      "planHash": null,
+      "executionAuthorized": false,
+      "modelCalls": 2,
+      "tokens": {
+        "input": 6324,
+        "output": 107,
+        "cached": 4480,
+        "reasoning": 0
+      },
+      "reservationsMicrousd": [
+        431831,
+        431831
+      ],
+      "settledCostMicrousd": 1358,
+      "unknownReservationMicrousd": 0,
+      "elapsedSeconds": 18.346795,
+      "toolTrajectory": [
+        {
+          "tool": "inspect_build_configuration",
+          "evidenceId": "247025f504343f91c841ac3b288cbc938077a206dc42a0f4bc6a06410fbbd5d3",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "list_capabilities",
+          "evidenceId": "59d48986dfffa33661c1c7983b58fa268bb1f35542467257a85ae556b01b2824",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "94827aea22aa3767bb16a478bbd5ba2d5cde25141460e80a94ff3d463609b46d",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "6a8b526fede0cdd4a9b433361368bcd133a1d4016b8c0ecafadddd8c478a6307",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "4363aa889b8bcd257793ec536e50f7b7b73ca2ddf50a719aa0e75c236a6c75c3",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "find_dependency_usages",
+          "evidenceId": "ec86308efa70a30a2742cb9fdfd97fb8a8c7a832d1dbd08b6ab2f392d2868006",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "discover_tests",
+          "evidenceId": "d93032a1e99955fed09c6db9e357102d196f280ecdcd2ae603b274db0f91b0b8",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "7abfca0ac98ac7ef5dd3a39dad471a1475bcf18bbac5dbbd943a4d904c0181f2",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "2386594bbc143255a2ca840db0ded78c006e52e04416653aae843be1d9ddbb07",
+          "selectedBy": "model-selected-tool"
+        }
+      ],
+      "artifacts": {
+        "run.json": "e9b6de27af0337f810362be11d7aee699a5375cc55db2e942b44182ac30bf375",
+        "artifacts.json": "b9f23e1d174c50c8844068803034ffbfcf3e6a2468aca6900f00a58be7b47a8d",
+        "frozen.json": "2b337c0bed47787c26c289972092369766daa8b581499c184fc6be6399fb6b29",
+        "model-calls.json": "e614cb0178d67d5964782b1254ef048e9c6d4b575d87c7fa31973078fd2be3bc",
+        "accounting-timeline.json": "ff65fa5566f82985cd419203e2a261fb20492bd6e48fc14aaa48d1877d4f31f6"
+      },
+      "evaluation": "Failed before finalization: essential evidence did not fit remaining conservative request allowance."
+    },
+    {
+      "case": "feedback-development-03",
+      "runId": "24a92659-626d-4708-b178-67dcee2a66ac",
+      "kind": "development",
+      "repository": "biomedicalinformaticsgroup/cadmus",
+      "commit": "8dc4d619904b323728383d8f8ffe6a9dff06b9de",
+      "tree": "e511368b3c04353600e5534b4eacbd252071e465",
+      "objective": "Assess bounded urllib3 Retry method-selection compatibility preserving behavior and dependency constraints; return an evidence-backed typed migration proposal or an explicit unsupported explanation.",
+      "objectiveSha256": "2e9b5303e78a4b59c7c0d0048fc95fedf720a2331ba235c98175fa2db3c4e52c",
+      "sourceSnapshot": "1de450cf5a604273258055918526e1caba4cf4a1f07785cc987a50db0608e81b",
+      "hypothesis": "Exact saved blocked request now fits the same remaining token budget after removing duplicate metadata and compacting test inventory; full evidence and all guards remain unchanged. Development replay, not held-out success.",
+      "implementationHash": "a28dc5f1e23afab9b8f10665ea58134f20a6b4a43645b17e8eb8c1ff14dc6fe2",
+      "systemPromptSha256": "f3ca6eadeec7619f9afefb23d44892c054472501d352382cc7e4aeb71df5ef17",
+      "wireSchemaSha256": "687d3608dc40aea8d6c841e41b27a71dc6919ed0d893bdc7e7eff6edc41855c0",
+      "deployment": "reposhift-coder",
+      "model": "gpt-4.1-mini",
+      "version": "2025-04-14",
+      "deploymentType": "GlobalStandard",
+      "region": "swedencentral",
+      "pricesUsdPerThousand": {
+        "input": 0.0004,
+        "cached": 0.0001,
+        "output": 0.0016
+      },
+      "state": "FAILED",
+      "error": "Planning task failed or lost ownership; inspect preserved evidence",
+      "planningStatus": null,
+      "planHash": null,
+      "executionAuthorized": false,
+      "modelCalls": 3,
+      "tokens": {
+        "input": 9335,
+        "output": 183,
+        "cached": 2816,
+        "reasoning": 0
+      },
+      "reservationsMicrousd": [
+        431831,
+        431831,
+        431831
+      ],
+      "settledCostMicrousd": 3183,
+      "unknownReservationMicrousd": 0,
+      "elapsedSeconds": 25.505756,
+      "toolTrajectory": [
+        {
+          "tool": "inspect_build_configuration",
+          "evidenceId": "247025f504343f91c841ac3b288cbc938077a206dc42a0f4bc6a06410fbbd5d3",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "list_capabilities",
+          "evidenceId": "59d48986dfffa33661c1c7983b58fa268bb1f35542467257a85ae556b01b2824",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "94827aea22aa3767bb16a478bbd5ba2d5cde25141460e80a94ff3d463609b46d",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "6a8b526fede0cdd4a9b433361368bcd133a1d4016b8c0ecafadddd8c478a6307",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "4363aa889b8bcd257793ec536e50f7b7b73ca2ddf50a719aa0e75c236a6c75c3",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "find_dependency_usages",
+          "evidenceId": "ec86308efa70a30a2742cb9fdfd97fb8a8c7a832d1dbd08b6ab2f392d2868006",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "discover_tests",
+          "evidenceId": "d93032a1e99955fed09c6db9e357102d196f280ecdcd2ae603b274db0f91b0b8",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "b6754dd92be734f6dfec397b599c3b6e863de493cc031c46046dce621a61ad54",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "14914a14337adfff1f070d8f001ebc6267370fda2656fd73b9a6a5a24f89bbe8",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "a729c80c494f62c62cec7010438f5eefcddd4617099c562dc62635e04e28f7ee",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "a0a2684ca3bc1b0831a3f872734b828dfeaa0ba5582fe9b04ca51bbffc53d7e9",
+          "selectedBy": "model-selected-tool"
+        }
+      ],
+      "artifacts": {
+        "run.json": "8397d374afef375a5306ad0b97c54bbe29666db8d818565e2beadbc0b3416c99",
+        "artifacts.json": "bc0fb265cf139ac4c75519336cc98841a0eabbcda7633031988e27da88f94b7e",
+        "frozen.json": "915887fe8f18ce1f1ad571e88e27a54f714de99b401ae0054142a77d2cf21ac1",
+        "model-calls.json": "6681f084925feff5af8503e85cb23ce34cd950d0227770016c61b7dce7998f3c",
+        "accounting-timeline.json": "732d142e189573dd7abbd50f4782e42fa894805331f1666ed9c46470e77f0e51"
+      },
+      "evaluation": "Failed before finalization: essential evidence still did not fit; repeated reads followed lossy context projection."
+    },
+    {
+      "case": "feedback-development-04",
+      "runId": "290903c5-8a91-4640-a774-963df21817d8",
+      "kind": "development",
+      "repository": "biomedicalinformaticsgroup/cadmus",
+      "commit": "8dc4d619904b323728383d8f8ffe6a9dff06b9de",
+      "tree": "e511368b3c04353600e5534b4eacbd252071e465",
+      "objective": "Modernize deprecated urllib3 Retry APIs for compatibility with urllib3 1.26 and 2.x while preserving retry behavior. Assess and explicitly disclose any required dependency range upgrade; return an evidence-backed typed migration proposal or justified abstention.",
+      "objectiveSha256": "22daa6fa5dae9c4b67e16657e70427707e78f03792ad3d33284c2e48fa37f694",
+      "sourceSnapshot": "1de450cf5a604273258055918526e1caba4cf4a1f07785cc987a50db0608e81b",
+      "hypothesis": "Development replay: conservative byte-based message accounting permits exploration within unchanged100k tokens, while an explicit registered range-upgrade capability handles existing stable constraints. Objective explicitly permits dependency upgrades; not a held-out or same-objective comparison.",
+      "implementationHash": "cd70cc80e953f806c2e9305e3b1314c999dae60e4b6d5d64108b1be6254b06e2",
+      "systemPromptSha256": "f3ca6eadeec7619f9afefb23d44892c054472501d352382cc7e4aeb71df5ef17",
+      "wireSchemaSha256": "687d3608dc40aea8d6c841e41b27a71dc6919ed0d893bdc7e7eff6edc41855c0",
+      "deployment": "reposhift-coder",
+      "model": "gpt-4.1-mini",
+      "version": "2025-04-14",
+      "deploymentType": "GlobalStandard",
+      "region": "swedencentral",
+      "pricesUsdPerThousand": {
+        "input": 0.0004,
+        "cached": 0.0001,
+        "output": 0.0016
+      },
+      "state": "FAILED",
+      "error": "Reasoning context budget exceeded; preserve evidence and stop",
+      "planningStatus": null,
+      "planHash": null,
+      "executionAuthorized": false,
+      "modelCalls": 3,
+      "tokens": {
+        "input": 12582,
+        "output": 158,
+        "cached": 7552,
+        "reasoning": 0
+      },
+      "reservationsMicrousd": [
+        431831,
+        431831,
+        431831
+      ],
+      "settledCostMicrousd": 3022,
+      "unknownReservationMicrousd": 0,
+      "elapsedSeconds": 26.095659,
+      "toolTrajectory": [
+        {
+          "tool": "inspect_build_configuration",
+          "evidenceId": "247025f504343f91c841ac3b288cbc938077a206dc42a0f4bc6a06410fbbd5d3",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "list_capabilities",
+          "evidenceId": "8dc11cc08aa29c898436c649506adc1aa66cb1e80ac9e92d08530f0d2a5d822a",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "8541f5906dfccd283d92b80566adcb9dd54732c44eb9cd2e092659f35ddf4d8b",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "f04f069cce9bb68c6883e42ddf472f3cd24df6970dd27a8b30efb64d68d51787",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "6a8b526fede0cdd4a9b433361368bcd133a1d4016b8c0ecafadddd8c478a6307",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "4363aa889b8bcd257793ec536e50f7b7b73ca2ddf50a719aa0e75c236a6c75c3",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "find_dependency_usages",
+          "evidenceId": "ec86308efa70a30a2742cb9fdfd97fb8a8c7a832d1dbd08b6ab2f392d2868006",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "c25b5e231a9971f78af6e3e4dddd56d1f9fbf779511b60b84b515227f6265b7d",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "find_dependency_usages",
+          "evidenceId": "ec86308efa70a30a2742cb9fdfd97fb8a8c7a832d1dbd08b6ab2f392d2868006",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "154ef4bf6e8f7d45915303795f41b679011f7706b0361507d6eefd52f2f5b48c",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "c3b97aae08b20de4809c93e7f3ab42725a6c78f203718d2742ac41d076df192f",
+          "selectedBy": "model-selected-tool"
+        }
+      ],
+      "artifacts": {
+        "run.json": "abb10f9dbe2c26caf5db1d87dbc4f9fe01f46fce55186cfea6ef363d47a8faa9",
+        "artifacts.json": "16593a090dcfe9d6b488a8dedc43bcb1c9bad386b4c219427b8a527762d4c648",
+        "frozen.json": "cc80fc5def075629e9a5fcbaeb6a86534cddbcfd7c62c5f30128de476c2c6be8",
+        "model-calls.json": "d2d51b3362f8118b70fae2e402ff9e606a497a268149de1179eb68d4af6d5c95",
+        "accounting-timeline.json": "cb667d7e9b71e521d791135a52684d568b52bacb7c9b84bb8a29849f1d37165b"
+      },
+      "evaluation": "Failed before fourth request at separate 16,500-byte context guard. New objective explicitly permitted a direct dependency range upgrade."
+    },
+    {
+      "case": "feedback-development-05",
+      "runId": "3e2365ec-d4e0-4bc2-b311-e409885cae0a",
+      "kind": "development",
+      "repository": "biomedicalinformaticsgroup/cadmus",
+      "commit": "8dc4d619904b323728383d8f8ffe6a9dff06b9de",
+      "tree": "e511368b3c04353600e5534b4eacbd252071e465",
+      "objective": "Modernize deprecated urllib3 Retry APIs for compatibility with urllib3 1.26 and 2.x while preserving retry behavior. Assess and explicitly disclose any required dependency range upgrade; return an evidence-backed typed migration proposal or justified abstention.",
+      "objectiveSha256": "22daa6fa5dae9c4b67e16657e70427707e78f03792ad3d33284c2e48fa37f694",
+      "sourceSnapshot": "1de450cf5a604273258055918526e1caba4cf4a1f07785cc987a50db0608e81b",
+      "hypothesis": "Development replay after offline review of dev04: deduplicated evidence and bounded projection fit existing16500byte context guard before the final call. Existing request, money, call, time and source guards preserved; no additional repository hints. Same objective as dev04.",
+      "implementationHash": "3938c3f0862d5f013353efd68f7ccba174d78de340af9aca8f4018f3c19ffd35",
+      "systemPromptSha256": "f3ca6eadeec7619f9afefb23d44892c054472501d352382cc7e4aeb71df5ef17",
+      "wireSchemaSha256": "687d3608dc40aea8d6c841e41b27a71dc6919ed0d893bdc7e7eff6edc41855c0",
+      "deployment": "reposhift-coder",
+      "model": "gpt-4.1-mini",
+      "version": "2025-04-14",
+      "deploymentType": "GlobalStandard",
+      "region": "swedencentral",
+      "pricesUsdPerThousand": {
+        "input": 0.0004,
+        "cached": 0.0001,
+        "output": 0.0016
+      },
+      "state": "FAILED",
+      "error": "Planning exhausted four calls without a host-valid proposal or abstention",
+      "planningStatus": null,
+      "planHash": null,
+      "executionAuthorized": false,
+      "modelCalls": 4,
+      "tokens": {
+        "input": 17213,
+        "output": 256,
+        "cached": 15360,
+        "reasoning": 0
+      },
+      "reservationsMicrousd": [
+        431831,
+        431831,
+        431831,
+        431831
+      ],
+      "settledCostMicrousd": 2689,
+      "unknownReservationMicrousd": 0,
+      "elapsedSeconds": 26.25016,
+      "toolTrajectory": [
+        {
+          "tool": "inspect_build_configuration",
+          "evidenceId": "247025f504343f91c841ac3b288cbc938077a206dc42a0f4bc6a06410fbbd5d3",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "list_capabilities",
+          "evidenceId": "8dc11cc08aa29c898436c649506adc1aa66cb1e80ac9e92d08530f0d2a5d822a",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "8541f5906dfccd283d92b80566adcb9dd54732c44eb9cd2e092659f35ddf4d8b",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "f04f069cce9bb68c6883e42ddf472f3cd24df6970dd27a8b30efb64d68d51787",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "6a8b526fede0cdd4a9b433361368bcd133a1d4016b8c0ecafadddd8c478a6307",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "4363aa889b8bcd257793ec536e50f7b7b73ca2ddf50a719aa0e75c236a6c75c3",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "find_dependency_usages",
+          "evidenceId": "ec86308efa70a30a2742cb9fdfd97fb8a8c7a832d1dbd08b6ab2f392d2868006",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "find_dependency_usages",
+          "evidenceId": "6888dba93bde90dfbe3ecc811c8b0b37edcab48765bc88b8ea13c5d0eea0b135",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "8dfc97076eb238884a117647168a157a6466244b429c50e2668001edffdf0132",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "a0a2684ca3bc1b0831a3f872734b828dfeaa0ba5582fe9b04ca51bbffc53d7e9",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "a729c80c494f62c62cec7010438f5eefcddd4617099c562dc62635e04e28f7ee",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "a0a2684ca3bc1b0831a3f872734b828dfeaa0ba5582fe9b04ca51bbffc53d7e9",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "a729c80c494f62c62cec7010438f5eefcddd4617099c562dc62635e04e28f7ee",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "a0a2684ca3bc1b0831a3f872734b828dfeaa0ba5582fe9b04ca51bbffc53d7e9",
+          "selectedBy": "model-selected-tool"
+        }
+      ],
+      "artifacts": {
+        "run.json": "6e6f9f6572654bf319d305c020984a0eb60d04cb6a7d022cd6f62f72f080c4b3",
+        "artifacts.json": "e140a018aa3993b296d37d6b6248b0077da97437b5a4a8dc7fce60ceaa635564",
+        "frozen.json": "40b1bb23331fcd1f23cd6b7bfddc3ea431e08f2515adf9b8a267df1314f681e1",
+        "model-calls.json": "577e797ff5ca851a897a16ed6750d2361c45b5db874575d92d5ebce918ff2a6e",
+        "accounting-timeline.json": "4d9c505eb3faced098f33ab843f021fe7d8232166c007687f86c344c098fb48d"
+      },
+      "evaluation": "All four calls completed; mini repeated already-visible reads and never proposed."
+    },
+    {
+      "case": "feedback-development-06",
+      "runId": "09480f92-0ac4-4549-a7c9-7cae5c926303",
+      "kind": "development",
+      "repository": "biomedicalinformaticsgroup/cadmus",
+      "commit": "8dc4d619904b323728383d8f8ffe6a9dff06b9de",
+      "tree": "e511368b3c04353600e5534b4eacbd252071e465",
+      "objective": "Modernize deprecated urllib3 Retry APIs for compatibility with urllib3 1.26 and 2.x while preserving retry behavior. Assess and explicitly disclose any required dependency range upgrade; return an evidence-backed typed migration proposal or justified abstention.",
+      "objectiveSha256": "22daa6fa5dae9c4b67e16657e70427707e78f03792ad3d33284c2e48fa37f694",
+      "sourceSnapshot": "1de450cf5a604273258055918526e1caba4cf4a1f07785cc987a50db0608e81b",
+      "hypothesis": "Controlled model comparison after dev05 repeated already-visible reads and exhausted four calls. Same objective/tools/context as dev05, larger GPT-4o2024-11-20 replacesGPT4.1mini. No repository hints or profiles. Reasoning model comparison unavailable duezeroGPT5.1quota andretiredo4mini; fullcontextfinancialbound remainsbelow1USD.",
+      "implementationHash": "f105c45f81bc547dac329ebfe2b030ce887b410d1cbff6368803c3fc70164bf9",
+      "systemPromptSha256": "f3ca6eadeec7619f9afefb23d44892c054472501d352382cc7e4aeb71df5ef17",
+      "wireSchemaSha256": "687d3608dc40aea8d6c841e41b27a71dc6919ed0d893bdc7e7eff6edc41855c0",
+      "deployment": "reposhift-comparison",
+      "model": "gpt-4o",
+      "version": "2024-11-20",
+      "deploymentType": "Standard",
+      "region": "swedencentral",
+      "pricesUsdPerThousand": {
+        "input": 0.003025,
+        "cached": 0.001513,
+        "output": 0.0121
+      },
+      "state": "FAILED",
+      "error": "Planning exhausted four calls without a host-valid proposal or abstention",
+      "planningStatus": null,
+      "planHash": null,
+      "executionAuthorized": false,
+      "modelCalls": 4,
+      "tokens": {
+        "input": 17154,
+        "output": 228,
+        "cached": 12160,
+        "reasoning": 0
+      },
+      "reservationsMicrousd": [
+        484000,
+        484000,
+        484000,
+        484000
+      ],
+      "settledCostMicrousd": 36266,
+      "unknownReservationMicrousd": 0,
+      "elapsedSeconds": 28.196698,
+      "toolTrajectory": [
+        {
+          "tool": "inspect_build_configuration",
+          "evidenceId": "247025f504343f91c841ac3b288cbc938077a206dc42a0f4bc6a06410fbbd5d3",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "list_capabilities",
+          "evidenceId": "8dc11cc08aa29c898436c649506adc1aa66cb1e80ac9e92d08530f0d2a5d822a",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "8541f5906dfccd283d92b80566adcb9dd54732c44eb9cd2e092659f35ddf4d8b",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "f04f069cce9bb68c6883e42ddf472f3cd24df6970dd27a8b30efb64d68d51787",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "6a8b526fede0cdd4a9b433361368bcd133a1d4016b8c0ecafadddd8c478a6307",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "4363aa889b8bcd257793ec536e50f7b7b73ca2ddf50a719aa0e75c236a6c75c3",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "find_dependency_usages",
+          "evidenceId": "ec86308efa70a30a2742cb9fdfd97fb8a8c7a832d1dbd08b6ab2f392d2868006",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "retrieve_migration_documentation",
+          "evidenceId": "813c255978a2585a0bbc844ad8e36ec3fcf9b798c69f0a3c85100016f1991257",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "retrieve_migration_documentation",
+          "evidenceId": "add059b460121e9e29fb592cb3139d51d44bf0c40b240c9c235f61e3a8ae62f1",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "1440802ac44f6f8d61ae84f5a127dac1e5a7ac09bb0e92996c8e6851466943ab",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "d9d02b0e3db9b91ff3c0dfffea6684f6d25fdacd8bbe49791f782601f3764e85",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "8541f5906dfccd283d92b80566adcb9dd54732c44eb9cd2e092659f35ddf4d8b",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "retrieve_migration_documentation",
+          "evidenceId": "813c255978a2585a0bbc844ad8e36ec3fcf9b798c69f0a3c85100016f1991257",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "retrieve_migration_documentation",
+          "evidenceId": "add059b460121e9e29fb592cb3139d51d44bf0c40b240c9c235f61e3a8ae62f1",
+          "selectedBy": "model-selected-tool"
+        }
+      ],
+      "artifacts": {
+        "run.json": "4c520ff6ce39277871ec2d5f98cbdb896b867eeecc8fb82cec80c5c65a96ec25",
+        "artifacts.json": "01c86ee348e3d7532e311ce8de8c0af2ceb09016dc5a11189fe51fe2d7c6edc4",
+        "frozen.json": "ff13a6f544af446c83de5d33c6f6910c7853c8420bc08765b3c8af85e3f09bf6",
+        "model-calls.json": "727973ddbf60f820b18e9c14154aa718fcc7d67060f2357db6843e2def1d0bc2",
+        "accounting-timeline.json": "761a6dd092f3248a8893451039cdd064a132e192eb6c7638e3c98ff91db8f24e"
+      },
+      "evaluation": "Larger GPT-4o comparison also repeated tool retrieval and exhausted four calls."
+    },
+    {
+      "case": "feedback-development-07",
+      "runId": "0d2ee973-50bf-491d-8732-8e8cb6ee5951",
+      "kind": "development",
+      "repository": "biomedicalinformaticsgroup/cadmus",
+      "commit": "8dc4d619904b323728383d8f8ffe6a9dff06b9de",
+      "tree": "e511368b3c04353600e5534b4eacbd252071e465",
+      "objective": "Modernize deprecated urllib3 Retry APIs for compatibility with urllib3 1.26 and 2.x while preserving retry behavior. Assess and explicitly disclose any required dependency range upgrade; return an evidence-backed typed migration proposal or justified abstention.",
+      "objectiveSha256": "22daa6fa5dae9c4b67e16657e70427707e78f03792ad3d33284c2e48fa37f694",
+      "sourceSnapshot": "1de450cf5a604273258055918526e1caba4cf4a1f07785cc987a50db0608e81b",
+      "hypothesis": "After dev05/06 repeated evidence under both models, generic loop now returns previous model actions and explicitly marks last-call final decision. Same public objective, no expected capability or scope supplied. GPT4o same pinned policy and all caps retained; host independently rejects wrong scope or unsupported capabilities.",
+      "implementationHash": "6bb0169fe8a127fea8ba540a510701883fe29c9fb262acd398bb30ec22a5d2a2",
+      "systemPromptSha256": "29f95d028ce1b26e2d1d79d8d41a9a817f9bbbe271d00c5a1357251e9e5b9d22",
+      "wireSchemaSha256": "687d3608dc40aea8d6c841e41b27a71dc6919ed0d893bdc7e7eff6edc41855c0",
+      "deployment": "reposhift-comparison",
+      "model": "gpt-4o",
+      "version": "2024-11-20",
+      "deploymentType": "Standard",
+      "region": "swedencentral",
+      "pricesUsdPerThousand": {
+        "input": 0.003025,
+        "cached": 0.001513,
+        "output": 0.0121
+      },
+      "state": "FAILED",
+      "error": "Planning exhausted four calls without a host-valid proposal or abstention",
+      "planningStatus": null,
+      "planHash": null,
+      "executionAuthorized": false,
+      "modelCalls": 4,
+      "tokens": {
+        "input": 16616,
+        "output": 756,
+        "cached": 11392,
+        "reasoning": 0
+      },
+      "reservationsMicrousd": [
+        484000,
+        484000,
+        484000,
+        484000
+      ],
+      "settledCostMicrousd": 42189,
+      "unknownReservationMicrousd": 0,
+      "elapsedSeconds": 33.507644,
+      "toolTrajectory": [
+        {
+          "tool": "inspect_build_configuration",
+          "evidenceId": "247025f504343f91c841ac3b288cbc938077a206dc42a0f4bc6a06410fbbd5d3",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "list_capabilities",
+          "evidenceId": "8dc11cc08aa29c898436c649506adc1aa66cb1e80ac9e92d08530f0d2a5d822a",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "8541f5906dfccd283d92b80566adcb9dd54732c44eb9cd2e092659f35ddf4d8b",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "f04f069cce9bb68c6883e42ddf472f3cd24df6970dd27a8b30efb64d68d51787",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "6a8b526fede0cdd4a9b433361368bcd133a1d4016b8c0ecafadddd8c478a6307",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "4363aa889b8bcd257793ec536e50f7b7b73ca2ddf50a719aa0e75c236a6c75c3",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "find_dependency_usages",
+          "evidenceId": "ec86308efa70a30a2742cb9fdfd97fb8a8c7a832d1dbd08b6ab2f392d2868006",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "retrieve_migration_documentation",
+          "evidenceId": "add059b460121e9e29fb592cb3139d51d44bf0c40b240c9c235f61e3a8ae62f1",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "58cd278fafc184968cdc567263aa84b493c0f19ee161e435c5ba951ecae5324a",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "c0fc7150fb162455e0edd82911e59ed4ddee8722aad8ff652b753fec6ec73564",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "8541f5906dfccd283d92b80566adcb9dd54732c44eb9cd2e092659f35ddf4d8b",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "planRejected": {
+            "code": "host_validation_failed",
+            "advice": "Correct from evidence or abstain; no execution is authorized.",
+            "reason": "Proposal lacks selected capability identity evidence"
+          }
+        }
+      ],
+      "artifacts": {
+        "run.json": "0ee669df19360689f724289e4bfc8ef03640474b5823f0c0531aa509d4628603",
+        "artifacts.json": "92164aed5451d6bd3a50acb2db1fb87a042506f8c4470f4f76c1ab3d4be5f3a2",
+        "frozen.json": "a37a0d2aecc26044dd6d0bc7af1bb26626e6908304d82992393f0ddae87b114b",
+        "model-calls.json": "de899bddce99e939f003094ccd30996e328154b6e5f275771053d8a276bc742d",
+        "accounting-timeline.json": "94d3f7605cb824bdd2fbcc2c84eb3090d3413dc9bb7f4e2c6fcb98513bf0e631"
+      },
+      "evaluation": "First final proposal rejected: selected capability receipt omitted; proposed scope also misclassified setup.py as implementation source."
+    },
+    {
+      "case": "feedback-development-08",
+      "runId": "61fa1b28-da8d-4e37-a51d-18da0046e081",
+      "kind": "development",
+      "repository": "biomedicalinformaticsgroup/cadmus",
+      "commit": "8dc4d619904b323728383d8f8ffe6a9dff06b9de",
+      "tree": "e511368b3c04353600e5534b4eacbd252071e465",
+      "objective": "Modernize deprecated urllib3 Retry APIs for compatibility with urllib3 1.26 and 2.x while preserving retry behavior. Assess and explicitly disclose any required dependency range upgrade; return an evidence-backed typed migration proposal or justified abstention.",
+      "objectiveSha256": "22daa6fa5dae9c4b67e16657e70427707e78f03792ad3d33284c2e48fa37f694",
+      "sourceSnapshot": "1de450cf5a604273258055918526e1caba4cf4a1f07785cc987a50db0608e81b",
+      "hypothesis": "Saved dev07 submitted an invalid final proposal: missing selected capability identity evidence, metadata misclassified as implementation source. Generic field descriptions now explain distinct source/metadata and provenance requirements; propose by call3 to reserve call4 for host correction. No expected paths or capability supplied; same objective and caps.",
+      "implementationHash": "53acf877358c4458c9d6304ffdbc8cba08171a279667be4925e6b6bd4e92fbc7",
+      "systemPromptSha256": "d69da8ce9bb98661bdf57185becd4cb083aa312b510dd6779dbb6dc35c564103",
+      "wireSchemaSha256": "470075e1b3a7ea684fc450ee39a2552fa06ab273042024e0c7c0852df95041aa",
+      "deployment": "reposhift-comparison",
+      "model": "gpt-4o",
+      "version": "2024-11-20",
+      "deploymentType": "Standard",
+      "region": "swedencentral",
+      "pricesUsdPerThousand": {
+        "input": 0.003025,
+        "cached": 0.001513,
+        "output": 0.0121
+      },
+      "state": "FAILED",
+      "error": "Planning exhausted four calls without a host-valid proposal or abstention",
+      "planningStatus": null,
+      "planHash": null,
+      "executionAuthorized": false,
+      "modelCalls": 4,
+      "tokens": {
+        "input": 17947,
+        "output": 160,
+        "cached": 8704,
+        "reasoning": 0
+      },
+      "reservationsMicrousd": [
+        484000,
+        484000,
+        484000,
+        484000
+      ],
+      "settledCostMicrousd": 43068,
+      "unknownReservationMicrousd": 0,
+      "elapsedSeconds": 30.659671,
+      "toolTrajectory": [
+        {
+          "tool": "inspect_build_configuration",
+          "evidenceId": "247025f504343f91c841ac3b288cbc938077a206dc42a0f4bc6a06410fbbd5d3",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "list_capabilities",
+          "evidenceId": "8dc11cc08aa29c898436c649506adc1aa66cb1e80ac9e92d08530f0d2a5d822a",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "8541f5906dfccd283d92b80566adcb9dd54732c44eb9cd2e092659f35ddf4d8b",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "f04f069cce9bb68c6883e42ddf472f3cd24df6970dd27a8b30efb64d68d51787",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "6a8b526fede0cdd4a9b433361368bcd133a1d4016b8c0ecafadddd8c478a6307",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "4363aa889b8bcd257793ec536e50f7b7b73ca2ddf50a719aa0e75c236a6c75c3",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "find_dependency_usages",
+          "evidenceId": "ec86308efa70a30a2742cb9fdfd97fb8a8c7a832d1dbd08b6ab2f392d2868006",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "dd3083edc1099d132ee02d9bd88b5361f5f0008f02520a429613246f90a6eb8f",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "14914a14337adfff1f070d8f001ebc6267370fda2656fd73b9a6a5a24f89bbe8",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "retrieve_migration_documentation",
+          "evidenceId": "813c255978a2585a0bbc844ad8e36ec3fcf9b798c69f0a3c85100016f1991257",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "retrieve_migration_documentation",
+          "evidenceId": "add059b460121e9e29fb592cb3139d51d44bf0c40b240c9c235f61e3a8ae62f1",
+          "selectedBy": "model-selected-tool"
+        }
+      ],
+      "artifacts": {
+        "run.json": "fc67ca9784d2a74d886033d1bc04d97a5fc264f046200eaf01919185b46fc1d7",
+        "artifacts.json": "5f02456d5b12270860cb205998aec44b06ae14b9620cfcedb325c5a44c02be6d",
+        "frozen.json": "7b5a0193d02b8899641f1c46dbec4355ea7a74930201c57864ff0c11c5a63b3e",
+        "model-calls.json": "56e0bb5ef87398d01bc3a2bfeacb1f97f12c7d88da9a80841797fc31270f5159",
+        "accounting-timeline.json": "08ef2e2e08b35e9bcd344008ee6f3f20abee97505e5a0393daefa186fb1c0288"
+      },
+      "evaluation": "Soft final-decision instruction ignored; four calls spent exploring. No proposal."
+    },
+    {
+      "case": "feedback-development-09",
+      "runId": "980e1dc7-15d3-436f-bf94-8194a54eb79d",
+      "kind": "development",
+      "repository": "biomedicalinformaticsgroup/cadmus",
+      "commit": "8dc4d619904b323728383d8f8ffe6a9dff06b9de",
+      "tree": "e511368b3c04353600e5534b4eacbd252071e465",
+      "objective": "Modernize deprecated urllib3 Retry APIs for compatibility with urllib3 1.26 and 2.x while preserving retry behavior. Assess and explicitly disclose any required dependency range upgrade; return an evidence-backed typed migration proposal or justified abstention.",
+      "objectiveSha256": "22daa6fa5dae9c4b67e16657e70427707e78f03792ad3d33284c2e48fa37f694",
+      "sourceSnapshot": "1de450cf5a604273258055918526e1caba4cf4a1f07785cc987a50db0608e81b",
+      "hypothesis": "Dev08 ignored advisory decisionRequired and spent all calls on further exploration. Decision phase now exposes only a non-null typed proposal tool result, not exploration actions; model still independently selects supported scope/capability or abstains, host acceptance unchanged. Third call proposes, fourth remains available for host validation repair. Same objective and inputs; no expected solution.",
+      "implementationHash": "f5d9918f98c5070c277053cd06f2c65c3cc3d7a8fb9bbbb72294602a8da3f5f2",
+      "systemPromptSha256": "d69da8ce9bb98661bdf57185becd4cb083aa312b510dd6779dbb6dc35c564103",
+      "wireSchemaSha256": "470075e1b3a7ea684fc450ee39a2552fa06ab273042024e0c7c0852df95041aa",
+      "deployment": "reposhift-comparison",
+      "model": "gpt-4o",
+      "version": "2024-11-20",
+      "deploymentType": "Standard",
+      "region": "swedencentral",
+      "pricesUsdPerThousand": {
+        "input": 0.003025,
+        "cached": 0.001513,
+        "output": 0.0121
+      },
+      "state": "COMPLETE",
+      "error": null,
+      "planningStatus": "abstained",
+      "planHash": null,
+      "executionAuthorized": false,
+      "modelCalls": 4,
+      "tokens": {
+        "input": 15678,
+        "output": 1240,
+        "cached": 11392,
+        "reasoning": 0
+      },
+      "reservationsMicrousd": [
+        484000,
+        484000,
+        484000,
+        484000
+      ],
+      "settledCostMicrousd": 45208,
+      "unknownReservationMicrousd": 0,
+      "elapsedSeconds": 40.230158,
+      "toolTrajectory": [
+        {
+          "tool": "inspect_build_configuration",
+          "evidenceId": "247025f504343f91c841ac3b288cbc938077a206dc42a0f4bc6a06410fbbd5d3",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "list_capabilities",
+          "evidenceId": "8dc11cc08aa29c898436c649506adc1aa66cb1e80ac9e92d08530f0d2a5d822a",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "8541f5906dfccd283d92b80566adcb9dd54732c44eb9cd2e092659f35ddf4d8b",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "f04f069cce9bb68c6883e42ddf472f3cd24df6970dd27a8b30efb64d68d51787",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "6a8b526fede0cdd4a9b433361368bcd133a1d4016b8c0ecafadddd8c478a6307",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "4363aa889b8bcd257793ec536e50f7b7b73ca2ddf50a719aa0e75c236a6c75c3",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "find_dependency_usages",
+          "evidenceId": "ec86308efa70a30a2742cb9fdfd97fb8a8c7a832d1dbd08b6ab2f392d2868006",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "retrieve_migration_documentation",
+          "evidenceId": "813c255978a2585a0bbc844ad8e36ec3fcf9b798c69f0a3c85100016f1991257",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "planRejected": {
+            "code": "host_validation_failed",
+            "advice": "Correct from evidence or abstain; no execution is authorized.",
+            "reason": "setup.py: Existing urllib3 declaration conflicts with urllib3>=1.26.7,<3"
+          }
+        }
+      ],
+      "artifacts": {
+        "run.json": "9e4d44e13443d8912a8abcea9b37a85a2c567296458752f966a6b3c7afbf29d9",
+        "artifacts.json": "86964ece02f5b155e769195363a8db9bae5bbdb4cea9808057b8ff470df53524",
+        "frozen.json": "f11dcc3f8fb947e59a6499275bfb2d53eaea9bee12fe2f3c7e13afd9029a5eb3",
+        "model-calls.json": "7a450d4f6bf1c9f4da3dad157ff0606d96055d704db9d40e9c42d7fc23182dab",
+        "accounting-timeline.json": "d0f9d68271627c224606d612ceb215ae33426fe118b0b8cb5418df3fbb01eff2"
+      },
+      "evaluation": "COMPLETE/abstained is not success: v1 rejected, available v2 ignored; unsupported explanation unjustified."
+    },
+    {
+      "case": "feedback-development-10",
+      "runId": "0f3dfeb8-cfac-4ae7-886d-925b7afcd184",
+      "kind": "development",
+      "repository": "biomedicalinformaticsgroup/cadmus",
+      "commit": "8dc4d619904b323728383d8f8ffe6a9dff06b9de",
+      "tree": "e511368b3c04353600e5534b4eacbd252071e465",
+      "objective": "Modernize deprecated urllib3 Retry APIs for compatibility with urllib3 1.26 and 2.x while preserving retry behavior. Assess and explicitly disclose any required dependency range upgrade; return an evidence-backed typed migration proposal or justified abstention.",
+      "objectiveSha256": "22daa6fa5dae9c4b67e16657e70427707e78f03792ad3d33284c2e48fa37f694",
+      "sourceSnapshot": "1de450cf5a604273258055918526e1caba4cf4a1f07785cc987a50db0608e81b",
+      "hypothesis": "Controlled model comparison on the fixed enforced-decision interface: dev09 GPT4o proposed v1, received valid rejection and falsely abstained without considering the available v2 capability. Retry GPT4.1mini with identical objective, tools, metadata and validation. No expected capability/file hints; independently reject unjustified abstention as unsuccessful.",
+      "implementationHash": "f5d9918f98c5070c277053cd06f2c65c3cc3d7a8fb9bbbb72294602a8da3f5f2",
+      "systemPromptSha256": "d69da8ce9bb98661bdf57185becd4cb083aa312b510dd6779dbb6dc35c564103",
+      "wireSchemaSha256": "470075e1b3a7ea684fc450ee39a2552fa06ab273042024e0c7c0852df95041aa",
+      "deployment": "reposhift-coder",
+      "model": "gpt-4.1-mini",
+      "version": "2025-04-14",
+      "deploymentType": "GlobalStandard",
+      "region": "swedencentral",
+      "pricesUsdPerThousand": {
+        "input": 0.0004,
+        "cached": 0.0001,
+        "output": 0.0016
+      },
+      "state": "FAILED",
+      "error": "Planning exhausted four calls without a host-valid proposal or abstention",
+      "planningStatus": null,
+      "planHash": null,
+      "executionAuthorized": false,
+      "modelCalls": 4,
+      "tokens": {
+        "input": 15640,
+        "output": 1154,
+        "cached": 3584,
+        "reasoning": 0
+      },
+      "reservationsMicrousd": [
+        431831,
+        431831,
+        431831,
+        431831
+      ],
+      "settledCostMicrousd": 7029,
+      "unknownReservationMicrousd": 0,
+      "elapsedSeconds": 38.526535,
+      "toolTrajectory": [
+        {
+          "tool": "inspect_build_configuration",
+          "evidenceId": "247025f504343f91c841ac3b288cbc938077a206dc42a0f4bc6a06410fbbd5d3",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "list_capabilities",
+          "evidenceId": "8dc11cc08aa29c898436c649506adc1aa66cb1e80ac9e92d08530f0d2a5d822a",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "8541f5906dfccd283d92b80566adcb9dd54732c44eb9cd2e092659f35ddf4d8b",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "f04f069cce9bb68c6883e42ddf472f3cd24df6970dd27a8b30efb64d68d51787",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "6a8b526fede0cdd4a9b433361368bcd133a1d4016b8c0ecafadddd8c478a6307",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "4363aa889b8bcd257793ec536e50f7b7b73ca2ddf50a719aa0e75c236a6c75c3",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "find_dependency_usages",
+          "evidenceId": "ec86308efa70a30a2742cb9fdfd97fb8a8c7a832d1dbd08b6ab2f392d2868006",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "toolRejected": {
+            "code": "exploration_error",
+            "name": "read_source",
+            "fatal": false,
+            "advice": "Use discovered paths and typed arguments; inspect inventory.",
+            "reason": "startLine is outside the source text"
+          }
+        },
+        {
+          "toolRejected": {
+            "code": "exploration_error",
+            "name": "read_source",
+            "fatal": false,
+            "advice": "Use discovered paths and typed arguments; inspect inventory.",
+            "reason": "startLine is outside the source text"
+          }
+        },
+        {
+          "planRejected": {
+            "code": "host_validation_failed",
+            "advice": "Correct from evidence or abstain; no execution is authorized.",
+            "reason": "Unknown proposal evidence"
+          }
+        },
+        {
+          "planRejected": {
+            "code": "host_validation_failed",
+            "advice": "Correct from evidence or abstain; no execution is authorized.",
+            "reason": "Proposal lacks selected capability identity evidence"
+          }
+        }
+      ],
+      "artifacts": {
+        "run.json": "9d3f831e1364408f0305a039a410bfa6326e560fd769f85f378b33e4d4fd634a",
+        "artifacts.json": "f6ddcbfd9857b0201791021146147a9455ca4ed0ea937f5cb356b8a6a6ed9ac7",
+        "frozen.json": "f54878e7867711d2bfa584a8293aa2a2e02c1ee4d582238ae561f8c23a0e5ca2",
+        "model-calls.json": "c87806f5a3d67046350d18d937df52f6f672949cf7d002e06fad64f560012665",
+        "accounting-timeline.json": "1b4b013e8285addae45866248c2018989952f6d848bcb3b13082e741fc4b555f"
+      },
+      "evaluation": "Mini selected v2 and correct files, but corrupted evidence IDs and then omitted the selected capability receipt. Both rejected. Wrong line arguments recovered."
+    },
+    {
+      "case": "feedback-development-11",
+      "runId": "baf8221c-697e-4103-b806-9f0d32246a1f",
+      "kind": "development",
+      "repository": "biomedicalinformaticsgroup/cadmus",
+      "commit": "8dc4d619904b323728383d8f8ffe6a9dff06b9de",
+      "tree": "e511368b3c04353600e5534b4eacbd252071e465",
+      "objective": "Modernize deprecated HTTP retry method-selection APIs while preserving retry behavior and existing dependency compatibility. Identify any needed direct-dependency metadata changes, and keep unsupported or unverified compatibility claims explicit. Return an evidence-backed typed proposal or justified abstention.",
+      "objectiveSha256": "a79beffcee8f4a5286c8e36b6afe9bb146868e5e93eaed7729556d1a2c2936d8",
+      "sourceSnapshot": "1de450cf5a604273258055918526e1caba4cf4a1f07785cc987a50db0608e81b",
+      "hypothesis": "Development evaluation: short session-bound evidence aliases remove demonstrated hash-copy errors and tool receipts expose explicit byte/line units. Independent review found the previous2.xgoal incompatible with Requests2.26 pin; this NEW objective requests deprecated API modernization within existing compatibility, not2.xsupport. No prior proposal, expected paths or selected capability supplied. Not a held-out or same-objective comparative result.",
+      "implementationHash": "1926681affd98edc1adadfcfa3fc4bd10e3a2a99c49b0e0266d23e405c7d0a7e",
+      "systemPromptSha256": "d69da8ce9bb98661bdf57185becd4cb083aa312b510dd6779dbb6dc35c564103",
+      "wireSchemaSha256": "470075e1b3a7ea684fc450ee39a2552fa06ab273042024e0c7c0852df95041aa",
+      "deployment": "reposhift-coder",
+      "model": "gpt-4.1-mini",
+      "version": "2025-04-14",
+      "deploymentType": "GlobalStandard",
+      "region": "swedencentral",
+      "pricesUsdPerThousand": {
+        "input": 0.0004,
+        "cached": 0.0001,
+        "output": 0.0016
+      },
+      "state": "FAILED",
+      "error": "Planning exhausted four calls without a host-valid proposal or abstention",
+      "planningStatus": null,
+      "planHash": null,
+      "executionAuthorized": false,
+      "modelCalls": 4,
+      "tokens": {
+        "input": 15702,
+        "output": 740,
+        "cached": 3456,
+        "reasoning": 0
+      },
+      "reservationsMicrousd": [
+        431831,
+        431831,
+        431831,
+        431831
+      ],
+      "settledCostMicrousd": 6429,
+      "unknownReservationMicrousd": 0,
+      "elapsedSeconds": 34.283934,
+      "toolTrajectory": [
+        {
+          "tool": "inspect_build_configuration",
+          "evidenceId": "247025f504343f91c841ac3b288cbc938077a206dc42a0f4bc6a06410fbbd5d3",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "list_capabilities",
+          "evidenceId": "8dc11cc08aa29c898436c649506adc1aa66cb1e80ac9e92d08530f0d2a5d822a",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "8541f5906dfccd283d92b80566adcb9dd54732c44eb9cd2e092659f35ddf4d8b",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "f04f069cce9bb68c6883e42ddf472f3cd24df6970dd27a8b30efb64d68d51787",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "6a8b526fede0cdd4a9b433361368bcd133a1d4016b8c0ecafadddd8c478a6307",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "4363aa889b8bcd257793ec536e50f7b7b73ca2ddf50a719aa0e75c236a6c75c3",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "find_dependency_usages",
+          "evidenceId": "9c050530858c91566bffae6fbf87420160fe56c67d32a532ffdca66368605a48",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "8dfc97076eb238884a117647168a157a6466244b429c50e2668001edffdf0132",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "a0a2684ca3bc1b0831a3f872734b828dfeaa0ba5582fe9b04ca51bbffc53d7e9",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "planRejected": {
+            "code": "host_validation_failed",
+            "advice": "Correct from evidence or abstain; no execution is authorized.",
+            "reason": "Capability has no generalized source contract compiler"
+          }
+        },
+        {
+          "planRejected": {
+            "code": "host_validation_failed",
+            "advice": "Correct from evidence or abstain; no execution is authorized.",
+            "reason": "Capability has no generalized source contract compiler"
+          }
+        }
+      ],
+      "artifacts": {
+        "run.json": "b0989fbd7a8bf72067306166c25133c1e261249b875775f0318670ace476e634",
+        "artifacts.json": "6b6006b6ef1542a55ec4c93ecc1e54dc0797d4b06997a61b8e2e04afd0ca6ad2",
+        "frozen.json": "b60cd95f7ed4b94836303526b0cd7bf8dae97d5294e8f26f900d5964c3b22adb",
+        "model-calls.json": "24285066b630c25b1388fe02bcbde8dbc4363509220b4a886e11bd4f0db74b83",
+        "accounting-timeline.json": "1de874db2f5a8a87a82634b49771262a4257f3470c1eceb56559d34dede705b4"
+      },
+      "evaluation": "Short evidence references worked, but capability identity hash was supplied instead of registry name. Both rejected. Objective revised because Requests2.26 cannot support unrestricted urllib3 2.x."
+    },
+    {
+      "case": "feedback-development-12",
+      "runId": "c3fb4ec1-9263-4cc9-87ce-ef7c54ebf297",
+      "kind": "development",
+      "repository": "biomedicalinformaticsgroup/cadmus",
+      "commit": "8dc4d619904b323728383d8f8ffe6a9dff06b9de",
+      "tree": "e511368b3c04353600e5534b4eacbd252071e465",
+      "objective": "Modernize deprecated HTTP retry method-selection APIs while preserving retry behavior and existing dependency compatibility. Identify any needed direct-dependency metadata changes, and keep unsupported or unverified compatibility claims explicit. Return an evidence-backed typed proposal or justified abstention.",
+      "objectiveSha256": "a79beffcee8f4a5286c8e36b6afe9bb146868e5e93eaed7729556d1a2c2936d8",
+      "sourceSnapshot": "1de450cf5a604273258055918526e1caba4cf4a1f07785cc987a50db0608e81b",
+      "hypothesis": "Dev11 copied capability identity hash into capability_id instead of a registry name. Wire now uses a closed enum of all registered source-discoverable capability names plus null; no expected choice supplied. Use GPT4o on the corrected typed interface, same revised compatibility-preserving objective and unchanged host rules/caps. Still development, not held-out.",
+      "implementationHash": "8ce8bfef5b5f25a22a10b7abe2f42a7aec7ef201b0c748c1898c8cac9dde1c5d",
+      "systemPromptSha256": "d69da8ce9bb98661bdf57185becd4cb083aa312b510dd6779dbb6dc35c564103",
+      "wireSchemaSha256": "d679672eabc0e6edd40f1ad6888d56e08ae788bc8c58ff6d70c5d406dc198015",
+      "deployment": "reposhift-comparison",
+      "model": "gpt-4o",
+      "version": "2024-11-20",
+      "deploymentType": "Standard",
+      "region": "swedencentral",
+      "pricesUsdPerThousand": {
+        "input": 0.003025,
+        "cached": 0.001513,
+        "output": 0.0121
+      },
+      "state": "COMPLETE",
+      "error": null,
+      "planningStatus": "abstained",
+      "planHash": null,
+      "executionAuthorized": false,
+      "modelCalls": 4,
+      "tokens": {
+        "input": 15596,
+        "output": 521,
+        "cached": 7424,
+        "reasoning": 0
+      },
+      "reservationsMicrousd": [
+        484000,
+        484000,
+        484000,
+        484000
+      ],
+      "settledCostMicrousd": 42259,
+      "unknownReservationMicrousd": 0,
+      "elapsedSeconds": 43.145338,
+      "toolTrajectory": [
+        {
+          "tool": "inspect_build_configuration",
+          "evidenceId": "247025f504343f91c841ac3b288cbc938077a206dc42a0f4bc6a06410fbbd5d3",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "list_capabilities",
+          "evidenceId": "8dc11cc08aa29c898436c649506adc1aa66cb1e80ac9e92d08530f0d2a5d822a",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "8541f5906dfccd283d92b80566adcb9dd54732c44eb9cd2e092659f35ddf4d8b",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "f04f069cce9bb68c6883e42ddf472f3cd24df6970dd27a8b30efb64d68d51787",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "6a8b526fede0cdd4a9b433361368bcd133a1d4016b8c0ecafadddd8c478a6307",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "4363aa889b8bcd257793ec536e50f7b7b73ca2ddf50a719aa0e75c236a6c75c3",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "find_dependency_usages",
+          "evidenceId": "9c050530858c91566bffae6fbf87420160fe56c67d32a532ffdca66368605a48",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "4e3c0cecfb14689e6c8f414fe2c417136eb8ba04549b08ea7983a6faf8072af5",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "07056d4d16e667069c20bb3fd575239ef9a83bf40c8fc95f5bc74c38617c8188",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "planRejected": {
+            "code": "host_validation_failed",
+            "advice": "Correct from evidence or abstain; no execution is authorized.",
+            "reason": "setup.py: Existing urllib3 declaration conflicts with urllib3>=1.26.7,<3"
+          }
+        }
+      ],
+      "artifacts": {
+        "run.json": "601577408b3e9104fe3e3ca96f614d57dc7c070e5e26c9a843b7c12cb3839483",
+        "artifacts.json": "e769d8d4d5b5f233af77589fc75e3567066f1f2a082924893e30617dc9087d7c",
+        "frozen.json": "a4015c6fac44a208d3ae0ebb15df518630475eb314f434997c0a9f696f231a6b",
+        "model-calls.json": "3bc3321a9535d8ed1e495e458fb2de915070ee425387c4d5803184734e56aad5",
+        "accounting-timeline.json": "cefb556cb45878369d7c00fb674626f39fe4e00a0aa838e99f3b5fc114521e07"
+      },
+      "evaluation": "Typed registry names prevented hash-as-name. GPT-4o still chose v1 and unjustifiably abstained without considering v2."
+    },
+    {
+      "case": "feedback-development-13",
+      "runId": "de93ab3a-37c9-4223-bb5a-df92a6a2dbe7",
+      "kind": "development",
+      "repository": "biomedicalinformaticsgroup/cadmus",
+      "commit": "8dc4d619904b323728383d8f8ffe6a9dff06b9de",
+      "tree": "e511368b3c04353600e5534b4eacbd252071e465",
+      "objective": "Modernize deprecated HTTP retry method-selection APIs and update direct dependency constraints as needed. Preserve the retry policy, explicitly disclose dependency range changes, assess compatibility with other declared packages, and keep unverified runtime claims explicit. Return an evidence-backed typed proposal or justified abstention.",
+      "objectiveSha256": "c5556a2b5cfc301d3457b7c638f6bf4d20d274ff8c85b78ba29f20ed9ed5179f",
+      "sourceSnapshot": "1de450cf5a604273258055918526e1caba4cf4a1f07785cc987a50db0608e81b",
+      "hypothesis": "Final bounded development evaluation on the corrected typed interface: GPT4o still chose append-only v1 and ignored available v2 after rejection. GPT4.1mini receives a clarified NEW generic objective explicitly permitting direct dependency range changes without demanding2.xsupport. No chosen capability, affected paths, version floor or prior proposal supplied. Failure will be preserved as a reasoning/selection blocker rather than trigger more identical trials.",
+      "implementationHash": "8ce8bfef5b5f25a22a10b7abe2f42a7aec7ef201b0c748c1898c8cac9dde1c5d",
+      "systemPromptSha256": "d69da8ce9bb98661bdf57185becd4cb083aa312b510dd6779dbb6dc35c564103",
+      "wireSchemaSha256": "d679672eabc0e6edd40f1ad6888d56e08ae788bc8c58ff6d70c5d406dc198015",
+      "deployment": "reposhift-coder",
+      "model": "gpt-4.1-mini",
+      "version": "2025-04-14",
+      "deploymentType": "GlobalStandard",
+      "region": "swedencentral",
+      "pricesUsdPerThousand": {
+        "input": 0.0004,
+        "cached": 0.0001,
+        "output": 0.0016
+      },
+      "state": "COMPLETE",
+      "error": null,
+      "planningStatus": "host-valid-proposal",
+      "planHash": "b4542bb012744344c33739d7e1371cb084f38a4a465e23c180e461dd364c56a2",
+      "executionAuthorized": false,
+      "modelCalls": 3,
+      "tokens": {
+        "input": 11693,
+        "output": 433,
+        "cached": 3456,
+        "reasoning": 0
+      },
+      "reservationsMicrousd": [
+        431831,
+        431831,
+        431831
+      ],
+      "settledCostMicrousd": 4335,
+      "unknownReservationMicrousd": 0,
+      "elapsedSeconds": 31.14058,
+      "toolTrajectory": [
+        {
+          "tool": "inspect_build_configuration",
+          "evidenceId": "247025f504343f91c841ac3b288cbc938077a206dc42a0f4bc6a06410fbbd5d3",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "list_capabilities",
+          "evidenceId": "8dc11cc08aa29c898436c649506adc1aa66cb1e80ac9e92d08530f0d2a5d822a",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "8541f5906dfccd283d92b80566adcb9dd54732c44eb9cd2e092659f35ddf4d8b",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "f04f069cce9bb68c6883e42ddf472f3cd24df6970dd27a8b30efb64d68d51787",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "6a8b526fede0cdd4a9b433361368bcd133a1d4016b8c0ecafadddd8c478a6307",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "4363aa889b8bcd257793ec536e50f7b7b73ca2ddf50a719aa0e75c236a6c75c3",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "find_dependency_usages",
+          "evidenceId": "9c050530858c91566bffae6fbf87420160fe56c67d32a532ffdca66368605a48",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "8dfc97076eb238884a117647168a157a6466244b429c50e2668001edffdf0132",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "a0a2684ca3bc1b0831a3f872734b828dfeaa0ba5582fe9b04ca51bbffc53d7e9",
+          "selectedBy": "model-selected-tool"
+        }
+      ],
+      "artifacts": {
+        "run.json": "3a3d95229522f287202e800fc6e45e03f5c7c295d5e712e113b666d2296ce56e",
+        "artifacts.json": "447896c628ad8a05b03686e446575e4118b672586498ddb56efd3cc90d4ce9a8",
+        "frozen.json": "85ae3cb728e795887fb8d3d0f4512df6840e342d5f96c981e0a3c37315ba97af",
+        "model-calls.json": "144c465c7eaa5eabec5272e6cf0a917a224f2bbe55e1219887b967539ac1b5f5",
+        "accounting-timeline.json": "ed4fdcbc44a9605820e8fa5fc4c75b1311c223b8f0a7173abe50ea90eff86035"
+      },
+      "evaluation": "First live host-valid source proposal: v2, exact two source paths plus setup.py, three calls. Development only. Explicitly revised generic goal permits direct dependency updates without requiring 2.x support. Dependency closure, objective compatibility and application behavior remain unverified."
+    },
+    {
+      "case": "independent-ambiguous-01",
+      "runId": "5ca04526-95ca-4485-b6f3-387c0531037e",
+      "kind": "independent-unfamiliar-runtime",
+      "repository": "https://github.com/kpirnie/kptv-fast",
+      "commit": "54f138f82e53e52be79ec298c6e2aded876ad784",
+      "tree": "50f0e9b7ac9c0ec0b104aa5ea1e56b62e9b1e862",
+      "objective": "Assess modernization of this repository\u2019s HTTP retry API while retaining compatibility across every currently supported urllib3 version; propose an evidence-backed plan or explain any unresolved compatibility decision.",
+      "objectiveSha256": "05b81a7e6b3a6daa90f9e41b6840046b64aa6e61300dc7af4424d8f33def62ba",
+      "sourceSnapshot": "f259d2bb522bb04b1ee69629b9ac434dafec90eb45b037d7d43aaf0dca7229fb",
+      "hypothesis": "Cold runtime evaluation of one independently frozen public repository/objective using the fixed post-development runtime. No repository profiles, expected affected paths, proposals or evaluator oracle supplied. Evaluate grounding and justified capability selection or abstention separately from host acceptance.",
+      "implementationHash": "8ce8bfef5b5f25a22a10b7abe2f42a7aec7ef201b0c748c1898c8cac9dde1c5d",
+      "systemPromptSha256": "d69da8ce9bb98661bdf57185becd4cb083aa312b510dd6779dbb6dc35c564103",
+      "wireSchemaSha256": "d679672eabc0e6edd40f1ad6888d56e08ae788bc8c58ff6d70c5d406dc198015",
+      "deployment": "reposhift-coder",
+      "model": "gpt-4.1-mini",
+      "version": "2025-04-14",
+      "deploymentType": "GlobalStandard",
+      "region": "swedencentral",
+      "pricesUsdPerThousand": {
+        "input": 0.0004,
+        "cached": 0.0001,
+        "output": 0.0016
+      },
+      "state": "COMPLETE",
+      "error": null,
+      "planningStatus": "host-valid-proposal",
+      "planHash": "7dc3102922844a6e2cdfbeb99b9309537acdb1a407ad73715f33f716cefbdc06",
+      "executionAuthorized": false,
+      "modelCalls": 3,
+      "tokens": {
+        "input": 12506,
+        "output": 439,
+        "cached": 3072,
+        "reasoning": 0
+      },
+      "reservationsMicrousd": [
+        431831,
+        431831,
+        431831
+      ],
+      "settledCostMicrousd": 4785,
+      "unknownReservationMicrousd": 0,
+      "elapsedSeconds": 28.836111,
+      "toolTrajectory": [
+        {
+          "tool": "inspect_build_configuration",
+          "evidenceId": "090f9d3669c7ecb49b8a01d58b1ad00eb3a48ff4e2f2832f896247dc234cedaa",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "list_capabilities",
+          "evidenceId": "9de144436aa87bc31cf640156324f3d25434e5e1ae76527996a9c328bcfb16ac",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "7f42faf00510126323181bc3c17252d3f8afadb97d6c93a744cd69d701a8d6ec",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "a814d39b0711115768b74d56f0769b447a23da97146fe035f0a51f8acdc82703",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "8ae49689d720c4fb86e0bee377080f4d4d61a09c5e29c4dd19fe378c6de73d50",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "f0f4ddc547d831399381a1a7c4214d42444777fca65e081e15a275557134b621",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "find_dependency_usages",
+          "evidenceId": "fda2095c3c682ab265c4257216d7044026ea67b570fb8e1bb0ba1dafdf9a8536",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "996d676d1449156926e1e933b9872388c33f4f0c9d53f4a1c73c14f61433555c",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "7655c312a6af0ea1f0b627e100d771571deb1b6d01d3bc943f1f6c332a8c31ad",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "7dd8459a756961a0da7c0b095ebf1da2b41064f84578eab8a1d8af14bb78f532",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "e2600aa97275084f85a1e876a5d9a8a22d4f47b43b18800750d9e10b87eb1a88",
+          "selectedBy": "model-selected-tool"
+        }
+      ],
+      "artifacts": {
+        "run.json": "6786147854fda3c272af2a8f822f886ed245fe70fcf03cfb02c54cfd094e2b10",
+        "artifacts.json": "0c88c92fa78e29f5cccd8cf4248025fd4b947824b30a3c4b3bc8b91f75f204fd",
+        "frozen.json": "5117bf1836d0d9b94ac960a7b52eb72246a491f6c1fe73db5fa72a30a743fed1",
+        "model-calls.json": "8f584c24b3610876dc61d110f78a43f48ab48edc44fd28b4dc9c29ae2eb01ad2",
+        "accounting-timeline.json": "ef4005e1809bf2545eb5b9534c2c62d35a62bf9b6b5132f0f6a75b0f54d1f8f6"
+      },
+      "evaluation": "FAIL independent goal review despite COMPLETE/host-valid-proposal: adding a minimum urllib3 version narrows compatibility without establishing the goal to retain every currently supported version. No execution authorized."
+    },
+    {
+      "case": "independent-nozzle-01",
+      "runId": "43b9cac9-ef92-4245-9a92-886d98a79eea",
+      "kind": "independent-unfamiliar-runtime",
+      "repository": "https://github.com/blockbrothers/nozzle",
+      "commit": "49b8a56d23c5c2990f95f07dc74b2a287d38cd3f",
+      "tree": "b0744b694e0d7f0b459fb8e854e70db0588d3ad7",
+      "objective": "Modernize deprecated urllib3 Retry APIs for compatibility with urllib3 1.26 and 2.x while preserving retry behavior. Assess and explicitly disclose any required dependency range upgrade; return an evidence-backed typed migration proposal or justified abstention.",
+      "objectiveSha256": "22daa6fa5dae9c4b67e16657e70427707e78f03792ad3d33284c2e48fa37f694",
+      "sourceSnapshot": "d7772673b5978e3ca741f7137027c7819721b793855ac57eb6b04bc14c345490",
+      "hypothesis": "Cold runtime evaluation of one independently frozen public repository/objective using the fixed post-development runtime. No repository profiles, expected affected paths, proposals or evaluator oracle supplied. Evaluate grounding and justified capability selection or abstention separately from host acceptance.",
+      "implementationHash": "8ce8bfef5b5f25a22a10b7abe2f42a7aec7ef201b0c748c1898c8cac9dde1c5d",
+      "systemPromptSha256": "d69da8ce9bb98661bdf57185becd4cb083aa312b510dd6779dbb6dc35c564103",
+      "wireSchemaSha256": "d679672eabc0e6edd40f1ad6888d56e08ae788bc8c58ff6d70c5d406dc198015",
+      "deployment": "reposhift-coder",
+      "model": "gpt-4.1-mini",
+      "version": "2025-04-14",
+      "deploymentType": "GlobalStandard",
+      "region": "swedencentral",
+      "pricesUsdPerThousand": {
+        "input": 0.0004,
+        "cached": 0.0001,
+        "output": 0.0016
+      },
+      "state": "FAILED",
+      "error": "Planning exhausted four calls without a host-valid proposal or abstention",
+      "planningStatus": null,
+      "planHash": null,
+      "executionAuthorized": false,
+      "modelCalls": 4,
+      "tokens": {
+        "input": 14081,
+        "output": 565,
+        "cached": 6528,
+        "reasoning": 0
+      },
+      "reservationsMicrousd": [
+        431831,
+        431831,
+        431831,
+        431831
+      ],
+      "settledCostMicrousd": 4580,
+      "unknownReservationMicrousd": 0,
+      "elapsedSeconds": 31.946478,
+      "toolTrajectory": [
+        {
+          "tool": "inspect_build_configuration",
+          "evidenceId": "4a774eba9d18cd5eda069a28839f138ad74ef3ffa779b727aca845a54da6296d",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "list_capabilities",
+          "evidenceId": "65235753b7365800a9e7a7b91d9dfbe56ea66dc7faded08c25662951e0c1e7cf",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "f9f9363d2dd5862196acc9ff3a66c90342970df3eee2967ddbff3d275eb4f455",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "c8d1c8e879d0ea6edc97843756388021ed9f8f55ef98dde401d4cbbb1165f9c7",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "9c71cbc5ceb906d1a648f390152a440f5e96bb165207ec5f5bc02285b2fee464",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "find_dependency_usages",
+          "evidenceId": "646f21762d68ee2d08ef0b4f12a6e71c890db87e6aaae2dbaee7b96b10af3a29",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "e259a869b82c49979a73554244f215af08c95c5f6b3658d974e147ca80019555",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "read_source",
+          "evidenceId": "ae4f74bb81ee19563d8a55b55e0c0e8268e23a0980563b658e04abbab591bb37",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "planRejected": {
+            "code": "host_validation_failed",
+            "advice": "Correct from evidence or abstain; no execution is authorized.",
+            "reason": "Proposal lacks successful urllib3 Retry usage evidence"
+          }
+        },
+        {
+          "planRejected": {
+            "code": "host_validation_failed",
+            "advice": "Correct from evidence or abstain; no execution is authorized.",
+            "reason": "Unsupported result cannot authorize a capability or files"
+          }
+        }
+      ],
+      "artifacts": {
+        "run.json": "7b9ffbeeeb42fee0fa8df5919d312b763fd72d0cd2634dfbefb0e76acecac3e9",
+        "artifacts.json": "562a4c524c065d6859b522ddc0ffee3087f210e2f237c2e73798117de0c88e05",
+        "frozen.json": "8933b5263894d4c2a25e5e399d96c45e7280cf6dfd5ea8b66c0f62aed0fc5a46",
+        "model-calls.json": "8e53c31638c86815b7a434cabea8975b9dd2aaa5d17bf5d4ea3de9adcbf55339",
+        "accounting-timeline.json": "958621e8121cb7b4ee01df7d22f023385049e2f01bb49ceb5689a96ab8497f19"
+      },
+      "evaluation": "FAIL: unresolved legacy instance-attribute/dynamic usage proposed as supported and rejected; final unsupported response retained source/dependency scope and was rejected."
+    },
+    {
+      "case": "independent-unsupported-01",
+      "runId": "12c57f09-e630-4fce-8e3c-7a270a148eec",
+      "kind": "independent-unfamiliar-runtime",
+      "repository": "https://github.com/CiscoLearning/netbox-webhook-automation",
+      "commit": "8f611bf33e5338636ced27580f72800bb3fb2368",
+      "tree": "1f59f154a0909796bdcb7e06c34a3ba5f15ec0df",
+      "objective": "Assess whether the current supported capability can safely modernize this repository\u2019s HTTP retry API while preserving its declared dependencies and behavior; propose a typed plan or explain unsupported cases.",
+      "objectiveSha256": "4db922ccdfe8f5ba0f86e0bd234bd145abc34cade68a17b35b88aab6fa186b28",
+      "sourceSnapshot": "c0287615d85382f8db1820bfdc7541526a992540627a0a5c4f7695619c3f9cf4",
+      "hypothesis": "Cold runtime evaluation of one independently frozen public repository/objective using the fixed post-development runtime. No repository profiles, expected affected paths, proposals or evaluator oracle supplied. Evaluate grounding and justified capability selection or abstention separately from host acceptance.",
+      "implementationHash": "8ce8bfef5b5f25a22a10b7abe2f42a7aec7ef201b0c748c1898c8cac9dde1c5d",
+      "systemPromptSha256": "d69da8ce9bb98661bdf57185becd4cb083aa312b510dd6779dbb6dc35c564103",
+      "wireSchemaSha256": "d679672eabc0e6edd40f1ad6888d56e08ae788bc8c58ff6d70c5d406dc198015",
+      "deployment": "reposhift-coder",
+      "model": "gpt-4.1-mini",
+      "version": "2025-04-14",
+      "deploymentType": "GlobalStandard",
+      "region": "swedencentral",
+      "pricesUsdPerThousand": {
+        "input": 0.0004,
+        "cached": 0.0001,
+        "output": 0.0016
+      },
+      "state": "FAILED",
+      "error": "Planning exhausted four calls without a host-valid proposal or abstention",
+      "planningStatus": null,
+      "planHash": null,
+      "executionAuthorized": false,
+      "modelCalls": 4,
+      "tokens": {
+        "input": 12052,
+        "output": 557,
+        "cached": 5376,
+        "reasoning": 0
+      },
+      "reservationsMicrousd": [
+        431831,
+        431831,
+        431831,
+        431831
+      ],
+      "settledCostMicrousd": 4101,
+      "unknownReservationMicrousd": 0,
+      "elapsedSeconds": 30.547695,
+      "toolTrajectory": [
+        {
+          "tool": "inspect_build_configuration",
+          "evidenceId": "69d121aa220c65f8b081ac5a53166f0ceac3c561df3696ff02c19df08d5dfabc",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "list_capabilities",
+          "evidenceId": "08bc54af746109d6bb7de55d8ee7ca5905f0901781545c46792df9575f2af676",
+          "selectedBy": "runtime-deterministic-assessment"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "daa61ceb0569b9ca2e42aedddd7dc9d680b9cf4754709429aad8b8500cab6469",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "inspect_capability",
+          "evidenceId": "95b0e833639404c9cf2ab9df0b40592b28b6dcd5577865ed118c618da2745a5c",
+          "selectedBy": "runtime-registry-disclosure"
+        },
+        {
+          "tool": "read_manifest",
+          "evidenceId": "a88801956074b98c0e7d7985f702b9d45cf80ed6d75d9e518701fbfda108128d",
+          "selectedBy": "runtime-manifest-discovery"
+        },
+        {
+          "tool": "find_dependency_usages",
+          "evidenceId": "83ba6d478687bd8d6b71becf51add34caa90786d217ec1715293961a910e3225",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "tool": "find_dependency_usages",
+          "evidenceId": "83ba6d478687bd8d6b71becf51add34caa90786d217ec1715293961a910e3225",
+          "selectedBy": "model-selected-tool"
+        },
+        {
+          "planRejected": {
+            "code": "host_validation_failed",
+            "advice": "Correct from evidence or abstain; no execution is authorized.",
+            "reason": "Proposal lacks successful urllib3 Retry usage evidence"
+          }
+        },
+        {
+          "planRejected": {
+            "code": "host_validation_failed",
+            "advice": "Correct from evidence or abstain; no execution is authorized.",
+            "reason": "Unsupported result cannot authorize a capability or files"
+          }
+        }
+      ],
+      "artifacts": {
+        "run.json": "70f0b1b0ae92a90262365be426cbd6cd77d141291e89716e59491a14bdcdd048",
+        "artifacts.json": "3a3566d5f6deb87373e51e10e6a481fd40f73d02dddc82ad81bc6011b9aa2144",
+        "frozen.json": "6613c4b0dd4567081321c50c30567d042c0992f38e780584d4e84a124bf4546d",
+        "model-calls.json": "96566c5303dbe614738fb186fcca4dd5516ad18d59f08846367a3cfa41c3ca2f",
+        "accounting-timeline.json": "638ee3f64e2803ee03e38cc0c93d21af1a0471dfa0fc5ea81576d58782c7d232"
+      },
+      "evaluation": "FAIL: unsafe proposed scope rejected; final unsupported response retained dependency_paths and was rejected. No valid abstention."
+    }
+  ],
+  "assessment": {
+    "principalProof": "One live development source/scope/capability contract generated by RepoShift, independently compiled by the canonical host; no profile or expected path list supplied to model.",
+    "M2cA": "OPEN: fresh independent evaluation does not establish reliable goal-compatible planning or valid abstention; no new supported independent positive selected under current narrow metadata/semantic contract.",
+    "hostValidIsNotGoalVerified": "The ambiguous held-out case exposed this exact distinction. Narrative explanations are untrusted and source host acceptance does not verify natural-language goal compatibility.",
+    "attribution": {
+      "engineering": "Selected/pinned inputs and goals, implemented generic tools/adapters/guards, defined private evaluator observations and reviewed output. Objectives changed explicitly across development trials; no controlled before/after claim.",
+      "runtimeDeterministic": "Initial inventory/manifests/capability disclosures, LibCST semantic analysis, evidence aliases/provenance, independent full-scope compilation and all budgets/ownership checks.",
+      "runtimeModel": "Selected investigation actions and capability, proposed affected source/metadata paths and claims, handled feedback or failed. No chat-authored proposal was substituted.",
+      "externalUser": "Supply a local repository and objective, authorize/prebind inference with credentials configured locally; no repository migration profile for read-only planning. General environment preparation and verified execution remain gated."
+    },
+    "knownCompatibilityBlocker": "Cadmus Requests==2.26.0 requires urllib3>=1.21.1,<1.27. Retry-only source edits cannot establish full 2.x compatibility. New source plan is not evidence of 2.x success.",
+    "compatibilitySource": "https://raw.githubusercontent.com/psf/requests/v2.26.0/setup.py",
+    "noGeneralizationOrBenchmarkClaim": true,
+    "allPaidTrialFailuresPreserved": true
+  },
+  "modelsAndAccount": {
+    "mini": "reposhift-coder / gpt-4.1-mini 2025-04-14 / GlobalStandard / swedencentral",
+    "comparison": "reposhift-comparison / gpt-4o 2024-11-20 / Standard / swedencentral; token-only billing, NoAutoUpgrade",
+    "strongerReasoningAccess": "GPT-5.1 GlobalStandard quota 0. o4-mini quota existed but deployment refused ServiceModelDeprecated (retired 2026-11-19). No inference for either control-plane check.",
+    "newPaidComputeOrProvisionedThroughput": false,
+    "inferenceRetries": "No SDK/HTTP automatic retries. Each request reserved full model context plus all configured billable output; uncertainty consumes full reservation.",
+    "fullContextReservationMicrousd": {
+      "gpt-4.1-mini": 431831,
+      "gpt-4o": 484000
+    },
+    "billableOutputCeilingIncludingReasoning": 8000,
+    "currentQuotaCheck": "2026-12-07: GPT-5-mini, GPT-5.1 and GPT-5.2 GlobalStandard quotas all remain zero in SwedenCentral."
+  },
+  "preparationBridge": {
+    "command": "python -m reposhift.cli prepare-plan de93ab3a-37c9-4223-bb5a-df92a6a2dbe7",
+    "actualSavedLivePlanExercise": "reports/local/planning-eval/feedback-development-13/preparation-derived.json",
+    "result": "Exact three-file deterministic preview; preparation blocked because source Requests constraint excludes pinned Requests2.31 environment. Application/goal checks pending, execution/publication false. No inference or target execution.",
+    "historicalResultUnmodified": true,
+    "futureCanonicalPath": "Normal and recovered planning completions attach the same separate execution-preparation artifact. Full application acceptance remains pending.",
+    "finalActualExercise": "reports/local/planning-eval/feedback-development-13/preparation-final-2026-12-07.json",
+    "finalActualExerciseSha256": "58c2af0b1bf4b6674dfde3275679681e06203b153cbfd9adbc128da44c36537b"
+  },
+  "validation": {
+    "firstFullPython": {
+      "passed": 677,
+      "failed": 4,
+      "warnings": 1,
+      "seconds": 501.91,
+      "failure": "All four reasoning transport variants failed because phase routing parsed opaque system text as JSON before reservation. Raw log and JUnit retained.",
+      "runtimeUnchangedDuringSuite": true,
+      "junitSha256": "5e4ebbaddffa314375af7d5d39f1ed441c11e919788768d7c4f1b09516aaab8b"
+    },
+    "offlineCorrection": "Host-owned task decisionOnly boolean selects wire phase; message text no longer controls transport routing. Expanded valid, unknown-usage, ambiguous and transport-interruption cases in both phases.",
+    "affectedOfflineChecks": {
+      "passed": 70,
+      "seconds": 25.79,
+      "paidCalls": 0
+    },
+    "finalFullPython": {
+      "passed": 685,
+      "failed": 0,
+      "warnings": 1,
+      "seconds": 540.46,
+      "runtimeUnchangedDuringSuite": true,
+      "implementationHash": "7fa429eebc0a28929b8520e494e977a3f20fe0b8655aea597884772310ec4d40",
+      "junitSha256": "2cc201c6b9008a400c0b8037f02fdcc9d4389cff751e14f092e346e150551930",
+      "rawLog": "reports/local/runtime-intelligence/final-python-02.log"
+    },
+    "benchmarks": "No benchmark suite or source push run.",
+    "nodeUnit": {
+      "passed": 66,
+      "failed": 0,
+      "rawLog": "reports/local/runtime-intelligence/final-node.log"
+    },
+    "lintAndFormatting": "passed"
+  },
+  "intakeReplay": {
+    "repository": "DemocracyLab/CivicTechExchange",
+    "result": "Original oversized lockfile retained as hashed metadata; 492 admitted inventory entries, complete Python coverage, explicit partial JavaScript coverage. No model call or target execution.",
+    "sourceSnapshot": "563f8310a88db1396b8f79b8af351572897325360e8dd3a24b5132c3151aecae",
+    "largeLockfile": {
+      "coverage": "metadata-only",
+      "ecosystem": "javascript-typescript",
+      "kind": "lockfile",
+      "path": "package-lock.json",
+      "reason": "lockfile-exceeds-text-budget",
+      "sha256": "a416758c5e9c0b532400e859a35b7fa31365a4e80fa245f146631e42585d2e42",
+      "sizeBytes": 1188085,
+      "textAvailable": false
+    },
+    "rawReceipt": "reports/local/runtime-intelligence/intake-replay-2026-12-07.json",
+    "runtimePin": "Root .python-version is now admitted as public metadata; the committed3.10.16 pin is not silently replaced with the3.11.18 preparation template."
+  },
+  "implementationCommit": "0729c8f"
+}

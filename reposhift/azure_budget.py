@@ -28,6 +28,23 @@ METER_SKUS = {
     "cached": "gpt 4.1 mini cached Inp glbl",
     "output": "gpt 4.1 mini Outp glbl",
 }
+GPT4O_MODEL = "gpt-4o"
+GPT4O_VERSION = "2024-11-20"
+GPT4O_CONTEXT_TOKENS = 128_000
+GPT4O_METER_SKUS = {
+    "input": "gpt 4o 1120 Inp regnl",
+    "cached": "gpt 4o 1120 cached Inp regnl",
+    "output": "gpt 4o 1120 Outp regnl",
+}
+_GPT4O_METER_PINS = {
+    "input": ("0c339091-b284-5258-86cf-d4a2d7b52202", Decimal("0.003025")),
+    "cached": ("b36522a5-1c6d-5fea-8fee-8b1bc6c0ed50", Decimal("0.001513")),
+    "output": ("9e8b331f-dbf4-5b41-84ac-4e1d352e1791", Decimal("0.0121")),
+}
+_PINNED_MODELS = {
+    MODEL: (VERSION, "GlobalStandard", CONTEXT_TOKENS, METER_SKUS),
+    GPT4O_MODEL: (GPT4O_VERSION, "Standard", GPT4O_CONTEXT_TOKENS, GPT4O_METER_SKUS),
+}
 
 
 def tool_schema(schema):
@@ -81,14 +98,17 @@ def validate_policy(policy, now=None):
         or endpoint.fragment
     ):
         raise ValueError("Untrusted Azure endpoint")
+    try:
+        version, sku, context_tokens, meter_skus = _PINNED_MODELS[policy["model"]]
+    except (KeyError, TypeError):
+        raise ValueError("Unsupported Azure billing/model policy") from None
     if (
-        policy["model"] != MODEL
-        or policy["version"] != VERSION
-        or policy["sku"] != "GlobalStandard"
+        policy["version"] != version
+        or policy["sku"] != sku
         or policy["region"] != "swedencentral"
         or policy["maxOutputTokens"] != MAX_OUTPUT
         or type(policy["maxOutputTokens"]) is not int
-        or policy["contextTokens"] != CONTEXT_TOKENS
+        or policy["contextTokens"] != context_tokens
         or type(policy["contextTokens"]) is not int
     ):
         raise ValueError("Unsupported Azure billing/model policy")
@@ -107,12 +127,13 @@ def validate_policy(policy, now=None):
     age = (current_time - verified).total_seconds()
     if not 0 <= age <= 86400:
         raise ValueError("Azure price verification expired")
-    if not isinstance(policy["meters"], dict) or set(policy["meters"]) != set(METER_SKUS):
+    if not isinstance(policy["meters"], dict) or set(policy["meters"]) != set(meter_skus):
         raise ValueError("Missing Azure price meters")
-    for kind, sku in METER_SKUS.items():
+    for kind, meter_sku in meter_skus.items():
         meter = policy["meters"][kind]
         if (
-            meter.get("skuName") != sku
+            not isinstance(meter, dict)
+            or meter.get("skuName") != meter_sku
             or meter.get("currencyCode") != "USD"
             or meter.get("armRegionName") != policy["region"]
             or meter.get("unitOfMeasure") != "1K"
@@ -130,6 +151,8 @@ def validate_policy(policy, now=None):
             raise ValueError("Invalid or not-yet-effective Azure price") from exc
         if not price.is_finite() or price <= 0:
             raise ValueError("Invalid Azure price")
+        if policy["model"] == GPT4O_MODEL and (meter["meterId"], price) != _GPT4O_METER_PINS[kind]:
+            raise ValueError("GPT-4o price meter differs from the pinned catalog")
     return policy
 
 
@@ -151,6 +174,19 @@ def charge(policy, input_tokens, output_tokens, cached=0):
             * 1000
         ).to_integral_value(rounding=ROUND_CEILING)
     )
+
+
+def text_request_token_bound(body):
+    """Byte-BPE text bound, with separate generous tool/framing expansion allowance.
+
+    The pinned text models use byte BPE: ordinary text tokens cannot outnumber
+    its bytes. Count twice the *ASCII-escaped JSON* message bytes, four times all
+    other wire bytes (including schema rendering), 16K framing, and all output.
+    Financial reservations independently still charge the ENTIRE context ceiling.
+    """
+    encoded = json.dumps(body, ensure_ascii=True, separators=(",", ":")).encode()
+    messages = json.dumps(body["messages"], ensure_ascii=True, separators=(",", ":")).encode()
+    return 2 * len(messages) + 4 * (len(encoded) - len(messages)) + 16384 + body["max_completion_tokens"]
 
 
 def request_reservation(policy, body):
@@ -175,28 +211,26 @@ def request_reservation(policy, body):
     ):
         raise ValueError("Only bounded text messages are supported")
     encoded = json.dumps(body, ensure_ascii=True, separators=(",", ":")).encode()
-    # A deliberately loose token reservation for the pre-existing 100K run-token
-    # guard; all JSON/schema/escape bytes are included, with framing headroom.
-    token_bound = 4 * len(encoded) + 16384 + policy["maxOutputTokens"]
+    # Include every message/schema byte while avoiding a fourfold text expansion
+    # that exhausted the 100K guard long before actual model usage reached it.
+    token_bound = text_request_token_bound(body)
     if token_bound > 100000:
         raise ValueError("Complete request exceeds conservative run-token reservation")
     # Financial bound is stronger: reserve ALL model-context input tokens and
     # all configured output, even though this request is much smaller.
     rates = policy["meters"]
     worst_input = max(Decimal(str(rates[k]["retailPrice"])) for k in ("input", "cached"))
-    ceiling = int(
-        (
-            (CONTEXT_TOKENS * worst_input + MAX_OUTPUT * Decimal(str(rates["output"]["retailPrice"]))) * 1000
-        ).to_integral_value(rounding=ROUND_CEILING)
-    )
+    input_bound, output_bound = policy["contextTokens"], policy["maxOutputTokens"]
+    worst_cost = input_bound * worst_input + output_bound * Decimal(str(rates["output"]["retailPrice"]))
+    ceiling = int((worst_cost * 1000).to_integral_value(rounding=ROUND_CEILING))
     if ceiling > LIMIT_USD_MICROS:
         raise ValueError("One request cannot be safely reserved within $1")
     return {
         "requestHash": canonical_hash(body),
         "requestBytes": len(encoded),
         "tokenBound": token_bound,
-        "inputChargeBound": CONTEXT_TOKENS,
-        "outputChargeBound": MAX_OUTPUT,
+        "inputChargeBound": input_bound,
+        "outputChargeBound": output_bound,
         "reservedMicrousd": ceiling,
     }
 
@@ -225,6 +259,18 @@ def verify_live_policy(policy):
         or live["properties"].get("versionUpgradeOption") != "NoAutoUpgrade"
     ):
         raise ValueError("Azure deployment identity or billing type changed")
+    if policy["model"] == GPT4O_MODEL:
+        account = az_json(
+            "cognitiveservices",
+            "account",
+            "show",
+            "--name",
+            policy["account"],
+            "--resource-group",
+            policy["resourceGroup"],
+        )
+        if account.get("location") != policy["region"]:
+            raise ValueError("Azure account region differs from the pinned regional price")
     identifiers = [m["meterId"] for m in policy["meters"].values()]
     query = (
         "armRegionName eq 'swedencentral' and ("

@@ -1,0 +1,105 @@
+{
+  "id": "databricks-urllib3-retry",
+  "kind": "repository-profile",
+  "version": 2,
+  "language": "python",
+  "family": "urllib3-retry-api",
+  "goal": "Modernize urllib3 Retry method-selection API and declare its dependency floor while preserving the configured HTTP retry policy and all original behavioral assertions.",
+  "allowedFiles": [
+    "databricks_cli/sdk/api_client.py",
+    "requirements.txt",
+    "setup.py"
+  ],
+  "allowedNewFiles": [],
+  "seedFiles": [
+    "databricks_cli/sdk/api_client.py",
+    "requirements.txt",
+    "setup.py"
+  ],
+  "contextFiles": [
+    "databricks_cli/sdk/api_client.py",
+    "requirements.txt",
+    "setup.py"
+  ],
+  "sourcePaths": [
+    "databricks_cli/sdk/api_client.py"
+  ],
+  "dependencyFiles": [
+    "requirements.txt",
+    "setup.py"
+  ],
+  "providers": [
+    "deterministic"
+  ],
+  "transformer": "urllib3-retry-api-v1",
+  "capabilityHash": "86ce423088cba303573252121abea2921b322b106a112a55cf1ac0962ba3f3c9",
+  "legacyOccurrences": 2,
+  "packageName": "databricks-cli",
+  "packageDirectory": "databricks_cli",
+  "probeAdapter": "databricks-api-client",
+  "runtimeVersions": {
+    "python": "3.11.18",
+    "requests": "2.31.0",
+    "baselineUrllib3": "1.26.18",
+    "targetUrllib3": "2.2.3"
+  },
+  "behaviorCases": 5,
+  "cookieClock": false,
+  "baselinePhases": true,
+  "runnerImage": "reposhift-databricks-urllib3-retry:dev",
+  "sharedProfile": "python-retry-shared",
+  "sharedFiles": [
+    "Dockerfile",
+    "runner.py",
+    "behavior.py",
+    "cookie_clock.py",
+    "cassette_guard.py"
+  ],
+  "buildInputs": [
+    "manifest.json",
+    "baseline.lock",
+    "target.lock",
+    "expected-tests.json",
+    "baseline-behavior.json",
+    "cassette-inventory.json"
+  ],
+  "repairLimit": 0,
+  "workerLimit": 1,
+  "manualReview": true,
+  "publicationOwner": "rohanshinde24",
+  "source": {
+    "repository": "databricks/databricks-cli",
+    "commit": "5c3879188322c0dfe94701db1ec8299bad7ccd5f",
+    "tree": "d8661758b0d417fe1f402da9bbf63c28bd136d8c",
+    "license": "Apache-2.0"
+  },
+  "sourceEvidence": {
+    "databricks_cli/sdk/api_client.py": "b6a729ad80126d4932bea5ba9bd30d14dea9164527c54f8dde7fb1f04b12c14e",
+    "requirements.txt": "1f80ee18f62b6c00c18cb4097f8e5dd78b48c28a763a6237065a7a0c31685d6d",
+    "setup.py": "8f4b3db6af7e78f4a05587054ab623200d8ad7b5ba046d1ccd9c828446a46b0e"
+  },
+  "limits": {
+    "modelCalls": 0,
+    "repairs": 0,
+    "wallSeconds": 900,
+    "workerProcesses": 1
+  },
+  "verification": {
+    "originalTests": 394,
+    "skips": 0,
+    "candidateEnvironments": [
+      "1.26.18",
+      "2.2.3"
+    ],
+    "installedWheelBehavior": true,
+    "falseSuccessControls": [
+      "original-source-on-urllib3-2",
+      "incomplete-renames",
+      "POST-removed",
+      "upstream-early-exit",
+      "independent-checker-early-exit"
+    ],
+    "revision": 2,
+    "compressedCassetteReplay": "not-applicable"
+  }
+}

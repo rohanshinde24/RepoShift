@@ -1,0 +1,41 @@
+{
+  "sourceRun": "12c57f09-e630-4fce-8e3c-7a270a148eec",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "arguments": {
+    "proposal": {
+      "status": "unsupported",
+      "source_snapshot": "c0287615d85382f8db1820bfdc7541526a992540627a0a5c4f7695619c3f9cf4",
+      "capability_id": null,
+      "source_paths": [],
+      "dependency_paths": [
+        "requirements.txt"
+      ],
+      "evidence_ids": [
+        "ev1",
+        "ev2",
+        "ev3",
+        "ev4",
+        "ev5",
+        "ev6"
+      ],
+      "claims": [
+        {
+          "claim": "The repository declares urllib3 dependency with constraint ~=1.26.12 but no usages of urllib3 Retry are detected in the source code.",
+          "evidence_ids": [
+            "ev5",
+            "ev6"
+          ]
+        },
+        {
+          "claim": "The supported modernizing capabilities for urllib3 Retry API require direct, resolvable Retry usages and literal root requirement declarations, which are not verifiable in this repository.",
+          "evidence_ids": [
+            "ev3"
+          ]
+        }
+      ],
+      "uncertainties": [
+        "Unresolved or unsupported Python syntax in source files prevents definitive Retry usage detection."
+      ]
+    }
+  }
+}

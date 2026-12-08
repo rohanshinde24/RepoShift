@@ -1,0 +1,669 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-06",
+  "status": "M2A_COMPLETE_TWO_REVIEWED_DRAFT_DELIVERIES",
+  "contract": "verification revision 2; capability revision 1",
+  "frozen": {
+    "implementationHash": "2727048f9439ad1e9f7d0df429ca2678bc8060c920ecc5da86c884a5fbca9acc",
+    "capabilityHash": "86ce423088cba303573252121abea2921b322b106a112a55cf1ac0962ba3f3c9",
+    "capabilitySourceSha256": "85cd9aa941674f8aa2df74986b4d9a89e33dcd6938bc9803637f195fb88eec43",
+    "profiles": {
+      "databricks-urllib3-retry": "6a818dc39e7afcacbfe7d4b3ba2e0e55560f9abe7cd5aef35ac5492df63e1b82",
+      "pytrends-urllib3-retry": "2cffca33baf5ec35f22ae06df7a4877c1d58644e7a3c0277182d6a60bbb05b5c"
+    },
+    "models": "disabled",
+    "sourcePatchAppliedBy": "canonical deterministic provider"
+  },
+  "deliveries": [
+    {
+      "profile": "databricks-urllib3-retry",
+      "runId": "26bbf6df-d29e-45e3-bfe1-c0b0ee4a8a84",
+      "state": "COMPLETE",
+      "delivery": {
+        "url": "https://github.com/rohanshinde24/reposhift-databricks-retry-demo/pull/1",
+        "draft": true,
+        "head": "1f0e7a71eb90a777e71e78c0855b1cb5bbedb7fb",
+        "base": "5c3879188322c0dfe94701db1ec8299bad7ccd5f",
+        "tree": "7c719735416d7ed78ff158c9dc45e8738e650d7e",
+        "parents": [
+          "5c3879188322c0dfe94701db1ec8299bad7ccd5f"
+        ],
+        "changedFiles": [
+          "databricks_cli/sdk/api_client.py",
+          "requirements.txt",
+          "setup.py"
+        ],
+        "requests": 0
+      },
+      "review": {
+        "reviewer": "Codex primary engineering assistant",
+        "decision": "approved",
+        "sourceIntervention": "No manual source edits; exact deterministic token and dependency operations reviewed",
+        "review": {
+          "runId": "26bbf6df-d29e-45e3-bfe1-c0b0ee4a8a84",
+          "targetTree": "7c719735416d7ed78ff158c9dc45e8738e650d7e",
+          "implementationHash": "2727048f9439ad1e9f7d0df429ca2678bc8060c920ecc5da86c884a5fbca9acc",
+          "profileHash": "6a818dc39e7afcacbfe7d4b3ba2e0e55560f9abe7cd5aef35ac5492df63e1b82",
+          "decision": "approved",
+          "sourceCommit": "5c3879188322c0dfe94701db1ec8299bad7ccd5f",
+          "planHash": "1d1eb7d52a1c6eb574b0139b0275810d23b56541d08d183ee4ba15f03c296b1c",
+          "capabilityHash": "86ce423088cba303573252121abea2921b322b106a112a55cf1ac0962ba3f3c9"
+        },
+        "checks": [
+          "Full displayed diff reviewed",
+          "Protected files and raw protected METADATA retained",
+          "Original suites passed in both pinned dependency environments",
+          "Installed wheel source/policy/case receipts passed",
+          "Accepted patch survived real coordinator loss and natural lease expiry"
+        ]
+      },
+      "originalTestsPerEnvironment": 394,
+      "skips": 0,
+      "dependencyEnvironments": [
+        "urllib3==1.26.18",
+        "urllib3==2.2.3"
+      ],
+      "recovery": {
+        "profile": "databricks-urllib3-retry",
+        "runId": "26bbf6df-d29e-45e3-bfe1-c0b0ee4a8a84",
+        "targetRepository": "rohanshinde24/reposhift-databricks-retry-demo",
+        "faultSchedule": "SIGKILL coordinator after accepted atomic patch, terminate its orphan workers, wait genuine durable lease expiry, resume same run via canonical execute",
+        "frozen": {
+          "implementationHash": "2727048f9439ad1e9f7d0df429ca2678bc8060c920ecc5da86c884a5fbca9acc",
+          "capabilityHash": "86ce423088cba303573252121abea2921b322b106a112a55cf1ac0962ba3f3c9",
+          "capabilitySourceSha256": "85cd9aa941674f8aa2df74986b4d9a89e33dcd6938bc9803637f195fb88eec43",
+          "profiles": {
+            "databricks-urllib3-retry": "6a818dc39e7afcacbfe7d4b3ba2e0e55560f9abe7cd5aef35ac5492df63e1b82",
+            "pytrends-urllib3-retry": "2cffca33baf5ec35f22ae06df7a4877c1d58644e7a3c0277182d6a60bbb05b5c"
+          },
+          "models": "disabled",
+          "sourcePatchAppliedBy": "canonical deterministic provider"
+        },
+        "interruptedFence": 1,
+        "orphanWorkersTerminated": [
+          7282
+        ],
+        "ownedInterruptedContainersRemoved": [],
+        "leaseExpiryWasForced": false,
+        "staleCoordinatorWriteRejected": true,
+        "duplicateWorkerCompletionRejected": true,
+        "replacementFence": 2,
+        "naturalExpiryWaitSeconds": 59.80622816598043,
+        "pendingState": "PUBLISH",
+        "elapsedToReviewSeconds": 75.77983391704038,
+        "acceptedPreserved": true,
+        "requests": 0
+      },
+      "modelCalls": 0,
+      "repairs": 0,
+      "manualSourceEdits": 0
+    },
+    {
+      "profile": "pytrends-urllib3-retry",
+      "runId": "5d4847fe-35e2-427d-bb3e-d1d918de94a0",
+      "state": "COMPLETE",
+      "delivery": {
+        "url": "https://github.com/rohanshinde24/reposhift-pytrends-retry-demo/pull/1",
+        "draft": true,
+        "head": "16448c12b8cb4bcecf01c434bae296d966c92bc6",
+        "base": "a9984ffdc9b31d853dde2ab614a77ecbf2bf33a1",
+        "tree": "2b3e40269d0eb2f048f5b10b1fb6b36c34971c2b",
+        "parents": [
+          "a9984ffdc9b31d853dde2ab614a77ecbf2bf33a1"
+        ],
+        "changedFiles": [
+          "pytrends/request.py",
+          "requirements.txt"
+        ],
+        "requests": 0
+      },
+      "review": {
+        "reviewer": "Codex primary engineering assistant",
+        "decision": "approved",
+        "sourceIntervention": "No manual source edits; exact deterministic token and dependency operations reviewed",
+        "review": {
+          "runId": "5d4847fe-35e2-427d-bb3e-d1d918de94a0",
+          "targetTree": "2b3e40269d0eb2f048f5b10b1fb6b36c34971c2b",
+          "implementationHash": "2727048f9439ad1e9f7d0df429ca2678bc8060c920ecc5da86c884a5fbca9acc",
+          "profileHash": "2cffca33baf5ec35f22ae06df7a4877c1d58644e7a3c0277182d6a60bbb05b5c",
+          "decision": "approved",
+          "sourceCommit": "a9984ffdc9b31d853dde2ab614a77ecbf2bf33a1",
+          "planHash": "812d1414d6b996e2ac9992d1eda07e8b082618082c06fbb1166de845d6c660cb",
+          "capabilityHash": "86ce423088cba303573252121abea2921b322b106a112a55cf1ac0962ba3f3c9"
+        },
+        "checks": [
+          "Full displayed diff reviewed",
+          "Protected files and raw protected METADATA retained",
+          "Original suites passed in both pinned dependency environments",
+          "Installed wheel source/policy/case receipts passed",
+          "Accepted patch survived real coordinator loss and natural lease expiry"
+        ]
+      },
+      "originalTestsPerEnvironment": 26,
+      "skips": 0,
+      "dependencyEnvironments": [
+        "urllib3==1.26.18",
+        "urllib3==2.2.3"
+      ],
+      "recovery": {
+        "profile": "pytrends-urllib3-retry",
+        "runId": "5d4847fe-35e2-427d-bb3e-d1d918de94a0",
+        "targetRepository": "rohanshinde24/reposhift-pytrends-retry-demo",
+        "faultSchedule": "SIGKILL coordinator after accepted atomic patch, terminate its orphan workers, wait genuine durable lease expiry, resume same run via canonical execute",
+        "frozen": {
+          "implementationHash": "2727048f9439ad1e9f7d0df429ca2678bc8060c920ecc5da86c884a5fbca9acc",
+          "capabilityHash": "86ce423088cba303573252121abea2921b322b106a112a55cf1ac0962ba3f3c9",
+          "capabilitySourceSha256": "85cd9aa941674f8aa2df74986b4d9a89e33dcd6938bc9803637f195fb88eec43",
+          "profiles": {
+            "databricks-urllib3-retry": "6a818dc39e7afcacbfe7d4b3ba2e0e55560f9abe7cd5aef35ac5492df63e1b82",
+            "pytrends-urllib3-retry": "2cffca33baf5ec35f22ae06df7a4877c1d58644e7a3c0277182d6a60bbb05b5c"
+          },
+          "models": "disabled",
+          "sourcePatchAppliedBy": "canonical deterministic provider"
+        },
+        "interruptedFence": 1,
+        "orphanWorkersTerminated": [
+          7516
+        ],
+        "ownedInterruptedContainersRemoved": [],
+        "leaseExpiryWasForced": false,
+        "staleCoordinatorWriteRejected": true,
+        "duplicateWorkerCompletionRejected": true,
+        "replacementFence": 2,
+        "naturalExpiryWaitSeconds": 59.75260183302453,
+        "pendingState": "PUBLISH",
+        "elapsedToReviewSeconds": 79.55547387502156,
+        "acceptedPreserved": true,
+        "requests": 0
+      },
+      "modelCalls": 0,
+      "repairs": 0,
+      "manualSourceEdits": 0
+    }
+  ],
+  "controls": {
+    "schemaVersion": 1,
+    "status": "passed",
+    "requestedProfiles": [
+      "databricks-urllib3-retry",
+      "pytrends-urllib3-retry"
+    ]
+  },
+  "controlPhases": [
+    {
+      "profile": "databricks-urllib3-retry",
+      "sourceCommit": "5c3879188322c0dfe94701db1ec8299bad7ccd5f",
+      "sourceTree": "d8661758b0d417fe1f402da9bbf63c28bd136d8c",
+      "profileHash": "6a818dc39e7afcacbfe7d4b3ba2e0e55560f9abe7cd5aef35ac5492df63e1b82",
+      "capabilityHash": "86ce423088cba303573252121abea2921b322b106a112a55cf1ac0962ba3f3c9",
+      "runnerImage": "sha256:6d46b8c0ebb43b2a40f4ae44dff7b899faaf7024b2888fc84a4800f79e22d818",
+      "control": "original-on-new-urllib3",
+      "phase": "hidden",
+      "inputSnapshot": "e121f536ca9f60fe0e33544e6b3997a76e9aeb884bdb1d229fee7b691ba2da88",
+      "expected": "reject",
+      "code": 1,
+      "durationMs": 2869,
+      "outcome": "expected-rejection"
+    },
+    {
+      "profile": "databricks-urllib3-retry",
+      "sourceCommit": "5c3879188322c0dfe94701db1ec8299bad7ccd5f",
+      "sourceTree": "d8661758b0d417fe1f402da9bbf63c28bd136d8c",
+      "profileHash": "6a818dc39e7afcacbfe7d4b3ba2e0e55560f9abe7cd5aef35ac5492df63e1b82",
+      "capabilityHash": "86ce423088cba303573252121abea2921b322b106a112a55cf1ac0962ba3f3c9",
+      "runnerImage": "sha256:6d46b8c0ebb43b2a40f4ae44dff7b899faaf7024b2888fc84a4800f79e22d818",
+      "control": "incomplete-renames",
+      "phase": "hidden",
+      "inputSnapshot": "51355544b1b0957049507a8e56e40dc2c99bdaff70c89064d53807c48f15f414",
+      "expected": "reject",
+      "code": 1,
+      "durationMs": 2523,
+      "outcome": "expected-rejection"
+    },
+    {
+      "profile": "databricks-urllib3-retry",
+      "sourceCommit": "5c3879188322c0dfe94701db1ec8299bad7ccd5f",
+      "sourceTree": "d8661758b0d417fe1f402da9bbf63c28bd136d8c",
+      "profileHash": "6a818dc39e7afcacbfe7d4b3ba2e0e55560f9abe7cd5aef35ac5492df63e1b82",
+      "capabilityHash": "86ce423088cba303573252121abea2921b322b106a112a55cf1ac0962ba3f3c9",
+      "runnerImage": "sha256:6d46b8c0ebb43b2a40f4ae44dff7b899faaf7024b2888fc84a4800f79e22d818",
+      "control": "lost-post",
+      "phase": "build",
+      "inputSnapshot": "deccf2fd4b0232be5a2bad4aaee15f47f61fa26f692749e06c5f2641f52fbf4e",
+      "expected": "pass",
+      "code": 0,
+      "durationMs": 871,
+      "outcome": "passed"
+    },
+    {
+      "profile": "databricks-urllib3-retry",
+      "sourceCommit": "5c3879188322c0dfe94701db1ec8299bad7ccd5f",
+      "sourceTree": "d8661758b0d417fe1f402da9bbf63c28bd136d8c",
+      "profileHash": "6a818dc39e7afcacbfe7d4b3ba2e0e55560f9abe7cd5aef35ac5492df63e1b82",
+      "capabilityHash": "86ce423088cba303573252121abea2921b322b106a112a55cf1ac0962ba3f3c9",
+      "runnerImage": "sha256:6d46b8c0ebb43b2a40f4ae44dff7b899faaf7024b2888fc84a4800f79e22d818",
+      "control": "lost-post",
+      "phase": "visible",
+      "inputSnapshot": "deccf2fd4b0232be5a2bad4aaee15f47f61fa26f692749e06c5f2641f52fbf4e",
+      "expected": "pass",
+      "code": 0,
+      "durationMs": 3885,
+      "outcome": "passed"
+    },
+    {
+      "profile": "databricks-urllib3-retry",
+      "sourceCommit": "5c3879188322c0dfe94701db1ec8299bad7ccd5f",
+      "sourceTree": "d8661758b0d417fe1f402da9bbf63c28bd136d8c",
+      "profileHash": "6a818dc39e7afcacbfe7d4b3ba2e0e55560f9abe7cd5aef35ac5492df63e1b82",
+      "capabilityHash": "86ce423088cba303573252121abea2921b322b106a112a55cf1ac0962ba3f3c9",
+      "runnerImage": "sha256:6d46b8c0ebb43b2a40f4ae44dff7b899faaf7024b2888fc84a4800f79e22d818",
+      "control": "lost-post",
+      "phase": "hidden",
+      "inputSnapshot": "deccf2fd4b0232be5a2bad4aaee15f47f61fa26f692749e06c5f2641f52fbf4e",
+      "expected": "reject",
+      "code": 1,
+      "durationMs": 1414,
+      "outcome": "expected-rejection"
+    },
+    {
+      "profile": "databricks-urllib3-retry",
+      "sourceCommit": "5c3879188322c0dfe94701db1ec8299bad7ccd5f",
+      "sourceTree": "d8661758b0d417fe1f402da9bbf63c28bd136d8c",
+      "profileHash": "6a818dc39e7afcacbfe7d4b3ba2e0e55560f9abe7cd5aef35ac5492df63e1b82",
+      "capabilityHash": "86ce423088cba303573252121abea2921b322b106a112a55cf1ac0962ba3f3c9",
+      "runnerImage": "sha256:6d46b8c0ebb43b2a40f4ae44dff7b899faaf7024b2888fc84a4800f79e22d818",
+      "control": "upstream-zero-exit",
+      "phase": "visible",
+      "inputSnapshot": "d87c0580a1ff9796b87b6ddaa22a2dcaad34f243d0f435a168dfbc2e31732e57",
+      "expected": "reject",
+      "code": 1,
+      "durationMs": 1410,
+      "outcome": "expected-rejection"
+    },
+    {
+      "profile": "databricks-urllib3-retry",
+      "sourceCommit": "5c3879188322c0dfe94701db1ec8299bad7ccd5f",
+      "sourceTree": "d8661758b0d417fe1f402da9bbf63c28bd136d8c",
+      "profileHash": "6a818dc39e7afcacbfe7d4b3ba2e0e55560f9abe7cd5aef35ac5492df63e1b82",
+      "capabilityHash": "86ce423088cba303573252121abea2921b322b106a112a55cf1ac0962ba3f3c9",
+      "runnerImage": "sha256:6d46b8c0ebb43b2a40f4ae44dff7b899faaf7024b2888fc84a4800f79e22d818",
+      "control": "independent-checker-zero-exit",
+      "phase": "hidden",
+      "inputSnapshot": "0792447c62146719bb3b93949c60a4720d4141bb6c2994db9afd516d303e33cb",
+      "expected": "reject",
+      "checkerSha256": "061c4fa3f5e1d61c4b8cc307c64193cfcfdefb82d703bb299dabb56c984dcd0e",
+      "code": 1,
+      "durationMs": 1515,
+      "outcome": "expected-rejection"
+    },
+    {
+      "profile": "pytrends-urllib3-retry",
+      "sourceCommit": "a9984ffdc9b31d853dde2ab614a77ecbf2bf33a1",
+      "sourceTree": "68a36f7586d07000d02c87f825033728cbdf91ba",
+      "profileHash": "2cffca33baf5ec35f22ae06df7a4877c1d58644e7a3c0277182d6a60bbb05b5c",
+      "capabilityHash": "86ce423088cba303573252121abea2921b322b106a112a55cf1ac0962ba3f3c9",
+      "runnerImage": "sha256:7ec06dd6a932f0f2f4d6001b3ea5cde6e651b7ad00e659359de420f6317eaa9d",
+      "control": "original-on-new-urllib3",
+      "phase": "hidden",
+      "inputSnapshot": "2c063ff90ce17dd24d2a51f1d72faf74a7286072e5f239674906f46841ee0e26",
+      "expected": "reject",
+      "code": 1,
+      "durationMs": 3527,
+      "outcome": "expected-rejection"
+    },
+    {
+      "profile": "pytrends-urllib3-retry",
+      "sourceCommit": "a9984ffdc9b31d853dde2ab614a77ecbf2bf33a1",
+      "sourceTree": "68a36f7586d07000d02c87f825033728cbdf91ba",
+      "profileHash": "2cffca33baf5ec35f22ae06df7a4877c1d58644e7a3c0277182d6a60bbb05b5c",
+      "capabilityHash": "86ce423088cba303573252121abea2921b322b106a112a55cf1ac0962ba3f3c9",
+      "runnerImage": "sha256:7ec06dd6a932f0f2f4d6001b3ea5cde6e651b7ad00e659359de420f6317eaa9d",
+      "control": "incomplete-renames",
+      "phase": "hidden",
+      "inputSnapshot": "473d05b1d07596dd601ed62a278c823b84e785e6bc29699b6f96c7a5ace756e9",
+      "expected": "reject",
+      "code": 1,
+      "durationMs": 3842,
+      "outcome": "expected-rejection"
+    },
+    {
+      "profile": "pytrends-urllib3-retry",
+      "sourceCommit": "a9984ffdc9b31d853dde2ab614a77ecbf2bf33a1",
+      "sourceTree": "68a36f7586d07000d02c87f825033728cbdf91ba",
+      "profileHash": "2cffca33baf5ec35f22ae06df7a4877c1d58644e7a3c0277182d6a60bbb05b5c",
+      "capabilityHash": "86ce423088cba303573252121abea2921b322b106a112a55cf1ac0962ba3f3c9",
+      "runnerImage": "sha256:7ec06dd6a932f0f2f4d6001b3ea5cde6e651b7ad00e659359de420f6317eaa9d",
+      "control": "lost-post",
+      "phase": "build",
+      "inputSnapshot": "61e19eeba80d336ec80baebbd27e3055f69691e5765b84f4fcc815767a9ab98e",
+      "expected": "pass",
+      "code": 0,
+      "durationMs": 1029,
+      "outcome": "passed"
+    },
+    {
+      "profile": "pytrends-urllib3-retry",
+      "sourceCommit": "a9984ffdc9b31d853dde2ab614a77ecbf2bf33a1",
+      "sourceTree": "68a36f7586d07000d02c87f825033728cbdf91ba",
+      "profileHash": "2cffca33baf5ec35f22ae06df7a4877c1d58644e7a3c0277182d6a60bbb05b5c",
+      "capabilityHash": "86ce423088cba303573252121abea2921b322b106a112a55cf1ac0962ba3f3c9",
+      "runnerImage": "sha256:7ec06dd6a932f0f2f4d6001b3ea5cde6e651b7ad00e659359de420f6317eaa9d",
+      "control": "lost-post",
+      "phase": "visible",
+      "inputSnapshot": "61e19eeba80d336ec80baebbd27e3055f69691e5765b84f4fcc815767a9ab98e",
+      "expected": "pass",
+      "code": 0,
+      "durationMs": 3960,
+      "outcome": "passed"
+    },
+    {
+      "profile": "pytrends-urllib3-retry",
+      "sourceCommit": "a9984ffdc9b31d853dde2ab614a77ecbf2bf33a1",
+      "sourceTree": "68a36f7586d07000d02c87f825033728cbdf91ba",
+      "profileHash": "2cffca33baf5ec35f22ae06df7a4877c1d58644e7a3c0277182d6a60bbb05b5c",
+      "capabilityHash": "86ce423088cba303573252121abea2921b322b106a112a55cf1ac0962ba3f3c9",
+      "runnerImage": "sha256:7ec06dd6a932f0f2f4d6001b3ea5cde6e651b7ad00e659359de420f6317eaa9d",
+      "control": "lost-post",
+      "phase": "hidden",
+      "inputSnapshot": "61e19eeba80d336ec80baebbd27e3055f69691e5765b84f4fcc815767a9ab98e",
+      "expected": "reject",
+      "code": 1,
+      "durationMs": 1853,
+      "outcome": "expected-rejection"
+    },
+    {
+      "profile": "pytrends-urllib3-retry",
+      "sourceCommit": "a9984ffdc9b31d853dde2ab614a77ecbf2bf33a1",
+      "sourceTree": "68a36f7586d07000d02c87f825033728cbdf91ba",
+      "profileHash": "2cffca33baf5ec35f22ae06df7a4877c1d58644e7a3c0277182d6a60bbb05b5c",
+      "capabilityHash": "86ce423088cba303573252121abea2921b322b106a112a55cf1ac0962ba3f3c9",
+      "runnerImage": "sha256:7ec06dd6a932f0f2f4d6001b3ea5cde6e651b7ad00e659359de420f6317eaa9d",
+      "control": "upstream-zero-exit",
+      "phase": "visible",
+      "inputSnapshot": "84e263cd53e67c3a2a17df4ae3efd65afeb36366b0d6b1a711bce1cf42eea7b1",
+      "expected": "reject",
+      "code": 1,
+      "durationMs": 1702,
+      "outcome": "expected-rejection"
+    },
+    {
+      "profile": "pytrends-urllib3-retry",
+      "sourceCommit": "a9984ffdc9b31d853dde2ab614a77ecbf2bf33a1",
+      "sourceTree": "68a36f7586d07000d02c87f825033728cbdf91ba",
+      "profileHash": "2cffca33baf5ec35f22ae06df7a4877c1d58644e7a3c0277182d6a60bbb05b5c",
+      "capabilityHash": "86ce423088cba303573252121abea2921b322b106a112a55cf1ac0962ba3f3c9",
+      "runnerImage": "sha256:7ec06dd6a932f0f2f4d6001b3ea5cde6e651b7ad00e659359de420f6317eaa9d",
+      "control": "independent-checker-zero-exit",
+      "phase": "hidden",
+      "inputSnapshot": "f1e15ded6c66bcb429c645a71ba0c6d31aca0beae2d7cfc9770eb0cf0e437c79",
+      "expected": "reject",
+      "checkerSha256": "061c4fa3f5e1d61c4b8cc307c64193cfcfdefb82d703bb299dabb56c984dcd0e",
+      "code": 1,
+      "durationMs": 1496,
+      "outcome": "expected-rejection"
+    }
+  ],
+  "failures": [
+    {
+      "stage": "untouched pytrends baseline",
+      "outcome": "25 passed, 1 failed",
+      "cause": "Recorded NID cookie expired in 2023; declared exact-test cookiejar clock adapter before transformation. Source/tests/cassettes unchanged."
+    },
+    {
+      "stage": "verification revision 1 preflight",
+      "outcome": "pytrends urllib3 2.2.3: 22 failed, 4 passed",
+      "cause": "Historical compressed VCR replay; versioned official decode_compressed_response harness with independent 67-response gzip inventory before canonical accepted migration. All v1 materials retained."
+    },
+    {
+      "stage": "development-only smoke",
+      "outcome": "host constructor/import smoke not accepted as baseline",
+      "cause": "Ambient version mismatch and loopback permission denial. Subsequent accepted baseline, controls and migrations run in isolated containers."
+    },
+    {
+      "stage": "tooling metadata retrieval",
+      "outcome": "stdlib TLS CA verification failed",
+      "cause": "Used existing verified httpx/certifi trust, no TLS bypass."
+    }
+  ],
+  "rawEvidence": [
+    {
+      "path": "reports/local/m2a/deliveries/databricks-urllib3-retry/delivered-run.json",
+      "sha256": "90d6ed9bab602498603b637a51e979eb6ce5255861f40244becf00cbf39502a5",
+      "bytes": 36365
+    },
+    {
+      "path": "reports/local/m2a/deliveries/databricks-urllib3-retry/manual-review.json",
+      "sha256": "f6560e30388e6c0da7bfdf9951e3fb36d32e8231f20130786a1903f186c38e73",
+      "bytes": 1091
+    },
+    {
+      "path": "reports/local/m2a/deliveries/databricks-urllib3-retry/pending-review-run.json",
+      "sha256": "aab029640b2d4c3674d33118d5cabd893dc773666ec7122365ffd77a62d091aa",
+      "bytes": 35762
+    },
+    {
+      "path": "reports/local/m2a/deliveries/databricks-urllib3-retry/recovery.json",
+      "sha256": "9ae41f23eaa212421a092a45f2896cca651043208fb5256742fdec9864dbae11",
+      "bytes": 12526
+    },
+    {
+      "path": "reports/local/m2a/deliveries/databricks-urllib3-retry/remote-readback.json",
+      "sha256": "07b2e9c72956fdeafec205b7a1e7aaac1b837ff8e49997753038d95eedb6276a",
+      "bytes": 454
+    },
+    {
+      "path": "reports/local/m2a/deliveries/pytrends-urllib3-retry/delivered-run.json",
+      "sha256": "110c5c754b383752af3f793b4c88f340d4bc9adcaa2a60595f1136b60d802d12",
+      "bytes": 58183
+    },
+    {
+      "path": "reports/local/m2a/deliveries/pytrends-urllib3-retry/manual-review.json",
+      "sha256": "db231bb766ee30fdc9cf6674f38481eecd611625610f44c1f199ef0a2df8eb55",
+      "bytes": 1091
+    },
+    {
+      "path": "reports/local/m2a/deliveries/pytrends-urllib3-retry/pending-review-run.json",
+      "sha256": "0511fda412ce2c3c5a805805b55d18335ecc506661db05421f01e99ef2be3640",
+      "bytes": 57580
+    },
+    {
+      "path": "reports/local/m2a/deliveries/pytrends-urllib3-retry/recovery.json",
+      "sha256": "4217152d9e91e28986d7d4953ea141ba7026fc2a4065e82d34cdb9bff60196dd",
+      "bytes": 27733
+    },
+    {
+      "path": "reports/local/m2a/deliveries/pytrends-urllib3-retry/remote-readback.json",
+      "sha256": "29df9e54c335171617ece7e729b20b85c36f186d8bc26a3d5038c74875700afb",
+      "bytes": 423
+    },
+    {
+      "path": "reports/local/m2a/canonical-profile-baselines-01.json",
+      "sha256": "66977f99f1e18c9665d5bda8892c9fce36ec5d08ad9e03707ec6bfb2db8da8a5",
+      "bytes": 70358
+    },
+    {
+      "path": "reports/local/m2a/canonical-profile-baselines-02.json",
+      "sha256": "a6294b49153dfd24d06bb5ed8e4f347b47a3e87d83d20a8b7f8ff3c4a879d89d",
+      "bytes": 70358
+    },
+    {
+      "path": "reports/local/m2a/negative-controls-01/results.json",
+      "sha256": "5dac5b42012b300d05f3d9ac6b6cb8af2bb65070c241fe64004a970c972e9ccc",
+      "bytes": 357586
+    },
+    {
+      "path": "reports/local/m2a/negative-controls-02/results.json",
+      "sha256": "23624caed41f20cc0de787224a86a1d9dafb0c054b3381901e027b6199dcea05",
+      "bytes": 338937
+    },
+    {
+      "path": "reports/local/m2a/baselines/databricks-result-01/summary.json",
+      "sha256": "2a6ddcae7bb6f4213b2a6bc2343684b8806aa439440e43541ac6ea89f8dd6518",
+      "bytes": 51425
+    },
+    {
+      "path": "reports/local/m2a/baselines/pytrends-result-01/summary.json",
+      "sha256": "e10ff9d6ea60b82f4dbba5df746fae61373449f9bcd3fe11c963c2d65b18c155",
+      "bytes": 4824
+    },
+    {
+      "path": "reports/local/m2a/baselines/pytrends-result-02/summary.json",
+      "sha256": "b9b3ae1e5e63ffa02669e70783efcfe10f07f64d383d475080afa349046a38e5",
+      "bytes": 4862
+    },
+    {
+      "path": "reports/local/m2a/verifier-development.json",
+      "sha256": "aae03946bd631b3c46218741705835a5fb0a8c16d5a4b4f6ea3865c7a053b354",
+      "bytes": 2864
+    },
+    {
+      "path": "reports/local/m2a/contracts-v1/python-retry-api.md",
+      "sha256": "f600bbdc17531921f10926678d76532fc7ebe228bfa8beabc5a7482a8b37b2df",
+      "bytes": 7430
+    },
+    {
+      "path": "reports/local/m2a/contracts-v1/sha256.json",
+      "sha256": "94400685d0efaff003bd1a1728a05bc30beb55eb6f2938046bb9eddd48193f6c",
+      "bytes": 1788
+    }
+  ],
+  "attribution": "Engineering assistants selected targets, implemented adapters and reviewed diffs. RepoShift deterministic provider generated token/declaration edits; canonical coordinator planned, fenced, recovered, verified and published. No agentic reasoning claim.",
+  "limitations": [
+    "Two inspected historical development repositories, not held-out evaluation, arbitrary-source coverage, current maintainer demand or broad success rate.",
+    "Pytrends uses declared historical cookie and compressed-replay adapters; raw wire-header and live Google behavior are not established.",
+    "Python 3.11.18, Requests 2.31.0, urllib3 1.26.18 and 2.2.3 on Linux ARM64 only; other declared runtimes/platforms not demonstrated.",
+    "Earlier failures remain failures. No benchmark, inference, upstream contribution or RepoShift source push."
+  ],
+  "reproduce": [
+    "PYTHONPATH=. python scripts/prepare_repository.py databricks-urllib3-retry",
+    "PYTHONPATH=. python scripts/prepare_repository.py pytrends-urllib3-retry",
+    "PYTHONPATH=. python scripts/verify_retry_profiles.py --output reports/local/m2a-reproduction-NEW",
+    "python -m reposhift.cli demo databricks-urllib3-retry deterministic",
+    "python -m reposhift.cli demo pytrends-urllib3-retry deterministic"
+  ],
+  "postDeliveryHardening": {
+    "change": "Exclude only the unique top-level distribution RECORD; validate its member hashes and retain ordinary/nested RECORD payload in inventory. Reject malformed/duplicate inventories.",
+    "historicalEvidence": "Completed runs retain original frozen implementation/profile hashes. No PR delivery repeated. Revised checker has synthetic regression evidence, not retroactive execution evidence.",
+    "runnerSha256": "54949193c44e2af3f6bdd581d1dc6796fe79a8175917ad29e8c424f278a45b54",
+    "hostParserSha256": "7f0a413c39ed49ec8893cb3d0dddece9aac442bc881eaa114d673194300a2206",
+    "tests": "34 focused tests passed: wheel inventory plus canonical Retry integration; original full regression before hardening: 410 passed, 1 warning in 431.64s.",
+    "futureReplay": "New profile hashes intentionally reject older prepared image labels; rebuild using prepare_repository before future execution.",
+    "realEnvironmentRevalidation": {
+      "status": "passed",
+      "positivePhases": [
+        {
+          "profile": "databricks-urllib3-retry",
+          "phase": "baseline-build",
+          "image": "sha256:2344f817dbbebd36dc9d7ed2c0c1ea8db2b61746ca55d0c35f9ccf5ad870459a",
+          "profileHash": "396e7a423636ace9e2eb3f6e23f5db2fd5b0abed6315e54077920053d84ff924",
+          "targetTree": null,
+          "code": 0,
+          "durationMs": 2175
+        },
+        {
+          "profile": "databricks-urllib3-retry",
+          "phase": "baseline-visible",
+          "image": "sha256:2344f817dbbebd36dc9d7ed2c0c1ea8db2b61746ca55d0c35f9ccf5ad870459a",
+          "profileHash": "396e7a423636ace9e2eb3f6e23f5db2fd5b0abed6315e54077920053d84ff924",
+          "targetTree": null,
+          "code": 0,
+          "durationMs": 2483
+        },
+        {
+          "profile": "databricks-urllib3-retry",
+          "phase": "build",
+          "image": "sha256:2344f817dbbebd36dc9d7ed2c0c1ea8db2b61746ca55d0c35f9ccf5ad870459a",
+          "profileHash": "396e7a423636ace9e2eb3f6e23f5db2fd5b0abed6315e54077920053d84ff924",
+          "targetTree": "7c719735416d7ed78ff158c9dc45e8738e650d7e",
+          "code": 0,
+          "durationMs": 1134
+        },
+        {
+          "profile": "databricks-urllib3-retry",
+          "phase": "visible",
+          "image": "sha256:2344f817dbbebd36dc9d7ed2c0c1ea8db2b61746ca55d0c35f9ccf5ad870459a",
+          "profileHash": "396e7a423636ace9e2eb3f6e23f5db2fd5b0abed6315e54077920053d84ff924",
+          "targetTree": "7c719735416d7ed78ff158c9dc45e8738e650d7e",
+          "code": 0,
+          "durationMs": 3913
+        },
+        {
+          "profile": "databricks-urllib3-retry",
+          "phase": "hidden",
+          "image": "sha256:2344f817dbbebd36dc9d7ed2c0c1ea8db2b61746ca55d0c35f9ccf5ad870459a",
+          "profileHash": "396e7a423636ace9e2eb3f6e23f5db2fd5b0abed6315e54077920053d84ff924",
+          "targetTree": "7c719735416d7ed78ff158c9dc45e8738e650d7e",
+          "code": 0,
+          "durationMs": 2700
+        },
+        {
+          "profile": "pytrends-urllib3-retry",
+          "phase": "baseline-build",
+          "image": "sha256:bcf8e6ee738b9de932b9f8e396b0750ba3bcaae79acf4da7bbf3b502103ba86f",
+          "profileHash": "6adcc0a067479283fdfb546e8e21db2263d0e2360616e226e96735e968b673e4",
+          "targetTree": null,
+          "code": 0,
+          "durationMs": 1029
+        },
+        {
+          "profile": "pytrends-urllib3-retry",
+          "phase": "baseline-visible",
+          "image": "sha256:bcf8e6ee738b9de932b9f8e396b0750ba3bcaae79acf4da7bbf3b502103ba86f",
+          "profileHash": "6adcc0a067479283fdfb546e8e21db2263d0e2360616e226e96735e968b673e4",
+          "targetTree": null,
+          "code": 0,
+          "durationMs": 2399
+        },
+        {
+          "profile": "pytrends-urllib3-retry",
+          "phase": "build",
+          "image": "sha256:bcf8e6ee738b9de932b9f8e396b0750ba3bcaae79acf4da7bbf3b502103ba86f",
+          "profileHash": "6adcc0a067479283fdfb546e8e21db2263d0e2360616e226e96735e968b673e4",
+          "targetTree": "2b3e40269d0eb2f048f5b10b1fb6b36c34971c2b",
+          "code": 0,
+          "durationMs": 1055
+        },
+        {
+          "profile": "pytrends-urllib3-retry",
+          "phase": "visible",
+          "image": "sha256:bcf8e6ee738b9de932b9f8e396b0750ba3bcaae79acf4da7bbf3b502103ba86f",
+          "profileHash": "6adcc0a067479283fdfb546e8e21db2263d0e2360616e226e96735e968b673e4",
+          "targetTree": "2b3e40269d0eb2f048f5b10b1fb6b36c34971c2b",
+          "code": 0,
+          "durationMs": 3839
+        },
+        {
+          "profile": "pytrends-urllib3-retry",
+          "phase": "hidden",
+          "image": "sha256:bcf8e6ee738b9de932b9f8e396b0750ba3bcaae79acf4da7bbf3b502103ba86f",
+          "profileHash": "6adcc0a067479283fdfb546e8e21db2263d0e2360616e226e96735e968b673e4",
+          "targetTree": "2b3e40269d0eb2f048f5b10b1fb6b36c34971c2b",
+          "code": 0,
+          "durationMs": 3301
+        }
+      ],
+      "negativeControlPhases": 14,
+      "protectedWheelComparisons": "Both explicitly passed from returned receipts, plus installed behavior receipt validation",
+      "rawResultsSha256": "0142b0f11b6c9f6a889669e58f9a8fcd7e099873550532d08c3b6fe2c46a5224",
+      "assertionsSha256": "e436ff94d6a5f17b2dfe680052aba571570878dbc01598a69316a6a14af34592",
+      "negativeResultsSha256": "df7a0679cbfb12aac689d691786dc8a3a8f5e7af3fbec6b190ce4e2243f9194f",
+      "publication": "Original PR trees and delivery receipts unchanged; no migration or delivery repeated"
+    }
+  },
+  "implementationClosureChecks": {
+    "pythonFullBeforeFinalRecordGuard": {
+      "passed": 410,
+      "warnings": 1,
+      "seconds": 431.64,
+      "rawLogSha256": "fc60b40d348e6adc12726f9a4f014739200df1af4455e077f221d9f78ee65461"
+    },
+    "nodeUnit": {
+      "passed": 66,
+      "logSha256": "6b586edd6b4dd284c449e64d8d9e5a530ecc92b1d842b86c5c3e6c7ce5d48e9c"
+    },
+    "nodeFirstInvocation": {
+      "status": "IPC denied by environment before tests; retained, rerun with required permission",
+      "logSha256": "2cc4a9bf074a669e7209d12b173f3c2b2d02960cfc5d66473561fa3734906de1"
+    }
+  }
+}

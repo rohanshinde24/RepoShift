@@ -1,0 +1,624 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-06",
+  "status": "BLOCKED_NO_ACCEPTED_BASELINE",
+  "source": {
+    "repository": "google/auto",
+    "commit": "e27cfe2f86c3d0630cd93343c47880ad632d73ee",
+    "tree": "1a0ed8dbf5c1d2d45fd81779fd28656b988ba761",
+    "checkoutUnchanged": true,
+    "url": "https://github.com/google/auto",
+    "license": "Apache-2.0",
+    "reactor": "service/pom.xml",
+    "modules": [
+      "annotations",
+      "processor"
+    ]
+  },
+  "environment": {
+    "image": "sha256:96ab2007c3daff63ecd36763b4c123754f4ddfc5977599d96f1bf441620f10fc",
+    "imageEvidence": {
+      "path": "docs/evidence/java-environment.json",
+      "sha256": "73622cef22c4306b4c97a3248bd8cbab788610660bc7a0ce208b1007230d7667",
+      "bytes": 1584
+    },
+    "platform": "linux/arm64",
+    "activeJdk": "Temurin 17.0.15+6",
+    "inactiveImageJdk": "Temurin 8u452-b09",
+    "mavenVersion": "3.9.9",
+    "execution": {
+      "network": "none",
+      "mavenOffline": true,
+      "user": "10001:10001",
+      "readOnlySourceAndImage": true,
+      "capabilitiesDropped": true,
+      "noNewPrivileges": true,
+      "cpus": 1,
+      "memoryBytes": 1073741824,
+      "pids": 128,
+      "workingCache": "/tmp/m2",
+      "goals": [
+        "clean",
+        "verify"
+      ]
+    }
+  },
+  "boundary": {
+    "networkEnabledMaven": "REJECTED_NOT_EXECUTED",
+    "reason": "Automatic review rejected outbound access for repository build and plugin code.",
+    "historicalScreeningReceipt": {
+      "path": "docs/evidence/2026-12-06-java-source-selection.json",
+      "sha256": "53a7d601fc48a6a4f54f6050bbabe0b477961bc22ad8af24b95ed2d82b86f2e0",
+      "bytes": 14666
+    },
+    "artifactAcquisition": "Reviewed exact release data from https://repo.maven.apache.org/maven2/ over verified TLS, with redirects and proxies disabled.",
+    "checksums": "Maven Central published SHA-1 matched each staged payload. Local SHA-256 and byte lengths were recorded. Publisher signatures were unverified."
+  },
+  "cache": {
+    "baseCachePath": "/opt/m2",
+    "baseImageInventorySha256": "669716779fdd00d15d52f3affa5f4f9fe59a0343dba7ac70695bc87a9e84299b",
+    "baseImageImmutableArtifacts": 760,
+    "reviewedArtifactLock": {
+      "path": "profiles/json-java-release/maven-artifacts.lock.json",
+      "sha256": "55f8e9c845e1fa85e50c7d44e1a9f48673b99157aa6870a0e3e4228d38380869",
+      "bytes": 105234
+    },
+    "reviewedArtifactLockEntries": 760,
+    "verifiedSeedArtifacts": 71,
+    "verifiedSeedPayloadBytes": 2432205,
+    "verifiedSeedInventoryEncoding": "Compact UTF-8 JSON array of path, sha256 and bytes records, sorted by path and object key.",
+    "verifiedSeedInventorySha256": "e461e2ca3a6bca301747d7e7849d0ea97cbf9a10c2ba8572182c7b7d5dbd1e52",
+    "descriptorInventory": {
+      "path": "reports/local/m2b/central-seed-01/plugin-graphs.json",
+      "sha256": "6971c9f2ebe672ec0217d9a1760b806fdb40441f4d1bdc8152f883fe9fec6c7c",
+      "bytes": 84689
+    }
+  },
+  "acquisitions": [
+    {
+      "id": "central-seed-01",
+      "scope": "Enforcer 1.0 plugin, API, rules and original parent chain",
+      "receipt": {
+        "path": "reports/local/m2b/central-seed-01/artifacts.json",
+        "sha256": "0ac074b822e2bddbfca218337dead929721b9cbf388f30525708edeb3000381c",
+        "bytes": 5196
+      },
+      "reviewed": 9,
+      "verified": 9,
+      "verifiedPayloadBytes": 157350,
+      "failures": [],
+      "stagingScript": {
+        "path": "reports/local/m2b/stage_central_seed.py",
+        "sha256": "7be8875424b67c537ab66e5f9d111863bf2532c4aa1217afebdbb8c188e0abe7",
+        "bytes": 7332
+      }
+    },
+    {
+      "id": "central-seed-02",
+      "scope": "Exact Enforcer runtime dependency request stopped at TLS verification",
+      "receipt": {
+        "path": "reports/local/m2b/central-seed-02/artifacts.json",
+        "sha256": "381368aecb4ee3ff2f17f0e6ffdf4517c531df5365fbadc81998e962d65c8f80",
+        "bytes": 15396
+      },
+      "reviewed": 22,
+      "verified": 0,
+      "verifiedPayloadBytes": 0,
+      "failures": [
+        {
+          "coordinate": "org.apache.maven:maven-artifact:pom:2.0.9",
+          "reasonCode": "URLError",
+          "message": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)>"
+        },
+        {
+          "coordinate": "org.apache.maven:maven-artifact:jar:2.0.9",
+          "reasonCode": "URLError",
+          "message": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)>"
+        },
+        {
+          "coordinate": "org.apache.maven:maven-plugin-api:pom:2.0.9",
+          "reasonCode": "URLError",
+          "message": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)>"
+        },
+        {
+          "coordinate": "org.apache.maven:maven-plugin-api:jar:2.0.9",
+          "reasonCode": "URLError",
+          "message": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)>"
+        },
+        {
+          "coordinate": "org.apache.maven:maven-project:pom:2.0.9",
+          "reasonCode": "URLError",
+          "message": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)>"
+        },
+        {
+          "coordinate": "org.apache.maven:maven-project:jar:2.0.9",
+          "reasonCode": "URLError",
+          "message": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)>"
+        },
+        {
+          "coordinate": "org.apache.maven:maven-core:pom:2.0.9",
+          "reasonCode": "URLError",
+          "message": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)>"
+        },
+        {
+          "coordinate": "org.apache.maven:maven-core:jar:2.0.9",
+          "reasonCode": "URLError",
+          "message": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)>"
+        },
+        {
+          "coordinate": "org.codehaus.plexus:plexus-utils:jar:1.5.8",
+          "reasonCode": "URLError",
+          "message": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)>"
+        },
+        {
+          "coordinate": "commons-lang:commons-lang:pom:2.3",
+          "reasonCode": "URLError",
+          "message": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)>"
+        },
+        {
+          "coordinate": "commons-lang:commons-lang:jar:2.3",
+          "reasonCode": "URLError",
+          "message": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)>"
+        },
+        {
+          "coordinate": "org.codehaus.plexus:plexus-container-default:pom:1.0-alpha-9",
+          "reasonCode": "URLError",
+          "message": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)>"
+        },
+        {
+          "coordinate": "org.codehaus.plexus:plexus-container-default:jar:1.0-alpha-9",
+          "reasonCode": "URLError",
+          "message": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)>"
+        },
+        {
+          "coordinate": "org.codehaus.plexus:plexus-container-default:jar:1.0-alpha-9-stable-1",
+          "reasonCode": "URLError",
+          "message": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)>"
+        },
+        {
+          "coordinate": "org.apache.maven.shared:maven-common-artifact-filters:pom:1.2",
+          "reasonCode": "URLError",
+          "message": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)>"
+        },
+        {
+          "coordinate": "org.apache.maven.shared:maven-common-artifact-filters:jar:1.2",
+          "reasonCode": "URLError",
+          "message": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)>"
+        },
+        {
+          "coordinate": "org.beanshell:bsh:pom:2.0b4",
+          "reasonCode": "URLError",
+          "message": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)>"
+        },
+        {
+          "coordinate": "org.beanshell:bsh:jar:2.0b4",
+          "reasonCode": "URLError",
+          "message": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)>"
+        },
+        {
+          "coordinate": "org.apache.maven.shared:maven-dependency-tree:pom:1.2",
+          "reasonCode": "URLError",
+          "message": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)>"
+        },
+        {
+          "coordinate": "org.apache.maven.shared:maven-dependency-tree:jar:1.2",
+          "reasonCode": "URLError",
+          "message": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)>"
+        },
+        {
+          "coordinate": "org.codehaus.plexus:plexus-i18n:pom:1.0-beta-6",
+          "reasonCode": "URLError",
+          "message": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)>"
+        },
+        {
+          "coordinate": "org.codehaus.plexus:plexus-i18n:jar:1.0-beta-6",
+          "reasonCode": "URLError",
+          "message": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)>"
+        }
+      ],
+      "fetcher": {
+        "path": "reports/local/m2b/central-seed-02/fetch_reviewed_seed.py",
+        "sha256": "75f9af8bb19dded3fca8b12af6a39976d5b25bdc77ca9f60bfb1e4949dabd11b",
+        "bytes": 6619
+      }
+    },
+    {
+      "id": "central-seed-03",
+      "scope": "Exact Enforcer runtime dependencies, with three checksum-format failures",
+      "receipt": {
+        "path": "reports/local/m2b/central-seed-03/artifacts.json",
+        "sha256": "76ee2e13fab0e87ed0be02aa3eadc2d629a5ee5152432c4ad340d2b8e2a86281",
+        "bytes": 15008
+      },
+      "reviewed": 22,
+      "verified": 19,
+      "verifiedPayloadBytes": 1398174,
+      "failures": [
+        {
+          "coordinate": "org.beanshell:bsh:pom:2.0b4",
+          "reasonCode": "ValueError",
+          "message": "Malformed published SHA-1"
+        },
+        {
+          "coordinate": "org.beanshell:bsh:jar:2.0b4",
+          "reasonCode": "ValueError",
+          "message": "Malformed published SHA-1"
+        },
+        {
+          "coordinate": "org.codehaus.plexus:plexus-i18n:pom:1.0-beta-6",
+          "reasonCode": "OSError",
+          "message": "curl exit 56: curl: (56) Maximum file size exceeded"
+        }
+      ],
+      "fetcher": {
+        "path": "reports/local/m2b/central-seed-03/fetch_reviewed_seed.py",
+        "sha256": "95f901491adab55955fc0e6fdabfef24973f2cd0f02d77d31227d2aab50709dc",
+        "bytes": 6459
+      }
+    },
+    {
+      "id": "central-seed-04",
+      "scope": "The three Enforcer runtime files retried after legacy checksum inspection",
+      "receipt": {
+        "path": "reports/local/m2b/central-seed-04/artifacts.json",
+        "sha256": "01c8fbfaabeb9d71f6e6089db787517182318c745ea29da95f78083b8e3a831e",
+        "bytes": 1917
+      },
+      "reviewed": 3,
+      "verified": 3,
+      "verifiedPayloadBytes": 283660,
+      "failures": [],
+      "fetcher": {
+        "path": "reports/local/m2b/central-seed-04/fetch_reviewed_seed.py",
+        "sha256": "f355566ca633e1e613cd2d5be348a6837adbd1570344ec6ff26d95d9a47bb1de",
+        "bytes": 5472
+      }
+    },
+    {
+      "id": "central-seed-05",
+      "scope": "Five reviewed parent POMs verified. The JUnit POM checksum format was rejected.",
+      "receipt": {
+        "path": "reports/local/m2b/central-seed-05/artifacts.json",
+        "sha256": "8a3548b5a013f5a9ff451c71f4b795da326d98eec52711b97ba9251f549872c5",
+        "bytes": 4164
+      },
+      "reviewed": 6,
+      "verified": 5,
+      "verifiedPayloadBytes": 34232,
+      "failures": [
+        {
+          "coordinate": "junit:junit:pom:3.8.2",
+          "reasonCode": "ValueError",
+          "message": "Malformed published SHA-1"
+        }
+      ],
+      "fetcher": {
+        "path": "reports/local/m2b/central-seed-05/fetch_reviewed_poms.py",
+        "sha256": "cada4ffb79d2f2ffb5b1c79f23677d3bc0ee2ff74240bdfac59eae9c8348c8c4",
+        "bytes": 5716
+      },
+      "coordinates": {
+        "path": "reports/local/m2b/central-seed-05/coordinates.json",
+        "sha256": "8d5cba0197b517815e7d42ddaf6f5db35fafe9fa7b40fcc2a88b8fad0f9c8f13",
+        "bytes": 662
+      }
+    },
+    {
+      "id": "central-seed-06",
+      "scope": "Maven parent 8 and the JUnit 3.8.2 warning POM",
+      "receipt": {
+        "path": "reports/local/m2b/central-seed-06/artifacts.json",
+        "sha256": "615face1a8880dea947191a11da1feb751b1a474ccf6733a2bcaafe1f4f63a7f",
+        "bytes": 1429
+      },
+      "reviewed": 2,
+      "verified": 2,
+      "verifiedPayloadBytes": 24880,
+      "failures": [],
+      "fetcher": {
+        "path": "reports/local/m2b/central-seed-06/fetch_reviewed_poms.py",
+        "sha256": "886977cc1bcdfd1b5e4decec8f3b38c39b2b3acd9b0ad41939e86c802aa4fafe",
+        "bytes": 5770
+      },
+      "coordinates": {
+        "path": "reports/local/m2b/central-seed-06/coordinates.json",
+        "sha256": "38ff8f8c05713266dbc2a0874b4346834083cf3ba5ac9d57880ce685d6ca8c03",
+        "bytes": 248
+      }
+    },
+    {
+      "id": "central-seed-07",
+      "scope": "Fourteen exact Enforcer dependency JARs and matching POMs",
+      "receipt": {
+        "path": "reports/local/m2b/central-seed-07/artifacts.json",
+        "sha256": "8b7dad7eae6b2098d3699c56c25a4236350699cb362c2095a5a6ce79d1dfc5b7",
+        "bytes": 22039
+      },
+      "reviewed": 28,
+      "verified": 28,
+      "verifiedPayloadBytes": 491973,
+      "failures": [],
+      "fetcher": {
+        "path": "reports/local/m2b/central-seed-07/fetch_reviewed_artifacts.py",
+        "sha256": "4256b91e7ea3bef0514b2b1a116c501b607b76f208419c3bc6a2ca5402aefd22",
+        "bytes": 6484
+      },
+      "coordinates": {
+        "path": "reports/local/m2b/central-seed-07/coordinates.json",
+        "sha256": "f916a668e5fdbce5d6a5ec2faafe37efa574f33cdb895a239c3abe2d42e376a1",
+        "bytes": 5555
+      }
+    },
+    {
+      "id": "central-seed-08",
+      "scope": "Maven Reporting 2.0.9 parent POM",
+      "receipt": {
+        "path": "reports/local/m2b/central-seed-08/artifacts.json",
+        "sha256": "61c924bec5fd88d8db39c4a46bbf7233b173a74617a6b00ed8fbf8321f777c6e",
+        "bytes": 916
+      },
+      "reviewed": 1,
+      "verified": 1,
+      "verifiedPayloadBytes": 1476,
+      "failures": [],
+      "fetcher": {
+        "path": "reports/local/m2b/central-seed-08/fetch_reviewed_artifacts.py",
+        "sha256": "4256b91e7ea3bef0514b2b1a116c501b607b76f208419c3bc6a2ca5402aefd22",
+        "bytes": 6484
+      },
+      "coordinates": {
+        "path": "reports/local/m2b/central-seed-08/coordinates.json",
+        "sha256": "38de8c7fe7e96557772f02fc8dc4f203e2a9149a51b4504d7749477e1602c0c4",
+        "bytes": 169
+      }
+    },
+    {
+      "id": "central-seed-09",
+      "scope": "Doxia Sink API 1.0-alpha-10 POM and JAR",
+      "receipt": {
+        "path": "reports/local/m2b/central-seed-09/artifacts.json",
+        "sha256": "899df871276d73038a9152554832f8300fdf775d1b4bd135ee4c9dc4024f3a7e",
+        "bytes": 1737
+      },
+      "reviewed": 2,
+      "verified": 2,
+      "verifiedPayloadBytes": 11254,
+      "failures": [],
+      "fetcher": {
+        "path": "reports/local/m2b/central-seed-09/fetch_reviewed_artifacts.py",
+        "sha256": "135a7cf93059c25069ff26befc57ebabb8295b0faf3bcd72517ed3130d474452",
+        "bytes": 6188
+      },
+      "coordinates": {
+        "path": "reports/local/m2b/central-seed-09/coordinates.json",
+        "sha256": "0a12e22f51d672c76e3c2e0b7305466dc1104671dece6fb8e3fdd65221d3abb0",
+        "bytes": 336
+      }
+    },
+    {
+      "id": "central-seed-10",
+      "scope": "Doxia 1.0-alpha-10 parent POM",
+      "receipt": {
+        "path": "reports/local/m2b/central-seed-10/artifacts.json",
+        "sha256": "c2b34546d2b979ce109c75d744fde355e86e498c7f2139d30762e3666ab2cf6c",
+        "bytes": 853
+      },
+      "reviewed": 1,
+      "verified": 1,
+      "verifiedPayloadBytes": 9160,
+      "failures": [],
+      "fetcher": {
+        "path": "reports/local/m2b/central-seed-10/fetch_reviewed_artifacts.py",
+        "sha256": "135a7cf93059c25069ff26befc57ebabb8295b0faf3bcd72517ed3130d474452",
+        "bytes": 6188
+      },
+      "coordinates": {
+        "path": "reports/local/m2b/central-seed-10/coordinates.json",
+        "sha256": "f0ebcb65e24f75d8c822e136f2ad8ec34bb6b5112726551595028860f89891d4",
+        "bytes": 165
+      }
+    },
+    {
+      "id": "central-seed-11",
+      "scope": "Maven parent 6 POM",
+      "receipt": {
+        "path": "reports/local/m2b/central-seed-11/artifacts.json",
+        "sha256": "4361bd3c593f7fa5bb1c491a8be584887639a7e877d6282d6e5b51389154b04b",
+        "bytes": 802
+      },
+      "reviewed": 1,
+      "verified": 1,
+      "verifiedPayloadBytes": 20046,
+      "failures": [],
+      "fetcher": {
+        "path": "reports/local/m2b/central-seed-11/fetch_reviewed_artifacts.py",
+        "sha256": "135a7cf93059c25069ff26befc57ebabb8295b0faf3bcd72517ed3130d474452",
+        "bytes": 6188
+      },
+      "coordinates": {
+        "path": "reports/local/m2b/central-seed-11/coordinates.json",
+        "sha256": "7ead78d8420216122811250b961e883b64582b1ad726c8efee29c94dfe7bf626",
+        "bytes": 153
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "offline-baseline-01",
+      "status": "failed",
+      "rawLog": {
+        "path": "reports/local/m2b/offline-baseline-01/output.log",
+        "sha256": "ed7557ae49d1345281e44513e1742304eaea68c2b080a380e97041c33e44f4ee",
+        "bytes": 2690
+      },
+      "containerExitCode": null,
+      "exitReceiptNote": "An independent container exit-code receipt was not preserved for this run.",
+      "testsExecuted": 0,
+      "outcome": "Maven could not resolve the Enforcer 1.0 plugin from the original reviewed image cache."
+    },
+    {
+      "id": "offline-baseline-02",
+      "status": "failed",
+      "rawLog": {
+        "path": "reports/local/m2b/offline-baseline-02/output.log",
+        "sha256": "7dc909734a142a52096a4cc9467b22879d1e406a365abaf609adf8d267a424d9",
+        "bytes": 3664
+      },
+      "summary": {
+        "path": "reports/local/m2b/offline-baseline-02/summary.json",
+        "sha256": "9da10c698d43eee2e7869fbea414f027f63552c90480774efbe4f7acefb617a9",
+        "bytes": 1597
+      },
+      "containerExitCode": null,
+      "testsExecuted": 0,
+      "mergedSeedArtifacts": 31,
+      "outcome": "The unchanged reactor ran clean and reached Enforcer 1.0. Maven failed to resolve eight artifact descriptors. Both downstream modules were skipped and no tests ran.",
+      "runner": {
+        "path": "reports/local/m2b/offline-baseline-02/run_offline_baseline.py",
+        "sha256": "3364f7aa5c5e179a861037376eb20400d4cfbb87ef206a0e5c51382f5443914f",
+        "bytes": 2698
+      },
+      "exitReceiptNote": "The host zsh wrapper attempted to assign its reserved status variable after the container completed. The raw Maven log and build failure were preserved."
+    },
+    {
+      "id": "offline-baseline-03",
+      "status": "failed",
+      "rawLog": {
+        "path": "reports/local/m2b/offline-baseline-03/output.log",
+        "sha256": "247340f62280c13235638360b9ff6a35b7994272f58b2b451c9a1b38db686071",
+        "bytes": 23993
+      },
+      "summary": {
+        "path": "reports/local/m2b/offline-baseline-03/summary.json",
+        "sha256": "1dd6f5c222f2863be36a81806886c1c51e5519ec01c0a1fcdec33f44b2efc664",
+        "bytes": 2956
+      },
+      "containerExitCode": 1,
+      "testsExecuted": 0,
+      "mergedSeedArtifacts": 38,
+      "outcome": "The unchanged reactor reached Enforcer 1.0 after the prior descriptor-read errors cleared. Maven reported explicit transitive cache misses; both application modules were skipped.",
+      "runner": {
+        "path": "reports/local/m2b/offline-baseline-03/run_offline_baseline.py",
+        "sha256": "f3c499875e35d7e0d6409d0b4e6d7b61d96770384e2a50ea12b8d56d0f2cf2c8",
+        "bytes": 2827
+      },
+      "mavenExitCode": 1,
+      "exitReceipt": {
+        "path": "reports/local/m2b/offline-baseline-03/exit-code",
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "bytes": 2
+      },
+      "offlineContainerCommand": {
+        "path": "reports/local/m2b/offline-baseline-03/run_container.sh",
+        "sha256": "d7cb648aa7594030b7d71445d8d272f1728b9edc816842dfe5af2a9e44762ec4",
+        "bytes": 1739
+      }
+    },
+    {
+      "id": "offline-baseline-04",
+      "status": "failed",
+      "rawLog": {
+        "path": "reports/local/m2b/offline-baseline-04/output.log",
+        "sha256": "7af675b5239545139a10a1d188064dbf88dea42a9e9d23150621fec685ee53f7",
+        "bytes": 12938
+      },
+      "summary": {
+        "path": "reports/local/m2b/offline-baseline-04/summary.json",
+        "sha256": "2defb948ac89b00e7f9c18a978f9920a0aefa965cfd39488c212bdc9a36c8dce",
+        "bytes": 1581
+      },
+      "containerExitCode": 1,
+      "testsExecuted": 0,
+      "mergedSeedArtifacts": 67,
+      "outcome": "All 14 prior hard dependency misses cleared, and Enforcer stopped on one newly resolved dependency edge. Both application modules were skipped.",
+      "runner": {
+        "path": "reports/local/m2b/offline-baseline-04/run_offline_baseline.py",
+        "sha256": "fd6366c816ce8f7ee75cddbcc9888c7483d6bdd2b26ecc328b4cb8833c81c25d",
+        "bytes": 4414
+      },
+      "mavenExitCode": 1,
+      "exitReceipt": {
+        "path": "reports/local/m2b/offline-baseline-04/exit-code",
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "bytes": 2
+      },
+      "offlineContainerCommand": {
+        "path": "reports/local/m2b/offline-baseline-04/run_container.sh",
+        "sha256": "a9dcdc74e309bc53295151cae5910ec4b66294646ee6cbbd20a0afe5f352a337",
+        "bytes": 1923
+      }
+    },
+    {
+      "id": "offline-baseline-05",
+      "status": "failed",
+      "rawLog": {
+        "path": "reports/local/m2b/offline-baseline-05/output.log",
+        "sha256": "3022726133f4375df4d1f2c38835def86eaaff359c63ddde37c5e23e7bc96516",
+        "bytes": 7108
+      },
+      "summary": {
+        "path": "reports/local/m2b/offline-baseline-05/summary.json",
+        "sha256": "3bab7363f5e4aa28dbb78bf53e04a138266635594eb41ebb8c3d2065c8f38832",
+        "bytes": 1812
+      },
+      "containerExitCode": 1,
+      "testsExecuted": 0,
+      "mergedSeedArtifacts": 71,
+      "outcome": "The aggregator passed Enforcer; annotations failed at missing Maven Resources Plugin 3.3.1 and the processor was skipped.",
+      "runner": {
+        "path": "reports/local/m2b/offline-baseline-05/run_offline_baseline.py",
+        "sha256": "058624e571459a77540426b4a9025b2990d7dc17768375cab1f81075bbe7c239",
+        "bytes": 4483
+      },
+      "mavenExitCode": 1,
+      "exitReceipt": {
+        "path": "reports/local/m2b/offline-baseline-05/exit-code",
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "bytes": 2
+      },
+      "offlineContainerCommand": {
+        "path": "reports/local/m2b/offline-baseline-05/run_container.sh",
+        "sha256": "194c54850c105987ac5f5034cc5ebf6f6ce551d87a68b0583648255e3ea0313d",
+        "bytes": 2199
+      }
+    }
+  ],
+  "latestResult": {
+    "enforcerPlugin": "org.apache.maven.plugins:maven-enforcer-plugin:1.0",
+    "enforcerStageResolved": true,
+    "missingPlugin": "org.apache.maven.plugins:maven-resources-plugin:3.3.1",
+    "reactor": {
+      "aggregator": "success",
+      "annotations": "failure",
+      "processor": "skipped"
+    },
+    "testsExecuted": 0,
+    "acceptedBaseline": false,
+    "declaredOrObservedPairsAbsentFromReviewedCacheReceipts": [
+      "org.apache.maven.plugins:maven-resources-plugin:3.3.1",
+      "org.apache.maven.plugins:maven-jar-plugin:3.3.0",
+      "com.google.auto:auto-common:1.2.1",
+      "com.google.testing.compile:compile-testing:0.19",
+      "com.google.guava:guava:32.0.0-jre",
+      "com.google.truth:truth:1.1.3"
+    ],
+    "knownDirectFilesOutsideReviewedInventory": 12,
+    "unmeasuredClosure": [
+      "parent POMs and BOMs",
+      "transitive dependencies",
+      "effective test-runner and plugin dependencies"
+    ]
+  },
+  "openRewrite": {
+    "status": "INVESTIGATION_ONLY",
+    "descriptorPluginVersion": "6.41.0",
+    "initialArtifactReceipt": {
+      "path": "reports/local/m2b/tooling/initial-artifacts.json",
+      "sha256": "8f47a948102193ac6ef6446c8775c006412f96b26bc3a1e654b23cfcbc179f8d",
+      "bytes": 490
+    },
+    "recipeExecuted": false
+  },
+  "sourceChanged": false,
+  "published": false
+}

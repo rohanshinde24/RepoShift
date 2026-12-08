@@ -5,7 +5,17 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from reposhift.core import PROFILE_IDS, command, git, recipe, recipe_root
+from reposhift.core import (
+    OPAQUE_PREFIX,
+    PROFILE_IDS,
+    RETRY_PROFILE_IDS,
+    command,
+    git,
+    profile_materials,
+    recipe,
+    recipe_root,
+    snapshot,
+)
 
 
 def main():
@@ -33,13 +43,30 @@ def main():
         shutil.rmtree(source / ".git")
         images = manifest.get("imageBuilds", {manifest.get("runnerImage", ""): "Dockerfile"})
         inputs = set(images.values()) | set(manifest.get("buildInputs", ["runner.cjs"]))
-        for name in inputs:
+        shared = set(manifest["sharedFiles"]) if args.profile in RETRY_PROFILE_IDS else set()
+        materials = None
+        build_args = []
+        if shared:
+            materials = profile_materials(args.profile)
+            if shared & materials.keys():
+                raise ValueError("Profile files may not shadow the shared Retry API runner")
+            build_args = ["--build-arg", f"REPOSHIFT_PROFILE_HASH={snapshot(materials)}"]
+            for name in shared:
+                (context / name).write_bytes(materials[f"shared/{name}"].encode("utf-8"))
+        for name in inputs - shared:
             if Path(name).name != name:
                 raise ValueError("Build inputs must be trusted profile files")
-            shutil.copyfile(recipe_root(args.profile) / name, context / name)
+            if materials is None:
+                shutil.copyfile(recipe_root(args.profile) / name, context / name)
+            else:
+                content = materials.get(name)
+                if content is None or content.startswith(OPAQUE_PREFIX):
+                    raise ValueError("Retry API build inputs must be readable profile text")
+                (context / name).write_bytes(content.encode("utf-8"))
         for tag, dockerfile in images.items():
             result = command(
-                ["docker", "build", "-f", str(context / dockerfile), "-t", tag, str(context)], timeout=600
+                ["docker", "build", "-f", str(context / dockerfile), "-t", tag, *build_args, str(context)],
+                timeout=600,
             )
             print(result["output"])
             if result["code"]:

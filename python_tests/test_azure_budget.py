@@ -161,7 +161,7 @@ def test_unreliable_billing_or_unbounded_requests_fail_closed(change):
     if change == "multimodal":
         request["messages"][0]["content"] = [{"type": "image_url"}]
     if change == "too-large":
-        request["messages"][0]["content"] = "x" * 30000
+        request["messages"][0]["content"] = "x" * 60000
     with pytest.raises(ValueError):
         request_reservation(p, request)
 

@@ -1,11 +1,9 @@
 # RepoShift
 
-RepoShift runs reviewed migration profiles through a Python coordinator, constrained edits, Docker checks, and verified draft PR delivery. Supported demonstrations are a TypeScript filesystem migration, deterministic Python packaging modernization, and a narrow Java Maven compatibility migration. TypeScript uses compiler-based planning; Python packaging uses static configuration checks. Local reference and deterministic validation require no paid model.
+RepoShift runs reviewed migration profiles through a Python coordinator, constrained edits, Docker checks, and verified draft PR delivery. Supported demonstrations are a TypeScript filesystem migration, reusable Python Retry API modernization on two independent repositories, Python packaging modernization, and a narrow Java Maven compatibility migration. TypeScript uses compiler-based planning; Python Retry uses source-bound LibCST metadata. Local reference and deterministic validation require no paid model.
 
-The [current-state audit](CURRENT_STATE.md), [architecture](ARCHITECTURE.md),
-[roadmap and exit criteria](ROADMAP.md), [security model](SECURITY.md),
-[evaluation specification](BENCHMARK_SPEC.md), and [development log](DEVELOPMENT_LOG.md)
-distinguish implemented capabilities from planned platform work.
+See the [architecture](ARCHITECTURE.md), [security model](SECURITY.md), and
+[roadmap](ROADMAP.md) for supported capabilities, limitations, and acceptance gates.
 
 ## Assess a local repository
 
@@ -24,6 +22,46 @@ Discovery alone does not establish migration support. Gradle scripts, dynamic
 Python metadata, and transitive dependencies are not evaluated. Scan limits fail
 explicitly; hidden and generated/dependency directories are excluded. Assessment
 uses POSIX file-descriptor controls and is tested on macOS; Windows is unvalidated.
+
+## Experimental read-only planning
+
+```sh
+python -m reposhift.cli plan --repo /absolute/path/to/project --goal "Assess urllib3 Retry compatibility"
+```
+
+This submits a repository/goal assessment without a repository-specific migration
+profile. `--dependency-policy allow-range-change` explicitly permits dependency
+metadata changes; the default and `preserve` conservatively block those edits.
+The model cannot grant itself that permission. Permission is not compatibility
+proof. Before dispatch, a trusted operator must bind the submitted run to the
+existing cumulative inference grant, an exact-source/objective experiment and a
+verified Azure budget, using the documented [authorization APIs](docs/operations/cumulative-inference.md).
+Then run the canonical worker and inspect the run's artifacts. Setting a budget
+environment variable alone does not authorize an unbound run. No model credentials
+are needed in repository files or chat.
+
+The planner uses bounded read-only tools and registered capabilities. Its host
+checks source/evidence/scope and explicit dependency-change permission before accepting
+a proposed plan. It does **not** execute generalized proposals or publish PRs.
+An unfamiliar repository now produced a live host-valid scoped source plan, and
+another correctly requested compatibility clarification. The unsupported case
+failed first, then abstained with inaccurate extra rationale; M2c-A remains open.
+See [current decision evidence](docs/evidence/2026-12-07-runtime-decisions.json),
+[prior trials](docs/evidence/2026-12-07-live-planning.json),
+[the planning guide](docs/operations/planning.md) and
+[initial evaluation outcomes](docs/evidence/2026-12-06-planning-evaluation.json).
+
+To derive a read-only preview and pending execution gates from a completed
+host-valid planning run:
+
+```sh
+python -m reposhift.cli prepare-plan RUN_ID
+```
+
+This uses the saved canonical result and genuine receipts, rechecks the unchanged
+source, and grants no execution or publication authority. It makes no model call.
+The current prepared library matrix is narrow; incompatible Requests/Python pins
+produce a blocked preparation report. Application verification is still required.
 
 ## Execution isolation and upgrades
 
@@ -68,7 +106,7 @@ this demonstration. A transient publication failure leaves the run in
 `PUBLISH`; `python -m reposhift.cli worker` reclaims it after a short delay and
 reconciles the remote branch/PR. `COMPLETE` requires successful requested delivery.
 
-M1c model delivery is complete through the explicitly authorized Azure provider: [verified draft PR #2](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/2). Both generated expressions passed all 103 unchanged upstream tests, independent filesystem and visitor-exception checks, protected-byte checks, manual review, and exact-tree publication. The retry used two calls, no repairs, and $0.003204 calculated inference cost. See [delivery evidence](docs/evidence/2026-12-06-m1c-azure-retry-delivery.json). All earlier failures are preserved; local-model delivery remains unproven. The source baseline is published. The [current directive](docs/directives/2026-12-06-autonomous-core.md) authorizes bounded continuation under a shared $10 inference allowance; this publication batch uses no inference.
+M1c model delivery is complete through the explicitly authorized Azure provider: [verified draft PR #2](https://github.com/rohanshinde24/reposhift-fdir-demo/pull/2). Both generated expressions passed all 103 unchanged upstream tests, independent filesystem and visitor-exception checks, protected-byte checks, manual review, and exact-tree publication. The retry used two calls, no repairs, and $0.003204 calculated inference cost. See [delivery evidence](docs/evidence/2026-12-06-m1c-azure-retry-delivery.json). All earlier failures are preserved; local-model delivery remains unproven. The source baseline is published. Paid runs require an explicit spending authorization and a prebound cumulative ledger; see [inference accounting](docs/operations/cumulative-inference.md).
 
 ## Deterministic Python packaging delivery
 
@@ -91,6 +129,19 @@ with their resolved image identities frozen per run. To request a draft PR, set
 `GITHUB_TOKEN` and `REPOSHIFT_GITHUB_REPOSITORY` to an authorized fork, then add
 `--publish`. Credentials never enter check containers. See the
 [contract and exit evidence](docs/migrations/python-packaging.md).
+
+## Reusable Python Retry API migration
+
+One frozen LibCST capability replaces deprecated urllib3 Retry API usage and
+adds the coordinated dependency floor. Verified draft PRs:
+[Databricks CLI](https://github.com/rohanshinde24/reposhift-databricks-retry-demo/pull/1)
+and [pytrends](https://github.com/rohanshinde24/reposhift-pytrends-retry-demo/pull/1).
+Both original suites pass in the pinned old/new urllib3 environments, with
+independent installed-wheel behavior and real interruption/recovery checks.
+Pytrends uses declared historical recording adapters; this is bounded reuse on
+two inspected historical inputs. See [scope, adaptations and reproduction](docs/migrations/python-retry-api.md)
+and [exact-tree delivery evidence](docs/evidence/2026-12-06-m2a-delivery.json).
+No inference is required for these deterministic profiles.
 
 ## Prerequisites
 
@@ -214,8 +265,9 @@ The response contains a run ID. Use `GET /runs/<id>` to read its state, artifact
 uses the local Ollama API and counts against an explicitly prebound experiment's
 four-call ceiling. Installing a model alone does not authorize an unbounded run.
 
-`azure` currently supports only the reviewed scoped fdir profile with a verified
-model/version/deployment/price policy. It requires a prebound Azure budget under
+`azure` patch generation currently supports the reviewed scoped fdir profile with
+a verified model/version/deployment/price policy. Read-only planning is a separate
+experimental mode described above. It requires a prebound Azure budget under
 a cumulative experiment and explicit `REPOSHIFT_ALLOW_PAID=1`. The host enforces
 both the $10 cumulative and $1 per-experiment ceilings, including full unknown
 reservations. See [authorization setup and enforcement](docs/operations/cumulative-inference.md).
@@ -225,10 +277,11 @@ Allowlisted public GitHub sources may be used for local fixture experiments by s
 
 ## Run the evaluation harness
 
-The current directive permits justified measurements after correctness, with a
-predeclared question, comparable workload and complete failure evidence. The
-commands below document the existing harness; fixture/reference correctness
-checks do not establish model migration success or comparative performance.
+Use a predeclared question, comparable workload and complete failure evidence
+when measuring a capability that already works correctly. The commands below
+document the existing harness; fixture/reference correctness checks do not
+establish model migration success or comparative performance. Paid runs require
+a separate explicit authorization.
 
 The original recipes are `sdk-options`, `fs-promises`, `sdk-wrapper`, and `fs-settings`. The versioned v2 benchmark has 20 synthetic instances across four migration archetypes. The v3 suite has six synthetic archetypes. The v4 suite has 12 distinct program behaviors, with four development and eight held-out tasks. The v5 suite adds three adapted source excerpts from separate public repositories, with one development and two held-out tasks. The verifier recognizes these migration patterns. It does not validate arbitrary migration goals.
 
@@ -307,9 +360,11 @@ Python owns the FastAPI service, coordinator, workers, PostgreSQL state, model a
 
 ## Troubleshooting and cleanup
 
-The December 5 baseline investigation adds [retained fixture diagnostics](docs/operations/fixture-baseline.md). `npm run fixtures:verify` writes a unique `reports/local/fixture-controls-<uuid>.json` with actual phase results even on failure. Historical local fixture failures remain unresolved; passing rechecks alone do not clear them. The [M1c offline analysis](docs/migrations/fdir-offline-diagnosis.md) preserves all eight model attempts. The opt-in local [function-scope adapter](docs/contracts/function-scope-v1.md) now restricts fdir proposals to two trusted expressions while keeping canonical full-file patches and separate fenced provenance. Offline reference-expression controls pass the unchanged 103 original tests and independent checks. The later verified Azure M1c delivery is recorded above. These dated offline controls do not establish additional live model success.
-
-The subsequent [bounded scoped retry](docs/evidence/2026-12-05-m1c-scoped-retry.json) passed the existing automated checks but was rejected at manual review: generated catch handlers consume visitor exceptions and can invoke a visitor twice. The automated `COMPLETE` record is retained as a verification false positive. [Verification coverage](docs/contracts/fdir-visitor-exceptions.md) now rejects that saved candidate using both source diagnostics and independent throwing-visitor checks. One [authorized retry with the fixed verifier](docs/evidence/2026-12-05-m1c-fixed-verifier-retry.json) then failed safely: the model repeated the rejected initial edits and returned unchanged repairs. That attempt published no PR; the later Azure M1c delivery is recorded above.
+`npm run fixtures:verify` writes a unique `reports/local/fixture-controls-<uuid>.json`
+with phase results, including failures. Preserve that report when diagnosing a
+failed fixture check. The [scoped-edit contract](docs/contracts/function-scope-v1.md)
+and [visitor-exception checks](docs/contracts/fdir-visitor-exceptions.md) describe
+acceptance rules and regression coverage.
 
 - If Docker checks cannot start, run `docker info`, start the Docker daemon, then rebuild the runner image.
 - If Python says the compiler helper is missing, rerun `npm ci` and `npm run build`.

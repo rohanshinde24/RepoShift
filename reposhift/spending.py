@@ -5,6 +5,8 @@ import uuid
 
 from psycopg.types.json import Jsonb
 
+from .core import digest
+
 GRANT_LIMIT_MICROUSD = 10_000_000
 EXPERIMENT_LIMIT_MICROUSD = 1_000_000
 EXPERIMENT_CALL_LIMIT = 4
@@ -125,14 +127,49 @@ def lock_experiment(conn, experiment_id):
     return grant, experiment
 
 
+def _check_planning_identity(run_input, experiment_identity):
+    planning_run = run_input.get("mode") == "planning"
+    planning_experiment = experiment_identity.get("mode") == "read-only-planning"
+    if not planning_run and not planning_experiment:
+        return
+    if not (
+        planning_run
+        and planning_experiment
+        and run_input.get("provider") == "azure"
+        and run_input.get("publish", False) is False
+    ):
+        raise ValueError("Planning inference authorization requires a read-only planning run and experiment")
+    from .planning_decisions import POLICIES
+
+    policy = run_input.get("dependencyPolicy", "unspecified")
+    if policy not in POLICIES or experiment_identity.get("dependencyPolicy", "unspecified") != policy:
+        raise ValueError("Experiment does not authorize this dependency policy")
+    source = run_input.get("sourceSnapshot")
+    goal = run_input.get("goal")
+    if (
+        not isinstance(source, str)
+        or not re.fullmatch(r"[0-9a-f]{64}", source)
+        or not isinstance(goal, str)
+        or not 1 <= len(goal) <= 2000
+        or experiment_identity.get("sourceSnapshot") != source
+        or experiment_identity.get("objectiveSha256") != digest(goal)
+    ):
+        raise ValueError("Reasoning experiment does not authorize this exact source and objective")
+
+
 def bind_run(conn, experiment_id, run_id):
     """Permanently place an unspent run in an experiment after locking the run."""
     _, experiment = lock_experiment(conn, experiment_id)
-    binding = conn.execute(
-        "SELECT experiment_id FROM inference_experiment_runs WHERE run_id=%s", (run_id,)
+    run = conn.execute(
+        "SELECT r.input,b.experiment_id FROM runs r "
+        "LEFT JOIN inference_experiment_runs b ON b.run_id=r.id WHERE r.id=%s",
+        (run_id,),
     ).fetchone()
-    if binding:
-        if binding["experiment_id"] != experiment["id"]:
+    if not run:
+        raise ValueError("Unknown inference run")
+    _check_planning_identity(run["input"], experiment["input_identity"])
+    if run["experiment_id"] is not None:
+        if run["experiment_id"] != experiment["id"]:
             raise ValueError("Run already belongs to a different inference experiment")
         return experiment
     if conn.execute("SELECT 1 FROM model_calls WHERE run_id=%s LIMIT 1", (run_id,)).fetchone():
@@ -156,11 +193,14 @@ def check_reservation(conn, experiment_id, run_id, reserved_microusd):
     if conn.execute("SHOW transaction_isolation").fetchone()["transaction_isolation"] != "read committed":
         raise RuntimeError("Inference reservations require PostgreSQL read committed transactions")
     grant, experiment = lock_experiment(conn, experiment_id)
-    if not conn.execute(
-        "SELECT 1 FROM inference_experiment_runs WHERE run_id=%s AND experiment_id=%s",
+    run = conn.execute(
+        "SELECT r.input FROM inference_experiment_runs b JOIN runs r ON r.id=b.run_id "
+        "WHERE b.run_id=%s AND b.experiment_id=%s",
         (run_id, experiment["id"]),
-    ).fetchone():
+    ).fetchone()
+    if not run:
         raise ValueError("Run does not belong to this inference experiment")
+    _check_planning_identity(run["input"], experiment["input_identity"])
     totals = conn.execute(
         "SELECT count(*) FILTER (WHERE e.id=%s) AS experiment_calls, "
         "COALESCE(sum(COALESCE(m.charged_microusd,m.reserved_microusd,0)) "

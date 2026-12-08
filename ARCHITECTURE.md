@@ -137,3 +137,20 @@ checker loads compiled helpers and exercises six throwing-visitor cases. Its
 nonce-bound completion receipt is required in addition to the existing final
 receipt; a zero exit alone is insufficient. The migration contract and original
 tests are unchanged. See [visitor exception verification](docs/contracts/fdir-visitor-exceptions.md).
+
+## December 6 read-only planning integration
+
+`investigation.py` supplies bounded descriptor-based repository evidence;
+`capabilities.py` registers real adapters with explicit support limits and compiles
+source-bound proposals using `planning.validate_plan`. `reasoning.py` implements a
+single bounded model/tool loop. CLI `plan --repo --goal` submits `mode=planning`
+into the existing Store; the existing coordinator and fenced worker pool execute
+reasoning requests through the same reservation/usage ledger. The model has no
+shell, database, credential, checker-write or publication tools.
+
+No LangGraph dependency or second durable execution authority was added. Source,
+objective, implementation, experiment and individual paid requests are bound.
+An interrupted uncertain model task is preserved for inspection instead of
+automatically repeated. A durably finalized proposal can complete after restart
+without new calls. Planning COMPLETE denotes terminal read-only assessment, never
+verified code migration. Execution readiness remains an explicit separate gate.

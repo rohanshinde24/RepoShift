@@ -1,10 +1,10 @@
 # Cumulative inference authorization
 
-The [December 6 directive](../directives/2026-12-06-autonomous-core.md) authorizes
-one $10 parent allowance for RepoShift-managed inference. Previous separately
-authorized M1c costs ($0.001598 failed + $0.003204 successful) are excluded.
-Codex assistant and built-in coding-subagent usage is outside this accounting.
-This publication batch makes no inference requests.
+Paid inference requires an explicit operator authorization and a durable cumulative
+ledger. The current bounded workflow supports a $10 parent ceiling and at most
+$1, four model calls, and 900 seconds per experiment. Those limits do not authorize
+spending by themselves. Reuse the authorized parent across milestones and process
+restarts; never create a new allowance to bypass an exhausted one.
 
 ## Canonical enforcement
 
@@ -42,7 +42,7 @@ uses these trusted Python APIs. The canonical workflow rejects environment-selec
 budgets that are not already bound to the intended run. Historical standalone
 Azure budgets remain readable but cannot be reactivated. Old run and model-call
 rows are not reassigned into this allowance. The isolated TypeScript legacy
-local-model path is outside directive-authorized trials; use the canonical Python
+local-model path is outside canonical experiment accounting; use the canonical Python
 engine for every new experiment. Legacy Azure dispatch remains disabled.
 
 A reservation holds the run, grant and experiment row locks, then the Azure
@@ -87,5 +87,5 @@ queue adoption. Existing Azure provider tests cover malformed/ambiguous usage,
 failed requests and no automatic model retry. Test transports are offline oracles;
 these tests establish accounting behavior, not a new live model result.
 
-See the publication receipt for the full check results and durable parent ID.
-There is no new migration-success, speed, or comparative benchmark claim.
+Keep authorization records, credentials, and run reports in local ignored storage.
+Accounting tests establish enforcement behavior, not migration success or performance.

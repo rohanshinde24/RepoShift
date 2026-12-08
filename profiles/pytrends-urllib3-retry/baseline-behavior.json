@@ -1,0 +1,147 @@
+{
+  "adapter": "pytrends-trendreq",
+  "cases": {
+    "get_404_non_retryable": {
+      "attempts": 1,
+      "backoffs": [],
+      "exception": null,
+      "method": "GET",
+      "response_statuses": [
+        404
+      ],
+      "status": 404
+    },
+    "get_429_transient": {
+      "attempts": 3,
+      "backoffs": [
+        0,
+        0.02
+      ],
+      "exception": null,
+      "method": "GET",
+      "response_statuses": [
+        429,
+        429,
+        200
+      ],
+      "status": 200
+    },
+    "get_500_exhausted": {
+      "attempts": 3,
+      "backoffs": [
+        0,
+        0.02
+      ],
+      "exception": "MaxRetryError(ResponseError)",
+      "method": "GET",
+      "response_statuses": [
+        500,
+        500,
+        500
+      ],
+      "status": null
+    },
+    "get_500_transient": {
+      "attempts": 3,
+      "backoffs": [
+        0,
+        0.02
+      ],
+      "exception": null,
+      "method": "GET",
+      "response_statuses": [
+        500,
+        500,
+        200
+      ],
+      "status": 200
+    },
+    "get_502_transient": {
+      "attempts": 3,
+      "backoffs": [
+        0,
+        0.02
+      ],
+      "exception": null,
+      "method": "GET",
+      "response_statuses": [
+        502,
+        502,
+        200
+      ],
+      "status": 200
+    },
+    "get_504_transient": {
+      "attempts": 3,
+      "backoffs": [
+        0,
+        0.02
+      ],
+      "exception": null,
+      "method": "GET",
+      "response_statuses": [
+        504,
+        504,
+        200
+      ],
+      "status": 200
+    },
+    "post_429_transient": {
+      "attempts": 3,
+      "backoffs": [
+        0,
+        0.02
+      ],
+      "exception": null,
+      "method": "POST",
+      "response_statuses": [
+        429,
+        429,
+        200
+      ],
+      "status": 200
+    },
+    "put_429_denied": {
+      "attempts": 1,
+      "backoffs": [],
+      "exception": null,
+      "method": "PUT",
+      "response_statuses": [
+        429
+      ],
+      "status": 429
+    }
+  },
+  "completed": true,
+  "environment": {
+    "adaptations": [
+      "Exercise the mounted Retry instance through urllib3 against a loopback HTTP server.",
+      "Record the computed backoff in Retry.sleep without waiting.",
+      "Stub only pytrends cookie retrieval and the Requests send boundary during policy capture."
+    ],
+    "python": "3.11.18",
+    "requests": "2.31.0",
+    "source_module": "/input/pytrends/request.py",
+    "source_root": "/input",
+    "urllib3": "1.26.18"
+  },
+  "policy": {
+    "allowed_methods": [
+      "GET",
+      "POST"
+    ],
+    "backoff_factor": 0.01,
+    "connect": 2,
+    "raise_on_status": true,
+    "read": 2,
+    "respect_retry_after_header": true,
+    "status_forcelist": [
+      429,
+      500,
+      502,
+      504
+    ],
+    "total": 2
+  },
+  "schema": 1
+}

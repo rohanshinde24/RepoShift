@@ -1,0 +1,57 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "id": "call_2w16VnlEhWbJK8iCiJnK4EIA",
+            "type": "function",
+            "function": {
+              "name": "reasoning_step",
+              "arguments": "{\"actions\":[{\"name\":\"read_source\",\"arguments\":{\"path\":\"requirements.txt\",\"startLine\":null,\"endLine\":null,\"dependency\":null,\"symbol\":null,\"capability_id\":null}},{\"name\":\"read_source\",\"arguments\":{\"path\":\"some_http_client.py\",\"startLine\":null,\"endLine\":null,\"dependency\":null,\"symbol\":\"Retry\",\"capability_id\":null}}],\"proposal\":null}"
+            }
+          }
+        ],
+        "annotations": []
+      },
+      "logprobs": null,
+      "finish_reason": "stop",
+      "content_filter_result": {
+        "error": {
+          "code": "content_filter_error",
+          "message": "The contents are not filtered"
+        }
+      },
+      "content_filter_results": {
+        "hate": {
+          "filtered": false,
+          "severity": "safe"
+        },
+        "sexual": {
+          "filtered": false,
+          "severity": "safe"
+        },
+        "violence": {
+          "filtered": false,
+          "severity": "safe"
+        },
+        "self_harm": {
+          "filtered": false,
+          "severity": "safe"
+        },
+        "protected_material_code": {
+          "detected": false,
+          "filtered": false
+        },
+        "protected_material_text": {
+          "detected": false,
+          "filtered": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-06",
+  "status": "M2C_OPEN_NO_VALID_PLAN",
+  "scope": "Post-run independent evaluator review. Expected findings were excluded from runtime and primary developer context before trials; evaluator selected and inspected sources beforehand. Two paid calls and one no-call intake rejection, not a migration or broad benchmark.",
+  "capability": "urllib3-retry-api-v1",
+  "outcomes": [
+    {
+      "attempt": "01",
+      "repository": "containerbuildsystem/osbs-client",
+      "commit": "eda77aa1da23ac97e0f4827e3bddceb9ac37ab60",
+      "sourceEvidence": "One production legacy Retry keyword; flat requirements.txt is used by setup.py through a nonliteral helper; root setup.cfg contains test alias. Existing compiler rejects root setup.cfg and nonliteral setup.py even though setup.cfg is not dependency authority.",
+      "selectionAssessment": "Source matches literal protocol wording requiring a flat authoritative requirements file and no setup.cfg dependency authority, but evaluator incorrectly implied the existing compiler could support it without checking its unconditional metadata rejection and nonliteral setup declaration. This is a selection/preflight limitation; no untouched baseline verified.",
+      "actualActions": "Model requested read_source for requirements.txt and a guessed source path with an unsupported symbol argument. First action returned evidence; second was rejected for invalid arguments before path reading.",
+      "outcome": "FAILED; no proposal and no unsupported explanation. One paid call, 378 micro-USD."
+    },
+    {
+      "attempt": "02",
+      "repository": "DemocracyLab/CivicTechExchange",
+      "commit": "73b4d3e29ca5a6654a0836cd8980160b44234c1a",
+      "sourceEvidence": "One production Retry legacy keyword and flat requirements exist; dependency compatibility and untouched baseline unverified.",
+      "selectionAssessment": "Selection protocol omitted the host single-file intake bound. Entire original repository exceeded that limit; the target was not eligible for the actual intake contract despite total files and total bytes within protocol bounds. No pruning or limit changes.",
+      "actualActions": "RepositorySession rejected source intake before run or experiment creation.",
+      "outcome": "REJECTED_BEFORE_INFERENCE; zero model calls, zero paid cost; no plan or abstention."
+    },
+    {
+      "attempt": "03",
+      "repository": "biomedicalinformaticsgroup/cadmus",
+      "commit": "8dc4d619904b323728383d8f8ffe6a9dff06b9de",
+      "sourceEvidence": "Two production Retry keyword sites and literal setup.py install_requires; root pyproject.toml contains only build-system configuration. No root requirements.txt.",
+      "selectionAssessment": "Evaluator selected it because dependency declarations are literal in setup.py and pyproject is build-only, consistent with the semantic wording of the selection protocol. However current capabilities.py rejects any root pyproject.toml regardless of content; therefore it is not eligible for current host compiler acceptance. Intake preflight checked size/snapshot, not planning acceptance. Assessment reports root pyproject but does not list setup.py as a project manifest because assessment.MANIFESTS omits setup.py. This is a host discovery/support limitation as well as a selection-protocol mismatch; absence of requirements.txt alone is not a violation because literal setup.py was allowed.",
+      "actualActions": "Model batched inspect_repository, read_manifest of guessed missing requirements.txt, find_dependency_usages and discover_tests in one response. Host executed inspect_repository and returned only pyproject manifest; then denied nonexistent manifest path. Remaining actions were not executed and model did not receive the inspection result before selecting the path.",
+      "outcome": "FAILED; no proposal and no unsupported explanation. One paid call, 471 micro-USD."
+    }
+  ],
+  "attribution": [
+    "The first model guessed a path and supplied an invalid tool argument; generic wire schema admitted the mixed argument shape while host enforced stricter dispatch.",
+    "The third model used the corrected per-tool argument schema but guessed a manifest in the same batch before seeing repository evidence. Host denied the missing file; unexecuted later actions provide no evidence of discovery.",
+    "Selection assumed that harmless metadata presence could be distinguished from authority; current compiler uses conservative filename presence checks. Evaluator must not call either selected repository compiler-eligible without a separate read-only acceptance preflight.",
+    "Host rejection kept read-only and validation boundaries intact. These failures are neither valid plans nor justified abstentions and cannot demonstrate planning success.",
+    "Two paid calls cost 849 micro-USD total; second intake rejection incurred no call. The two evaluated repositories are purposively selected, evaluator-exposed, and too few for generalization."
+  ],
+  "next": "Fix generic tool error feedback offline without weakening host checks, replay retained responses, and preserve all three outcomes. No further paid calls in this iteration. M2c remains open.",
+  "postTrialCorrections": {
+    "status": "OFFLINE_VALIDATION_ONLY",
+    "changes": [
+      "Per-tool closed wire schemas and generic tool descriptions",
+      "Bounded missing-evidence feedback; unsafe paths/tools/source drift and caps still fail closed",
+      "Objective-independent runtime build/manifest bootstrap",
+      "Semantic distinction of build/test-only configuration from dependency authority",
+      "Persist exact denied/successful tool budgets through recovery",
+      "Central planning-only experiment mode/source/objective binding",
+      "Known nested/supplemental dependency authority refusal and environment-bound Requests alias handling"
+    ],
+    "historicalOutcomesUnchanged": true,
+    "futureEvaluation": "Previously observed targets are development cases; fresh held-out validation remains required."
+  }
+}

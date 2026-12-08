@@ -6,7 +6,32 @@ import json
 import tomllib
 from xml.etree import ElementTree
 
-from .core import digest, snapshot
+import libcst as cst
+from libcst.metadata import MetadataWrapper, QualifiedNameProvider
+
+from . import python_retry, retry_upgrade
+from .core import RETRY_FAMILY, digest, snapshot
+
+RETRY_ADAPTERS = {adapter.CAPABILITY["id"]: adapter for adapter in (python_retry, retry_upgrade)}
+
+
+def requires_requests_alias_probe(source: str) -> bool:
+    class Uses(cst.CSTVisitor):
+        METADATA_DEPENDENCIES = (QualifiedNameProvider,)
+        required = False
+
+        def check(self, node):
+            self.required |= any(
+                name.name == "requests.packages.urllib3" or name.name.startswith("requests.packages.urllib3.")
+                for name in self.get_metadata(QualifiedNameProvider, node, set())
+            )
+
+        visit_Name = check
+        visit_Attribute = check
+
+    uses = Uses()
+    MetadataWrapper(cst.parse_module(source)).visit(uses)
+    return uses.required
 
 
 def maven_java8_release(files: dict, manifest: dict) -> dict:
@@ -49,6 +74,21 @@ def maven_java8_release(files: dict, manifest: dict) -> dict:
 
 
 def deterministic_patch(files: dict, manifest: dict) -> dict:
+    if manifest.get("family") == RETRY_FAMILY:
+        adapter = RETRY_ADAPTERS.get(manifest.get("transformer"))
+        if adapter is None or manifest.get("capabilityHash") != adapter.capability_hash():
+            raise ValueError("Unexpected Retry API capability identity")
+        source_paths = manifest["sourcePaths"]
+        if adapter is retry_upgrade and not isinstance(source_paths, (list, tuple)):
+            raise ValueError("Retry upgrade requires explicit owned source paths")
+        source = python_retry.transform(files, source_paths)
+        if adapter is retry_upgrade and any(
+            requires_requests_alias_probe(files[path]) for path in source_paths
+        ):
+            raise ValueError("Retry upgrade requires direct urllib3 imports")
+        metadata = adapter.dependency_patch(files, manifest["dependencyFiles"])
+        edits = sorted(source["edits"] + metadata["edits"], key=lambda edit: edit["path"])
+        return {"base_hash": source["base_hash"], "edits": edits}
     if manifest.get("transformer") == "maven-java8-release":
         return maven_java8_release(files, manifest)
     return explicit_setuptools(files, manifest)

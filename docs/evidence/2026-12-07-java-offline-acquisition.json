@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "status": "NO_ACCEPTED_BASELINE",
+  "source": {
+    "commit": "e27cfe2f86c3d0630cd93343c47880ad632d73ee",
+    "tree": "1a0ed8dbf5c1d2d45fd81779fd28656b988ba761",
+    "unchanged": true
+  },
+  "sourceUnchangedAfter": true,
+  "repository": "google/auto",
+  "reactor": "service/pom.xml",
+  "goals": [
+    "clean",
+    "verify"
+  ],
+  "image": "sha256:96ab2007c3daff63ecd36763b4c123754f4ddfc5977599d96f1bf441620f10fc",
+  "boundary": {
+    "dataAcquisition": "TLS-verified MavenCentral exact release files, no redirects/proxies, published SHA-1 plus local SHA-256. No build or plugin execution during acquisition.",
+    "targetExecution": "Offline Maven only, non-root, network none, source and reviewed seeds mounted read-only, disposable cache, unchanged1CPU/1GiB/128PID limits.",
+    "paidInference": false,
+    "networkEnabledMaven": false
+  },
+  "newRound": {
+    "artifactLimit": 16,
+    "transferByteLimit": 10000000,
+    "verifiedArtifacts": 16,
+    "verifiedPayloadBytes": 3719993,
+    "seeds": [
+      {
+        "path": "reports/local/m2b/central-seed-12/artifacts.json",
+        "sha256": "b5dbd787c67bbc23ec2243ac62a443e11a9ba9841fd9e1be1a7a90a8c4790166"
+      },
+      {
+        "path": "reports/local/m2b/central-seed-13/artifacts.json",
+        "sha256": "f741c9e63b49ff2d29308a75350235dd0dcd67ee54a7e0a99faa04927d1ca604"
+      },
+      {
+        "path": "reports/local/m2b/central-seed-14/artifacts.json",
+        "sha256": "57276cdc5e4786d3cc0a6ebfe32ce8b73d1ad655bce706e383e2fa2e5bd54e43"
+      }
+    ],
+    "artifacts": [
+      {
+        "coordinate": "org.apache.maven.plugins:maven-resources-plugin:pom:3.3.1",
+        "relativePath": "org/apache/maven/plugins/maven-resources-plugin/3.3.1/maven-resources-plugin-3.3.1.pom",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-resources-plugin/3.3.1/maven-resources-plugin-3.3.1.pom",
+        "reason": "Exact observed or declared coordinate reviewed in offline-baseline-05/summary.json; no target-code execution.",
+        "publishedChecksumUrl": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-resources-plugin/3.3.1/maven-resources-plugin-3.3.1.pom.sha1",
+        "status": "verified",
+        "publishedSha1": "9966f75b0f17184e0a3b7716adcb2f6b753e3088",
+        "sha256": "3269d0a6e3cd614a29486f57fc86488b0f1e458a11bebc61f9408fd6c7cf85ae",
+        "bytes": 8158
+      },
+      {
+        "coordinate": "org.apache.maven.plugins:maven-resources-plugin:jar:3.3.1",
+        "relativePath": "org/apache/maven/plugins/maven-resources-plugin/3.3.1/maven-resources-plugin-3.3.1.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-resources-plugin/3.3.1/maven-resources-plugin-3.3.1.jar",
+        "reason": "Exact observed or declared coordinate reviewed in offline-baseline-05/summary.json; no target-code execution.",
+        "publishedChecksumUrl": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-resources-plugin/3.3.1/maven-resources-plugin-3.3.1.jar.sha1",
+        "status": "verified",
+        "publishedSha1": "5a0e59faaaec9485868660696dd0808f483917d0",
+        "sha256": "eb4069c7fe50a313b3f5295ccd214f30402f63971c26f443f7f3e798be8cc2a7",
+        "bytes": 30951
+      },
+      {
+        "coordinate": "org.apache.maven.plugins:maven-jar-plugin:pom:3.3.0",
+        "relativePath": "org/apache/maven/plugins/maven-jar-plugin/3.3.0/maven-jar-plugin-3.3.0.pom",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-jar-plugin/3.3.0/maven-jar-plugin-3.3.0.pom",
+        "reason": "Exact observed or declared coordinate reviewed in offline-baseline-05/summary.json; no target-code execution.",
+        "publishedChecksumUrl": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-jar-plugin/3.3.0/maven-jar-plugin-3.3.0.pom.sha1",
+        "status": "verified",
+        "publishedSha1": "d050305435cae1e07d275801732343f1283f4abf",
+        "sha256": "24d91825b2e6553be67297bdeea6dfd10ff0cc30250e86ec655a7743e2aab700",
+        "bytes": 6764
+      },
+      {
+        "coordinate": "org.apache.maven.plugins:maven-jar-plugin:jar:3.3.0",
+        "relativePath": "org/apache/maven/plugins/maven-jar-plugin/3.3.0/maven-jar-plugin-3.3.0.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-jar-plugin/3.3.0/maven-jar-plugin-3.3.0.jar",
+        "reason": "Exact observed or declared coordinate reviewed in offline-baseline-05/summary.json; no target-code execution.",
+        "publishedChecksumUrl": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-jar-plugin/3.3.0/maven-jar-plugin-3.3.0.jar.sha1",
+        "status": "verified",
+        "publishedSha1": "21829ae5feec95ae6fec425f2d85bbbfe49880c4",
+        "sha256": "17edc5d0289dc0a9b61bd5db15fdb5804b5fb73d7dbe458771e33fbc1d51fa94",
+        "bytes": 27334
+      },
+      {
+        "coordinate": "com.google.auto:auto-common:pom:1.2.1",
+        "relativePath": "com/google/auto/auto-common/1.2.1/auto-common-1.2.1.pom",
+        "url": "https://repo.maven.apache.org/maven2/com/google/auto/auto-common/1.2.1/auto-common-1.2.1.pom",
+        "reason": "Exact observed or declared coordinate reviewed in offline-baseline-05/summary.json; no target-code execution.",
+        "publishedChecksumUrl": "https://repo.maven.apache.org/maven2/com/google/auto/auto-common/1.2.1/auto-common-1.2.1.pom.sha1",
+        "status": "verified",
+        "publishedSha1": "c9a8c69fe6b0220a6dc69fd67f009d2b5951ebfc",
+        "sha256": "13b4b50062949f8b1343927c581536d3bb051b8afea509aa6f902f4de28bc1b2",
+        "bytes": 4419
+      },
+      {
+        "coordinate": "com.google.auto:auto-common:jar:1.2.1",
+        "relativePath": "com/google/auto/auto-common/1.2.1/auto-common-1.2.1.jar",
+        "url": "https://repo.maven.apache.org/maven2/com/google/auto/auto-common/1.2.1/auto-common-1.2.1.jar",
+        "reason": "Exact observed or declared coordinate reviewed in offline-baseline-05/summary.json; no target-code execution.",
+        "publishedChecksumUrl": "https://repo.maven.apache.org/maven2/com/google/auto/auto-common/1.2.1/auto-common-1.2.1.jar.sha1",
+        "status": "verified",
+        "publishedSha1": "f6da26895f759010f5f170c8044e84c1b17ef83e",
+        "sha256": "f43f29fe2a6ebaf04b2598cdeec32a4e346d49a9404e990f5fc19c19f3a28d0e",
+        "bytes": 111326
+      },
+      {
+        "coordinate": "com.google.testing.compile:compile-testing:pom:0.19",
+        "relativePath": "com/google/testing/compile/compile-testing/0.19/compile-testing-0.19.pom",
+        "url": "https://repo.maven.apache.org/maven2/com/google/testing/compile/compile-testing/0.19/compile-testing-0.19.pom",
+        "reason": "Exact observed or declared coordinate reviewed in offline-baseline-05/summary.json; no target-code execution.",
+        "publishedChecksumUrl": "https://repo.maven.apache.org/maven2/com/google/testing/compile/compile-testing/0.19/compile-testing-0.19.pom.sha1",
+        "status": "verified",
+        "publishedSha1": "0c0355baf4b67daedad3ea9221b7926c07a2948b",
+        "sha256": "b623c8cec51ba45119af69fc526264312be070f7f16d9d943e61f1a9fbe00588",
+        "bytes": 6712
+      },
+      {
+        "coordinate": "com.google.testing.compile:compile-testing:jar:0.19",
+        "relativePath": "com/google/testing/compile/compile-testing/0.19/compile-testing-0.19.jar",
+        "url": "https://repo.maven.apache.org/maven2/com/google/testing/compile/compile-testing/0.19/compile-testing-0.19.jar",
+        "reason": "Exact observed or declared coordinate reviewed in offline-baseline-05/summary.json; no target-code execution.",
+        "publishedChecksumUrl": "https://repo.maven.apache.org/maven2/com/google/testing/compile/compile-testing/0.19/compile-testing-0.19.jar.sha1",
+        "status": "verified",
+        "publishedSha1": "ba6096d08f3960e171364cf52b4d1b4df4cbc92d",
+        "sha256": "ffe9e7ac95165ff350fc12b100c51334cd78d205b86c7147340a117296e2a9cd",
+        "bytes": 136475
+      },
+      {
+        "coordinate": "com.google.guava:guava:pom:32.0.0-jre",
+        "relativePath": "com/google/guava/guava/32.0.0-jre/guava-32.0.0-jre.pom",
+        "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/32.0.0-jre/guava-32.0.0-jre.pom",
+        "reason": "Exact observed or declared coordinate reviewed in offline-baseline-05/summary.json; no target-code execution.",
+        "publishedChecksumUrl": "https://repo.maven.apache.org/maven2/com/google/guava/guava/32.0.0-jre/guava-32.0.0-jre.pom.sha1",
+        "status": "verified",
+        "publishedSha1": "5fd5b95903dd6a907b4b3bb12ed9924fac139e50",
+        "sha256": "9eccce508b51d5521e53883b974d2b872f2d268543c2c51b4f866e3fa076f5e7",
+        "bytes": 11354
+      },
+      {
+        "coordinate": "com.google.guava:guava:jar:32.0.0-jre",
+        "relativePath": "com/google/guava/guava/32.0.0-jre/guava-32.0.0-jre.jar",
+        "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/32.0.0-jre/guava-32.0.0-jre.jar",
+        "reason": "Exact observed or declared coordinate reviewed in offline-baseline-05/summary.json; no target-code execution.",
+        "publishedChecksumUrl": "https://repo.maven.apache.org/maven2/com/google/guava/guava/32.0.0-jre/guava-32.0.0-jre.jar.sha1",
+        "status": "verified",
+        "publishedSha1": "25d6662e20fc04c7b38f8ca3ab5d2f4a19272f80",
+        "sha256": "39f3550b0343d8d19dd4e83bd165b58ea3389d2ddb9f2148e63903f79ecdb114",
+        "bytes": 3034489
+      },
+      {
+        "coordinate": "com.google.truth:truth:pom:1.1.3",
+        "relativePath": "com/google/truth/truth/1.1.3/truth-1.1.3.pom",
+        "url": "https://repo.maven.apache.org/maven2/com/google/truth/truth/1.1.3/truth-1.1.3.pom",
+        "reason": "Exact observed or declared coordinate reviewed in offline-baseline-05/summary.json; no target-code execution.",
+        "publishedChecksumUrl": "https://repo.maven.apache.org/maven2/com/google/truth/truth/1.1.3/truth-1.1.3.pom.sha1",
+        "status": "verified",
+        "publishedSha1": "8cc9b5eacd0afba4d4914cb222c587811f117651",
+        "sha256": "3788951d82568b9a1ff7ab145274b8e6062b156e003704bcf6b9a6cc5c5f660b",
+        "bytes": 6544
+      },
+      {
+        "coordinate": "com.google.truth:truth:jar:1.1.3",
+        "relativePath": "com/google/truth/truth/1.1.3/truth-1.1.3.jar",
+        "url": "https://repo.maven.apache.org/maven2/com/google/truth/truth/1.1.3/truth-1.1.3.jar",
+        "reason": "Exact observed or declared coordinate reviewed in offline-baseline-05/summary.json; no target-code execution.",
+        "publishedChecksumUrl": "https://repo.maven.apache.org/maven2/com/google/truth/truth/1.1.3/truth-1.1.3.jar.sha1",
+        "status": "verified",
+        "publishedSha1": "5e2491cc44dce7380165963a24e91a0af4556a17",
+        "sha256": "fc0b67782289a2aabfddfdf99eff1dcd5edc890d49143fcd489214b107b8f4f3",
+        "bytes": 243021
+      },
+      {
+        "coordinate": "com.google.truth:truth-parent:pom:1.1.3",
+        "relativePath": "com/google/truth/truth-parent/1.1.3/truth-parent-1.1.3.pom",
+        "url": "https://repo.maven.apache.org/maven2/com/google/truth/truth-parent/1.1.3/truth-parent-1.1.3.pom",
+        "reason": "Parent declared by reviewed direct artifact POM in central-seed-12.",
+        "publishedChecksumUrl": "https://repo.maven.apache.org/maven2/com/google/truth/truth-parent/1.1.3/truth-parent-1.1.3.pom.sha1",
+        "status": "verified",
+        "publishedSha1": "c6d1b2aae7ea915ea285d6224914087775782f3c",
+        "sha256": "9ac211b0ae371355dc70d5a6a528654fe72c95b6f328052fb5dced45f9afe7f5",
+        "bytes": 16126
+      },
+      {
+        "coordinate": "com.google.guava:guava-parent:pom:32.0.0-jre",
+        "relativePath": "com/google/guava/guava-parent/32.0.0-jre/guava-parent-32.0.0-jre.pom",
+        "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/32.0.0-jre/guava-parent-32.0.0-jre.pom",
+        "reason": "Parent declared by reviewed direct artifact POM in central-seed-12.",
+        "publishedChecksumUrl": "https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/32.0.0-jre/guava-parent-32.0.0-jre.pom.sha1",
+        "status": "verified",
+        "publishedSha1": "1ed4526fb5dd793c09712bc20555297804083a79",
+        "sha256": "acf92bcda177461531c368519dc9abc5f9d5854adc1c289e9bf80371befd35c3",
+        "bytes": 20792
+      },
+      {
+        "coordinate": "org.apache.maven.plugins:maven-plugins:pom:37",
+        "relativePath": "org/apache/maven/plugins/maven-plugins/37/maven-plugins-37.pom",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-plugins/37/maven-plugins-37.pom",
+        "reason": "Parent declared by reviewed direct artifact POM in central-seed-12.",
+        "publishedChecksumUrl": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-plugins/37/maven-plugins-37.pom.sha1",
+        "status": "verified",
+        "publishedSha1": "d3614b72d15b15c9e3bbd8a08abe648083389b1b",
+        "sha256": "bb8fba5306f2bb8fb92ce3379ba66fb2056aa0e150ce469f929445aeb900175f",
+        "bytes": 9902
+      },
+      {
+        "coordinate": "org.apache.maven:maven-parent:pom:37",
+        "relativePath": "org/apache/maven/maven-parent/37/maven-parent-37.pom",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/37/maven-parent-37.pom",
+        "reason": "Declared parent of reviewed central-seed-13 parent POM.",
+        "publishedChecksumUrl": "https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/37/maven-parent-37.pom.sha1",
+        "status": "verified",
+        "publishedSha1": "4dea31650e71386d7c41da8806ef4c87ef8de0b1",
+        "sha256": "bcf3700301e8221ef14da27a2f0cff71fcd03fc45276bfd84adace401e88bebc",
+        "bytes": 45626
+      }
+    ]
+  },
+  "cumulativeSeedArtifacts": 87,
+  "cumulativeVerifiedPayloadBytes": 6152198,
+  "diagnostic": {
+    "containerExitCode": 1,
+    "mavenExitCode": 1,
+    "aggregator": "SUCCESS",
+    "annotations": "FAILURE",
+    "processor": "SKIPPED",
+    "originalTestsExecuted": 0,
+    "openRewriteExecuted": false,
+    "previousArtifactBlockerResolved": "MavenResourcesPlugin3.3.1 POM/JAR and declared parent POMs now present; not proof the Resources goal executed.",
+    "currentBlocker": "Offline lifecycle build-plan resolution requires org.apache.maven.plugins:maven-surefire-plugin:jar:3.2.5. Further plugin/provider/transitive closure remains unmeasured.",
+    "outputLogPath": "reports/local/m2b/offline-baseline-06/output.log",
+    "outputLogSha256": "faa1456f569c96bef9c83fd5aa88dff256a3d70c9ea78f9539067f784c2fc4c2",
+    "hostWrapperSha256": "5679eb9974e8eb217b4bb73f29037d10f6671ba3c0dee7a93ff567e321dad7ee",
+    "containerDriverSha256": "ece8d29ca848fa4f3e9b48af7c7f431e50e47abd8369d788883fa64969815926"
+  },
+  "priorEvidence": "2026-12-06-java-offline-acquisition.json",
+  "publication": false
+}

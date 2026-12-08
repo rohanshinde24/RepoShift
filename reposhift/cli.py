@@ -19,6 +19,21 @@ def main():
     assessment = actions.add_parser("assess", help="Inspect local project metadata without executing code")
     assessment.add_argument("path", type=Path)
     assessment.add_argument("--json", action="store_true")
+    planning = actions.add_parser(
+        "plan", help="Submit read-only repository reasoning; never executes migration"
+    )
+    planning.add_argument("--repo", required=True, type=Path)
+    planning.add_argument("--goal", required=True)
+    planning.add_argument(
+        "--dependency-policy",
+        choices=["unspecified", "preserve", "allow-range-change"],
+        default="unspecified",
+        help="User permission for dependency changes; never supplied by the model",
+    )
+    preparation = actions.add_parser(
+        "prepare-plan", help="Preview a completed canonical source plan and its blocked execution gates"
+    )
+    preparation.add_argument("id")
     submit = actions.add_parser("submit")
     submit.add_argument("recipe")
     submit.add_argument(
@@ -60,6 +75,38 @@ def main():
         print(json.dumps(report, indent=2) if args.json else human_report(report))
         return
     data = None
+    if args.action == "plan":
+        from .investigation import RepositorySession
+
+        source = RepositorySession(args.repo)
+        store = Store()
+        store.init()
+        run = store.submit(
+            {
+                "mode": "planning",
+                "path": str(args.repo.resolve()),
+                "sourceSnapshot": source.source_snapshot,
+                "goal": args.goal,
+                **(
+                    {"dependencyPolicy": args.dependency_policy}
+                    if args.dependency_policy != "unspecified"
+                    else {}
+                ),
+                "provider": "azure",
+                "publish": False,
+            },
+            str(uuid.uuid4()),
+        )
+        print(
+            json.dumps(
+                {
+                    "id": str(run["id"]),
+                    "state": run["state"],
+                    "note": "Bind an experiment and Azure budget to this run before worker dispatch",
+                }
+            )
+        )
+        return
     if args.action in {"submit", "demo"}:
         manifest = recipe(args.recipe)
         data = {"recipe": args.recipe, "provider": args.provider, "configuration": args.configuration}
@@ -73,7 +120,12 @@ def main():
         validate_source(data)
     store = Store()
     store.init()
-    if args.action == "submit":
+    if args.action == "prepare-plan":
+        from .execution_preparation import prepare_saved_plan
+        from .workflow import implementation_identity
+
+        print(json.dumps(prepare_saved_plan(store, args.id, implementation_identity()), indent=2))
+    elif args.action == "submit":
         run = store.submit(
             data,
             str(uuid.uuid4()),

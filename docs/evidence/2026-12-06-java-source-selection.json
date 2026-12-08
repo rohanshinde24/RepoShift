@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-06",
+  "status": "PROPOSED_SCREENING_NOT_FROZEN",
+  "baselineStatus": "NOT_RUN",
+  "objective": "Replace Guava Charsets constant reads with equivalent Java standard charset constants in real application source using a single frozen, source-bound OpenRewrite capability across independent repositories. Preserve all original behavior; do not claim Guava dependency removal or general reliability.",
+  "tooling": {
+    "recipe": "org.openrewrite.java.ChangeType",
+    "oldFullyQualifiedTypeName": "com.google.common.base.Charsets",
+    "newFullyQualifiedTypeName": "java.nio.charset.StandardCharsets",
+    "license": "Apache-2.0 for core ChangeType, per official recipe and licensing documentation.",
+    "proposedPlugin": "org.openrewrite.maven:rewrite-maven-plugin:6.41.0",
+    "associatedCoreVersion": "8.84.0 according to the published 6.41.0 POM; exact artifact hashes and dependency graph not yet acquired or validated.",
+    "artifactEvidence": "https://production.portal.central.sonatype.com/artifact/org.openrewrite.maven/rewrite-maven-plugin/6.41.0",
+    "coreRecipeEvidence": "https://docs.openrewrite.org/recipes/java/changetype",
+    "licensingEvidence": "https://docs.openrewrite.org/licensing/openrewrite-licensing",
+    "implementationEvidence": "Read current openrewrite/rewrite ChangeType.java and rewrite-java-test ChangeTypeTest.java: implementation uses Java type attribution; upstream tests include static imports and constants. These are current source observations, not verified against 8.84.0 binary or execution on candidates.",
+    "deliveryCaveat": "Official current docs describe authenticated Code Genome distribution while Maven Central lists the proposed historical plugin. Artifact listing is not proof all transitive dependencies are retrievable offline; resolve and hash in a trusted preparation phase.",
+    "alternateRecipe": "PreferJavaNioCharsetStandardCharsets is an existing recipe but official page labels it Moderne Source Available License. Do not assume Apache licensing or use it without review. https://docs.openrewrite.org/recipes/java/migrate/guava/preferjavaniocharsetstandardcharsets",
+    "mechanism": "Externally configured declarative ChangeType recipe, not a custom Java source transformer; host enforces input evidence, exact editable scope, protected paths, and output review.",
+    "exactCoreReleaseInspection": {
+      "version": "8.84.0",
+      "tagCommit": "77ead28770a3d1954a2a1085d04c650cda3ef71b",
+      "tree": "d9ea5340443c03ff916fdc7a67ed45c4d253a936",
+      "source": "rewrite-java/src/main/java/org/openrewrite/java/ChangeType.java carries Apache-2.0 license header. rewrite-java-test/src/test/java/org/openrewrite/java/ChangeTypeTest.java has staticImport and staticImports2 tests for static methods; no direct constant-specific static import test established. Exact binary artifact behavior for two candidates remains unrun."
+    }
+  },
+  "repositories": [
+    {
+      "repository": "https://github.com/google/auto",
+      "commit": "e27cfe2f86c3d0630cd93343c47880ad632d73ee",
+      "tree": "1a0ed8dbf5c1d2d45fd81779fd28656b988ba761",
+      "license": "Apache-2.0",
+      "scope": "service/processor/src/main/java/com/google/auto/service/processor/ServicesFiles.java",
+      "sourceUsage": "Static Guava UTF_8 import used for InputStreamReader line 63 and OutputStreamWriter line 92 for service descriptors; one file and two production reads.",
+      "target": "service/pom.xml Java 8; Guava 32.0.0-jre.",
+      "existingTests": "service/processor/src/test/java/com/google/auto/service/processor/AutoServiceProcessorTest.java checks generated META-INF/services files; behavioral coverage of non-ASCII bytes and read/write paths must be determined and independently checked.",
+      "documentedCI": "JDK 8/11/17; mvn -B verify -U --fail-at-end -Dsource.skip=true -Dmaven.javadoc.skip=true -f build-pom.xml; reactor-wide baseline, exact environment not locked.",
+      "testStatus": "NOT_RUN"
+    },
+    {
+      "repository": "https://github.com/salesforce/grpc-java-contrib",
+      "commit": "44d124901417827ee8d2c2b3b283e39e463195dc",
+      "tree": "a700144aff5f7522b1a0b06181206b49c79c6167",
+      "license": "BSD-3-Clause",
+      "scope": "jprotoc/jprotoc/src/main/java/com/salesforce/jprotoc/Generator.java and ProtocPlugin.java",
+      "sourceUsage": "Generator.java:79 reads Mustache template as UTF-8; ProtocPlugin.java:169 writes generated file as UTF-8. Two production files, one constant use each.",
+      "target": "jprotoc/pom.xml targets Java 8; Maven multi-module reactor with protoc 3.22.2.",
+      "existingTests": "jprotoc/jprotoc-test/src/test/java contains generator structure and end-to-end tests; exact coverage of affected code paths and unchanged outcomes is unverified.",
+      "documentedCI": "CircleCI runs root mvn install on Java 8 and 11 and installs Go; reactor spans contrib/jprotoc/demos/canteen. jprotoc-test uses protobuf-maven-plugin with OS-specific protoc and grpc-java plugin artifacts; canteen-maven-plugin is required. Offline dependency/artifact completeness, platform support and bounded runtime not verified.",
+      "testStatus": "NOT_RUN"
+    }
+  ],
+  "constraintsAndChecks": [
+    "Only permit type-attributed reads of six standard constants UTF_8, UTF_16, UTF_16BE, UTF_16LE, US_ASCII and ISO_8859_1 on Guava Charsets, including static imports; reject class literals, reflection, dynamic or unresolved bindings, class identity and non-constant members. Reject unknown or ambiguous types and scope expansion.",
+    "Check exact static and normal imports, namespace conflicts, and all affected production locations; preserve unrelated Guava uses and dependency. Validate JDK minimum and exact versions.",
+    "Pin JDK, Maven, project and recipe artifacts and hash all inputs; retain untouched original suite results and failures before freezing capability, source scope and verifier. Never change assertions or silently skip upstream checks.",
+    "Independent behavioral checks compare UTF-8 reader/writer output for multibyte and supplementary text, malformed sequences and exact bytes; include an intentionally incorrect charset and incomplete migration as negative controls. Validate affected application path, not only isolated Charset constants.",
+    "Resolve plugin type attribution and static imports for both target source shapes; test on exact pinned release and reject uncertain or unexpected diff. Confirm full suites and recovery, protected boundaries, exact-tree review before publication."
+  ],
+  "rejectedOrUnresolved": [
+    {
+      "candidate": "spotify/docker-client 9a7c3b4994be9a55988f821f7177029201ff6aef",
+      "finding": "Runtime static Guava UTF_8 use exists but full project concerns Docker client/integration environment; not yet shown small, offline or resource-manageable."
+    },
+    {
+      "candidate": "JakeWharton/disklrucache 3e016356cfc7e5f9644a7a732fe0223e9742e024",
+      "finding": "Production Charset.forName constants exist but not Guava Charsets, so not covered by the proposed frozen recipe."
+    },
+    {
+      "candidate": "stleary/JSON-java f9b5587c87aaf02e4a5ed1991d48d6c05993624a",
+      "finding": "Existing M1d configuration profile is not evidence of matching Guava source; no source migration selected there."
+    },
+    {
+      "candidate": "Commons Codec Base64 to JDK",
+      "finding": "Potential real source modernization, but basic versus MIME and URL-safe variants, malformed decoding, line wrapping and padding differ; no compatible two-repository contract established."
+    },
+    {
+      "candidate": "StringBuffer to StringBuilder",
+      "finding": "Thread-safety and escape analysis required; no bounded proof and two candidates established."
+    }
+  ],
+  "limits": [
+    "No Maven, build, Docker, tests, recipe execution, target changes or paid inference performed during this screening.",
+    "No candidate baseline has passed; do not treat earlier JSON-java configuration baseline as evidence for these repositories.",
+    "Current core recipe source tests are evidence of implementation intent, not proof of the exact proposed release or target outcome.",
+    "Upstream CI commands are reported as historical configuration, not test results.",
+    "Two repositories are engineering demonstrations if successful, not broad reliability or comparative claims.",
+    "Jinjava single-module appearance does not establish lower baseline resource cost; its protected tests also use the old type and full-project migration scope must be explicitly defined.",
+    "The proposed pair google/auto and historical jinjava is conditional on complete untouched baseline and exact OpenRewrite type-attribution validation. Project source targeting Java 8 does not by itself establish JDK 8 build support."
+  ],
+  "additionalScreening": [
+    {
+      "repository": "https://github.com/HubSpot/jinjava",
+      "commit": "74c044e25535d7f4b119d2bc4d3ba07a13011edd",
+      "tree": "b7718a70dffa6c5d349e657823a0cf6800352d12",
+      "license": "Apache-2.0",
+      "status": "PROMISING_NOT_SELECTED",
+      "source": "Three runtime uses in src/main/java/com/hubspot/jinjava/tree/output/{RenderedOutputNode,DynamicRenderedOutputNode,BlockPlaceholderOutputNode}.java: getSize computes UTF-8 bytes by Charset.forName(Charsets.UTF_8.name()); consumed by OutputList when enforcing output limits. Additional two Guava Charsets imports in test sources require classification and protected-scope policy; do not silently modify original tests.",
+      "build": "Single root Maven project; Java target 17, external com.hubspot:basepom:68.1 parent, numerous dependencies and annotation processor. CI matrix target 17,21,25 with Maven runtime JDK25 and `mvn --batch-mode -no-transfer-progress -V -Dproject.build.jdk.version=<matrix> verify`, JDK_JAVA_OPTIONS adds java.lang opens. Offline full-suite feasibility and resource requirements unknown.",
+      "tests": "Existing OutputList/size limit paths include JinjavaInterpreterTest and EagerForTagTest; exact coverage of all three nodes and Unicode/malformed cases unproven.",
+      "baselineStatus": "NOT_RUN",
+      "limits": "Java 17 rather than proposed Java 8, large dependency graph and CI multi-JDK requirement may outweigh single-module benefit. API modernization only replaces the Charsets type; `Charset.forName` stays unchanged."
+    },
+    {
+      "repository": "https://github.com/google/compile-testing",
+      "commit": "dc33237c6b5d65cf3f74860ff2a67094ba681713",
+      "tree": "fa5ffc2e219382ecdb04c0b11160731a45501a04",
+      "license": "Apache-2.0; verify pinned LICENSE.txt at baseline",
+      "status": "REJECTED_FOR_CURRENT_CONTRACT",
+      "source": "src/main/java/com/google/testing/compile/Compilation.java static Guava UTF_8 used in two compiler file-manager constructions, upstream follow-up 1e32fd6695865cb716f8179ace3e964f71cdeb11 performs migration.",
+      "reason": "Historical pom targets source/target 1.6 and Travis tests JDK 6 and 7. StandardCharsets requires Java 7, so conversion changes declared Java 6 compatibility and original JDK6 cannot compile unchanged. An explicit Java floor change and new verification contract would be necessary. Project also depends on JDK tools.jar and javac internals.",
+      "baselineStatus": "NOT_RUN"
+    }
+  ],
+  "historicalJinjava": {
+    "repository": "https://github.com/HubSpot/jinjava",
+    "tag": "jinjava-2.7.7",
+    "commit": "b7c1e4650745da1c4a85ec0a39a91a4a2cb7041e",
+    "tree": "01b4aced7029e3ba7e5178d12f75d861cdc02962",
+    "license": "Apache-2.0",
+    "checkout": "Historical commit exists in clone history; HEAD is different, materialize separately.",
+    "status": "PREFERRED_CANDIDATE_IF_UNTOUCHED_BASELINE_PASSES",
+    "productionUses": [
+      "src/main/java/com/hubspot/jinjava/tree/output/RenderedOutputNode.java:28",
+      "src/main/java/com/hubspot/jinjava/tree/output/DynamicRenderedOutputNode.java:26",
+      "src/main/java/com/hubspot/jinjava/tree/output/BlockPlaceholderOutputNode.java:40"
+    ],
+    "semantics": "All three compute byte lengths via Charset.forName(Charsets.UTF_8.name()); OutputList uses these sizes to enforce rendering limits. Preserve the Charset.forName expression and exact bytes; recipe changes the attributed Guava type only.",
+    "javaAndBuild": "Single Maven project, root pom sets project.build.targetJdk=8 and project.build.releaseJdk=8; parent com.hubspot:basepom:63.4; Maven wrapper properties specify 3.6.2. Wrapper pin does not establish CI Maven version. Dependencies and plugin resolution remain unverified.",
+    "upstreamCI": "JDK 11 and 17 Temurin, `mvn --batch-mode -no-transfer-progress -V verify`; JDK_JAVA_OPTIONS=--add-opens=java.base/java.lang=ALL-UNNAMED. Baseline should use exact recorded JDK/Maven and retain inherited plugin checks.",
+    "tests": "JinjavaInterpreterTest itLimitsOutputSize, itLimitsOutputSizeOnTagNode and itLimitsOutputSizeWhenSumOfNodeSizesExceedsMax cover output limits using ASCII inputs; EagerForTagTest includes further limit checks. Unicode byte boundaries, malformed surrogate handling, and complete coverage of all three node classes require independent verification.",
+    "protectedTests": "ExpectedTemplateInterpreter.java and interpret/DeferredTest.java also use Guava Charsets. Keep original test sources protected and unchanged; constrain recipe operations and explicitly classify residual test imports.",
+    "baselineStatus": "NOT_RUN",
+    "otherTags": "2.7.0 and 2.6.0 inspected each have only two matching production files; 2.7.7 has all three. No test/build counts were measured."
+  },
+  "runtimeReadiness": {
+    "status": "BLOCKED_NOT_ACCEPTED_BASELINE",
+    "networkPreparation": "Automatic approval review rejected running untrusted Maven build/plugin code with outbound network access; action was not executed.",
+    "safeAlternative": "Untouched Google Auto Service aggregator attempted offline in existing pinned local Java image, non-root, no capabilities, network none, 1 CPU/1GiB/128 PIDs, 100-second command limit.",
+    "offlineResult": "Maven could not resolve org.apache.maven.plugins:maven-enforcer-plugin:1.0 from existing cache. No tests or accepted baseline completed.",
+    "rawLogSha256": "ed7557ae49d1345281e44513e1742304eaea68c2b080a380e97041c33e44f4ee",
+    "nextRequiredAction": "Explicit permission for a narrowly scoped network-enabled dependency preparation/build phase, or a reviewed complete artifact cache before offline execution. No bypass attempted.",
+    "capabilityStatus": "Registry metadata remains investigation-only; no semantic recipe execution or reusable Java source delivery claimed."
+  }
+}

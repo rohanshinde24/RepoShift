@@ -75,7 +75,7 @@ The 7B-model attempt (`a5c57cfc-f84a-4f92-b02c-cd9908f1bc79`) failed during data
 
 The authorized Azure retry completed the model-generated delivery gate. The
 [earlier paid failure](../evidence/2026-12-06-m1c-azure-usd1.json) and
-[offline compatibility fix](../operations/azure-scoped-response-offline.md)
+[completion-handling regression tests](../../python_tests/test_azure_completion.py)
 remain preserved. The retry's separate $1/four-call authorization is consumed;
 no further inference attempt is authorized. Benchmarks and RepoShift source
 pushes remain held. This single delivery does not establish general model

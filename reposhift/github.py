@@ -8,7 +8,7 @@ from urllib.parse import quote
 
 import httpx
 
-from .core import ROOT
+from .core import RETRY_PROFILE_IDS, ROOT, recipe
 
 
 class ManualReviewRequired(RuntimeError):
@@ -32,6 +32,34 @@ def transient_publication_error(error):
     )
 
 
+def _retry_fork_policy(recipe_id, repository, base, base_tree):
+    if recipe_id not in RETRY_PROFILE_IDS:
+        return None
+    manifest = recipe(recipe_id)
+    source = manifest["source"]
+    if (
+        repository.split("/", 1)[0] != manifest["publicationOwner"]
+        or repository.casefold() == source["repository"].casefold()
+        or base != source["commit"]
+        or base_tree != source["tree"]
+    ):
+        raise ValueError("Retry API publication must use the frozen source and authorized fork owner")
+    return source["repository"]
+
+
+def _require_retry_fork(fork, repository, parent_repository):
+    parent = fork.get("parent") if isinstance(fork, dict) else None
+    if (
+        not isinstance(parent, dict)
+        or fork.get("fork") is not True
+        or not isinstance(fork.get("full_name"), str)
+        or fork["full_name"].casefold() != repository.casefold()
+        or not isinstance(parent.get("full_name"), str)
+        or parent["full_name"].casefold() != parent_repository.casefold()
+    ):
+        raise ValueError("Retry API publication target is not a fork of the frozen upstream repository")
+
+
 def publish(run_id: str, recipe_id: str, publication: dict, guard=None) -> dict:
     repository = publication["repository"]
     token = os.getenv("GITHUB_TOKEN", "")
@@ -44,6 +72,7 @@ def publish(run_id: str, recipe_id: str, publication: dict, guard=None) -> dict:
     base, base_tree, target_tree = (publication[key] for key in ("baseCommit", "baseTree", "targetTree"))
     if any(not re.fullmatch(r"[0-9a-f]{40}", value) for value in (base, base_tree, target_tree)):
         raise ValueError("Publication requires immutable verified Git identities")
+    parent_repository = _retry_fork_policy(recipe_id, repository, base, base_tree)
     branch = f"reposhift/{run_id}"
     base_branch = f"reposhift/base-{base}"
     head = quote(repository.split("/")[0] + ":" + branch, safe="")
@@ -66,6 +95,9 @@ def publish(run_id: str, recipe_id: str, publication: dict, guard=None) -> dict:
             response.raise_for_status()
             return response.json()
 
+        if parent_repository:
+            fork = api(f"https://api.github.com/repos/{repository}")
+            _require_retry_fork(fork, repository, parent_repository)
         if api(f"/git/commits/{base}")["tree"]["sha"] != base_tree:
             raise ValueError("Remote source tree differs from verified base")
         pinned_ref = api(f"/git/ref/heads/{quote(base_branch, safe='')}", missing=True)

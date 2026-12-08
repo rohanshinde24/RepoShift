@@ -84,3 +84,27 @@ Bnd's build timestamp and the explicitly changed embedded POM are handled as dec
 packaging differences. Original skipped tests stay skipped. Installed-JAR behavior
 and scratch API controls demonstrate named properties, not whole-program equivalence.
 The same-user verifier/container/kernel limitations apply equally to Java.
+
+## December 6 agent-tool and inference boundary
+
+The original paid-inference paragraph is historical: canonical accounting now
+enforces the shared $10 authorization and $1/four-call/900-second experiment
+limits with conservative reservations and unknown usage holds. Read-only planning
+uses this same authority, prebound to exact source and objective, through the
+existing cancellable worker pool. There is no independent provider SDK/retry path.
+
+The planner's allowlisted typed tools cannot access arbitrary paths, hidden secret
+files, shell/DB/GitHub mutation or arbitrary documentation URLs. Adversarial unit
+cases test denial even when repository content requests policy changes. Model
+selection never makes a capability trusted. Narrative claims are not facts merely
+because they cite an evidence handle; structured scope and operations receive
+independent host validation. These controls are not proof of complete prompt-
+injection resistance or secret detection in ordinary admitted source files. Initial
+live evaluation uses an authorized public corpus; private-data disclosure still
+requires operator review. Host semantic parsing/resource limits and same-user
+verifier trust remain limitations.
+
+Advisory contracts are read-only, URL/ID-bound unverified evidence. The remediation
+allowlist is empty. No vulnerability scanner, fix-version solver or automatic
+security remediation is implemented. Enterprise identities and tenant isolation
+remain deferred until deployment requirements justify them.

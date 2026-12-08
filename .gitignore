@@ -16,3 +16,20 @@ RULES.md
 reports/local/
 *.log
 .DS_Store
+
+# Local engineering notes and private development instructions
+/CURRENT_STATE.md
+/DEVELOPMENT_LOG.md
+/BENCHMARK_SPEC.md
+/REPOSHIFT_CURRENT_STATE_HANDOFF.md
+/docs/directives/
+/docs/history/
+/docs/migrations/fdir-offline-diagnosis.md
+/docs/migrations/fdir-repair-offline-review.md
+/docs/operations/azure-m1c-readiness.md
+/docs/operations/azure-scoped-response-offline.md
+/docs/operations/azure-smoke.md
+/docs/operations/fixture-baseline.md
+/docs/operations/java-network-preparation.md
+/docs/operations/runtime-intelligence.md
+/docs/evidence/resume-claims.json

@@ -1,0 +1,112 @@
+{
+  "adapter": "databricks-api-client",
+  "cases": {
+    "get_429_exhausted": {
+      "attempts": 7,
+      "backoffs": [
+        0,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "exception": null,
+      "method": "GET",
+      "response_statuses": [
+        429,
+        429,
+        429,
+        429,
+        429,
+        429,
+        429
+      ],
+      "status": 429
+    },
+    "get_429_transient": {
+      "attempts": 3,
+      "backoffs": [
+        0,
+        2
+      ],
+      "exception": null,
+      "method": "GET",
+      "response_statuses": [
+        429,
+        429,
+        200
+      ],
+      "status": 200
+    },
+    "get_500_non_retryable": {
+      "attempts": 1,
+      "backoffs": [],
+      "exception": null,
+      "method": "GET",
+      "response_statuses": [
+        500
+      ],
+      "status": 500
+    },
+    "patch_429_denied": {
+      "attempts": 1,
+      "backoffs": [],
+      "exception": null,
+      "method": "PATCH",
+      "response_statuses": [
+        429
+      ],
+      "status": 429
+    },
+    "post_429_transient": {
+      "attempts": 3,
+      "backoffs": [
+        0,
+        2
+      ],
+      "exception": null,
+      "method": "POST",
+      "response_statuses": [
+        429,
+        429,
+        200
+      ],
+      "status": 200
+    }
+  },
+  "completed": true,
+  "environment": {
+    "adaptations": [
+      "Exercise the mounted Retry instance through urllib3 against a loopback HTTP server.",
+      "Record the computed backoff in Retry.sleep without waiting.",
+      "Stub only pytrends cookie retrieval and the Requests send boundary during policy capture."
+    ],
+    "python": "3.11.18",
+    "requests": "2.31.0",
+    "source_module": "/input/databricks_cli/sdk/api_client.py",
+    "source_root": "/input",
+    "urllib3": "1.26.18"
+  },
+  "policy": {
+    "allowed_methods": [
+      "DELETE",
+      "GET",
+      "HEAD",
+      "OPTIONS",
+      "POST",
+      "PUT",
+      "TRACE"
+    ],
+    "backoff_factor": 1,
+    "connect": null,
+    "raise_on_status": false,
+    "read": null,
+    "respect_retry_after_header": true,
+    "status_forcelist": [
+      429
+    ],
+    "total": 6
+  },
+  "schema": 1
+}

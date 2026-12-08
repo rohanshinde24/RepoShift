@@ -32,7 +32,7 @@ def inference_timeout(store, run, task, reservation, maximum):
     return min(maximum, remaining(run, task, reservation)) if remaining else maximum
 
 
-def azure_patch_arguments(data):
+def azure_patch_arguments(data, function_name="propose_patch"):
     """Accept completed named-tool envelopes; keep patch/scope validation separate."""
     choices = data.get("choices") if isinstance(data, dict) else None
     if not isinstance(choices, list) or len(choices) != 1 or not isinstance(choices[0], dict):
@@ -62,10 +62,10 @@ def azure_patch_arguments(data):
     if (
         call.get("type") != "function"
         or not isinstance(function, dict)
-        or function.get("name") != "propose_patch"
+        or function.get("name") != function_name
         or not isinstance(function.get("arguments"), str)
     ):
-        raise ValueError("Expected the propose_patch function")
+        raise ValueError(f"Expected the {function_name} function")
     proposal = json.loads(function["arguments"])
     if not isinstance(proposal, dict):
         raise ValueError("Expected a patch object")

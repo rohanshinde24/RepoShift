@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-06",
+  "status": "READ_ONLY_FOUNDATION_IMPLEMENTED_M2C_A_OPEN",
+  "source": {
+    "implementationHash": "0e35e9e664df37f08aa1f3e7d5ec38f1ba86205a1c4079714b31404757a79097",
+    "profiles": {
+      "databricks-urllib3-retry": "396e7a423636ace9e2eb3f6e23f5db2fd5b0abed6315e54077920053d84ff924",
+      "pytrends-urllib3-retry": "6adcc0a067479283fdfb546e8e21db2263d0e2360616e226e96735e968b673e4"
+    },
+    "inference": "No further calls; previous two trials failed and remain preserved",
+    "checks": "Final complete suite after central spending and recovery guards; no runtime edits during run"
+  },
+  "validation": {
+    "finalPython": {
+      "passed": 573,
+      "warnings": 1,
+      "seconds": 431.39,
+      "runtimeFingerprintUnchanged": true,
+      "junitSha256": "37d99ac2381a6206c2b38fd7eb34360a85705e08e5443ddd11f1cd43a3af4997"
+    },
+    "earlierFullPython": {
+      "passed": 545,
+      "warnings": 1,
+      "seconds": 454.89
+    },
+    "focusedAfterReview": {
+      "pure": 76,
+      "actualDatabaseOfflineAccounting": 44
+    },
+    "lintAndFormatting": "passed",
+    "newNodeChanges": false,
+    "M2aRevalidation": {
+      "positivePhases": 10,
+      "negativePhases": 14
+    }
+  },
+  "capabilitiesNowImplemented": [
+    "bounded source-bound repository tools",
+    "registry with profile-only/investigation-only limits",
+    "read-only Azure tool reasoning through canonical worker pool",
+    "canonical plan-v1 proposal compilation",
+    "exact mode/source/objective experiment authorization",
+    "durable rejected-tool budgets and source drift rejection",
+    "read-only unverified advisory contracts with no remediation authority"
+  ],
+  "liveEvaluation": {
+    "paidTrials": 2,
+    "modelCalls": 2,
+    "hostValidPlans": 0,
+    "justifiedAbstentions": 0,
+    "additionalIntakeRejections": 1,
+    "calculatedCostMicrousd": 849,
+    "noMorePaidCallsInThisFoundationIteration": true,
+    "outcomes": "2026-12-06-planning-evaluation.json"
+  },
+  "model": {
+    "deployment": "reposhift-coder",
+    "model": "gpt-4.1-mini",
+    "version": "2025-04-14",
+    "deploymentType": "GlobalStandard",
+    "region": "swedencentral",
+    "pricesUsdPerThousandTokens": {
+      "input": "0.0004",
+      "cached": "0.0001",
+      "output": "0.0016"
+    }
+  },
+  "cumulativeInference": {
+    "limit_microusd": 10000000,
+    "calls": 2,
+    "committed_microusd": 849,
+    "unknown_microusd": 0,
+    "remaining_microusd": 9999151
+  },
+  "retainedFailures": [
+    "first mixed-argument tool response and guessed source",
+    "second selected source exceeded unchanged intake bound before inference",
+    "second live model batched missing manifest before observing inspection",
+    "selection/compiler eligibility mismatch",
+    "initial offline accounting test assumed artifact mapping instead of returned list; assertions corrected, original log retained",
+    "wire-schema regression expected prior generic nullable fields; updated to require per-tool closed schemas, failed log retained"
+  ],
+  "limitations": [
+    "No valid live plan or correct abstention; fresh evaluation still required",
+    "No generalized code execution or publication authority from planning",
+    "Environment preparation, full execution-source intake and behavior verifier contracts remain missing",
+    "Java source capability investigation-only; network preparation awaits approval",
+    "No general diagnostic reasoning, rollback, vulnerability scanning, secret-redaction guarantee or hostile multi-tenant isolation"
+  ],
+  "followupSelection": {
+    "status": "NO_ELIGIBLE_INPUT",
+    "examinedRejectedCandidates": 10,
+    "paidCalls": 0,
+    "rawOutcomeSha256": "df19d1c994cb189c52e283794fa85a8d09bccd1f68112ec043f6490e38d4100a",
+    "note": "Bounded screening stopped. Automatic review rejected duplicate/excluded clones and one additional clone outside the bounded scope; none was bypassed."
+  },
+  "rawEvidence": [
+    {
+      "path": "reports/local/runtime-intelligence/accounting-01.log",
+      "sha256": "6ee77c6fae985154f83dbcd5ff223fb3a8a2c3787aa5a350362f606dbd7450e1",
+      "bytes": 13957
+    },
+    {
+      "path": "reports/local/runtime-intelligence/accounting-02.log",
+      "sha256": "c4a49ab53f62b4e4fcae6f4527397886732b29d8fa0193c5d8e67543ea45db4d",
+      "bytes": 99
+    },
+    {
+      "path": "reports/local/runtime-intelligence/accounting-schema-02.log",
+      "sha256": "54d23ef0b56f99d2cbe2d50ca07723596b53070e1dcae86069f33fb176336fed",
+      "bytes": 98
+    },
+    {
+      "path": "reports/local/runtime-intelligence/azure-readiness.log",
+      "sha256": "ac6fa0426a03a43e6fbd4ccc560d12912dfae96f1fcffec646fc8550714c6497",
+      "bytes": 503
+    },
+    {
+      "path": "reports/local/runtime-intelligence/cli.log",
+      "sha256": "3c82e1d3305214e6527e81a3191d87bd710aba47bc834df9a486aeefacb40faf",
+      "bytes": 98
+    },
+    {
+      "path": "reports/local/runtime-intelligence/completion.log",
+      "sha256": "e6bfaa83ee19d2e672ff472be505aef8a3b79e74dc2c070d38f15ee10007777d",
+      "bytes": 99
+    },
+    {
+      "path": "reports/local/runtime-intelligence/feedback-01.log",
+      "sha256": "e32c023a4f93444215972edeecae4e5da0a6beca0156b83454da5f9a67ee3052",
+      "bytes": 180
+    },
+    {
+      "path": "reports/local/runtime-intelligence/final-guards-accounting.log",
+      "sha256": "e21c493a74562f9969eeb4f847fcb9137d3234a19734391f2d167d77378e8ac2",
+      "bytes": 99
+    },
+    {
+      "path": "reports/local/runtime-intelligence/final-guards-pure-02.log",
+      "sha256": "4950d7c811d0331be7ec79f15dd9d3c3a0f496512ddd6c66b60b267932a9c29f",
+      "bytes": 179
+    },
+    {
+      "path": "reports/local/runtime-intelligence/final-guards-pure-03.log",
+      "sha256": "255b041d07ab86d724996a129b190654c1e70fa1dedd95173b0965b8147b1588",
+      "bytes": 179
+    },
+    {
+      "path": "reports/local/runtime-intelligence/final-guards-pure.log",
+      "sha256": "5d42baf631f9352bcf180e90cd7ca66ef20ed9a6ff7f5dcc27ffad8134cedf3f",
+      "bytes": 99
+    },
+    {
+      "path": "reports/local/runtime-intelligence/format.log",
+      "sha256": "7586f3a0d458f21b4bd49fa3262806c13262c3000e0b29a6e9ec969c0419b2ab",
+      "bytes": 27
+    },
+    {
+      "path": "reports/local/runtime-intelligence/metadata-01.log",
+      "sha256": "9f17c0020ebb6fc5e2e2d51540c20fd75c081fcb124ae50936bcbc5cb498229b",
+      "bytes": 99
+    },
+    {
+      "path": "reports/local/runtime-intelligence/offline-01.log",
+      "sha256": "57acebec20fee2f2c1ef1a1dd2d6cde7612d943450386388940a1a91c776178a",
+      "bytes": 180
+    },
+    {
+      "path": "reports/local/runtime-intelligence/offline-final.log",
+      "sha256": "8ea11e2b7aaa35d754a3f4e355312fee56ca3a5de1c3d10cdc4029ab196ae53d",
+      "bytes": 180
+    },
+    {
+      "path": "reports/local/runtime-intelligence/python-final.log",
+      "sha256": "1ea9f66e748ef6f552eed1748cb3d9e4fb73223a4fc74a0e837508ee22fa88d3",
+      "bytes": 1188
+    },
+    {
+      "path": "reports/local/runtime-intelligence/python-full.log",
+      "sha256": "9fe685f59e9ae0ab11960e7f20dd207dbb759879083cf31cad99e147c561b0bb",
+      "bytes": 1188
+    },
+    {
+      "path": "reports/local/runtime-intelligence/ruff.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19
+    },
+    {
+      "path": "reports/local/runtime-intelligence/tool-schema-02.log",
+      "sha256": "8a346493b1d3d033d89f489c2b29a7274c43d1363d267f5dcc14e8445bcb3346",
+      "bytes": 1554
+    },
+    {
+      "path": "reports/local/runtime-intelligence/tool-schema-03.log",
+      "sha256": "cbeaf597f20952eb5b694c66ae7af0366ec7a604010b2c2103402c367fd01772",
+      "bytes": 180
+    },
+    {
+      "path": "reports/local/runtime-intelligence/workflow-01.log",
+      "sha256": "e9b29f42e72804aedf5a269d4507aafa7270b39400c6923bbb014d8a335fe788",
+      "bytes": 99
+    },
+    {
+      "path": "reports/local/runtime-intelligence/final-frozen.json",
+      "sha256": "d1eea8d6827bc7e18fa6cb7dfbef31888fb44047dfc302794b72964047c501ca",
+      "bytes": 505
+    },
+    {
+      "path": "reports/local/planning-eval/attempt-01/artifacts.json",
+      "sha256": "4b2f3f220ac93347b7e85f8ad2da66da2cfb20968c10b60ff05c9d8c9ce970f3",
+      "bytes": 15786
+    },
+    {
+      "path": "reports/local/planning-eval/attempt-01/authorization.json",
+      "sha256": "ee778c19f3218b81dcd8bde91043722a41aecb8784fd717453dca24a7687c99b",
+      "bytes": 218
+    },
+    {
+      "path": "reports/local/planning-eval/attempt-01/frozen.json",
+      "sha256": "ee6aa0aef7a39d1d9ba49b8fbe2da5406be58721484928bb1f61882389348975",
+      "bytes": 1564
+    },
+    {
+      "path": "reports/local/planning-eval/attempt-01/model-calls.json",
+      "sha256": "477b71cd5baa9cce437a63742595471b0efe79384b8125fba1c35ec7c6473fa5",
+      "bytes": 564
+    },
+    {
+      "path": "reports/local/planning-eval/attempt-01/run.json",
+      "sha256": "7c08847c3050a9dec162f0522f2d546b0fe5b78ef1453c60750ab1744ecf0ddd",
+      "bytes": 4848
+    },
+    {
+      "path": "reports/local/planning-eval/attempt-01/spending-after.json",
+      "sha256": "f42a9e2fa25c1a9d8968e2404ab998e3d94e97bd6de93719c750ec4f3550b264",
+      "bytes": 133
+    },
+    {
+      "path": "reports/local/planning-eval/attempt-01/spending-before.json",
+      "sha256": "09095917f98e3bcf96fd1c018605766363063baaa6b809dd64b023816ba29807",
+      "bytes": 132
+    },
+    {
+      "path": "reports/local/planning-eval/attempt-02/outcome.json",
+      "sha256": "08daace5733defac9799a1defc310266fa5f34e81d258e50c55304c881b7d03f",
+      "bytes": 320
+    },
+    {
+      "path": "reports/local/planning-eval/attempt-03/artifacts.json",
+      "sha256": "77fcdd36cdf956207dc487d5611ce90ab763d2fc45e69ca52e18ea8d6db34ea8",
+      "bytes": 25124
+    },
+    {
+      "path": "reports/local/planning-eval/attempt-03/authorization.json",
+      "sha256": "a0f94361e6ea7e701abe993881fedefbe6dc50607bea43aaa8321154fb729a92",
+      "bytes": 218
+    },
+    {
+      "path": "reports/local/planning-eval/attempt-03/frozen.json",
+      "sha256": "e75cb0ea03f0b02294e92f86f7fa98dd909c56c47a6034432ce4a893c819fee1",
+      "bytes": 1605
+    },
+    {
+      "path": "reports/local/planning-eval/attempt-03/model-calls.json",
+      "sha256": "94a121bb2f193767a21e276d71ada6adb5225acb00fa5f29b4297f7a65c528f4",
+      "bytes": 564
+    },
+    {
+      "path": "reports/local/planning-eval/attempt-03/run.json",
+      "sha256": "feaf3f7552515266f8641b30b5d881b07c0519057b97787a0802d8abf44d48d5",
+      "bytes": 4893
+    },
+    {
+      "path": "reports/local/planning-eval/attempt-03/spending-after.json",
+      "sha256": "d96a219b6d26a1dc5a72f0c668beda40cba44e592cd532f25467117ec6a91e2d",
+      "bytes": 133
+    },
+    {
+      "path": "reports/local/planning-eval/attempt-03/spending-before.json",
+      "sha256": "f42a9e2fa25c1a9d8968e2404ab998e3d94e97bd6de93719c750ec4f3550b264",
+      "bytes": 133
+    },
+    {
+      "path": "reports/local/planning-eval/attempt-01/output.log",
+      "sha256": "265abf2e8f4bb890c51ca4df71bb48c10480a7a58a5555dd1b0642a4b750ee90",
+      "bytes": 398
+    },
+    {
+      "path": "reports/local/planning-eval/attempt-02/output.log",
+      "sha256": "29a2be3ba5615ac0ff198bd23ee28c0a651a8de2839e3f682de193726e86ab27",
+      "bytes": 1179
+    },
+    {
+      "path": "reports/local/planning-eval/attempt-03/output.log",
+      "sha256": "e02e291893c20d1151f8c67082ab4ee30994b7d9ead5fa7400c8c76478e7708b",
+      "bytes": 431
+    },
+    {
+      "path": "reports/local/planning-eval/next-input/outcome.json",
+      "sha256": "df19d1c994cb189c52e283794fa85a8d09bccd1f68112ec043f6490e38d4100a",
+      "bytes": 2402
+    },
+    {
+      "path": "reports/local/planning-eval/next-input/protocol.json",
+      "sha256": "6b726d0b104f867dab71671a01e72cd8b8f7e646f84b5d0e8fa27c3d2d0d3905",
+      "bytes": 3224
+    }
+  ],
+  "publication": "Local commits authorized; no RepoShift source push, merge, new migration PR or benchmark campaign"
+}

@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 import time
 import uuid
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parent.parent
 SKIP = {".git", "node_modules", "dist", ".venv", "__pycache__"}
@@ -17,7 +17,11 @@ V3_ROOT = ROOT / "benchmarks" / "v3"
 V4_ROOT = ROOT / "benchmarks" / "v4"
 V5_ROOT = ROOT / "benchmarks" / "v5"
 PROBE_ROOT = ROOT / "benchmarks" / "probes"
-PROFILE_IDS = {"fdir-fs-promises", "itsdangerous-pep517", "json-java-release"}
+RETRY_FAMILY = "urllib3-retry-api"
+RETRY_PROFILE_IDS = {"databricks-urllib3-retry", "pytrends-urllib3-retry"}
+RETRY_SHARED_PROFILE = "python-retry-shared"
+RETRY_SHARED_FILES = {"Dockerfile", "runner.py", "behavior.py", "cookie_clock.py", "cassette_guard.py"}
+PROFILE_IDS = {"fdir-fs-promises", "itsdangerous-pep517", "json-java-release"} | RETRY_PROFILE_IDS
 OPAQUE_PREFIX = "__REPOSHIFT_OPAQUE_SHA256__:"
 
 
@@ -133,6 +137,10 @@ def recipe(recipe_id: str) -> dict:
     if recipe_id in PROFILE_IDS:
         if manifest.get("kind") != "repository-profile":
             raise ValueError("Invalid repository profile")
+        if recipe_id in RETRY_PROFILE_IDS:
+            _validate_retry_profile(manifest)
+        elif "sharedProfile" in manifest or "sharedFiles" in manifest:
+            raise ValueError("Only Retry API profiles may use the shared runner")
     elif recipe_id in {"sdk-wrapper", "fs-settings"}:
         expected = json.loads((ROOT / "benchmarks/v1/manifest.json").read_text())["tasks"][recipe_id]
         found = {}
@@ -154,6 +162,101 @@ def recipe(recipe_id: str) -> dict:
         if found != expected["files"] or manifest["split"] != expected["split"]:
             raise ValueError("Frozen benchmark task changed")
     return manifest
+
+
+def _validate_retry_profile(manifest):
+    from .python_retry import CAPABILITY, capability_hash
+
+    sources = manifest.get("sourcePaths")
+    dependencies = manifest.get("dependencyFiles")
+    shared_files = manifest.get("sharedFiles")
+    source = manifest.get("source", {})
+    versions = manifest.get("runtimeVersions")
+    if (
+        manifest.get("family") != RETRY_FAMILY
+        or manifest.get("transformer") != CAPABILITY["id"]
+        or manifest.get("capabilityHash") != capability_hash()
+        or manifest.get("language") != "python"
+        or manifest.get("providers") != ["deterministic"]
+        or type(manifest.get("legacyOccurrences")) is not int
+        or manifest["legacyOccurrences"] < 1
+        or type(manifest.get("behaviorCases")) is not int
+        or not 1 <= manifest["behaviorCases"] <= 64
+        or not isinstance(versions, dict)
+        or set(versions) != {"python", "requests", "baselineUrllib3", "targetUrllib3"}
+        or any(
+            not isinstance(value, str) or not re.fullmatch(r"\d+\.\d+\.\d+", value)
+            for value in versions.values()
+        )
+        or type(manifest.get("repairLimit")) is not int
+        or manifest["repairLimit"] != 0
+        or type(manifest.get("workerLimit")) is not int
+        or manifest["workerLimit"] != 1
+        or manifest.get("manualReview") is not True
+        or manifest.get("publicationOwner") != "rohanshinde24"
+        or manifest.get("baselinePhases") is not True
+        or manifest.get("sharedProfile") != RETRY_SHARED_PROFILE
+        or not isinstance(shared_files, list)
+        or any(not isinstance(name, str) for name in shared_files)
+        or sorted(shared_files) != sorted(RETRY_SHARED_FILES)
+        or not isinstance(source, dict)
+        or any(not isinstance(source.get(field), str) for field in ("repository", "commit", "tree"))
+        or not re.fullmatch(r"[-\w.]+/[-\w.]+", source.get("repository", ""))
+        or any(not re.fullmatch(r"[0-9a-f]{40}", source.get(field, "")) for field in ("commit", "tree"))
+    ):
+        raise ValueError("Invalid or stale Retry API profile contract")
+    if (
+        not isinstance(sources, list)
+        or not sources
+        or not isinstance(dependencies, list)
+        or not dependencies
+        or any(
+            not isinstance(name, str)
+            or "\\" in name
+            or "\0" in name
+            or PurePosixPath(name).is_absolute()
+            or PurePosixPath(name).as_posix() != name
+            or any(part == ".." or part in SKIP for part in PurePosixPath(name).parts)
+            for name in (*sources, *dependencies)
+        )
+    ):
+        raise ValueError("Invalid Retry API profile file ownership")
+    owned = sorted((*sources, *dependencies))
+    if (
+        any(not name.endswith(".py") or "/" not in name for name in sources)
+        or any(PurePosixPath(name).name not in {"setup.py", "requirements.txt"} for name in dependencies)
+        or len(set(owned)) != len(owned)
+        or manifest.get("allowedNewFiles") != []
+    ):
+        raise ValueError("Invalid Retry API profile file ownership")
+    for field in ("allowedFiles", "seedFiles"):
+        names = manifest.get(field)
+        if (
+            not isinstance(names, list)
+            or any(not isinstance(name, str) for name in names)
+            or sorted(names) != owned
+        ):
+            raise ValueError("Invalid Retry API profile file ownership")
+
+
+def profile_materials(recipe_id: str) -> dict[str, str]:
+    """Include exact allowlisted shared runner bytes in a profile fingerprint."""
+    materials = tree(recipe_root(recipe_id))
+    if recipe_id in RETRY_PROFILE_IDS:
+        manifest = recipe(recipe_id)
+        shared_root = ROOT / "profiles" / RETRY_SHARED_PROFILE
+        if (
+            shared_root.is_symlink()
+            or not shared_root.is_dir()
+            or any(name == "shared" or name.startswith("shared/") for name in materials)
+        ):
+            raise ValueError("Invalid shared Retry API profile directory")
+        for name in manifest["sharedFiles"]:
+            path = shared_root / name
+            if path.is_symlink() or not path.is_file():
+                raise ValueError("Shared Retry API profile input is unavailable")
+            materials[f"shared/{name}"] = path.read_bytes().decode("utf-8")
+    return materials
 
 
 def probe_path(recipe_id: str) -> Path | None:
@@ -195,6 +298,13 @@ def validate_source(source: dict) -> None:
             raise ValueError("Configure an authorized publication repository and token before submitting")
     if source.get("recipe") in PROFILE_IDS:
         manifest = recipe(source["recipe"])
+        if manifest.get("family") == RETRY_FAMILY:
+            if source.get("provider") != "deterministic" or source.get("configuration", "C") == "A":
+                raise ValueError("Retry API profiles require the deterministic source-bound plan")
+            if source.get("publish") and (
+                os.environ["REPOSHIFT_GITHUB_REPOSITORY"].split("/", 1)[0] != manifest["publicationOwner"]
+            ):
+                raise ValueError("Retry API publication requires the authorized fork owner")
         if manifest.get("transformer") and source.get("goal"):
             raise ValueError("Deterministic profiles use a fixed reviewed objective")
         if source.get("provider") and source["provider"] not in manifest.get(
@@ -314,6 +424,28 @@ def apply_patch(root: Path, patch: dict, allowed: list[str], allowed_new=()) -> 
 
 
 def resolve_image(recipe_id: str | None = None) -> str | dict:
+    if recipe_id in RETRY_PROFILE_IDS:
+        name = recipe(recipe_id)["runnerImage"]
+        profile_hash = snapshot(profile_materials(recipe_id))
+        result = command(
+            [
+                "docker",
+                "image",
+                "inspect",
+                name,
+                "--format",
+                '{{.Id}} {{index .Config.Labels "io.reposhift.profile-sha256"}}',
+            ]
+        )
+        image = result["output"].split()
+        if (
+            result["code"]
+            or len(image) != 2
+            or not re.fullmatch(r"sha256:[0-9a-f]{64}", image[0])
+            or image[1] != profile_hash
+        ):
+            raise RuntimeError("Prepare the Retry API runner image for the current profile materials first")
+        return image[0]
     if recipe_id in PROFILE_IDS and (images := recipe(recipe_id).get("runnerImages")):
         resolved = {}
         for name in set(images.values()):
@@ -334,8 +466,9 @@ def resolve_image(recipe_id: str | None = None) -> str | dict:
 
 
 def check(root: Path, recipe_id: str, phase: str, image: str | dict, guard=None) -> dict:
+    phase_basename = phase.removeprefix("baseline-")
     if isinstance(image, dict):
-        image = image[phase]
+        image = image[phase] if phase in image else image[phase_basename]
     name = f"reposhift-{uuid.uuid4()}"
     args = [
         "docker",
@@ -367,18 +500,19 @@ def check(root: Path, recipe_id: str, phase: str, image: str | dict, guard=None)
         args[args.index("512m")] = "1g"
         args[args.index("64")] = "128"
         # npm executes locked build tools from its disposable dependency copy.
-        executable = recipe(recipe_id)["family"] == "fs-repository-promises"
+        manifest = recipe(recipe_id)
+        executable = manifest["family"] == "fs-repository-promises"
         args[args.index("/tmp:rw,noexec,nosuid,size=128m")] = (
             f"/tmp:rw,{'exec' if executable else 'noexec'},nosuid,size=512m"
         )
-        if phase == "hidden":
-            hidden = recipe(recipe_id).get("hiddenFile", "hidden.cjs")
+        hidden = manifest.get("hiddenFile", None if manifest["family"] == RETRY_FAMILY else "hidden.cjs")
+        if phase_basename == "hidden" and hidden:
             args += [
                 "--mount",
                 f"type=bind,source={recipe_root(recipe_id) / hidden},"
                 f"target=/checks/check{Path(hidden).suffix},readonly",
             ]
-    if phase != "build" and recipe_id not in PROFILE_IDS:
+    if phase_basename != "build" and recipe_id not in PROFILE_IDS:
         fixture = probe_path(recipe_id) if phase == "probe" else recipe_root(recipe_id) / f"{phase}.cjs"
         if fixture is None:
             raise ValueError("Recipe has no regression probe")

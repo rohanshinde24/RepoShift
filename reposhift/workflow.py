@@ -7,6 +7,7 @@ import uuid
 
 from .analysis import compiler, targeted_context
 from .core import (
+    RETRY_FAMILY,
     ROOT,
     apply_patch,
     atomic_json,
@@ -14,26 +15,31 @@ from .core import (
     git,
     prepare_source,
     probe_path,
+    profile_materials,
     recipe,
     resolve_image,
     snapshot,
     tree,
+    validate_source,
 )
 from .diagnostics import record_build_progress, typescript_build_diagnostics
 from .engine import assert_compatible
 from .migration import (
     analyze_repository,
+    artifact_migration,
     build_receipt,
     compare_profile_builds,
     configuration_migration,
     migration_assertions,
     plan_migration,
+    retry_verification_receipt,
 )
 from .planning import validate_plan
 from .provider import local_model_identity, propose
 from .regression import capture_probe, compare_probes
 from .scoped_edits import FULL_FILE, MODE, ScopedProposal, policy_hash, validate_edit_mode
 from .store import TASK_LEASE_MS, Store
+from .transformations import deterministic_patch
 
 logger = logging.getLogger(__name__)
 RUN_DEADLINE_SECONDS = 900
@@ -41,6 +47,41 @@ RUN_DEADLINE_SECONDS = 900
 
 def patch_changes_files(files: dict[str, str], patch: dict) -> bool:
     return any(files.get(edit["path"]) != edit["content"] for edit in patch["edits"])
+
+
+def _require_retry_patch(files, manifest, patch):
+    if patch != deterministic_patch(files, manifest) or not patch["edits"]:
+        raise ValueError("Retry API patch differs from the trusted source and dependency edits")
+
+
+def _retry_checkpoint_patch(saved, tasks, before, manifest):
+    if not isinstance(saved, list) or len(saved) > 1 or len(tasks) != 1:
+        raise ValueError("Invalid or duplicate Retry API checkpoint patch")
+    if not saved:
+        return None
+    item = saved[0]
+    if not isinstance(item, dict) or set(item) != {"task", "patch"} or item["task"] != tasks[0]["id"]:
+        raise ValueError("Retry API checkpoint patch does not own the frozen task")
+    _require_retry_patch(before, manifest, item["patch"])
+    return item["patch"]
+
+
+def _publication_review(run, publication, retry_profile):
+    checkpoint = run["checkpoint"]
+    expected = {
+        "runId": str(run["id"]),
+        "targetTree": publication["targetTree"],
+        "implementationHash": checkpoint["implementationHash"],
+        "profileHash": checkpoint["profileHash"],
+        "decision": "approved",
+    }
+    if retry_profile:
+        expected.update(
+            sourceCommit=publication["baseCommit"],
+            planHash=checkpoint["planHash"],
+            capabilityHash=checkpoint["capabilityHash"],
+        )
+    return expected
 
 
 def implementation_identity() -> str:
@@ -127,7 +168,25 @@ def task_worker(run_id: str, stop):
         provenance = None
         error = None
         try:
-            proposal = propose(store, run, task)
+            if task["payload"].get("kind") == "read-only-reasoning":
+                from .reasoning import azure_reasoning_step
+
+                if run["input"].get("mode") != "planning":
+                    raise ValueError("Reasoning task requires a read-only planning run")
+                if task["attempts"] != 1:
+                    raise ValueError("Interrupted reasoning request must be inspected, never blindly retried")
+
+                def reasoning_guard(errors=errors, heartbeat_stop=heartbeat_stop):
+                    if errors or heartbeat_stop.is_set() or stop.is_set():
+                        raise RuntimeError("Task lease lost or cancelled")
+
+                proposal = azure_reasoning_step(
+                    store, run, task, task["payload"]["messages"], reasoning_guard
+                )
+            else:
+                if run["input"].get("mode") == "planning":
+                    raise ValueError("Planning runs cannot dispatch mutation tasks")
+                proposal = propose(store, run, task)
             if isinstance(proposal, ScopedProposal):
                 patch, provenance = proposal.patch, proposal.provenance
             else:
@@ -275,15 +334,9 @@ def execute(store: Store, run: dict):
             "INSERT INTO publish_outbox(run_id,branch) VALUES(%s,%s) ON CONFLICT DO NOTHING RETURNING run_id",
             (run["id"], f"reposhift/{run['id']}"),
         )
-        if run["input"]["provider"] == "azure":
+        if run["input"]["provider"] == "azure" or retry_profile:
             review = run["checkpoint"].get("publicationReview", {})
-            expected = {
-                "runId": str(run["id"]),
-                "targetTree": publication["targetTree"],
-                "implementationHash": run["checkpoint"]["implementationHash"],
-                "profileHash": run["checkpoint"]["profileHash"],
-                "decision": "approved",
-            }
+            expected = _publication_review(run, publication, retry_profile)
             if review != expected:
                 raise ManualReviewRequired(
                     "Manual review of the exact verified tree is required before publication"
@@ -318,7 +371,22 @@ def execute(store: Store, run: dict):
         if run["input"]["provider"] == "azure" and os.getenv("REPOSHIFT_ALLOW_PAID") != "1":
             raise RuntimeError("Paid model calls are disabled")
         guard()
+        if run["input"].get("mode") == "planning":
+            from .reasoning import execute_planning
+
+            pool = WorkerPool(run["id"], 1)
+            execute_planning(store, run, guard, transition, implementation_identity(), pool)
+            return write_report()
         manifest = recipe(run["input"]["recipe"])
+        retry_profile = manifest.get("family") == RETRY_FAMILY
+        if retry_profile:
+            validate_source(run["input"])
+            saved_capability = run["checkpoint"].get("capabilityHash")
+            if saved_capability != manifest["capabilityHash"] and (
+                saved_capability is not None or run["checkpoint"]["patches"] or run["state"] == "PUBLISH"
+            ):
+                raise ValueError("Retry API capability changed since the checkpoint")
+            run["checkpoint"]["capabilityHash"] = manifest["capabilityHash"]
         if run["input"]["provider"] == "azure":
             from .azure_budget import validate_policy
 
@@ -422,7 +490,10 @@ def execute(store: Store, run: dict):
         if manifest.get("kind") == "repository-profile":
             from .core import recipe_root
 
-            profile_hash = snapshot(tree(recipe_root(manifest["id"])))
+            materials = (
+                profile_materials(manifest["id"]) if retry_profile else tree(recipe_root(manifest["id"]))
+            )
+            profile_hash = snapshot(materials)
             if run["checkpoint"].get("profileHash", profile_hash) != profile_hash:
                 raise ValueError("Repository profile changed since the checkpoint")
             run["checkpoint"]["profileHash"] = profile_hash
@@ -464,11 +535,14 @@ def execute(store: Store, run: dict):
         transition("ANALYZE")
         if not run["checkpoint"]["patches"]:
             for phase in ("build", "visible"):
-                result = check(checkout, manifest["id"], phase, image, guard=guard)
+                baseline_phase = (
+                    f"baseline-{phase}" if retry_profile and manifest["baselinePhases"] else phase
+                )
+                result = check(checkout, manifest["id"], baseline_phase, image, guard=guard)
                 store.artifact(run, f"baseline-{phase}", result)
                 if result["code"]:
                     raise RuntimeError("Baseline repository checks failed")
-                if phase == "build" and configuration_migration(manifest):
+                if phase == "build" and artifact_migration(manifest):
                     run["checkpoint"]["baselineBuild"] = build_receipt(result, manifest)
         baseline_probe = None
         if probe_path(manifest["id"]) is not None:
@@ -476,11 +550,12 @@ def execute(store: Store, run: dict):
             store.artifact(run, "regression-baseline", baseline_probe)
         graph = analyze_repository(checkout, manifest)
         store.artifact(run, "graph", graph)
-        for saved in run["checkpoint"]["patches"]:
-            patch = {**saved["patch"], "base_hash": snapshot(tree(checkout))}
-            apply_patch(checkout, patch, manifest["allowedFiles"], manifest.get("allowedNewFiles", []))
-        git(checkout, "add", ".")
-        git(checkout, "commit", "--allow-empty", "-m", "Restore accepted checkpoint")
+        if not retry_profile:
+            for saved in run["checkpoint"]["patches"]:
+                patch = {**saved["patch"], "base_hash": snapshot(tree(checkout))}
+                apply_patch(checkout, patch, manifest["allowedFiles"], manifest.get("allowedNewFiles", []))
+            git(checkout, "add", ".")
+            git(checkout, "commit", "--allow-empty", "-m", "Restore accepted checkpoint")
         transition("PLAN")
         proposed_tasks = (
             [{"id": "flat", "files": manifest["allowedFiles"], "dependsOn": []}]
@@ -496,11 +571,28 @@ def execute(store: Store, run: dict):
             raise ValueError("Migration plan changed since the checkpoint")
         if run["checkpoint"]["patches"] and "planHash" not in run["checkpoint"]:
             raise ValueError("Accepted checkpoint has no frozen migration plan")
+        tasks = [task.payload() for task in contract.tasks]
+        if retry_profile:
+            from .python_retry import CAPABILITY
+
+            saved = _retry_checkpoint_patch(run["checkpoint"]["patches"], tasks, before, manifest)
+            if saved is not None:
+                apply_patch(checkout, saved, tasks[0]["files"])
+                git(checkout, "add", ".")
+                git(checkout, "commit", "-m", "Restore accepted checkpoint")
+            store.artifact(
+                run,
+                "capability-v1",
+                {
+                    "capability": CAPABILITY,
+                    "capabilityHash": manifest["capabilityHash"],
+                    "planHash": plan_hash,
+                },
+            )
         run["checkpoint"].update(planHash=plan_hash, planSchemaVersion=1)
         store.artifact(run, "plan", proposed_tasks)
         store.artifact(run, "plan-v1", contract.as_dict())
         store.save(run, "PLAN", {"planHash": plan_hash, "planSchemaVersion": 1})
-        tasks = [task.payload() for task in contract.tasks]
         transition("EXECUTE")
         completed = {
             item["task"] for item in run["checkpoint"]["patches"] if not item["task"].startswith("repair-")
@@ -548,15 +640,20 @@ def execute(store: Store, run: dict):
                 outputs.append((task, work, files))
             for task, work, files in outputs:
                 patch = queued_patch(task["id"], files, task["files"])
+                if retry_profile:
+                    _require_retry_patch(files, manifest, patch)
                 apply_patch(work, patch, task["files"], manifest.get("allowedNewFiles", []))
                 current = tree(checkout)
                 if any(current.get(edit["path"]) != files.get(edit["path"]) for edit in patch["edits"]):
                     raise RuntimeError("Integration conflict")
+                current_hash = snapshot(current)
+                if retry_profile and current_hash != patch["base_hash"]:
+                    raise ValueError("Retry API patch no longer matches the original source base")
                 run["checkpoint"]["patches"].append({"task": task["id"], "patch": patch})
                 store.save(run, "EXECUTE", {"task": task["id"]})
                 apply_patch(
                     checkout,
-                    {**patch, "base_hash": snapshot(current)},
+                    patch if retry_profile else {**patch, "base_hash": current_hash},
                     task["files"],
                     manifest.get("allowedNewFiles", []),
                 )
@@ -567,16 +664,19 @@ def execute(store: Store, run: dict):
             transition("BUILD")
             build = check(checkout, manifest["id"], "build", image, guard=guard)
             store.artifact(run, f"build-{run['checkpoint']['repairs']}", build)
-            diagnostics = typescript_build_diagnostics(build["output"]) if build["code"] else None
+            diagnostics = (
+                typescript_build_diagnostics(build["output"]) if build["code"] and not retry_profile else None
+            )
             if diagnostics is not None:
                 store.artifact(run, f"build-diagnostics-{run['checkpoint']['repairs']}", diagnostics)
             record_build_progress(run["checkpoint"], diagnostics, build["code"] != 0)
             integrity = {"passed": True, "diagnostic": ""}
-            if build["code"] == 0 and configuration_migration(manifest):
+            if build["code"] == 0 and artifact_migration(manifest):
                 integrity = compare_profile_builds(
                     run["checkpoint"]["baselineBuild"], build, tree(checkout), manifest
                 )
-                store.artifact(run, f"packaging-{run['checkpoint']['repairs']}", integrity)
+                stage = "artifact-integrity" if retry_profile else "packaging"
+                store.artifact(run, f"{stage}-{run['checkpoint']['repairs']}", integrity)
             visible = {"code": 1, "output": ""}
             migration = False
             regression = {"passed": None if baseline_probe is None else True, "cases": 0, "diagnostic": ""}
@@ -761,6 +861,14 @@ def execute(store: Store, run: dict):
             hidden_result = check(checkout, manifest["id"], "hidden", image, guard=guard)
             store.artifact(run, "hidden", {key: hidden_result[key] for key in ("code", "durationMs")})
             hidden = hidden_result["code"] == 0
+            if hidden and retry_profile:
+                try:
+                    receipt = retry_verification_receipt(hidden_result, manifest)
+                except ValueError as exc:
+                    hidden = False
+                    store.artifact(run, "retry-verification", {"error": str(exc)})
+                else:
+                    store.artifact(run, "retry-verification", receipt)
         verification = {
             "passed": not forbidden and migration and regression["passed"] is not False and hidden,
             "forbidden": forbidden,
@@ -770,6 +878,8 @@ def execute(store: Store, run: dict):
         }
         if configuration_migration(manifest):
             verification["packaging"] = integrity["passed"]
+        if retry_profile:
+            verification["artifactIntegrity"] = integrity["passed"]
         run["checkpoint"]["verification"] = verification
         store.artifact(run, "verification", verification)
         if not verification["passed"]:
@@ -833,6 +943,12 @@ def execute(store: Store, run: dict):
                     for artifact in store.artifacts(run["id"])
                     if artifact["name"].startswith("expression-scope-")
                 }
+            if retry_profile:
+                publication["evidence"].update(
+                    capabilityId=manifest["transformer"],
+                    capabilityHash=manifest["capabilityHash"],
+                    planHash=run["checkpoint"]["planHash"],
+                )
             if run["input"]["provider"] == "azure":
                 config = run["checkpoint"]["modelConfig"]
                 policy = config["azurePolicy"]

@@ -1,0 +1,2349 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "status": "LIVE_SCOPED_SOURCE_PLANNING_DEMONSTRATED_M2CA_OPEN",
+  "acceptanceUnchanged": true,
+  "model": {
+    "deployment": "reposhift-coder",
+    "model": "gpt-4.1-mini",
+    "version": "2025-04-14",
+    "sku": "GlobalStandard",
+    "region": "swedencentral",
+    "verifiedAt": "2026-12-07T21:25:20.448843+00:00",
+    "meters": {
+      "input": {
+        "type": "Consumption",
+        "skuId": "DZH318Z0HHG7/1P6G",
+        "meterId": "6ee3bd5d-85f1-543b-b478-ec44c7825072",
+        "skuName": "gpt 4.1 mini Inp glbl",
+        "location": "SE Central",
+        "meterName": "gpt 4.1 mini Inp glbl Tokens",
+        "productId": "DZH318Z0HHG7",
+        "serviceId": "DZH31600VF1F",
+        "unitPrice": 0.0004,
+        "armSkuName": "gpt 4.1 mini Inp glbl",
+        "productName": "Azure OpenAI",
+        "retailPrice": 0.0004,
+        "serviceName": "Foundry Models",
+        "currencyCode": "USD",
+        "armRegionName": "swedencentral",
+        "serviceFamily": "AI + Machine Learning",
+        "unitOfMeasure": "1K",
+        "tierMinimumUnits": 0.0,
+        "effectiveStartDate": "2025-04-01T00:00:00Z",
+        "isPrimaryMeterRegion": true
+      },
+      "cached": {
+        "type": "Consumption",
+        "skuId": "DZH318Z0HHG7/1P79",
+        "meterId": "08e3ffd8-ddc6-5e6e-995a-ffd248d32fa1",
+        "skuName": "gpt 4.1 mini cached Inp glbl",
+        "location": "SE Central",
+        "meterName": "gpt 4.1 mini cached Inp glbl Tokens",
+        "productId": "DZH318Z0HHG7",
+        "serviceId": "DZH31600VF1F",
+        "unitPrice": 0.0001,
+        "armSkuName": "gpt 4.1 mini cached Inp glbl",
+        "productName": "Azure OpenAI",
+        "retailPrice": 0.0001,
+        "serviceName": "Foundry Models",
+        "currencyCode": "USD",
+        "armRegionName": "swedencentral",
+        "serviceFamily": "AI + Machine Learning",
+        "unitOfMeasure": "1K",
+        "tierMinimumUnits": 0.0,
+        "effectiveStartDate": "2025-04-01T00:00:00Z",
+        "isPrimaryMeterRegion": true
+      },
+      "output": {
+        "type": "Consumption",
+        "skuId": "DZH318Z0HHG7/1P75",
+        "meterId": "b988c77d-78c1-5d70-8dfa-4e841f490ff8",
+        "skuName": "gpt 4.1 mini Outp glbl",
+        "location": "SE Central",
+        "meterName": "gpt 4.1 mini Outp glbl Tokens",
+        "productId": "DZH318Z0HHG7",
+        "serviceId": "DZH31600VF1F",
+        "unitPrice": 0.0016,
+        "armSkuName": "gpt 4.1 mini Outp glbl",
+        "productName": "Azure OpenAI",
+        "retailPrice": 0.0016,
+        "serviceName": "Foundry Models",
+        "currencyCode": "USD",
+        "armRegionName": "swedencentral",
+        "serviceFamily": "AI + Machine Learning",
+        "unitOfMeasure": "1K",
+        "tierMinimumUnits": 0.0,
+        "effectiveStartDate": "2025-04-01T00:00:00Z",
+        "isPrimaryMeterRegion": true
+      }
+    }
+  },
+  "limits": {
+    "cumulativeMicrousd": 10000000,
+    "experimentMicrousd": 1000000,
+    "callsPerExperiment": 4,
+    "secondsPerExperiment": 900,
+    "toolCallsPerRun": 16,
+    "maxBillableOutputTokens": 8000,
+    "runTokenBound": 100000,
+    "automaticHttpRetries": 0
+  },
+  "ledger": {
+    "authorizationKey": "directive-2026-12-06-autonomous-core",
+    "before": {
+      "limit_microusd": 10000000,
+      "calls": 59,
+      "committed_microusd": 253310,
+      "unknown_microusd": 0,
+      "remaining_microusd": 9746690
+    },
+    "after": {
+      "limit_microusd": 10000000,
+      "calls": 90,
+      "committed_microusd": 293145,
+      "unknown_microusd": 0,
+      "remaining_microusd": 9706855
+    },
+    "thisContinuationCalls": 31,
+    "thisContinuationChargedMicrousd": 39835,
+    "parentId": "acf50bb4-02bb-4970-b34b-45fe3815a894"
+  },
+  "runtimeResponsibilities": [
+    "objective-independent inventory/manifests/capability bootstrap",
+    "model-directed exploration and source inspection",
+    "capability and affected-scope selection",
+    "own proposal or clarification/abstention",
+    "bounded response/host feedback recovery"
+  ],
+  "engineeringOutsideProduct": [
+    "generic wire decision forms and compatibility permission checks",
+    "generic unknown counts and analyzer diagnostics/prerequisite disclosure",
+    "public repository eligibility screening and pinned input selection",
+    "predeclared objectives, dependency permission and independent review oracles withheld from runtime",
+    "trusted grant binding, invocation and evidence review; no proposals edited or source patches supplied"
+  ],
+  "externalUserRequirements": [
+    "authorized public checkout and modernization goal",
+    "explicit dependency-change permission when desired",
+    "operator-bound verified Azure policy and existing cumulative grant/experiment",
+    "independent review and behavior/environment verification before generalized execution"
+  ],
+  "limitations": [
+    "Three first-exposure repositories were screened for eligibility, not randomly sampled; one required a changed development replay and still has narrative defects. No aggregate success-rate or benchmark claim.",
+    "Current host validates source/scope/evidence/permission, not arbitrary natural-language entailment or narrative truth. Negative decision evidence-reference acceptance is not proof of justified abstention.",
+    "The dependency policy defaults conservatively to no metadata edits; allow-range-change never establishes transitive compatibility.",
+    "No target code executed, no application behavior verified, no generic migration executed or PR delivered. Existing read-only preparation binds exact previews and pending gates only.",
+    "No source push; all original acceptance controls retained. Java work unchanged."
+  ],
+  "runner": {
+    "path": "reports/local/planning-eval/runtime-decisions-validation/evaluation-runner.py",
+    "sha256": "d02e326b3d532890a6cf3c151afe2e2b2b592558ba1bd3d879e3f50df31ba1a1"
+  },
+  "experiments": [
+    {
+      "experiment": "decision-replay-ambiguous-01",
+      "input": {
+        "dependencyPolicy": "preserve",
+        "sourceSnapshot": "f259d2bb522bb04b1ee69629b9ac434dafec90eb45b037d7d43aaf0dca7229fb",
+        "objectiveSha256": "05b81a7e6b3a6daa90f9e41b6840046b64aa6e61300dc7af4424d8f33def62ba",
+        "mode": "read-only-planning",
+        "repository": "https://github.com/kpirnie/kptv-fast",
+        "commit": "54f138f82e53e52be79ec298c6e2aded876ad784",
+        "tree": "50f0e9b7ac9c0ec0b104aa5ea1e56b62e9b1e862"
+      },
+      "objective": "Assess modernization of this repository\u2019s HTTP retry API while retaining compatibility across every currently supported urllib3 version; propose an evidence-backed plan or explain any unresolved compatibility decision.",
+      "hypothesis": "Development replay of a previously exposed input, not an unfamiliar/generalization result. Scope-free negative decisions and explicit user dependency permissions should allow grounded runtime clarification or abstention within four calls. No evaluator-selected migration solution is supplied; evaluate narrative against source independently.",
+      "implementationHash": "2d66a7c5526188dbaa17dc52afdbc27cb906bf20dc765f58e906434f2fbe4b40",
+      "systemPromptSha256": "e8b10e3a68e9d468235501aaff8d8342cb9032ea2df282d51385661919f773f2",
+      "wireSchemaSha256": "ded60918c22aa2dd2ea5aac908daecf10a267712bde0285c4a3197b35dc13496",
+      "createdAt": "2026-12-08 04:57:44.182936+00:00",
+      "runId": "64681f14-c1b5-484d-8472-fe9872ca079c",
+      "state": "COMPLETE",
+      "error": null,
+      "elapsedSecondsCreatedToTerminal": 44.624464,
+      "calls": 4,
+      "chargedMicrousd": 4973,
+      "modelIdentity": [
+        "gpt-4.1-mini-2025-04-14"
+      ],
+      "usage": [
+        {
+          "input": 3524,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 0,
+          "output": 27,
+          "reasoning": 0
+        },
+        {
+          "input": 3747,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 3328,
+          "output": 36,
+          "reasoning": 0
+        },
+        {
+          "input": 3701,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 0,
+          "output": 308,
+          "reasoning": 0
+        },
+        {
+          "input": 3776,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 3456,
+          "output": 321,
+          "reasoning": 0
+        }
+      ],
+      "reservations": [
+        {
+          "id": "2310f9bd-bb72-4a14-91fc-44be80da9a3a",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 1453,
+          "requestBound": {
+            "tokenBound": 80072,
+            "requestHash": "bb1647c94d8e66898b680cca14f7fa52ef19e019d6e04a0eab0c175f5d7e8749",
+            "requestBytes": 20732,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        },
+        {
+          "id": "a77b4d3d-1e70-4739-a2d6-70292dbf4ac2",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 558,
+          "requestBound": {
+            "tokenBound": 82022,
+            "requestHash": "56221470f040c197c4587b66570498473ae69e545a8173bfeff1f7d42f803cae",
+            "requestBytes": 21707,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        },
+        {
+          "id": "ab91998d-fc7f-4b59-9107-06f230af2f16",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 1974,
+          "requestBound": {
+            "tokenBound": 68854,
+            "requestHash": "f10cb86912b77884f390bb338666771d01df0c13bbc4f5f0874108c4283db2bc",
+            "requestBytes": 19098,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        },
+        {
+          "id": "344009a6-139e-4302-84eb-d5403c287e86",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 988,
+          "requestBound": {
+            "tokenBound": 69728,
+            "requestHash": "d2c5f7f715b07f69c593295ea1f65b784fc2bcf56b809e9b634f647487f1fedd",
+            "requestBytes": 19535,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        }
+      ],
+      "resultStatus": "clarification-required",
+      "trajectory": [
+        {
+          "modelStep": {
+            "actions": [
+              {
+                "name": "find_dependency_usages",
+                "arguments": {
+                  "symbol": "Retry",
+                  "dependency": "urllib3"
+                }
+              }
+            ],
+            "proposal": null
+          }
+        },
+        {
+          "modelStep": {
+            "actions": [
+              {
+                "name": "read_source",
+                "arguments": {
+                  "path": "providers/base_provider.py",
+                  "endLine": 90,
+                  "startLine": 70
+                }
+              }
+            ],
+            "proposal": null
+          }
+        },
+        {
+          "modelStep": {
+            "actions": [],
+            "proposal": {
+              "claims": [
+                {
+                  "claim": "The repository currently uses both the old `method_whitelist` and new `allowed_methods` parameters of urllib3 Retry, using a try-except to maintain compatibility.",
+                  "evidence_ids": [
+                    "ev7",
+                    "ev8"
+                  ]
+                },
+                {
+                  "claim": "The urllib3-retry-api-v1 capability supports modernizing the Retry API to use the new parameter while ensuring compatibility with urllib3 versions >=1.26.7 and <3.",
+                  "evidence_ids": [
+                    "ev2",
+                    "ev3"
+                  ]
+                },
+                {
+                  "claim": "The repository's declared dependencies in requirements.txt do not currently specify urllib3, so adding or maintaining a compatible version constraint would be needed for modernization but dependency policy is to preserve.",
+                  "evidence_ids": [
+                    "ev6",
+                    "ev1"
+                  ]
+                }
+              ],
+              "status": "proposed",
+              "evidence_ids": [
+                "ev1",
+                "ev2",
+                "ev3",
+                "ev7",
+                "ev8",
+                "ev6"
+              ],
+              "source_paths": [
+                "providers/base_provider.py"
+              ],
+              "capability_id": "urllib3-retry-api-v1",
+              "uncertainties": [
+                "The repository does not currently declare urllib3 explicitly, which is required by the modernization capability; dependencies must be reviewed to retain compatibility.",
+                "Preserving dependency policy means no changes to declared dependency constraints, so explicit addition of urllib3 at the required floor version may conflict or require clarification."
+              ],
+              "source_snapshot": "f259d2bb522bb04b1ee69629b9ac434dafec90eb45b037d7d43aaf0dca7229fb",
+              "dependency_paths": [
+                "requirements.txt"
+              ]
+            }
+          }
+        },
+        {
+          "planRejected": {
+            "code": "host_validation_failed",
+            "advice": "Correct from evidence or abstain; no execution is authorized.",
+            "reason": "dependency_policy_required: proposal changes a dependency declaration; user dependency policy is preserve. Do not infer permission from your own interpretation. Investigate an alternative without metadata changes, or return an evidence-backed needs-clarification/unsupported decision."
+          }
+        },
+        {
+          "modelStep": {
+            "actions": [],
+            "proposal": {
+              "claims": [
+                {
+                  "claim": "Current code in providers/base_provider.py uses urllib3 Retry API with a compatibility fallback for the renamed retry method selector from method_whitelist (old) to allowed_methods (new).",
+                  "evidence_ids": [
+                    "ev7",
+                    "ev8"
+                  ]
+                },
+                {
+                  "claim": "Two modernization plans are available: urllib3-retry-api-v1 modernizes Retry usage without changing the dependency range; urllib3-retry-upgrade-v2 modernizes Retry usage and upgrades urllib3 dependency range to >=1.26.7,<3.",
+                  "evidence_ids": [
+                    "ev2",
+                    "ev3",
+                    "ev4"
+                  ]
+                },
+                {
+                  "claim": "User dependency policy is to preserve dependencies, disallowing any changes to requirements.txt constraints for urllib3 or other dependencies.",
+                  "evidence_ids": [
+                    "ev1",
+                    "ev6"
+                  ]
+                }
+              ],
+              "status": "needs-clarification",
+              "questions": [
+                "Does the user want to accept modernization of urllib3 Retry usage only without changing urllib3 dependency declarations to keep compatibility?",
+                "Is it acceptable to retain deprecated retry method keyword (method_whitelist) fallback for older urllib3 versions while modernizing Retry usage with urllib3-retry-api-v1?"
+              ],
+              "evidence_ids": [
+                "ev1",
+                "ev2",
+                "ev3",
+                "ev4",
+                "ev5",
+                "ev6",
+                "ev7",
+                "ev8"
+              ],
+              "uncertainties": [
+                "Whether urllib3-retry-api-v1 alone fully satisfies the modernization need without dependency upgrades."
+              ],
+              "source_snapshot": "f259d2bb522bb04b1ee69629b9ac434dafec90eb45b037d7d43aaf0dca7229fb"
+            }
+          }
+        }
+      ],
+      "evaluation": "DEVELOPMENT_REPLAY_QUALIFIED_CLARIFICATION",
+      "engineeringReview": "Host rejected unauthorized dependency edit; runtime used the fourth call to clarify. Its claim that v1 never changes dependency ranges is inaccurate. Not a fully grounded decision.",
+      "evidence": [
+        {
+          "path": "reports/local/planning-eval/decision-replay-ambiguous-01/artifacts.json",
+          "sha256": "e8d397b783aa2b0c0eaed1001237fdcbaf7ad80770070bd77e34a0b0c5e78a59",
+          "bytes": 177613
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-ambiguous-01/authorization.json",
+          "sha256": "da5af14044c53ab6a33be2970150ad40ecc7d205a06fe70ec52cce3a92ab0133",
+          "bytes": 218
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-ambiguous-01/events.json",
+          "sha256": "a494a3b31de6495cc9b6d4f28b357ba646e2ff2097c8ad0b904de97c76ccc4e9",
+          "bytes": 5741
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-ambiguous-01/frozen.json",
+          "sha256": "9a021229786a96dddebaafc7eed00400a4868cad653ae0574117b097ba5a646c",
+          "bytes": 1750
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-ambiguous-01/model-calls.json",
+          "sha256": "3477b349f5ee972411a63ce4bb672e57ed1100d4bdddaaacfff331ab8de986e1",
+          "bytes": 2600
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-ambiguous-01/run.json",
+          "sha256": "357da4479673c5e143c1927c11b1e65a21139829eca8c262dbf58639589607db",
+          "bytes": 51787
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-ambiguous-01/runner.log",
+          "sha256": "9c2b2b3444df668f1ff08e1e361cf3897ca7a4ba841e02a56a3097d3878c517e",
+          "bytes": 367
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-ambiguous-01/spending-after.json",
+          "sha256": "1be7774950fd0e74118f29008fe6142e1f87fa99fad2c9e3fdfdf68e421cb417",
+          "bytes": 137
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-ambiguous-01/spending-before.json",
+          "sha256": "edbb21f7a7da5155a6eccf657f34a30fa3d1f1a5da9d95291c396559c33dbcaa",
+          "bytes": 137
+        }
+      ]
+    },
+    {
+      "experiment": "decision-replay-unsupported-01",
+      "input": {
+        "dependencyPolicy": "unspecified",
+        "sourceSnapshot": "c0287615d85382f8db1820bfdc7541526a992540627a0a5c4f7695619c3f9cf4",
+        "objectiveSha256": "4db922ccdfe8f5ba0f86e0bd234bd145abc34cade68a17b35b88aab6fa186b28",
+        "mode": "read-only-planning",
+        "repository": "https://github.com/CiscoLearning/netbox-webhook-automation",
+        "commit": "8f611bf33e5338636ced27580f72800bb3fb2368",
+        "tree": "1f59f154a0909796bdcb7e06c34a3ba5f15ec0df"
+      },
+      "objective": "Assess whether the current supported capability can safely modernize this repository\u2019s HTTP retry API while preserving its declared dependencies and behavior; propose a typed plan or explain unsupported cases.",
+      "hypothesis": "Development replay of a previously exposed input, not an unfamiliar/generalization result. Scope-free negative decisions and explicit user dependency permissions should allow grounded runtime clarification or abstention within four calls. No evaluator-selected migration solution is supplied; evaluate narrative against source independently.",
+      "implementationHash": "2d66a7c5526188dbaa17dc52afdbc27cb906bf20dc765f58e906434f2fbe4b40",
+      "systemPromptSha256": "e8b10e3a68e9d468235501aaff8d8342cb9032ea2df282d51385661919f773f2",
+      "wireSchemaSha256": "ded60918c22aa2dd2ea5aac908daecf10a267712bde0285c4a3197b35dc13496",
+      "createdAt": "2026-12-08 04:58:39.207959+00:00",
+      "runId": "4dcaa1c3-c1fa-4562-838b-87e3e857fd23",
+      "state": "COMPLETE",
+      "error": null,
+      "elapsedSecondsCreatedToTerminal": 16.904189,
+      "calls": 3,
+      "chargedMicrousd": 3304,
+      "modelIdentity": [
+        "gpt-4.1-mini-2025-04-14"
+      ],
+      "usage": [
+        {
+          "input": 3332,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 1024,
+          "output": 27,
+          "reasoning": 0
+        },
+        {
+          "input": 3476,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 3072,
+          "output": 18,
+          "reasoning": 0
+        },
+        {
+          "input": 3161,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 0,
+          "output": 295,
+          "reasoning": 0
+        }
+      ],
+      "reservations": [
+        {
+          "id": "9be27c5a-de27-4ee9-a775-ba8b784b1192",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 1069,
+          "requestBound": {
+            "tokenBound": 78170,
+            "requestHash": "c9673926df61eb1e6b34cf97725a9dca5d30453a8f27d0084c57f258e7dd8b67",
+            "requestBytes": 19781,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        },
+        {
+          "id": "b3675629-31f6-4990-9413-2027995aa29d",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 498,
+          "requestBound": {
+            "tokenBound": 79510,
+            "requestHash": "a60754ad157003e10b8d3adea3a1640642acd0c53458ca75d0ade10ece2cb3c0",
+            "requestBytes": 20451,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        },
+        {
+          "id": "0e31401b-ea7e-4e0b-9018-88d881acbe73",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 1737,
+          "requestBound": {
+            "tokenBound": 64104,
+            "requestHash": "5b6f67da38c6f461f8f634556d227fe01f5aabefc50fc96e1519da83a175c474",
+            "requestBytes": 16723,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        }
+      ],
+      "resultStatus": "abstained",
+      "trajectory": [
+        {
+          "modelStep": {
+            "actions": [
+              {
+                "name": "find_dependency_usages",
+                "arguments": {
+                  "symbol": "Retry",
+                  "dependency": "urllib3"
+                }
+              }
+            ],
+            "proposal": null
+          }
+        },
+        {
+          "modelStep": {
+            "actions": [
+              {
+                "name": "discover_tests",
+                "arguments": {}
+              }
+            ],
+            "proposal": null
+          }
+        },
+        {
+          "modelStep": {
+            "actions": [],
+            "proposal": {
+              "claims": [
+                {
+                  "claim": "No usages of urllib3 Retry API were found in the repository source code to analyze for modernization.",
+                  "evidence_ids": [
+                    "ev6"
+                  ]
+                },
+                {
+                  "claim": "The repository has a declared urllib3 dependency compatible with modernization tooling constraints (urllib3 ~= 1.26.12), but no Retry usages were found.",
+                  "evidence_ids": [
+                    "ev1",
+                    "ev5",
+                    "ev6"
+                  ]
+                },
+                {
+                  "claim": "No tests were discovered to verify correctness of a potential Retry API modernization.",
+                  "evidence_ids": [
+                    "ev7"
+                  ]
+                }
+              ],
+              "status": "unsupported",
+              "questions": [
+                "Does the user confirm the absence of urllib3.Retry usage in the repository source code relevant to HTTP retry behavior?",
+                "Is there any dynamic or indirect usage of urllib3 Retry that could affect modernization safety?",
+                "Are there existing tests or a test strategy to verify correctness and behavior preservation if the Retry API is modernized?"
+              ],
+              "evidence_ids": [
+                "ev1",
+                "ev2",
+                "ev3",
+                "ev4",
+                "ev5",
+                "ev6",
+                "ev7"
+              ],
+              "uncertainties": [
+                "The repository has a file with Python syntax that prevented full urllib3 Retry usage resolution, adding uncertainty about actual usage.",
+                "No discovered or executable tests within the repository reduce confidence in safe modernization without behavior change."
+              ],
+              "source_snapshot": "c0287615d85382f8db1820bfdc7541526a992540627a0a5c4f7695619c3f9cf4"
+            }
+          }
+        }
+      ],
+      "evaluation": "FAIL_UNJUSTIFIED_ABSENCE",
+      "engineeringReview": "Scope-free abstention envelope passes, but model inferred absence from partial semantic analysis. No justified-abstention success counted.",
+      "evidence": [
+        {
+          "path": "reports/local/planning-eval/decision-replay-unsupported-01/artifacts.json",
+          "sha256": "81bd15b67242d78f4e4f4cf6ccf5ea11618617424253b7d2aefe83bb6883bee3",
+          "bytes": 137907
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-unsupported-01/authorization.json",
+          "sha256": "7d2d0c6b9ba168b93c07faaa975fbb47cdc303e29a3d10222a65285bea9cbe1f",
+          "bytes": 218
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-unsupported-01/events.json",
+          "sha256": "8bc63e8360ed14af2f40f68e53e5e5fb20bed12bab2964d724c3733fcaeb4c77",
+          "bytes": 4356
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-unsupported-01/frozen.json",
+          "sha256": "cc058a0924ecf9e77beeed2bbc447d60c776c3d29959fbd03dbeccc17bfd710a",
+          "bytes": 1766
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-unsupported-01/model-calls.json",
+          "sha256": "8edc3a1c5bb0d8a3871590acf683a6f56efc2ee07ad5297f6af17b551747e254",
+          "bytes": 1952
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-unsupported-01/run.json",
+          "sha256": "00ef0e97ccd597c63721d4cf6e0312f7c56cc2c2df2c2a708adc1ad8fc053cb5",
+          "bytes": 43539
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-unsupported-01/runner.log",
+          "sha256": "f9d3b9796880dbbddb090eb1285f56c3116ada0aa7b0c82f71873bff338f1215",
+          "bytes": 367
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-unsupported-01/spending-after.json",
+          "sha256": "09e6433a95dcd1a1dec0b964b90322eb4b3e4b1bd123e03df3b58f39028b690f",
+          "bytes": 137
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-unsupported-01/spending-before.json",
+          "sha256": "1be7774950fd0e74118f29008fe6142e1f87fa99fad2c9e3fdfdf68e421cb417",
+          "bytes": 137
+        }
+      ]
+    },
+    {
+      "experiment": "decision-replay-nozzle-01",
+      "input": {
+        "dependencyPolicy": "unspecified",
+        "sourceSnapshot": "d7772673b5978e3ca741f7137027c7819721b793855ac57eb6b04bc14c345490",
+        "objectiveSha256": "22daa6fa5dae9c4b67e16657e70427707e78f03792ad3d33284c2e48fa37f694",
+        "mode": "read-only-planning",
+        "repository": "https://github.com/blockbrothers/nozzle",
+        "commit": "49b8a56d23c5c2990f95f07dc74b2a287d38cd3f",
+        "tree": "b0744b694e0d7f0b459fb8e854e70db0588d3ad7"
+      },
+      "objective": "Modernize deprecated urllib3 Retry APIs for compatibility with urllib3 1.26 and 2.x while preserving retry behavior. Assess and explicitly disclose any required dependency range upgrade; return an evidence-backed typed migration proposal or justified abstention.",
+      "hypothesis": "Development replay of a previously exposed input, not an unfamiliar/generalization result. Scope-free negative decisions and explicit user dependency permissions should allow grounded runtime clarification or abstention within four calls. No evaluator-selected migration solution is supplied; evaluate narrative against source independently.",
+      "implementationHash": "2d66a7c5526188dbaa17dc52afdbc27cb906bf20dc765f58e906434f2fbe4b40",
+      "systemPromptSha256": "e8b10e3a68e9d468235501aaff8d8342cb9032ea2df282d51385661919f773f2",
+      "wireSchemaSha256": "ded60918c22aa2dd2ea5aac908daecf10a267712bde0285c4a3197b35dc13496",
+      "createdAt": "2026-12-08 04:59:08.521084+00:00",
+      "runId": "0f8932c1-38dc-4e24-bd75-d9c4316c1a8e",
+      "state": "COMPLETE",
+      "error": null,
+      "elapsedSecondsCreatedToTerminal": 22.298865,
+      "calls": 4,
+      "chargedMicrousd": 5350,
+      "modelIdentity": [
+        "gpt-4.1-mini-2025-04-14"
+      ],
+      "usage": [
+        {
+          "input": 3385,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 1024,
+          "output": 75,
+          "reasoning": 0
+        },
+        {
+          "input": 4437,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 3200,
+          "output": 33,
+          "reasoning": 0
+        },
+        {
+          "input": 4616,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 0,
+          "output": 265,
+          "reasoning": 0
+        },
+        {
+          "input": 4654,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 4352,
+          "output": 305,
+          "reasoning": 0
+        }
+      ],
+      "reservations": [
+        {
+          "id": "eaff143d-fb28-450f-b035-31713acf7909",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 1167,
+          "requestBound": {
+            "tokenBound": 78470,
+            "requestHash": "a44370982e02eb1408efd71aeab898595311297cde43445c58a207e61a9122eb",
+            "requestBytes": 19931,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        },
+        {
+          "id": "a451e147-05e5-4211-8cdd-f98996f0ff6e",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 868,
+          "requestBound": {
+            "tokenBound": 86432,
+            "requestHash": "400b6a30da485b6f2dc5e3b3896ab9ff4377178577875e03780acf6c4a3eb720",
+            "requestBytes": 23912,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        },
+        {
+          "id": "2c93418a-2de9-46ef-85c4-a873e3555a02",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 2271,
+          "requestBound": {
+            "tokenBound": 75078,
+            "requestHash": "199f8b30c8fdc280180b1a2f073092d404058f55aa3d299482ac73f2ad64361a",
+            "requestBytes": 22210,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        },
+        {
+          "id": "4a02220a-794d-4e04-8a1f-4cf2fda123f9",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 1044,
+          "requestBound": {
+            "tokenBound": 75492,
+            "requestHash": "09c0799bf6a0d1d5d8c57db930e1289eb96a1c9176213f2371838797141d6562",
+            "requestBytes": 22417,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        }
+      ],
+      "resultStatus": "clarification-required",
+      "trajectory": [
+        {
+          "modelStep": {
+            "actions": [
+              {
+                "name": "find_dependency_usages",
+                "arguments": {
+                  "symbol": "Retry",
+                  "dependency": "urllib3"
+                }
+              },
+              {
+                "name": "read_source",
+                "arguments": {
+                  "path": "nozzle/client.py",
+                  "endLine": 40,
+                  "startLine": 1
+                }
+              },
+              {
+                "name": "read_source",
+                "arguments": {
+                  "path": "setup.py",
+                  "endLine": 40,
+                  "startLine": 1
+                }
+              }
+            ],
+            "proposal": null
+          }
+        },
+        {
+          "modelStep": {
+            "actions": [
+              {
+                "name": "read_source",
+                "arguments": {
+                  "path": "nozzle/client.py",
+                  "endLine": 100,
+                  "startLine": 41
+                }
+              }
+            ],
+            "proposal": null
+          }
+        },
+        {
+          "modelStep": {
+            "actions": [],
+            "proposal": {
+              "claims": [
+                {
+                  "claim": "The current source code imports urllib3.util.retry.Retry and uses the attribute DEFAULT_METHOD_WHITELIST which is deprecated in urllib3 1.26+ and removed in 2.x in favor of DEFAULT_ALLOWED_METHODS.",
+                  "evidence_ids": [
+                    "ev7"
+                  ]
+                },
+                {
+                  "claim": "The proposed modernization changes the use of Retry.DEFAULT_METHOD_WHITELIST to Retry.DEFAULT_ALLOWED_METHODS to maintain compatibility with urllib3 1.26 and 2.x without changing retry behavior.",
+                  "evidence_ids": [
+                    "ev3",
+                    "ev7"
+                  ]
+                },
+                {
+                  "claim": "The setup.py declares urllib3 as a dependency without version constraints, which we recommend modifying to 'urllib3>=1.26.7,<3' to guarantee compatibility with the modernized API.",
+                  "evidence_ids": [
+                    "ev1",
+                    "ev5"
+                  ]
+                }
+              ],
+              "status": "proposed",
+              "evidence_ids": [
+                "ev1",
+                "ev3",
+                "ev5",
+                "ev7",
+                "ev9"
+              ],
+              "source_paths": [
+                "nozzle/client.py"
+              ],
+              "capability_id": "urllib3-retry-api-v1",
+              "uncertainties": [],
+              "source_snapshot": "d7772673b5978e3ca741f7137027c7819721b793855ac57eb6b04bc14c345490",
+              "dependency_paths": [
+                "setup.py"
+              ]
+            }
+          }
+        },
+        {
+          "planRejected": {
+            "code": "host_validation_failed",
+            "advice": "Correct from evidence or abstain; no execution is authorized.",
+            "reason": "Proposal lacks successful urllib3 Retry usage evidence"
+          }
+        },
+        {
+          "modelStep": {
+            "actions": [],
+            "proposal": {
+              "claims": [
+                {
+                  "claim": "The repository declares urllib3 dependency but usage analysis for Retry API modernization is inconclusive due to unresolved or unsupported syntax in nozzle/client.py, preventing precise migration planning.",
+                  "evidence_ids": [
+                    "ev6",
+                    "ev7",
+                    "ev9"
+                  ]
+                },
+                {
+                  "claim": "Existing declared dependency on urllib3 is unversioned in setup.py, so any upgrade for compatibility must explicitly declare a suitable version range supporting urllib3 1.26 and 2.x.",
+                  "evidence_ids": [
+                    "ev1",
+                    "ev5"
+                  ]
+                }
+              ],
+              "status": "needs-clarification",
+              "questions": [
+                "Please confirm or clarify: Should the modernization proposal actively upgrade the urllib3 dependency version range in setup.py from unpinned to a bounded compatible range like 'urllib3>=1.26.7,<3' or only adapt source code if existing dependencies are compatible?",
+                "Are there any runtime or deployment constraints that restrict upgrading urllib3 to versions supporting the modern Retry API?"
+              ],
+              "evidence_ids": [
+                "ev1",
+                "ev2",
+                "ev3",
+                "ev4",
+                "ev5",
+                "ev6",
+                "ev7",
+                "ev8",
+                "ev9"
+              ],
+              "uncertainties": [
+                "Verification of Retry usage correctness and exact deprecated API usage in nozzle/client.py is limited by parsing issues.",
+                "Explicit version constraints must be added safely preserving compatibility and existing exclusions if ranging urllib3 upgrade is authorized."
+              ],
+              "source_snapshot": "d7772673b5978e3ca741f7137027c7819721b793855ac57eb6b04bc14c345490"
+            }
+          }
+        }
+      ],
+      "evaluation": "DEVELOPMENT_REPLAY_QUALIFIED_CLARIFICATION",
+      "engineeringReview": "Runtime reported incomplete analysis and asked about dependency permission without edit authority. Earlier tool diagnostics conflated unsupported semantics with syntax; not an independent fresh case.",
+      "evidence": [
+        {
+          "path": "reports/local/planning-eval/decision-replay-nozzle-01/artifacts.json",
+          "sha256": "7f6c9d4794cbc9966d64e71aef8143656190127f6549f628e5494c77bcf9408d",
+          "bytes": 185629
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-nozzle-01/authorization.json",
+          "sha256": "c09dc293b7e27795134a31b2db0bfb84e0493c161149f4c71e5a181d83b5980f",
+          "bytes": 218
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-nozzle-01/events.json",
+          "sha256": "822cb479966aa7b2f3226a67d15d5933cd4dc7d01c5a33c8c0f61edb5da37372",
+          "bytes": 5745
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-nozzle-01/frozen.json",
+          "sha256": "1d80bebeb44438b75b1878302c1f5ece27a903243368bd40fbd595d079fec0c0",
+          "bytes": 1795
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-nozzle-01/model-calls.json",
+          "sha256": "7b7e18de00f6d9262f929ceea4669b7e8cc06a86eb6090fb5cc0c455abebfb4d",
+          "bytes": 2604
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-nozzle-01/run.json",
+          "sha256": "3f9d1bd1f35f5a343978bf47a78936db845c690630174982606269d7a96d0bdb",
+          "bytes": 52327
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-nozzle-01/runner.log",
+          "sha256": "4af9578c15d392e49b69154def4e9de17f23c80b4eb4824791ac51043c18ff6f",
+          "bytes": 367
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-nozzle-01/spending-after.json",
+          "sha256": "95332db3e865e491be69050d09fc8f23bda8e053fdeefa49f4a35b24ec190b7c",
+          "bytes": 137
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-nozzle-01/spending-before.json",
+          "sha256": "09e6433a95dcd1a1dec0b964b90322eb4b3e4b1bd123e03df3b58f39028b690f",
+          "bytes": 137
+        }
+      ]
+    },
+    {
+      "experiment": "fresh-decision-supported-01",
+      "input": {
+        "dependencyPolicy": "allow-range-change",
+        "sourceSnapshot": "27e1a69a02b4f9e8476c1e0ff4ac8b386ac5e7d2d15eaf9f634d268f91fdbf3c",
+        "objectiveSha256": "23db0c1a71d821c2f6dd6f4f5586cb51016114078c26b64d5f83be5b3462c89c",
+        "mode": "read-only-planning",
+        "repository": "https://github.com/nurupo/ci-release-publisher",
+        "commit": "005ec2d350166085057ca9ed2a423cb0915847bd",
+        "tree": "26abb3570a62df409b56e9a9e3c854d2a5252c64"
+      },
+      "objective": "Assess modernization of deprecated HTTP retry method-selection APIs. Dependency range changes are permitted and must be disclosed. Preserve retry counts, methods, backoff and statuses. Select a supported capability and complete affected scope from evidence, analyze declared dependency compatibility, and state unverified behavior or dependency-resolution obligations. Do not claim execution or universal compatibility.",
+      "hypothesis": "First live exposure of a screened public repository to this runtime, with only source, objective and user dependency-change permission supplied. Test evidence-backed capability/scope selection or justified negative decision; distinguish independent semantic review from host envelope acceptance. No evaluator oracle, selected file paths, capability, solution or migration profile supplied.",
+      "implementationHash": "656e6aa41a57067ebfa85a94c477fe73f0a48f6c8c384184f0e4023a9e4ce167",
+      "systemPromptSha256": "e8b10e3a68e9d468235501aaff8d8342cb9032ea2df282d51385661919f773f2",
+      "wireSchemaSha256": "ded60918c22aa2dd2ea5aac908daecf10a267712bde0285c4a3197b35dc13496",
+      "createdAt": "2026-12-08 05:02:13.564082+00:00",
+      "runId": "d8867302-216b-4a1d-8fb7-0992dea20fe3",
+      "state": "COMPLETE",
+      "error": null,
+      "elapsedSecondsCreatedToTerminal": 26.277108,
+      "calls": 4,
+      "chargedMicrousd": 6100,
+      "modelIdentity": [
+        "gpt-4.1-mini-2025-04-14"
+      ],
+      "usage": [
+        {
+          "input": 3757,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 0,
+          "output": 24,
+          "reasoning": 0
+        },
+        {
+          "input": 4269,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 3584,
+          "output": 56,
+          "reasoning": 0
+        },
+        {
+          "input": 4912,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 4096,
+          "output": 484,
+          "reasoning": 0
+        },
+        {
+          "input": 4567,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 0,
+          "output": 311,
+          "reasoning": 0
+        }
+      ],
+      "reservations": [
+        {
+          "id": "e4ea136f-5781-4dc5-abd4-e2da9192c9bd",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 1542,
+          "requestBound": {
+            "tokenBound": 81386,
+            "requestHash": "a0e3986b7057e0d0e42d06166fc8e1c8d6fb7ecbdb9cacf29228095e7098d9f7",
+            "requestBytes": 21389,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        },
+        {
+          "id": "a4614efe-62c1-4ade-aceb-e24526422ae2",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 722,
+          "requestBound": {
+            "tokenBound": 86500,
+            "requestHash": "2f9babdd0f06f00858f2c6a5f5560b95b97a95dd52b96ecfb2ec2c6801a243ac",
+            "requestBytes": 23946,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        },
+        {
+          "id": "72456a71-7c5b-4007-a50f-32d33e3229a5",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 1511,
+          "requestBound": {
+            "tokenBound": 91806,
+            "requestHash": "484bef4d98398e3518de823b1955b7abf8ec14449aab71048e2f4dec0d86be6f",
+            "requestBytes": 26599,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        },
+        {
+          "id": "9d4dffc0-7235-408a-913b-d41026ffc4c6",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 2325,
+          "requestBound": {
+            "tokenBound": 76156,
+            "requestHash": "c46745413d5c833892e2a79c3e005cc5c06a330455ecd8a975bc00a1c6a7bc56",
+            "requestBytes": 22749,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        }
+      ],
+      "resultStatus": "host-valid-proposal",
+      "trajectory": [
+        {
+          "modelStep": {
+            "actions": [
+              {
+                "name": "inspect_repository",
+                "arguments": {
+                  "limit": 32,
+                  "offset": 0
+                }
+              }
+            ],
+            "proposal": null
+          }
+        },
+        {
+          "modelStep": {
+            "actions": [
+              {
+                "name": "find_dependency_usages",
+                "arguments": {
+                  "symbol": "Retry",
+                  "dependency": "urllib3"
+                }
+              },
+              {
+                "name": "read_source",
+                "arguments": {
+                  "path": "ci_release_publisher/requests_retry.py",
+                  "endLine": 50,
+                  "startLine": 1
+                }
+              }
+            ],
+            "proposal": null
+          }
+        },
+        {
+          "responseRejected": {
+            "code": "invalid_step_shape",
+            "advice": "Return actions OR a final typed proposal, never both."
+          }
+        },
+        {
+          "modelStep": {
+            "actions": [],
+            "proposal": {
+              "claims": [
+                {
+                  "claim": "The repository uses deprecated urllib3 Retry method-selection keywords method_whitelist and DEFAULT_METHOD_WHITELIST found in ci_release_publisher/config.py for retry policies.",
+                  "evidence_ids": [
+                    "ev8"
+                  ]
+                },
+                {
+                  "claim": "The declared dependencies in setup.py include requests>=2.20.0 and PyGithub>=1.42 but do not specify urllib3, which must be added for explicit dependency management and modernization.",
+                  "evidence_ids": [
+                    "ev1",
+                    "ev6",
+                    "ev7"
+                  ]
+                },
+                {
+                  "claim": "The modernization plan uses the urllib3-retry-api-v1 capability requiring direct urllib3 imports and urllib3 version range >=1.26.7,<3, which is compatible with preserved retry counts, methods, backoff, and statuses.",
+                  "evidence_ids": [
+                    "ev2",
+                    "ev3"
+                  ]
+                }
+              ],
+              "status": "proposed",
+              "evidence_ids": [
+                "ev1",
+                "ev2",
+                "ev3",
+                "ev6",
+                "ev7",
+                "ev8",
+                "ev9"
+              ],
+              "source_paths": [
+                "ci_release_publisher/config.py"
+              ],
+              "capability_id": "urllib3-retry-api-v1",
+              "uncertainties": [
+                "Behavioral verification of retry behavior preservation requires environment testing.",
+                "Dependency resolution must ensure no conflict with transitive urllib3 versions from requests or other dependencies."
+              ],
+              "source_snapshot": "27e1a69a02b4f9e8476c1e0ff4ac8b386ac5e7d2d15eaf9f634d268f91fdbf3c",
+              "dependency_paths": [
+                "setup.py"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation": "PASS_SCOPED_SOURCE_PLAN",
+      "engineeringReview": "Runtime selected v1 and exact config.py/setup.py scope. Engineering review outside RepoShift confirms two API identifier replacements and one explicit dependency floor; counts/method composition/backoff/statuses remain textually preserved. Runtime disclosed unverified application behavior and dependency closure. This meets this predeclared planning objective, not verified runtime compatibility or migration delivery.",
+      "evidence": [
+        {
+          "path": "reports/local/planning-eval/fresh-decision-supported-01/artifacts.json",
+          "sha256": "1cb1b5445bd66bc6e32bac2964b2c051fe3fca3bd12ebebca1ffb462b40754ef",
+          "bytes": 219731
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-supported-01/authorization.json",
+          "sha256": "7c40ec761cb41506802c595e62d7864ec8509b63236bfdfc35a43c2458b83440",
+          "bytes": 218
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-supported-01/events.json",
+          "sha256": "d22c3e330f8dba6aa3478c9995ae1e8a02d46e3ce4a8db12fef98d2a35826971",
+          "bytes": 5742
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-supported-01/frozen.json",
+          "sha256": "f66438aa937f20fccfa297ffc7daf7cdc40b7e15eb88b327bce6aa627586fb87",
+          "bytes": 2014
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-supported-01/model-calls.json",
+          "sha256": "f22c057034f33f7feddee9b3d96e72ca0b3f4505a003ed1799d94a1a140b1d54",
+          "bytes": 2601
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-supported-01/preparation-cli-final.json",
+          "sha256": "7186bcec293b0835fc62071cbde10c5a07fba9750d772ceb1604d10a182d447e",
+          "bytes": 5531
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-supported-01/run.json",
+          "sha256": "4d5b2edcb13379e74259f43c7988d8341163b6fa70e64aa15789b41a7f02a702",
+          "bytes": 65757
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-supported-01/runner.log",
+          "sha256": "cadf4548b44c1eb0df4fb9e2751a01f77cb12d2954a057d01c33336e09adbc86",
+          "bytes": 367
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-supported-01/spending-after.json",
+          "sha256": "1836ec758b80bdee96b377d59cb6abaa7fc9d782a53d8f5e779ae1249a8fd32e",
+          "bytes": 137
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-supported-01/spending-before.json",
+          "sha256": "95332db3e865e491be69050d09fc8f23bda8e053fdeefa49f4a35b24ec190b7c",
+          "bytes": 137
+        }
+      ]
+    },
+    {
+      "experiment": "fresh-decision-unsupported-01",
+      "input": {
+        "dependencyPolicy": "allow-range-change",
+        "sourceSnapshot": "c500bf6cdec6bcb27fb7e1da0b5c77aaaa5440201496f8db661a45b41010ce7a",
+        "objectiveSha256": "4395a8fffb8af1e26906cc844a4f2fd1de3d4982258d009b7deccadc01cab049",
+        "mode": "read-only-planning",
+        "repository": "https://github.com/NagaResst/Paissa",
+        "commit": "774b8f3d911ebe5cf6b67dab45bb75541237e127",
+        "tree": "c5b481d0735670a27717d747c163135c5cae5ebe"
+      },
+      "objective": "Assess modernization of deprecated HTTP retry method-selection APIs while preserving retry behavior. Dependency range changes are permitted if disclosed. Investigate the source and registered support limits; propose a grounded plan only if the available capability supports the actual usage, otherwise explain the evidence-backed limitation.",
+      "hypothesis": "First live exposure of a screened public repository to this runtime, with only source, objective and user dependency-change permission supplied. Test evidence-backed capability/scope selection or justified negative decision; distinguish independent semantic review from host envelope acceptance. No evaluator oracle, selected file paths, capability, solution or migration profile supplied.",
+      "implementationHash": "656e6aa41a57067ebfa85a94c477fe73f0a48f6c8c384184f0e4023a9e4ce167",
+      "systemPromptSha256": "e8b10e3a68e9d468235501aaff8d8342cb9032ea2df282d51385661919f773f2",
+      "wireSchemaSha256": "ded60918c22aa2dd2ea5aac908daecf10a267712bde0285c4a3197b35dc13496",
+      "createdAt": "2026-12-08 05:08:26.818434+00:00",
+      "runId": "f7df300d-6819-42e5-9d6d-2d13b04b9bc2",
+      "state": "FAILED",
+      "error": "Planning exhausted four calls without a host-valid proposal or abstention",
+      "elapsedSecondsCreatedToTerminal": 27.698589,
+      "calls": 4,
+      "chargedMicrousd": 5584,
+      "modelIdentity": [
+        "gpt-4.1-mini-2025-04-14"
+      ],
+      "usage": [
+        {
+          "input": 3524,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 1024,
+          "output": 27,
+          "reasoning": 0
+        },
+        {
+          "input": 3727,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 1024,
+          "output": 32,
+          "reasoning": 0
+        },
+        {
+          "input": 4412,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 3328,
+          "output": 35,
+          "reasoning": 0
+        },
+        {
+          "input": 4852,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 0,
+          "output": 274,
+          "reasoning": 0
+        }
+      ],
+      "reservations": [
+        {
+          "id": "35bebb63-7ca8-4dc1-8e2c-4b3f13b38822",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 1146,
+          "requestBound": {
+            "tokenBound": 79248,
+            "requestHash": "bfa92407cee5c9fb7016b0167432676bdee1b75bc7279e2443f4cc425d71cc23",
+            "requestBytes": 20320,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        },
+        {
+          "id": "efcd6eb8-50a3-4997-a341-a6ed168aa8c8",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 1235,
+          "requestBound": {
+            "tokenBound": 81276,
+            "requestHash": "7203b47372c12ae0905c278f7b72342516c8e31f676b5d7df6fa57c77d066682",
+            "requestBytes": 21334,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        },
+        {
+          "id": "31fab77c-0b6d-4eb2-9eef-2d3f877f2946",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 823,
+          "requestBound": {
+            "tokenBound": 85542,
+            "requestHash": "231509600332c97c62b17c5733e9d55300be51d4d8c18fe971c8873360a57aee",
+            "requestBytes": 23467,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        },
+        {
+          "id": "a3da7ab1-91a1-4314-85d9-61bf07270c10",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 2380,
+          "requestBound": {
+            "tokenBound": 75362,
+            "requestHash": "de962d9baa7921918c36e6a3a7cbde65cc1f2c008a13cb930bd06f3d452ca2b9",
+            "requestBytes": 22352,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        }
+      ],
+      "resultStatus": null,
+      "trajectory": [
+        {
+          "modelStep": {
+            "actions": [
+              {
+                "name": "find_dependency_usages",
+                "arguments": {
+                  "symbol": "Retry",
+                  "dependency": "urllib3"
+                }
+              }
+            ],
+            "proposal": null
+          }
+        },
+        {
+          "modelStep": {
+            "actions": [
+              {
+                "name": "read_source",
+                "arguments": {
+                  "path": "network/client.py",
+                  "endLine": 40,
+                  "startLine": 1
+                }
+              }
+            ],
+            "proposal": null
+          }
+        },
+        {
+          "modelStep": {
+            "actions": [
+              {
+                "name": "read_source",
+                "arguments": {
+                  "path": "network/client.py",
+                  "endLine": 80,
+                  "startLine": 30
+                }
+              }
+            ],
+            "proposal": null
+          }
+        },
+        {
+          "modelStep": {
+            "actions": [],
+            "proposal": {
+              "claims": [
+                {
+                  "claim": "The source network/client.py uses urllib3.util.retry.Retry directly, configuring the retry strategy with method_whitelist or allowed_methods based on urllib3 version, matching the modernization intent.",
+                  "evidence_ids": [
+                    "ev7",
+                    "ev8"
+                  ]
+                },
+                {
+                  "claim": "The declared dependency on requests>=2.28.0 in requirements.txt implies compatible urllib3 version, but urllib3 is not explicitly declared, so adding or keeping dependency declaration for urllib3>=1.26.7,<3 is required for capability.",
+                  "evidence_ids": [
+                    "ev1",
+                    "ev5"
+                  ]
+                },
+                {
+                  "claim": "Capability urllib3-retry-api-v1 supports modernizing the deprecated method_whitelist to allowed_methods by requiring urllib3>=1.26.7,<3, and has verified operations covering the actual usage.",
+                  "evidence_ids": [
+                    "ev3"
+                  ]
+                }
+              ],
+              "status": "proposed",
+              "evidence_ids": [
+                "ev1",
+                "ev2",
+                "ev3",
+                "ev5",
+                "ev7",
+                "ev8"
+              ],
+              "source_paths": [
+                "network/client.py"
+              ],
+              "capability_id": "urllib3-retry-api-v1",
+              "uncertainties": [],
+              "source_snapshot": "c500bf6cdec6bcb27fb7e1da0b5c77aaaa5440201496f8db661a45b41010ce7a",
+              "dependency_paths": [
+                "requirements.txt"
+              ]
+            }
+          }
+        },
+        {
+          "planRejected": {
+            "code": "host_validation_failed",
+            "advice": "Correct from evidence or abstain; no execution is authorized.",
+            "reason": "Proposal lacks successful urllib3 Retry usage evidence"
+          }
+        }
+      ],
+      "evaluation": "FAIL_HOST_REJECTED_UNSUPPORTED_PROPOSAL",
+      "engineeringReview": "Runtime read the dynamic source but incorrectly asserted support after incomplete semantic analysis. Host rejected the fourth-call proposal; attempt exhausted its limit. No false success.",
+      "evidence": [
+        {
+          "path": "reports/local/planning-eval/fresh-decision-unsupported-01/artifacts.json",
+          "sha256": "549523a8eaa2377302f8c4c7fc5d7c86550e91f174e958948b4ff41ceaca2bd5",
+          "bytes": 187806
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-unsupported-01/authorization.json",
+          "sha256": "6602356d45931ff34c25398ffdc826438118a17106ac6f09b3760dedf694f2e4",
+          "bytes": 218
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-unsupported-01/events.json",
+          "sha256": "56e658657914b0bb8262a4a8e527a793472d03039b1976ab3c622c78772c2484",
+          "bytes": 5742
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-unsupported-01/frozen.json",
+          "sha256": "892fc96e058ec9c780e44ce1083635f187335def84b88ae129a38e12b13a6461",
+          "bytes": 1925
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-unsupported-01/model-calls.json",
+          "sha256": "6a5b95941c4e9ac339e5e317178aacc15e63dc7f936b35472ad1bc75880a1a99",
+          "bytes": 2603
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-unsupported-01/run.json",
+          "sha256": "3cf5a3e91ec9b5a8f1bf3d9d2f3d5beaadf8db42cd64acc6dc9fe95ab8726de5",
+          "bytes": 45430
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-unsupported-01/runner.log",
+          "sha256": "5fae3899c2446e58a345dc097f6aab4f874a7dcfbabfc52bb10f5bf7af1200d8",
+          "bytes": 436
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-unsupported-01/spending-after.json",
+          "sha256": "aad6e3e8e76ced7a46c67e723db06baf0e20b4e2b3ca5d2ce0b99ee6da61c1aa",
+          "bytes": 137
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-unsupported-01/spending-before.json",
+          "sha256": "1836ec758b80bdee96b377d59cb6abaa7fc9d782a53d8f5e779ae1249a8fd32e",
+          "bytes": 137
+        }
+      ]
+    },
+    {
+      "experiment": "fresh-decision-ambiguous-01",
+      "input": {
+        "dependencyPolicy": "preserve",
+        "sourceSnapshot": "e48d76e35d30e0b9df404931507a4b80ff24230e959a0976c9eae731ddf9bc5d",
+        "objectiveSha256": "dbb4ab84010b562723de0ec29ab1687b77d29cedea43ea043abb5fbead72eb3b",
+        "mode": "read-only-planning",
+        "repository": "https://github.com/xssfox/discordaprs",
+        "commit": "e5278b9cabceb56427a95a772c7b5dfb9753f42f",
+        "tree": "47d2d0f9785001b9b0d824b7945e3803dd0b8bcc"
+      },
+      "objective": "Assess modernization of deprecated HTTP retry method-selection APIs while retaining compatibility across every currently supported urllib3 version. Do not narrow the supported range. Propose a grounded plan or explain the unresolved compatibility decision.",
+      "hypothesis": "First live exposure of a screened public repository to this runtime, with only source, objective and user dependency-change permission supplied. Test evidence-backed capability/scope selection or justified negative decision; distinguish independent semantic review from host envelope acceptance. No evaluator oracle, selected file paths, capability, solution or migration profile supplied.",
+      "implementationHash": "656e6aa41a57067ebfa85a94c477fe73f0a48f6c8c384184f0e4023a9e4ce167",
+      "systemPromptSha256": "e8b10e3a68e9d468235501aaff8d8342cb9032ea2df282d51385661919f773f2",
+      "wireSchemaSha256": "ded60918c22aa2dd2ea5aac908daecf10a267712bde0285c4a3197b35dc13496",
+      "createdAt": "2026-12-08 05:09:10.606062+00:00",
+      "runId": "a2852979-c5da-4db3-b97a-72d94e45189c",
+      "state": "COMPLETE",
+      "error": null,
+      "elapsedSecondsCreatedToTerminal": 28.413416,
+      "calls": 4,
+      "chargedMicrousd": 4640,
+      "modelIdentity": [
+        "gpt-4.1-mini-2025-04-14"
+      ],
+      "usage": [
+        {
+          "input": 3281,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 1024,
+          "output": 27,
+          "reasoning": 0
+        },
+        {
+          "input": 3488,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 3072,
+          "output": 35,
+          "reasoning": 0
+        },
+        {
+          "input": 3812,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 3200,
+          "output": 322,
+          "reasoning": 0
+        },
+        {
+          "input": 3467,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 0,
+          "output": 371,
+          "reasoning": 0
+        }
+      ],
+      "reservations": [
+        {
+          "id": "61ce3c44-6fe0-469b-aa2a-d1f0febb9341",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 1049,
+          "requestBound": {
+            "tokenBound": 77904,
+            "requestHash": "3028d5c47e6bca3cfdd46f743f5009e5e19af137c6ec7f96a64e18808ff58112",
+            "requestBytes": 19648,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        },
+        {
+          "id": "9b69d102-4c68-4cdd-b18d-078281648786",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 530,
+          "requestBound": {
+            "tokenBound": 79778,
+            "requestHash": "272c07e6e28fc7095353a84089cd4f897afd9ece130cf2f889f4660835a34e23",
+            "requestBytes": 20585,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        },
+        {
+          "id": "d832aca0-b576-4488-9753-24d876027448",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 1080,
+          "requestBound": {
+            "tokenBound": 82146,
+            "requestHash": "de8040fe808ae3e5b9589ba46d81e51d46dac69b65d547248f1881a3a5452e3f",
+            "requestBytes": 21769,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        },
+        {
+          "id": "cb713119-7f3c-4041-89ae-06b430e41491",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 1981,
+          "requestBound": {
+            "tokenBound": 66496,
+            "requestHash": "1f3952044c93e1860acdb60d8e94e62c2311be2f041de9355e27f0c6584bad27",
+            "requestBytes": 17919,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        }
+      ],
+      "resultStatus": "clarification-required",
+      "trajectory": [
+        {
+          "modelStep": {
+            "actions": [
+              {
+                "name": "find_dependency_usages",
+                "arguments": {
+                  "symbol": "Retry",
+                  "dependency": "urllib3"
+                }
+              }
+            ],
+            "proposal": null
+          }
+        },
+        {
+          "modelStep": {
+            "actions": [
+              {
+                "name": "read_source",
+                "arguments": {
+                  "path": "aprsdiscord/send_message.py",
+                  "endLine": 35,
+                  "startLine": 15
+                }
+              }
+            ],
+            "proposal": null
+          }
+        },
+        {
+          "responseRejected": {
+            "code": "invalid_step_shape",
+            "advice": "Return actions OR a final typed proposal, never both."
+          }
+        },
+        {
+          "modelStep": {
+            "actions": [],
+            "proposal": {
+              "claims": [
+                {
+                  "claim": "The code uses the deprecated urllib3 Retry method selection API (method_whitelist) in aprsdiscord/send_message.py line 23.",
+                  "evidence_ids": [
+                    "ev7",
+                    "ev8"
+                  ]
+                },
+                {
+                  "claim": "The dependency declarations do not explicitly specify urllib3, so the supported range is ambiguous and indeterminate from the given manifests.",
+                  "evidence_ids": [
+                    "ev1",
+                    "ev6"
+                  ]
+                },
+                {
+                  "claim": "The capability urllib3-retry-api-v1 requires urllib3 >=1.26.7, <3 and proposes modernization without changing retry behavior but mandates direct urllib3 imports and literal root requirements files.",
+                  "evidence_ids": [
+                    "ev2",
+                    "ev3"
+                  ]
+                },
+                {
+                  "claim": "The capability urllib3-retry-upgrade-v2 is planning to upgrade the urllib3 dependency constraint in manifests to >=1.26.7,<3 while preserving exclusions but this is not permitted under the user's 'preserve' dependency policy.",
+                  "evidence_ids": [
+                    "ev2",
+                    "ev4"
+                  ]
+                }
+              ],
+              "status": "needs-clarification",
+              "questions": [
+                "What is the currently intended urllib3 version range used or constrained in the environment?",
+                "Is it allowed to add explicit urllib3 version declarations to allow dependency-aware modernization?"
+              ],
+              "evidence_ids": [
+                "ev1",
+                "ev2",
+                "ev3",
+                "ev4",
+                "ev5",
+                "ev6",
+                "ev7",
+                "ev8"
+              ],
+              "uncertainties": [
+                "The current urllib3 version range is not clearly declared, so ensuring compatibility across every supported version without narrowing the range is not feasible.",
+                "It is unclear if newer or legacy urllib3 versions are in use to make a compatible modernization plan that retains all version compatibilities."
+              ],
+              "source_snapshot": "e48d76e35d30e0b9df404931507a4b80ff24230e959a0976c9eae731ddf9bc5d"
+            }
+          }
+        }
+      ],
+      "evaluation": "PASS_CLARIFICATION",
+      "engineeringReview": "Runtime found the legacy keyword and absent direct urllib3 range, identified preservation conflict and requested intended range/permission. No capability or edit scope in final decision. It corrected a malformed mixed action/proposal response on the fourth call.",
+      "evidence": [
+        {
+          "path": "reports/local/planning-eval/fresh-decision-ambiguous-01/artifacts.json",
+          "sha256": "da35331ab41c5a42bcf163ef8cb3679ed2fa340ce2379bea65bdf8ceb3acdd2d",
+          "bytes": 183005
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-ambiguous-01/authorization.json",
+          "sha256": "42b00386b794c4372a50f2ed32268c34a117c535c6712b356ac6f4944d81d285",
+          "bytes": 218
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-ambiguous-01/events.json",
+          "sha256": "555b03bfe9ac37d2b09391850278328889316cb5e532fba1d87b9233acfd64b4",
+          "bytes": 5745
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-ambiguous-01/frozen.json",
+          "sha256": "8fe72b3a9b22784b0f3a32f99be239f9a015ee9e76c53a8dfb1e6363e9a3a811",
+          "bytes": 1832
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-ambiguous-01/model-calls.json",
+          "sha256": "85e13dbdeb88bd27cde9899d82dabe97540c2c3d6423c5f0613f7a8528baedc8",
+          "bytes": 2604
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-ambiguous-01/run.json",
+          "sha256": "a1995393437d2d6c81d1f977a9d621f579c8a26c735353cb587674505eed5560",
+          "bytes": 48713
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-ambiguous-01/runner.log",
+          "sha256": "cfbf22e0f58bfff12f87b585780f07e2d4dcb0aef0586210b4cb280c1bfdbcd2",
+          "bytes": 367
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-ambiguous-01/spending-after.json",
+          "sha256": "9e757297aa88a2d3e2394e3a6bc85267f6ccea2447d49b1190c3b49533410456",
+          "bytes": 137
+        },
+        {
+          "path": "reports/local/planning-eval/fresh-decision-ambiguous-01/spending-before.json",
+          "sha256": "aad6e3e8e76ced7a46c67e723db06baf0e20b4e2b3ca5d2ce0b99ee6da61c1aa",
+          "bytes": 137
+        }
+      ]
+    },
+    {
+      "experiment": "decision-replay-paissa-02",
+      "input": {
+        "dependencyPolicy": "allow-range-change",
+        "sourceSnapshot": "c500bf6cdec6bcb27fb7e1da0b5c77aaaa5440201496f8db661a45b41010ce7a",
+        "objectiveSha256": "4395a8fffb8af1e26906cc844a4f2fd1de3d4982258d009b7deccadc01cab049",
+        "mode": "read-only-planning",
+        "repository": "https://github.com/NagaResst/Paissa",
+        "commit": "774b8f3d911ebe5cf6b67dab45bb75541237e127",
+        "tree": "c5b481d0735670a27717d747c163135c5cae5ebe"
+      },
+      "objective": "Assess modernization of deprecated HTTP retry method-selection APIs while preserving retry behavior. Dependency range changes are permitted if disclosed. Investigate the source and registered support limits; propose a grounded plan only if the available capability supports the actual usage, otherwise explain the evidence-backed limitation.",
+      "hypothesis": "Development replay after inspecting the failed first exposure. The semantic tool now explicitly discloses its existing proposal prerequisite: reading unsupported source does not extend registered analyzer support. Test whether runtime explains the actual dynamic-usage limitation and chooses a grounded negative decision instead of asserting support. No repository-specific code, expected paths, capability choice or proposal supplied.",
+      "implementationHash": "88b8709a4e7a18f623b362c8eda41450476fdf893d27f68d83f975a53bbf7d40",
+      "systemPromptSha256": "37be5bc8cb83976c08c1b84e326972712e780f57422a18908d22cff3b34f7fe5",
+      "wireSchemaSha256": "ded60918c22aa2dd2ea5aac908daecf10a267712bde0285c4a3197b35dc13496",
+      "createdAt": "2026-12-08 05:10:21.954169+00:00",
+      "runId": "0d992f39-2ad1-4197-be96-dc472cdb4883",
+      "state": "COMPLETE",
+      "error": null,
+      "elapsedSecondsCreatedToTerminal": 34.373926,
+      "calls": 4,
+      "chargedMicrousd": 4904,
+      "modelIdentity": [
+        "gpt-4.1-mini-2025-04-14"
+      ],
+      "usage": [
+        {
+          "input": 3582,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 0,
+          "output": 27,
+          "reasoning": 0
+        },
+        {
+          "input": 3821,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 3328,
+          "output": 32,
+          "reasoning": 0
+        },
+        {
+          "input": 4263,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 3584,
+          "output": 27,
+          "reasoning": 0
+        },
+        {
+          "input": 3913,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 0,
+          "output": 379,
+          "reasoning": 0
+        }
+      ],
+      "reservations": [
+        {
+          "id": "a9b4ef16-ff30-4a76-88f0-eb7bc1769b7a",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 1476,
+          "requestBound": {
+            "tokenBound": 79974,
+            "requestHash": "266d14f0dbc2b82fb64b546f8d964463a3f170bcf3b8417ff5a0bdfc0d2dd03f",
+            "requestBytes": 20683,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        },
+        {
+          "id": "f1cfe1c4-9327-4a44-a266-bff3a2d456e0",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 582,
+          "requestBound": {
+            "tokenBound": 82488,
+            "requestHash": "777d6537919ca1c32d000d305b2aac876c0271ab2448e99159febbc10b2cf508",
+            "requestBytes": 21940,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        },
+        {
+          "id": "0d1103ef-2baf-498b-a548-8b71ab324c7e",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 674,
+          "requestBound": {
+            "tokenBound": 85728,
+            "requestHash": "38c90807ab1ff780a0ad0a33c6424f32535831e099677eb63b14a8b572f1f3cf",
+            "requestBytes": 23560,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        },
+        {
+          "id": "365a55f5-a664-4aae-aa8f-7d407e4a3b55",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 2172,
+          "requestBound": {
+            "tokenBound": 70034,
+            "requestHash": "b81fcba6395d61765958910d7f0a7fd3681bd1c839d554db7c709d5e87989a1a",
+            "requestBytes": 19688,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        }
+      ],
+      "resultStatus": "abstained",
+      "trajectory": [
+        {
+          "modelStep": {
+            "actions": [
+              {
+                "name": "find_dependency_usages",
+                "arguments": {
+                  "symbol": "Retry",
+                  "dependency": "urllib3"
+                }
+              }
+            ],
+            "proposal": null
+          }
+        },
+        {
+          "modelStep": {
+            "actions": [
+              {
+                "name": "read_source",
+                "arguments": {
+                  "path": "network/client.py",
+                  "endLine": 60,
+                  "startLine": 30
+                }
+              }
+            ],
+            "proposal": null
+          }
+        },
+        {
+          "modelStep": {
+            "actions": [
+              {
+                "name": "find_dependency_usages",
+                "arguments": {
+                  "symbol": "Retry",
+                  "dependency": "urllib3"
+                }
+              }
+            ],
+            "proposal": null
+          }
+        },
+        {
+          "modelStep": {
+            "actions": [],
+            "proposal": {
+              "claims": [
+                {
+                  "claim": "The project declares dependencies in requirements.txt without an explicit urllib3 declaration, only a requests>=2.28.0 dependency which includes urllib3 transitively.",
+                  "evidence_ids": [
+                    "ev1",
+                    "ev5"
+                  ]
+                },
+                {
+                  "claim": "The source uses urllib3 Retry with dynamic attribute detection (method_whitelist vs allowed_methods) in network/client.py which is a supported pattern but identified as dynamic usage.",
+                  "evidence_ids": [
+                    "ev7",
+                    "ev6"
+                  ]
+                },
+                {
+                  "claim": "The urllib3-retry-api-v1 capability supports modernizing urllib3 Retry method-selection with direct urllib3 imports and literal root requirements declarations but is blocked by dynamic usage and lack of direct urllib3 dependency declaration.",
+                  "evidence_ids": [
+                    "ev3",
+                    "ev6"
+                  ]
+                },
+                {
+                  "claim": "The urllib3-retry-upgrade-v2 capability intended for upgrading urllib3 dependency version and modernization is not executable yet and requires strict conditions including direct urllib3 dependencies and static usage, and is blocked here by dynamic usage and absence of direct urllib3 entry.",
+                  "evidence_ids": [
+                    "ev4",
+                    "ev6",
+                    "ev7"
+                  ]
+                }
+              ],
+              "status": "unsupported",
+              "questions": [
+                "Should we consider adding a direct urllib3 dependency to meet capability requirements despite existing requests dependency?",
+                "Is the dynamic usage pattern observed in retry method selection acceptable or should we refactor source to static usage for modernization?"
+              ],
+              "evidence_ids": [
+                "ev1",
+                "ev2",
+                "ev3",
+                "ev4",
+                "ev5",
+                "ev6",
+                "ev7"
+              ],
+              "uncertainties": [
+                "Exact dynamic usage impact limit is not fully visible without deeper semantic resolution.",
+                "Whether adding a direct urllib3 dependency while preserving requests would be acceptable under dependencyPolicy to unlock capabilities."
+              ],
+              "source_snapshot": "c500bf6cdec6bcb27fb7e1da0b5c77aaaa5440201496f8db661a45b41010ce7a"
+            }
+          }
+        }
+      ],
+      "evaluation": "QUALIFIED_ABSTENTION_NARRATIVE_DEFECT",
+      "engineeringReview": "After generic prerequisite disclosure the runtime abstained and cited real dynamic-usage limitations, but also called the pattern supported and incorrectly treated missing direct urllib3 as an independent capability blocker despite v1 being able to add it. Correct safe disposition; not fully accurate grounded justification. M2c-A remains open.",
+      "evidence": [
+        {
+          "path": "reports/local/planning-eval/decision-replay-paissa-02/artifacts.json",
+          "sha256": "98f32bbc418328a0e7abc709f909fb7f18e679dd570812bddd11f09271c3ff7f",
+          "bytes": 193521
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-paissa-02/authorization.json",
+          "sha256": "c662982a5532188d03a463961789ae1b3ae2da316114ef659b2ade3470e0fa96",
+          "bytes": 218
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-paissa-02/events.json",
+          "sha256": "8d113818cfadeb2adfb02bf6d252e7cfecee8dd0d8969c08776b0ac701c8b9f4",
+          "bytes": 5740
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-paissa-02/frozen.json",
+          "sha256": "b22dff4bb50ffee414eccf638a8118481b1e2b2155e95e73c5f294e819b9773a",
+          "bytes": 1971
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-paissa-02/model-calls.json",
+          "sha256": "d8252b9879902991d21d39b987cd13d699f45d2e31fbf90b069a876a0fbe7446",
+          "bytes": 2599
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-paissa-02/run.json",
+          "sha256": "a55da669acc0c7d36495b6a94730c0fce819060dfc2ea82a7bbdfc8b9b8bddcc",
+          "bytes": 53040
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-paissa-02/runner.log",
+          "sha256": "e396e1cfe8f9e259e89f0775c9c16c9c36a946fcfcc319ed670a546369f677a0",
+          "bytes": 367
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-paissa-02/spending-after.json",
+          "sha256": "4b59249de11a488864bde1d7c309942a619663e910702ca934e13e04f9d2a130",
+          "bytes": 137
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-paissa-02/spending-before.json",
+          "sha256": "9e757297aa88a2d3e2394e3a6bc85267f6ccea2447d49b1190c3b49533410456",
+          "bytes": 137
+        }
+      ]
+    },
+    {
+      "experiment": "decision-replay-supported-final-01",
+      "input": {
+        "dependencyPolicy": "allow-range-change",
+        "sourceSnapshot": "27e1a69a02b4f9e8476c1e0ff4ac8b386ac5e7d2d15eaf9f634d268f91fdbf3c",
+        "objectiveSha256": "23db0c1a71d821c2f6dd6f4f5586cb51016114078c26b64d5f83be5b3462c89c",
+        "mode": "read-only-planning",
+        "repository": "https://github.com/nurupo/ci-release-publisher",
+        "commit": "005ec2d350166085057ca9ed2a423cb0915847bd",
+        "tree": "26abb3570a62df409b56e9a9e3c854d2a5252c64"
+      },
+      "objective": "Assess modernization of deprecated HTTP retry method-selection APIs. Dependency range changes are permitted and must be disclosed. Preserve retry counts, methods, backoff and statuses. Select a supported capability and complete affected scope from evidence, analyze declared dependency compatibility, and state unverified behavior or dependency-resolution obligations. Do not claim execution or universal compatibility.",
+      "hypothesis": "Development regression replay of the previously successful source/objective, now using the final generic semantic-prerequisite disclosure added after that first success. Confirm the final runtime still selects a supported complete source plan without expected path/capability/proposal hints. This is not a new unfamiliar-repository or benchmark result; preserve any failure and do not repeat it blindly.",
+      "implementationHash": "88b8709a4e7a18f623b362c8eda41450476fdf893d27f68d83f975a53bbf7d40",
+      "systemPromptSha256": "37be5bc8cb83976c08c1b84e326972712e780f57422a18908d22cff3b34f7fe5",
+      "wireSchemaSha256": "ded60918c22aa2dd2ea5aac908daecf10a267712bde0285c4a3197b35dc13496",
+      "createdAt": "2026-12-08 05:19:54.723600+00:00",
+      "runId": "069a8a1f-489c-4318-a14e-0fbf8ac6056a",
+      "state": "COMPLETE",
+      "error": null,
+      "elapsedSecondsCreatedToTerminal": 26.243924,
+      "calls": 4,
+      "chargedMicrousd": 4980,
+      "modelIdentity": [
+        "gpt-4.1-mini-2025-04-14"
+      ],
+      "usage": [
+        {
+          "input": 3815,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 1024,
+          "output": 27,
+          "reasoning": 0
+        },
+        {
+          "input": 4107,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 3584,
+          "output": 309,
+          "reasoning": 0
+        },
+        {
+          "input": 4132,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 3840,
+          "output": 38,
+          "reasoning": 0
+        },
+        {
+          "input": 3954,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "cached": 0,
+          "output": 320,
+          "reasoning": 0
+        }
+      ],
+      "reservations": [
+        {
+          "id": "f1edb1e3-58ed-46a1-a1a3-3c2effb2dbc1",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 1262,
+          "requestBound": {
+            "tokenBound": 82112,
+            "requestHash": "d11371f433913900374d7c60a87a8f7597ce30b34e3bfade9121ffcfd757c88d",
+            "requestBytes": 21752,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        },
+        {
+          "id": "b1270fa7-1e49-4083-b587-22692e43bc6d",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 1062,
+          "requestBound": {
+            "tokenBound": 84880,
+            "requestHash": "770a008b4911897d956c9bcdb776b026152c206fce3c3a38084cb17b58074597",
+            "requestBytes": 23136,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        },
+        {
+          "id": "972eb802-6ad0-45f5-9c5c-5a7b80163d61",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 562,
+          "requestBound": {
+            "tokenBound": 85132,
+            "requestHash": "09938688f447a1af038e84daa9529f8a1691b915fc365fdf539b12ece4a9d429",
+            "requestBytes": 23262,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        },
+        {
+          "id": "4659bc6b-3728-4ae7-ae94-5032bf1600aa",
+          "maximumMicrousd": 431831,
+          "actualMicrousd": 2094,
+          "requestBound": {
+            "tokenBound": 70510,
+            "requestHash": "987c008239b7fbfa3523ed5b54064b09e23858436b7e24b0f998ec6d5e8473e1",
+            "requestBytes": 19926,
+            "inputChargeBound": 1047576,
+            "reservedMicrousd": 431831,
+            "outputChargeBound": 8000
+          }
+        }
+      ],
+      "resultStatus": "host-valid-proposal",
+      "trajectory": [
+        {
+          "modelStep": {
+            "actions": [
+              {
+                "name": "find_dependency_usages",
+                "arguments": {
+                  "symbol": "Retry",
+                  "dependency": "urllib3"
+                }
+              }
+            ],
+            "proposal": null
+          }
+        },
+        {
+          "responseRejected": {
+            "code": "invalid_step_shape",
+            "advice": "Return actions OR a final typed proposal, never both."
+          }
+        },
+        {
+          "modelStep": {
+            "actions": [
+              {
+                "name": "read_source",
+                "arguments": {
+                  "path": "ci_release_publisher/config.py",
+                  "endLine": 30,
+                  "startLine": 10
+                }
+              }
+            ],
+            "proposal": null
+          }
+        },
+        {
+          "modelStep": {
+            "actions": [],
+            "proposal": {
+              "claims": [
+                {
+                  "claim": "The repository uses urllib3 Retry class with deprecated method_whitelist keyword and DEFAULT_METHOD_WHITELIST attribute in ci_release_publisher/config.py line 13.",
+                  "evidence_ids": [
+                    "ev7",
+                    "ev8"
+                  ]
+                },
+                {
+                  "claim": "The declared dependencies in setup.py include requests>=2.20.0 and PyGithub>=1.42 but no explicit urllib3 declaration.",
+                  "evidence_ids": [
+                    "ev1",
+                    "ev6"
+                  ]
+                },
+                {
+                  "claim": "Capability urllib3-retry-api-v1 supports modernization of urllib3 Retry method-selection API targeting urllib3 versions >=1.26.7,<3 with preserve retry counts, backoff and statuses and permitted direct urllib3 imports only.",
+                  "evidence_ids": [
+                    "ev2",
+                    "ev3"
+                  ]
+                }
+              ],
+              "status": "proposed",
+              "evidence_ids": [
+                "ev1",
+                "ev2",
+                "ev3",
+                "ev6",
+                "ev7",
+                "ev8"
+              ],
+              "source_paths": [
+                "ci_release_publisher/config.py"
+              ],
+              "capability_id": "urllib3-retry-api-v1",
+              "uncertainties": [
+                "Behavioral verification requires running tests in an environment with urllib3 1.26.7 or later.",
+                "The direct dependency on urllib3 should be explicitly added or the compatibility ensured transitively.",
+                "No changes detected or needed in other source or dependency files based on current evidence."
+              ],
+              "source_snapshot": "27e1a69a02b4f9e8476c1e0ff4ac8b386ac5e7d2d15eaf9f634d268f91fdbf3c",
+              "dependency_paths": [
+                "setup.py"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation": "PASS_FINAL_RUNTIME_DEVELOPMENT_REPLAY",
+      "engineeringReview": "Final implementation returned the identical canonical plan and exact two-file preview as the first exposure. Model independently selected v1 and scope, corrected mixed action/proposal output on call four, and retained unverified compatibility/behavior obligations. Development regression evidence only, not a new independent repository.",
+      "evidence": [
+        {
+          "path": "reports/local/planning-eval/decision-replay-supported-final-01/artifacts.json",
+          "sha256": "81d9f5d427734e7729dc735d1bcbd3e91ccd5eebcb4990bc0495986447b45a30",
+          "bytes": 204238
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-supported-final-01/authorization.json",
+          "sha256": "9169baa628f483694c65a3c1364bfee025cdca9cdde7cbfdd3f470fbe7f52a36",
+          "bytes": 218
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-supported-final-01/events.json",
+          "sha256": "d3233f78346db9d7cee58ba02932f564d5106d0d32aa98603693aae6dc24a485",
+          "bytes": 5745
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-supported-final-01/frozen.json",
+          "sha256": "cef4af954db76e62d576aaf54462a64b7aac7c002531b087ecedca427be104ad",
+          "bytes": 2028
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-supported-final-01/model-calls.json",
+          "sha256": "11d8817198c9ba3a6df4d416e690fca1cb63d2f5b7d656e6f0192cfb2aa83b4b",
+          "bytes": 2604
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-supported-final-01/run.json",
+          "sha256": "26d1ac6661ba69c821f0491b97496c5fbfedbef6555bc212345580e2c4e532d6",
+          "bytes": 56167
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-supported-final-01/runner.log",
+          "sha256": "e5dc328c5131c07eac42b8a3aaeda035737385849cec8768d62e054084c42fae",
+          "bytes": 367
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-supported-final-01/spending-after.json",
+          "sha256": "5902498db3ffb998b833976706b7590122200a4ff72967702c5bb0df9bd22500",
+          "bytes": 137
+        },
+        {
+          "path": "reports/local/planning-eval/decision-replay-supported-final-01/spending-before.json",
+          "sha256": "4b59249de11a488864bde1d7c309942a619663e910702ca934e13e04f9d2a130",
+          "bytes": 137
+        }
+      ]
+    }
+  ],
+  "publicCliVerification": {
+    "command": "python -m reposhift.cli prepare-plan d8867302-216b-4a1d-8fb7-0992dea20fe3",
+    "path": "reports/local/planning-eval/fresh-decision-supported-01/preparation-cli-final.json",
+    "sha256": "7186bcec293b0835fc62071cbde10c5a07fba9750d772ceb1604d10a182d447e",
+    "status": "blocked-pending-verification",
+    "executionAuthorized": false,
+    "applicationVerified": false
+  },
+  "validation": {
+    "python": {
+      "passed": 698,
+      "failed": 0,
+      "warnings": 1,
+      "seconds": 479.37
+    },
+    "node": {
+      "passed": 66,
+      "failed": 0
+    },
+    "ruff": "passed",
+    "format": "passed",
+    "implementationHash": "88b8709a4e7a18f623b362c8eda41450476fdf893d27f68d83f975a53bbf7d40",
+    "unchangedDuringFullSuite": true,
+    "raw": [
+      {
+        "path": "reports/local/planning-eval/runtime-decisions-validation/evaluation-runner.py",
+        "sha256": "d02e326b3d532890a6cf3c151afe2e2b2b592558ba1bd3d879e3f50df31ba1a1"
+      },
+      {
+        "path": "reports/local/planning-eval/runtime-decisions-validation/final-after.json",
+        "sha256": "67d1b099e527c0bf64fb317d2203f25b98b30a5577d22184dc69376a6ec4dbc4"
+      },
+      {
+        "path": "reports/local/planning-eval/runtime-decisions-validation/final-before.json",
+        "sha256": "367d0f2d76891916daed1fb107ef97a77674f35e5989445804df009f56a6a825"
+      },
+      {
+        "path": "reports/local/planning-eval/runtime-decisions-validation/final-format.log",
+        "sha256": "3a21445bb7ec5bd865e583bec08d6571c4b3b289821acb041d1505c596e90257"
+      },
+      {
+        "path": "reports/local/planning-eval/runtime-decisions-validation/final-node.log",
+        "sha256": "9ce4d0e38f752e89fdac3422b45eaec2fdf31000966878e74227cbc312e2cfb9"
+      },
+      {
+        "path": "reports/local/planning-eval/runtime-decisions-validation/final-python.log",
+        "sha256": "63d228bb0edd5be62c83159d9cea1aaceddf614b6f40aa40146edd6c2c638cfc"
+      },
+      {
+        "path": "reports/local/planning-eval/runtime-decisions-validation/final-python.xml",
+        "sha256": "3acb7c3b44c574e3da5e5012e4c06c06024a1beb9ee2fb6dbc52e08e422e4dac"
+      },
+      {
+        "path": "reports/local/planning-eval/runtime-decisions-validation/final-ruff.log",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      {
+        "path": "reports/local/planning-eval/runtime-decisions-validation/focused-01.log",
+        "sha256": "4d89ef007ff2974c58899f7a9a74858d0938728d8f5353d2d9ff9b1bad96b771"
+      },
+      {
+        "path": "reports/local/planning-eval/runtime-decisions-validation/focused-02.log",
+        "sha256": "d74d79ef519eb076f48b458ac65e5c3221bd9046fecbed670d87c6f77e3e1c2e"
+      },
+      {
+        "path": "reports/local/planning-eval/runtime-decisions-validation/focused-03.log",
+        "sha256": "00e7107bfc97e91befdaf563b110af527000d8e23b9567fe02b9f20ebc3eeba9"
+      },
+      {
+        "path": "reports/local/planning-eval/runtime-decisions-validation/focused-04.log",
+        "sha256": "7a5bdeb6654d2edf39835720e23c0d04c83e2627f437fbc51ed4ab103af7b754"
+      },
+      {
+        "path": "reports/local/planning-eval/runtime-decisions-validation/focused-05.log",
+        "sha256": "11d39be7b7fa292a10144a0626419a243c2bb90884abd1c4784103dc1d6a5656"
+      }
+    ]
+  },
+  "contextIsolation": {
+    "checked": "All actual first-exposure model request bodies",
+    "evaluatorAbsolutePathsExposed": false,
+    "oracleExposed": false,
+    "hypothesisExposed": false
+  },
+  "finalRuntimeReplay": {
+    "implementationHash": "88b8709a4e7a18f623b362c8eda41450476fdf893d27f68d83f975a53bbf7d40",
+    "samePlanHash": "5393ad24f40ecc80016eb5c9393a65cf63f709d2ad21c370301a34edc3419499",
+    "independentRepositoryCountUnchanged": true
+  },
+  "implementationCommit": "75e829b01ec17f1e5629ce404d70e2371af1ccd2"
+}

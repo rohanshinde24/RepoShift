@@ -1,0 +1,100 @@
+{
+  "id": "pytrends-urllib3-retry",
+  "kind": "repository-profile",
+  "version": 2,
+  "language": "python",
+  "family": "urllib3-retry-api",
+  "goal": "Modernize urllib3 Retry method-selection API and declare its dependency floor while preserving the configured HTTP retry policy and all original behavioral assertions.",
+  "allowedFiles": [
+    "pytrends/request.py",
+    "requirements.txt"
+  ],
+  "allowedNewFiles": [],
+  "seedFiles": [
+    "pytrends/request.py",
+    "requirements.txt"
+  ],
+  "contextFiles": [
+    "pytrends/request.py",
+    "requirements.txt"
+  ],
+  "sourcePaths": [
+    "pytrends/request.py"
+  ],
+  "dependencyFiles": [
+    "requirements.txt"
+  ],
+  "providers": [
+    "deterministic"
+  ],
+  "transformer": "urllib3-retry-api-v1",
+  "capabilityHash": "86ce423088cba303573252121abea2921b322b106a112a55cf1ac0962ba3f3c9",
+  "legacyOccurrences": 1,
+  "packageName": "pytrends",
+  "packageDirectory": "pytrends",
+  "probeAdapter": "pytrends-trendreq",
+  "runtimeVersions": {
+    "python": "3.11.18",
+    "requests": "2.31.0",
+    "baselineUrllib3": "1.26.18",
+    "targetUrllib3": "2.2.3"
+  },
+  "behaviorCases": 8,
+  "cookieClock": true,
+  "baselinePhases": true,
+  "runnerImage": "reposhift-pytrends-urllib3-retry:dev",
+  "sharedProfile": "python-retry-shared",
+  "sharedFiles": [
+    "Dockerfile",
+    "runner.py",
+    "behavior.py",
+    "cookie_clock.py",
+    "cassette_guard.py"
+  ],
+  "buildInputs": [
+    "manifest.json",
+    "baseline.lock",
+    "target.lock",
+    "expected-tests.json",
+    "baseline-behavior.json",
+    "cassette-inventory.json"
+  ],
+  "repairLimit": 0,
+  "workerLimit": 1,
+  "manualReview": true,
+  "publicationOwner": "rohanshinde24",
+  "source": {
+    "repository": "GeneralMills/pytrends",
+    "commit": "a9984ffdc9b31d853dde2ab614a77ecbf2bf33a1",
+    "tree": "68a36f7586d07000d02c87f825033728cbdf91ba",
+    "license": "Apache-2.0"
+  },
+  "sourceEvidence": {
+    "pytrends/request.py": "20b55229800ba2b33e61934d004e99ecfd6d466f0d6062b043cf3e470b7afdd4",
+    "requirements.txt": "590ceb6fe951f44c3a84585a809a4419d5ae7e983371e0f8307850466840aae9"
+  },
+  "limits": {
+    "modelCalls": 0,
+    "repairs": 0,
+    "wallSeconds": 900,
+    "workerProcesses": 1
+  },
+  "verification": {
+    "originalTests": 26,
+    "skips": 0,
+    "candidateEnvironments": [
+      "1.26.18",
+      "2.2.3"
+    ],
+    "installedWheelBehavior": true,
+    "falseSuccessControls": [
+      "original-source-on-urllib3-2",
+      "incomplete-renames",
+      "POST-removed",
+      "upstream-early-exit",
+      "independent-checker-early-exit"
+    ],
+    "revision": 2,
+    "compressedCassetteReplay": "official-decode-with-frozen-gzip-integrity-inventory"
+  }
+}
