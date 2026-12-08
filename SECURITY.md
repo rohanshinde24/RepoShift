@@ -108,3 +108,21 @@ Advisory contracts are read-only, URL/ID-bound unverified evidence. The remediat
 allowlist is empty. No vulnerability scanner, fix-version solver or automatic
 security remediation is implemented. Enterprise identities and tenant isolation
 remain deferred until deployment requirements justify them.
+
+## Explicit execution of runtime plans
+
+Planning remains read-only. `execute-plan` creates a separate canonical execution
+run with no model or publication permission. For the supported Retry factory
+subset, the host derives the verification contract and binds both the full tree
+and implementation. An interrupted run is preserved rather than automatically
+replayed. External exact-tree review cannot waive failed checks or authorize a push.
+
+Optional wheel acquisition runs trusted pip code in a separate non-root container
+without target source, host credentials or the Docker socket. HTTPS origins are
+restricted to PyPI and its file host; direct URL inputs and source distributions
+are refused. Hash-frozen wheel closures are installed with the build network
+disabled. Target code then runs only inside the offline execution boundary.
+Downloaded dependencies are not inherently trustworthy: installation/build tools,
+the Docker daemon, shared kernel and same-user verification receipts remain trust
+assumptions. Existing global disk/retention limitations still apply. See the
+[execution contract and limits](docs/operations/planned-execution.md).

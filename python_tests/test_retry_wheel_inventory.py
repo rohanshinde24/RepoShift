@@ -33,8 +33,13 @@ PAYLOAD = {
 }
 
 
-@pytest.fixture
-def wheel_receipt(monkeypatch):
+@pytest.fixture(params=["frozen-profile", "runtime-plan"])
+def wheel_receipt(monkeypatch, request):
+    if request.param == "runtime-plan":
+        from reposhift.wheel_integrity import wheel_receipt
+
+        return wheel_receipt
+
     # Import only the pure reader. The real verification runner loads immutable image files at startup.
     def read_text(path, *args, **kwargs):
         if path.parent == Path("/opt/reposhift"):

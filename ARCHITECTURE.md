@@ -154,3 +154,20 @@ An interrupted uncertain model task is preserved for inspection instead of
 automatically repeated. A durably finalized proposal can complete after restart
 without new calls. Planning COMPLETE denotes terminal read-only assessment, never
 verified code migration. Execution readiness remains an explicit separate gate.
+
+## Runtime plan execution bridge
+
+An explicit `execute-plan` action can consume a saved planning result for the
+supported zero-argument Retry factory subset. It submits `mode=planned-execution`
+to the same Store/coordinator, with deterministic execution and no publication or
+inference permission. The host revalidates the canonical parent, binds the full
+input tree and implementation, and derives environment/test/behavior contracts.
+No repository-specific profile is submitted for this path.
+
+Missing dependencies can trigger separately authorized, data-only wheel acquisition
+in a source-free container. Hash-frozen wheels feed a network-disabled environment
+build; target builds, original tests and installed-policy checks stay offline.
+Failures, dependency closures and negative controls remain canonical artifacts.
+`COMPLETE` identifies finished automated checks; a separate exact-tree external
+review produces the reviewed result and never grants publication permission.
+See [supported execution scope and commands](docs/operations/planned-execution.md).

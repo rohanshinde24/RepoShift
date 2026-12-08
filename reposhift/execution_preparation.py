@@ -279,6 +279,12 @@ def preparation_report(planning_result, session, receipts, *, provenance):
         environment["reason"] = str(exc)
     else:
         environment.update(status="eligible-unprepared", contract=prepared.model_dump(mode="json"))
+    from .execution_contracts import derive_execution_contract
+
+    try:
+        application = {"status": "derived", "contract": derive_execution_contract(checked, files)}
+    except ValueError as exc:
+        application = {"status": "unsupported", "reason": str(exc)}
     session.verify_snapshot()
     return {
         "schemaVersion": 1,
@@ -292,6 +298,7 @@ def preparation_report(planning_result, session, receipts, *, provenance):
         },
         "preview": patch,
         "environment": environment,
+        "applicationExecution": application,
         "verificationContract": {
             "id": "python-retry-behavior-v1",
             "requiredChecks": [

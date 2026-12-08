@@ -63,6 +63,18 @@ source, and grants no execution or publication authority. It makes no model call
 The current prepared library matrix is narrow; incompatible Requests/Python pins
 produce a blocked preparation report. Application verification is still required.
 
+The supported zero-argument Retry factory subset also has an explicit
+[offline planning-to-execution path](docs/operations/planned-execution.md):
+
+```sh
+python -m reposhift.cli execute-plan RUN_ID --acquire-wheels
+```
+
+The canonical worker derives requirements, discovers original tests and policy
+factories, freezes dependency wheels, and runs original/candidate verification.
+No repository-specific profile is supplied. Exact-tree manual review remains a
+separate gate; this path makes no inference calls and cannot publish a PR.
+
 ## Execution isolation and upgrades
 
 The Python workflow and legacy TypeScript tools use separate default PostgreSQL

@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-08",
+  "status": "REVIEWED_SCOPED_LOCAL_EXECUTION",
+  "scope": "Saved live runtime plan -> canonical offline Retry factory execution -> independent checks -> external exact-tree review. No runtime-planned PR publication or general agent-directed repair claimed.",
+  "planningRunId": "9e4af04d-7edd-49eb-9cfd-f4fae74dc82d",
+  "executionRunId": "a9a3ecb8-12b9-4705-b997-292aea28121f",
+  "planningModel": {
+    "model": "gpt-4.1-mini",
+    "version": "2025-04-14",
+    "newRequestsInContinuation": 0
+  },
+  "source": {
+    "repository": "nurupo/ci-release-publisher",
+    "commit": "005ec2d350166085057ca9ed2a423cb0915847bd",
+    "sourceSnapshot": "27e1a69a02b4f9e8476c1e0ff4ac8b386ac5e7d2d15eaf9f634d268f91fdbf3c",
+    "firstExposureInContinuation": false
+  },
+  "planHash": "10e1b95bf7ca944d836d04557124bc4a451bdbd1a518d97e8c77fe78877d9ef2",
+  "candidateTreeFingerprint": "64c50f2f8296f9d39764a4569ba9079894d7bdda7978fa39777c282adcd55670",
+  "executionImplementationHash": "fa958a13967f05ac3aa40e5714493075ec0718b0b20f22f19b849bca3bcfcef8",
+  "runtimeDerived": [
+    "source/dependency edit scope from saved canonical plan",
+    "unconditional application requirements from frozen source metadata",
+    "original test file discovery and baseline test identities",
+    "zero-argument Retry factory inventory",
+    "data-only wheel resolution and hashed locks",
+    "offline immutable environment image",
+    "baseline/candidate builds and original tests",
+    "installed policy observations and independent comparisons",
+    "full-tree and wheel integrity",
+    "negative control results"
+  ],
+  "repositoryProfileSupplied": false,
+  "expectedPolicySupplied": false,
+  "handwrittenDependencyLockSupplied": false,
+  "verification": {
+    "originalTests": 8,
+    "baselinePassed": true,
+    "candidateEnvironmentsPassed": [
+      "urllib3==1.26.18",
+      "urllib3==2.2.3"
+    ],
+    "sameTestIdentities": true,
+    "skippedTests": 0,
+    "installedPolicyComparison": true,
+    "wheelIntegrity": true,
+    "fullTreeIntegrity": true,
+    "externalReview": {
+      "passed": true,
+      "decision": "approved",
+      "reviewer": "Codex implementation assistant (external exact-tree review)",
+      "runId": "a9a3ecb8-12b9-4705-b997-292aea28121f",
+      "planningRunId": "9e4af04d-7edd-49eb-9cfd-f4fae74dc82d",
+      "planHash": "10e1b95bf7ca944d836d04557124bc4a451bdbd1a518d97e8c77fe78877d9ef2",
+      "candidateTreeHash": "64c50f2f8296f9d39764a4569ba9079894d7bdda7978fa39777c282adcd55670",
+      "executionImplementationHash": "fa958a13967f05ac3aa40e5714493075ec0718b0b20f22f19b849bca3bcfcef8",
+      "reviewImplementationHash": "fa958a13967f05ac3aa40e5714493075ec0718b0b20f22f19b849bca3bcfcef8",
+      "scope": "retry-factory-pytest-v1; external manual review",
+      "publicationAuthorized": false
+    }
+  },
+  "negativeControls": {
+    "originalSourceOnNewLibrary": {
+      "originalTestsPassed": 8,
+      "independentPolicyConstructionRejected": true,
+      "error": {
+        "type": "AttributeError",
+        "message": "type object 'Retry' has no attribute 'DEFAULT_METHOD_WHITELIST'"
+      }
+    },
+    "wrongMethodPolicyObject": {
+      "originalTestsPassed": 8,
+      "independentPolicyDifferenceDetected": true,
+      "scope": "Checker perturbation of returned policy object, not a candidate-source mutation"
+    }
+  },
+  "limits": {
+    "executionSeconds": 900,
+    "executionModelCalls": 0,
+    "standingParentMicrousd": 10000000,
+    "paidAttemptMicrousd": 1000000,
+    "paidAttemptCalls": 4,
+    "paidAttemptSeconds": 900,
+    "acceptanceRelaxed": false
+  },
+  "timing": {
+    "createdAt": "2026-12-08 11:50:42.031722+00:00",
+    "completedAt": "2026-12-08 11:51:24.144190+00:00",
+    "observation": "Single execution, not an end-to-end planning latency or comparative benchmark"
+  },
+  "inference": {
+    "newCalls": 0,
+    "newCostMicrousd": 0,
+    "ledgerAfter": {
+      "limit_microusd": 10000000,
+      "calls": 128,
+      "committed_microusd": 351428,
+      "unknown_microusd": 0,
+      "remaining_microusd": 9648572
+    }
+  },
+  "preservedExecutionRuns": [
+    {
+      "runId": "39ad3127-b34f-427a-bf59-bc0b90a0f91b",
+      "outcome": "FAILED_MISSING_DECLARED_DEPENDENCY",
+      "reason": "Reviewed cache lacked PyGithub; generic preparation added afterward"
+    },
+    {
+      "runId": "a42dfc0d-6c27-4212-98aa-2c533cc89af0",
+      "outcome": "DEVELOPMENT_AUTOMATED_PASS",
+      "qualification": "Preceded final control/test and wheel-reader acceptance-parity revisions"
+    },
+    {
+      "runId": "f52789d7-8173-49d8-8fab-04cf9ac28ebc",
+      "outcome": "DEVELOPMENT_REVIEWED_PASS",
+      "qualification": "Preceded reuse of the stricter existing wheel reader"
+    },
+    {
+      "runId": "a9a3ecb8-12b9-4705-b997-292aea28121f",
+      "outcome": "FINAL_REVIEWED_PASS"
+    }
+  ],
+  "outsideInterventions": [
+    "Implementation assistant authored reusable tools and reviewed failures between development runs; this is product engineering, not runtime self-development",
+    "Implementation assistant restored stopped Docker/PostgreSQL services",
+    "Operator selected the existing live plan, authorized data-only public wheel acquisition, and dispatched its canonical child",
+    "Implementation assistant performed external exact-tree review; this is not agent reasoning",
+    "Implementation assistant edited code during an initial regression run; restart protection refused changed code, failure retained, affected test rerun with code frozen"
+  ],
+  "validation": {
+    "focusedAcceptanceParity": "83 passed",
+    "initialFullPythonSuite": {
+      "passed": 748,
+      "failed": 1,
+      "seconds": 529.68,
+      "failure": "Java coordinator restart correctly rejected implementation drift introduced by editing runtime code during the suite"
+    },
+    "affectedFrozenRerun": {
+      "passed": 1,
+      "seconds": 107.94
+    },
+    "formatAndLint": "passed"
+  },
+  "limitations": [
+    "Known development repository and earlier saved model plan; no fresh generalization claim",
+    "Fixed Python/Requests/urllib3 matrix and narrow zero-argument factory/pytest/wheel contract",
+    "General runtime repair and runtime-planned publication remain open",
+    "Same-user verifier/shared Docker kernel and global retention limitations remain"
+  ],
+  "publicationAuthorized": false,
+  "benchmarksRun": false,
+  "localEvidenceDigests": {
+    "acceptance-parity-execution.json": "e9124f772d0286766bb3d2d3286be0a5ccbb2eed0683b73b273b41c814dcefb6",
+    "acceptance-parity-review-receipt.json": "362f24fa3f61bc121f7263310e615035a7efd52a141e9b8ef2ff9a29d01395d1",
+    "acceptance-parity-manual-review.json": "870672a2ce8df71ca270a3f0bf40e057eabb9b6cbdeb819ddfe6a12f798f1870",
+    "manual-interventions.json": "34b9c20d2f1a7cf2c097a61a94e6cd358e79298785b40de782bfd14d1db65419",
+    "python-regression.log": "aba311b9c7940ed937397c5b031433465e12dc4940c8ce0d0c67594347b65276",
+    "java-recovery-frozen-rerun.log": "49a0710950eeb8b1a5a3f11ae571ff0bf6cbcb6fd4b8048c0c587153ea2d9003",
+    "acceptance-parity.log": "d11d71fd43d9718dbb3c66d0b0d2d881e6184c3334eaa7dede1977bfcb6d04d2",
+    "spending-before.json": "a04136111ca4bb54b405cd534de716b03fc03cf25dd15b46e9e61b6594fc8ec6",
+    "spending-after.json": "a04136111ca4bb54b405cd534de716b03fc03cf25dd15b46e9e61b6594fc8ec6"
+  }
+}

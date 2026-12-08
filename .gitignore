@@ -18,6 +18,7 @@ reports/local/
 .DS_Store
 
 # Local engineering notes and private development instructions
+/AGENTS.md
 /CURRENT_STATE.md
 /DEVELOPMENT_LOG.md
 /BENCHMARK_SPEC.md

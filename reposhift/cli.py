@@ -34,6 +34,19 @@ def main():
         "prepare-plan", help="Preview a completed canonical source plan and its blocked execution gates"
     )
     preparation.add_argument("id")
+    execution = actions.add_parser(
+        "execute-plan", help="Submit offline verification of a saved runtime plan; never publishes"
+    )
+    execution.add_argument("id")
+    execution.add_argument(
+        "--acquire-wheels",
+        action="store_true",
+        help="Allow isolated data-only PyPI acquisition; target execution remains offline",
+    )
+    review = actions.add_parser("review-execution", help="Record exact-tree manual review; never publishes")
+    review.add_argument("id")
+    review.add_argument("--candidate-tree", required=True)
+    review.add_argument("--reviewer", required=True)
     submit = actions.add_parser("submit")
     submit.add_argument("recipe")
     submit.add_argument(
@@ -125,6 +138,18 @@ def main():
         from .workflow import implementation_identity
 
         print(json.dumps(prepare_saved_plan(store, args.id, implementation_identity()), indent=2))
+    elif args.action == "execute-plan":
+        from .planned_execution import submit_execution
+        from .workflow import implementation_identity
+
+        run = submit_execution(store, args.id, implementation_identity(), acquire_wheels=args.acquire_wheels)
+        print(json.dumps({"id": str(run["id"]), "state": run["state"], "publish": False}))
+    elif args.action == "review-execution":
+        from .planned_execution import record_execution_review
+
+        print(
+            json.dumps(record_execution_review(store, args.id, args.candidate_tree, args.reviewer), indent=2)
+        )
     elif args.action == "submit":
         run = store.submit(
             data,

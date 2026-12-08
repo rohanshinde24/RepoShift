@@ -93,3 +93,9 @@ exact preview and pending environment/behavior obligations. It makes no model
 call and executes no target code. A planning run reaching `COMPLETE` does not mean
 that an application migration passed verification. General execution and
 publication stay unauthorized until their independent gates are satisfied.
+
+For the supported zero-argument Retry factory subset, a separate explicit
+[offline execution command](planned-execution.md) can now consume the saved plan,
+derive preparation and verification inputs, and run canonical checks. Planning
+itself remains read-only; execution completion still requires external exact-tree
+review before a reviewed verification result is recorded.
