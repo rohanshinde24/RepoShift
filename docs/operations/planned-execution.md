@@ -16,7 +16,9 @@ python -m reposhift.cli status EXECUTION_RUN_ID
 `execute-plan` submits a separate `planned-execution` run to the existing Python
 coordinator. A normal worker claims queued runs in order; `--once` is not a selector
 for the newly submitted run. The original planning trajectory remains unchanged.
-Execution makes no inference calls and grants no publication authority. Existing
+Execution defaults to zero repair calls and grants no publication authority.
+`--repair-limit 1` or `--repair-limit 2` explicitly permits that many local Ollama
+repair requests. Paid planning authorizations never authorize these calls. Existing
 planning inference authorizations and cumulative spending are not reset or reused
 to authorize more model requests.
 
@@ -53,8 +55,12 @@ the repository's historical developer environment.
 Target code runs only in non-root, network-disabled containers with a read-only
 root filesystem, bounded writable temporary storage, resource limits and no
 capabilities. The coordinator retains its deadline, lease, cancellation and engine
-ownership checks. Interrupted execution is preserved and requires inspection;
-automatic replay and model repair are disabled for this path.
+ownership checks. Interrupted execution revalidates the plan, full source, contract and implementation,
+then reconstructs disposable trees and repeats all checks. There are at most three
+coordinator claims within the existing run deadline. The saved immutable image
+must still be available; recovery cannot substitute a changed cache tag.
+Accepted source repairs are checkpointed before application and replayed without
+a second inference request. Interrupted requests consume their reserved repair slot.
 
 Required checks include:
 
@@ -96,5 +102,57 @@ Class constructors, factories requiring arguments, module-level policy objects,
 namespace packages, custom test adapters, arbitrary build environments, private
 indexes and network-dependent tests are unsupported. Failure does not authorize
 an assistant to supply a repository-specific workaround. Observed Retry behavior
-is not universal application or dependency compatibility. General agent-directed
-repair and publication of runtime-planned migrations remain open.
+is not universal application or dependency compatibility. Broader agent-directed repair remains open. The narrow local repair and reviewed
+draft publication paths below are implemented, with live validation still pending.
+
+
+## Optional bounded repair
+
+```sh
+python -m reposhift.cli execute-plan PLANNING_RUN_ID --repair-limit 2
+```
+
+Ollama must be running locally with `REPOSHIFT_OLLAMA_MODEL` installed (default
+`qwen2.5:7b`). The model name is frozen at submission; the local server controls
+which weights that name resolves to. Live model repair effectiveness and model
+weight reproducibility have not been established for this path.
+
+Only a failed candidate sandbox or installed Retry policy comparison can request
+repair. A failed original baseline, environment, wheel-integrity or negative-control
+check stops execution. A repair may replace existing owned Python sources only;
+dependencies, tests, assets and modes stay protected. Each accepted repair reruns
+both candidate environments. Repeated candidate hashes stop the loop. All original
+verification and negative-control gates still apply.
+
+`checkpoint.plannedRecovery.calls` records each reserved local repair request and
+its reported input/output token counts. A missing response leaves usage unknown.
+These separate repair records must be included when interpreting the legacy
+coordinator's model counters, which do not include planned repair requests.
+Requests have bounded input/output bytes, generation length and time. Local calls
+incur no Azure API charges.
+
+## Reviewed draft publication
+
+After automated verification, inspect the exact candidate and record its review:
+
+```sh
+python -m reposhift.cli review-execution EXECUTION_RUN_ID \
+  --candidate-tree CANDIDATE_TREE_HASH --reviewer YOUR_NAME
+python -m reposhift.cli publish-execution EXECUTION_RUN_ID \
+  --repository OWNER/FORK --upstream UPSTREAM/REPOSITORY --base-commit FULL_SHA
+python -m reposhift.cli worker --once
+```
+
+Set `GITHUB_TOKEN` and `REPOSHIFT_GITHUB_REPOSITORY=OWNER/FORK` before processing
+publication. Publication is a separate idempotent run; it revalidates the completed
+execution, review implementation and full original/candidate trees. GitHub must
+confirm the target's fork parent and pinned base tree. Only the exact verified
+Git tree is published as a draft against a pinned base branch. A lost response is
+reconciled against the existing branch and PR on reclamation, with at most three
+claims. A moved base, changed head or closed/non-draft PR is rejected.
+
+The implementation is covered by PostgreSQL workflow tests and GitHub/model
+protocol doubles. This path has not yet demonstrated live model repair or live
+planned-execution PR publication. Previously demonstrated profile deliveries are
+separate evidence. Runs from an older implementation require fresh planning and
+execution; implementation binding cannot be waived to reuse their review.

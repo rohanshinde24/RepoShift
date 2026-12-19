@@ -297,3 +297,347 @@ def test_canonical_child_rejects_drift_and_ungranted_authority_before_execution(
     finished = workflow.execute(store, child)
     assert finished["state"] == "FAILED"
     assert not any(item["name"] == "execution-verification" for item in store.artifacts(child["id"]))
+
+
+@pytest.mark.parametrize(
+    "edit",
+    [
+        {"path": "tests/test_app.py", "content": "pass"},
+        {"path": "../app.py", "content": "pass"},
+        {"path": "app.py", "content": "def broken("},
+        {"path": "app.py", "content": "x" * 96001},
+    ],
+)
+def test_repair_cannot_edit_protected_paths_or_accept_invalid_sources(edit):
+    with pytest.raises((ValueError, SyntaxError)):
+        execution.accept_repair({"app.py": (b"x=1\n", 0o755)}, {"edits": [edit]}, ["app.py"])
+
+
+def test_repair_preserves_modes_and_protected_binary_assets():
+    original = {"app.py": (b"x=1\n", 0o755), "asset.bin": (b"\x00\xff", 0o644)}
+    result = execution.accept_repair(
+        original, {"edits": [{"path": "app.py", "content": "x=2\n"}]}, ["app.py"]
+    )
+    assert result == {"app.py": (b"x=2\n", 0o755), "asset.bin": original["asset.bin"]}
+    assert original["app.py"][0] == b"x=1\n"
+
+
+def test_git_tree_is_binary_safe_and_binds_mode_and_protected_payload():
+    from reposhift.planned_delivery import git_tree
+
+    files = {"a.bin": (b"\x00\xff", 0o644), ".gitignore": (b"*.bin\n", 0o644)}
+    baseline = git_tree(files)
+    assert git_tree(files) == baseline
+    assert git_tree({**files, "a.bin": (b"\x00\xfe", 0o644)}) != baseline
+    assert git_tree({**files, "a.bin": (b"\x00\xff", 0o755)}) != baseline
+
+
+@pytest.fixture
+def saved_runtime_plan(isolated_store, tmp_path):
+    from reposhift.capabilities import compile_proposal
+    from reposhift.reasoning import ReasoningSession, ToolAction, ToolArguments
+
+    (tmp_path / "client.py").write_text(
+        "from urllib3.util import Retry\ndef policy():\n    return Retry(method_whitelist={'GET'})\n"
+    )
+    (tmp_path / "requirements.txt").write_text("requests>=2.20\n")
+    (tmp_path / "test_client.py").write_text("def test_original():\n    assert True\n")
+    reasoner = ReasoningSession(tmp_path, "Modernize Retry; dependency changes permitted")
+    for name, args in (
+        ("find_dependency_usages", {"dependency": "urllib3", "symbol": "Retry"}),
+        ("inspect_capability", {"capability_id": "urllib3-retry-api-v1"}),
+        ("read_manifest", {"path": "requirements.txt"}),
+    ):
+        receipt = reasoner.tool(ToolAction(name=name, arguments=ToolArguments(**args)))
+        reasoner.trace.append({"toolResult": receipt})
+    result = compile_proposal(
+        {
+            "status": "proposed",
+            "source_snapshot": reasoner.repository.source_snapshot,
+            "capability_id": "urllib3-retry-api-v1",
+            "source_paths": ["client.py"],
+            "dependency_paths": ["requirements.txt"],
+            "claims": [],
+            "uncertainties": [],
+            "evidence_ids": [receipt["evidenceId"] for receipt in reasoner.receipts],
+        },
+        reasoner.repository,
+        reasoner.receipts,
+    )
+    store = isolated_store
+    parent = store.submit(
+        {
+            "mode": "planning",
+            "path": str(tmp_path),
+            "sourceSnapshot": reasoner.repository.source_snapshot,
+            "goal": reasoner.goal,
+            "provider": "azure",
+            "publish": False,
+        },
+        "offline-planning-fixture",
+    )
+    parent = store.claim("fixture", parent["id"])
+    parent["checkpoint"].update(
+        planningResult=result, reasoning={"trace": reasoner.trace}, implementationHash="code"
+    )
+    store.artifact(parent, "planning-result", result)
+    store.artifact(parent, "reasoning-trajectory", reasoner.trace)
+    store.save(parent, "COMPLETE")
+    return store, parent, tmp_path
+
+
+def run_with_doubles(saved_runtime_plan, monkeypatch, tmp_path, *, failures=0, repair_limit=0):
+    from reposhift import workflow
+
+    store, parent, repo = saved_runtime_plan
+    # Execution output must be outside the repository input.
+    output = tmp_path.parent / (tmp_path.name + "-runs")
+    monkeypatch.setattr(workflow, "ROOT", output)
+    monkeypatch.setattr(execution.core, "ROOT", output)
+    monkeypatch.setattr(workflow, "implementation_identity", lambda: "code")
+    monkeypatch.setattr(execution.core, "resolve_image", lambda image: "sha256:" + "a" * 64)
+    monkeypatch.setattr(execution, "compare_wheels", lambda *args: None)
+    calls = []
+    tests = {"counts": {"tests": 1}, "identities": [["test_client", "test_original"]]}
+
+    def sandbox(root, contract, image, phase, label, **kwargs):
+        calls.append((phase, label))
+        receipt = {
+            "completed": True,
+            "environment": {
+                "python": execution.PYTHON,
+                "urllib3": "1.26.18" if label == "baseline" else "2.2.3",
+            },
+            "tests": tests,
+            "behavior": {"policies": ["GET"]},
+            "wheel": {},
+        }
+        if phase == "candidate" and sum(item[0] == "candidate" for item in calls) <= failures:
+            receipt.update(completed=False, error={"type": "AssertionError", "message": "policy failure"})
+        if phase == "legacy-control":
+            receipt.update(
+                completed=False,
+                behaviorStageReached=True,
+                error={"type": "TypeError", "message": "method_whitelist"},
+            )
+        if phase == "wrong-method-control":
+            receipt["behavior"] = {"policies": ["POST"]}
+        return receipt
+
+    monkeypatch.setattr(execution, "sandbox", sandbox)
+    child = execution.submit_execution(store, parent["id"], "code", repair_limit=repair_limit)
+    return store, child, calls, workflow
+
+
+def test_runtime_repairs_then_repeats_both_candidate_checks(saved_runtime_plan, monkeypatch, tmp_path):
+    store, child, calls, workflow = run_with_doubles(
+        saved_runtime_plan,
+        monkeypatch,
+        tmp_path,
+        failures=1,
+        repair_limit=1,
+    )
+
+    def repair(files, failure, *, record_usage, **kwargs):
+        assert failure["stage"] == "candidate"
+        record_usage({"input": 20, "output": 30})
+        return {"edits": [{"path": "client.py", "content": files["client.py"] + "\n# repaired\n"}]}
+
+    monkeypatch.setattr(execution, "propose_repair", repair)
+    result = workflow.execute(store, store.claim("worker", child["id"]))
+    assert result["state"] == "COMPLETE", result["error"]
+    recovery = result["checkpoint"]["plannedRecovery"]
+    assert recovery["requests"] == 1 and recovery["calls"][0]["usage"]["output"] == 30
+    assert sum(item[0] == "candidate" for item in calls) == 3
+
+
+def test_runtime_noop_repair_fails_without_changing_protected_files(
+    saved_runtime_plan, monkeypatch, tmp_path
+):
+    store, child, calls, workflow = run_with_doubles(
+        saved_runtime_plan,
+        monkeypatch,
+        tmp_path,
+        failures=10,
+        repair_limit=2,
+    )
+    monkeypatch.setattr(
+        execution,
+        "propose_repair",
+        lambda files, *args, **kw: {
+            "edits": [{"path": "client.py", "content": files["client.py"]}],
+        },
+    )
+    result = workflow.execute(store, store.claim("worker", child["id"]))
+    assert result["state"] == "FAILED" and "no progress" in result["error"]
+    assert result["checkpoint"]["plannedRecovery"]["requests"] == 1
+    assert not result["checkpoint"]["plannedRecovery"]["repairs"]
+
+
+def test_reclaimed_execution_rebuilds_and_reverifies(saved_runtime_plan, monkeypatch, tmp_path):
+    store, child, calls, workflow = run_with_doubles(saved_runtime_plan, monkeypatch, tmp_path)
+    claimed = store.claim("lost-worker", child["id"])
+    store.save(claimed, "BUILD")
+    store.one(
+        "UPDATE runs SET lease_until=now()-interval '1 second' WHERE id=%s RETURNING id", (child["id"],)
+    )
+    result = workflow.execute(store, store.claim("replacement", child["id"]))
+    assert result["state"] == "COMPLETE", result["error"]
+    assert result["fence"] == 2 and ("baseline", "baseline") in calls
+
+
+def test_planned_delivery_requires_review_and_recovers_lost_response(
+    saved_runtime_plan,
+    monkeypatch,
+    tmp_path,
+):
+    import httpx
+
+    from reposhift import planned_delivery as delivery
+
+    store, child, calls, workflow = run_with_doubles(saved_runtime_plan, monkeypatch, tmp_path)
+    result = workflow.execute(store, store.claim("worker", child["id"]))
+    assert result["state"] == "COMPLETE", result["error"]
+    with pytest.raises(ValueError, match="review"):
+        delivery.submit_delivery(store, child["id"], "owner/fork", "upstream/repo", "a" * 40, "code")
+    candidate = result["checkpoint"]["executionVerification"]["candidateTreeHash"]
+    execution.record_execution_review(store, child["id"], candidate, "test-reviewer")
+    submitted = delivery.submit_delivery(store, child["id"], "owner/fork", "upstream/repo", "a" * 40, "code")
+    assert (
+        delivery.submit_delivery(store, child["id"], "owner/fork", "upstream/repo", "a" * 40, "code")["id"]
+        == submitted["id"]
+    )
+    publications = []
+
+    def publish(run_id, recipe_id, publication, guard):
+        guard()
+        publications.append(publication)
+        if len(publications) == 1:
+            raise httpx.ReadError("lost response")
+        assert publications[0] == publication
+        return {"url": "https://github.com/owner/fork/pull/1", "tree": publication["targetTree"]}
+
+    monkeypatch.setattr("reposhift.github.publish", publish)
+    first = workflow.execute(store, store.claim("publisher", submitted["id"]))
+    assert first["state"] == "PUBLISH"
+    store.one(
+        "UPDATE runs SET lease_until=now()-interval '1 second' WHERE id=%s RETURNING id", (submitted["id"],)
+    )
+    second = workflow.execute(store, store.claim("replacement", submitted["id"]))
+    assert second["state"] == "COMPLETE", second["error"]
+    assert second["checkpoint"]["pr"].endswith("/pull/1")
+    assert len(publications) == 2
+
+
+def test_recovery_pins_saved_image_before_running_any_container(saved_runtime_plan, monkeypatch, tmp_path):
+    store, child, calls, workflow = run_with_doubles(saved_runtime_plan, monkeypatch, tmp_path)
+    claimed = store.claim("lost", child["id"])
+    claimed["checkpoint"]["plannedRecovery"] = {"repairs": [], "requests": 0, "image": "sha256:" + "b" * 64}
+    store.save(claimed, "BUILD")
+    store.one(
+        "UPDATE runs SET lease_until=now()-interval '1 second' WHERE id=%s RETURNING id", (child["id"],)
+    )
+    result = workflow.execute(store, store.claim("replacement", child["id"]))
+    assert result["state"] == "FAILED" and "image changed" in result["error"]
+    assert not calls
+
+
+def test_recovery_replays_accepted_repair_without_another_model_call(
+    saved_runtime_plan, monkeypatch, tmp_path
+):
+    store, child, calls, workflow = run_with_doubles(
+        saved_runtime_plan,
+        monkeypatch,
+        tmp_path,
+        failures=1,
+        repair_limit=1,
+    )
+    proposals = []
+
+    def repair(files, failure, **kwargs):
+        proposals.append(failure)
+        return {"edits": [{"path": "client.py", "content": files["client.py"] + "\n# accepted\n"}]}
+
+    monkeypatch.setattr(execution, "propose_repair", repair)
+    save = store.save
+
+    def interrupted_save(run, state, detail=None):
+        result = save(run, state, detail)
+        if detail and detail.get("acceptedRepair"):
+            raise KeyboardInterrupt("injected interruption after durable patch acceptance")
+        return result
+
+    monkeypatch.setattr(store, "save", interrupted_save)
+    with pytest.raises(KeyboardInterrupt):
+        workflow.execute(store, store.claim("lost", child["id"]))
+    monkeypatch.setattr(store, "save", save)
+    store.one(
+        "UPDATE runs SET lease_until=now()-interval '1 second' WHERE id=%s RETURNING id", (child["id"],)
+    )
+    result = workflow.execute(store, store.claim("replacement", child["id"]))
+    assert result["state"] == "COMPLETE", result["error"]
+    assert len(proposals) == 1 and result["checkpoint"]["plannedRecovery"]["requests"] == 1
+    candidate = execution.core.ROOT / ".runs" / str(child["id"]) / "attempt-2/candidate/client.py"
+    assert candidate.read_text().endswith("# accepted\n")
+
+
+def test_cancelled_delivery_cannot_call_publisher(isolated_store, monkeypatch):
+    from reposhift import workflow
+
+    store = isolated_store
+    child = store.submit(
+        {"mode": "planned-delivery", "provider": "deterministic", "publish": True}, "cancel-delivery"
+    )
+    claimed = store.claim("publisher", child["id"])
+    store.cancel(child["id"])
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("Cancelled delivery must never reach publisher")
+
+    monkeypatch.setattr("reposhift.github.publish", forbidden)
+    assert workflow.execute(store, claimed)["state"] == "CANCELLED"
+
+
+def test_cli_submits_repair_options_and_separate_reviewed_delivery(
+    saved_runtime_plan,
+    monkeypatch,
+    tmp_path,
+    capsys,
+):
+    from reposhift import cli
+
+    store, fixture_child, calls, workflow = run_with_doubles(saved_runtime_plan, monkeypatch, tmp_path)
+    monkeypatch.setattr(cli, "Store", lambda: store)
+    monkeypatch.setattr(
+        "sys.argv", ["reposhift", "execute-plan", str(saved_runtime_plan[1]["id"]), "--repair-limit", "1"]
+    )
+    cli.main()
+    submitted = json.loads(capsys.readouterr().out)
+    assert store.get(submitted["id"])["input"]["repairLimit"] == 1
+    assert not submitted["publish"]
+    completed = workflow.execute(store, store.claim("worker", submitted["id"]))
+    assert completed["state"] == "COMPLETE", completed["error"]
+    execution.record_execution_review(
+        store,
+        submitted["id"],
+        completed["checkpoint"]["executionVerification"]["candidateTreeHash"],
+        "test-reviewer",
+    )
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "reposhift",
+            "publish-execution",
+            submitted["id"],
+            "--repository",
+            "owner/fork",
+            "--upstream",
+            "upstream/project",
+            "--base-commit",
+            "a" * 40,
+        ],
+    )
+    cli.main()
+    publication = store.get(json.loads(capsys.readouterr().out)["id"])
+    assert publication["input"]["mode"] == "planned-delivery"
+    assert publication["state"] == "QUEUED"

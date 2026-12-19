@@ -43,6 +43,18 @@ def main():
         action="store_true",
         help="Allow isolated data-only PyPI acquisition; target execution remains offline",
     )
+    execution.add_argument(
+        "--repair-limit",
+        type=int,
+        choices=range(3),
+        default=0,
+        help="Allow up to two local Ollama repairs; no paid inference",
+    )
+    delivery = actions.add_parser("publish-execution", help="Queue reviewed exact-tree draft delivery")
+    delivery.add_argument("id")
+    delivery.add_argument("--repository", required=True)
+    delivery.add_argument("--upstream", required=True)
+    delivery.add_argument("--base-commit", required=True)
     review = actions.add_parser("review-execution", help="Record exact-tree manual review; never publishes")
     review.add_argument("id")
     review.add_argument("--candidate-tree", required=True)
@@ -142,8 +154,22 @@ def main():
         from .planned_execution import submit_execution
         from .workflow import implementation_identity
 
-        run = submit_execution(store, args.id, implementation_identity(), acquire_wheels=args.acquire_wheels)
+        run = submit_execution(
+            store,
+            args.id,
+            implementation_identity(),
+            acquire_wheels=args.acquire_wheels,
+            repair_limit=args.repair_limit,
+        )
         print(json.dumps({"id": str(run["id"]), "state": run["state"], "publish": False}))
+    elif args.action == "publish-execution":
+        from .planned_delivery import submit_delivery
+        from .workflow import implementation_identity
+
+        run = submit_delivery(
+            store, args.id, args.repository, args.upstream, args.base_commit, implementation_identity()
+        )
+        print(json.dumps({"id": str(run["id"]), "state": run["state"]}))
     elif args.action == "review-execution":
         from .planned_execution import record_execution_review
 

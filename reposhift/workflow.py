@@ -377,6 +377,11 @@ def execute(store: Store, run: dict):
             pool = WorkerPool(run["id"], 1)
             execute_planning(store, run, guard, transition, implementation_identity(), pool)
             return write_report()
+        if run["input"].get("mode") == "planned-delivery":
+            from .planned_delivery import execute_delivery
+
+            execute_delivery(store, run, guard, transition, implementation_identity())
+            return write_report()
         if run["input"].get("mode") == "planned-execution":
             from .planned_execution import execute_saved_plan
 

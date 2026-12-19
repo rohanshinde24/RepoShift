@@ -62,6 +62,11 @@ python -m reposhift.cli plan \
 
 This queues a read-only planning run. Azure configuration and a bound spending authorization are required before a worker can process it. Follow the [planning guide](docs/operations/planning.md) for setup, permissions, and supported cases.
 
+A supported saved Retry plan can be executed with optional bounded local repair,
+recovered after interruption, and submitted for exact-tree review before draft
+publication. Follow the [planned execution guide](docs/operations/planned-execution.md)
+for commands, verification requirements, and current validation limits.
+
 ## Supported migrations
 
 | Migration | Language | Examples and details |
@@ -89,11 +94,11 @@ The Python suite includes Docker and PostgreSQL integration checks. Full deliver
 
 ## Documentation
 
-- [Architecture](ARCHITECTURE.md) — coordinator, workers, migration tools, and verification flow
-- [Security](SECURITY.md) — execution boundaries, permissions, and known limitations
-- [Planning guide](docs/operations/planning.md) — repository investigation and model setup
-- [Inference accounting](docs/operations/cumulative-inference.md) — request limits and spending controls
-- [Roadmap](ROADMAP.md) — development priorities and acceptance criteria
+- [Architecture](ARCHITECTURE.md): coordinator, workers, migration tools, and verification flow
+- [Security](SECURITY.md): execution boundaries, permissions, and known limitations
+- [Planning guide](docs/operations/planning.md): repository investigation and model setup
+- [Inference accounting](docs/operations/cumulative-inference.md): request limits and spending controls
+- [Roadmap](ROADMAP.md): development priorities and acceptance criteria
 
 ## Contributing
 

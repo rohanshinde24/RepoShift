@@ -36,7 +36,9 @@ def github(monkeypatch):
         route = request.url.path.removeprefix("/repos/operator/demo")
         method = request.method
         payload = json.loads(request.content) if request.content else None
-        if route == f"/git/commits/{BASE}":
+        if route == "":
+            body = state["fork"]
+        elif route == f"/git/commits/{BASE}":
             body = {"tree": {"sha": BASE_TREE}}
         elif route == f"/git/ref/heads/reposhift/base-{BASE}":
             if state["baseBranch"] is None:
@@ -134,3 +136,26 @@ def test_publisher_checks_cancellation_before_network(github):
     with pytest.raises(RuntimeError, match="Cancelled"):
         publish("run", "migration", publication, guard=guard)
     assert state["baseBranch"] is None
+
+
+def test_planned_publisher_checks_fork_and_reconciles_one_draft(github):
+    state, publication = github
+    publication["parentRepository"] = "upstream/project"
+    publication["evidence"] = {"patchProvider": "deterministic-with-optional-local-repair"}
+    state["fork"] = {"fork": True, "full_name": "operator/demo", "parent": {"full_name": "upstream/project"}}
+    state["loseResponse"] = True
+    with pytest.raises(httpx.ReadError):
+        publish("run", "planned-retry", publication)
+    assert publish("run", "planned-retry", publication)["tree"] == TARGET
+    assert state["creates"] == 1
+    assert "exact-tree review passed" in state["pr"]["body"]
+    assert "hidden verification passed" not in state["pr"]["body"]
+
+
+def test_planned_publisher_rejects_wrong_fork_before_mutation(github):
+    state, publication = github
+    publication["parentRepository"] = "upstream/project"
+    state["fork"] = {"fork": True, "full_name": "operator/demo", "parent": {"full_name": "different/project"}}
+    with pytest.raises(ValueError, match="not a fork"):
+        publish("run", "planned-retry", publication)
+    assert state["baseBranch"] is None and state["creates"] == 0

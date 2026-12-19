@@ -73,6 +73,14 @@ def publish(run_id: str, recipe_id: str, publication: dict, guard=None) -> dict:
     if any(not re.fullmatch(r"[0-9a-f]{40}", value) for value in (base, base_tree, target_tree)):
         raise ValueError("Publication requires immutable verified Git identities")
     parent_repository = _retry_fork_policy(recipe_id, repository, base, base_tree)
+    if recipe_id == "planned-retry":
+        parent_repository = publication.get("parentRepository")
+        if (
+            not isinstance(parent_repository, str)
+            or not re.fullmatch(r"[-\w.]+/[-\w.]+", parent_repository)
+            or parent_repository.casefold() == repository.casefold()
+        ):
+            raise ValueError("Planned delivery requires an upstream fork relationship")
     branch = f"reposhift/{run_id}"
     base_branch = f"reposhift/base-{base}"
     head = quote(repository.split("/")[0] + ":" + branch, safe="")
@@ -146,9 +154,14 @@ def publish(run_id: str, recipe_id: str, publication: dict, guard=None) -> dict:
                     )
                     + f"Base commit: `{base}`\nPR head commit: `{commit_sha}`\n"
                     f"Verified tree: `{target_tree}`\n\n"
-                    "Build, visible tests, migration assertions, protected-file checks, and "
-                    "hidden verification passed.\n\n"
-                    f"Changed files: {', '.join(edit['path'] for edit in publication['edits'])}\n"
+                    + (
+                        "Original tests, installed Retry policy, wheel integrity, protected-tree checks, "
+                        "negative controls and exact-tree review passed.\n\n"
+                        if recipe_id == "planned-retry"
+                        else "Build, visible tests, migration assertions, protected-file checks, and "
+                        "hidden verification passed.\n\n"
+                    )
+                    + f"Changed files: {', '.join(edit['path'] for edit in publication['edits'])}\n"
                     f"Repair rounds: {publication.get('repairs', 0)}\n\n"
                     "<details><summary>Verification report</summary>\n\n```json\n"
                     + json.dumps(publication.get("evidence", {}), indent=2)
