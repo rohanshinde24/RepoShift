@@ -1,0 +1,30 @@
+{
+  "url": "https://github.com/rohanshinde24/reposhift-ci-release-demo/pull/1",
+  "deliveryRunId": "eaa4f57b-6273-4cac-9c53-b4748b883966",
+  "executionRunId": "da892ba2-8c62-4c3c-8251-0b0b175a3d2c",
+  "repository": "rohanshinde24/reposhift-ci-release-demo",
+  "forkParent": "nurupo/ci-release-publisher",
+  "public": true,
+  "draft": true,
+  "state": "open",
+  "baseCommit": "005ec2d350166085057ca9ed2a423cb0915847bd",
+  "baseTree": "26abb3570a62df409b56e9a9e3c854d2a5252c64",
+  "headCommit": "ea9c1d7e0ccaa913c0cdeb15cbc386c55ced27e2",
+  "targetTree": "5acc551b129d27bbabcbc7cf2f3c45d4ed89f527",
+  "headParents": [
+    "005ec2d350166085057ca9ed2a423cb0915847bd"
+  ],
+  "fullTreeFileCounts": {
+    "original": 36,
+    "candidate": 36
+  },
+  "fullTreePathsModesAndBlobHashesMatched": true,
+  "bodyEvidenceMatched": true,
+  "changedFiles": [
+    "ci_release_publisher/config.py",
+    "setup.py"
+  ],
+  "repairRequests": 0,
+  "repairRounds": 0,
+  "verificationReadback": "Independent GitHub REST reads; no CI status polling"
+}

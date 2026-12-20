@@ -1,0 +1,8 @@
+{
+  "edits": [
+    {
+      "path": "ci_release_publisher/config.py",
+      "content": "# -*- coding: utf-8 -*-\n\nfrom urllib3.util.retry import Retry\n\nfrom .__version__ import __title__, __version__\n\nuser_agent = '{} {}'.format(__title__, __version__)\ntag_prefix = 'ci'\ntag_prefix_tmp = '_'\ntimeout = 15\n\ndef retries():\n    return Retry(total=7, backoff_factor=0.1, status_forcelist=[403, 500, 502, 503, 504], method_whitelist=list(Retry.DEFAULT_HTTP_METHODS)+['POST'])\n"
+    }
+  ]
+}

@@ -46,9 +46,11 @@ def run(args):
 
 
 def environment(requirements):
+    import inspect
     import platform
 
     import urllib3
+    from urllib3.util.retry import Retry
 
     for declaration in requirements:
         requirement = Requirement(declaration)
@@ -59,6 +61,10 @@ def environment(requirements):
     return {
         "python": platform.python_version(),
         "urllib3": urllib3.__version__,
+        "retryApi": {
+            "constructorParameters": sorted(inspect.signature(Retry).parameters),
+            "classAttributes": sorted(name for name in dir(Retry) if name.startswith("DEFAULT_")),
+        },
         "distributions": sorted(
             (dist.metadata["Name"], dist.version) for dist in importlib.metadata.distributions()
         ),

@@ -1,0 +1,13 @@
+{
+  "runId": "da892ba2-8c62-4c3c-8251-0b0b175a3d2c",
+  "scope": "retry-factory-pytest-v1; external manual review",
+  "passed": true,
+  "decision": "approved",
+  "planHash": "10e1b95bf7ca944d836d04557124bc4a451bdbd1a518d97e8c77fe78877d9ef2",
+  "reviewer": "strict-tree-review",
+  "planningRunId": "9e4af04d-7edd-49eb-9cfd-f4fae74dc82d",
+  "candidateTreeHash": "64c50f2f8296f9d39764a4569ba9079894d7bdda7978fa39777c282adcd55670",
+  "publicationAuthorized": false,
+  "reviewImplementationHash": "950a66bbdda5dc3f212c7594f6633669b21ade01a54cced42ba2a67570ba91cd",
+  "executionImplementationHash": "950a66bbdda5dc3f212c7594f6633669b21ade01a54cced42ba2a67570ba91cd"
+}

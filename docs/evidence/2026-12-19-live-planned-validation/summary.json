@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-19",
+  "scope": "known-repository planned delivery plus separate failed live repair component controls; not a benchmark",
+  "source": {
+    "repository": "nurupo/ci-release-publisher",
+    "commit": "005ec2d350166085057ca9ed2a423cb0915847bd",
+    "license": "MIT"
+  },
+  "savedPlanningRunId": "9e4af04d-7edd-49eb-9cfd-f4fae74dc82d",
+  "executionRunId": "da892ba2-8c62-4c3c-8251-0b0b175a3d2c",
+  "deliveryRunId": "eaa4f57b-6273-4cac-9c53-b4748b883966",
+  "implementationHash": "950a66bbdda5dc3f212c7594f6633669b21ade01a54cced42ba2a67570ba91cd",
+  "states": {
+    "execution": "COMPLETE",
+    "delivery": "COMPLETE"
+  },
+  "canonicalRepairRequests": 0,
+  "canonicalRepairRounds": 0,
+  "originalTestsPerEnvironment": 8,
+  "environments": [
+    "baseline urllib3 1.26.18",
+    "candidate urllib3 1.26.18",
+    "candidate urllib3 2.2.3"
+  ],
+  "remoteDelivery": {
+    "url": "https://github.com/rohanshinde24/reposhift-ci-release-demo/pull/1",
+    "deliveryRunId": "eaa4f57b-6273-4cac-9c53-b4748b883966",
+    "executionRunId": "da892ba2-8c62-4c3c-8251-0b0b175a3d2c",
+    "repository": "rohanshinde24/reposhift-ci-release-demo",
+    "forkParent": "nurupo/ci-release-publisher",
+    "public": true,
+    "draft": true,
+    "state": "open",
+    "baseCommit": "005ec2d350166085057ca9ed2a423cb0915847bd",
+    "baseTree": "26abb3570a62df409b56e9a9e3c854d2a5252c64",
+    "headCommit": "ea9c1d7e0ccaa913c0cdeb15cbc386c55ced27e2",
+    "targetTree": "5acc551b129d27bbabcbc7cf2f3c45d4ed89f527",
+    "headParents": [
+      "005ec2d350166085057ca9ed2a423cb0915847bd"
+    ],
+    "fullTreeFileCounts": {
+      "original": 36,
+      "candidate": 36
+    },
+    "fullTreePathsModesAndBlobHashesMatched": true,
+    "bodyEvidenceMatched": true,
+    "changedFiles": [
+      "ci_release_publisher/config.py",
+      "setup.py"
+    ],
+    "repairRequests": 0,
+    "repairRounds": 0,
+    "verificationReadback": "Independent GitHub REST reads; no CI status polling"
+  },
+  "controlledLiveRepair": {
+    "requests": 4,
+    "completedResponses": 3,
+    "knownReportedTokens": 1535,
+    "unknownUsageRequests": 1,
+    "fullyVerifiedRepairs": 0,
+    "outcomes": [
+      {
+        "directory": "repair-control-1",
+        "status": "failed",
+        "error": {
+          "type": "AssertionError",
+          "message": "{'message': \"type object 'Retry' has no attribute 'DEFAULT_HTTP_METHODS'\", 'type': 'AttributeError'}"
+        }
+      },
+      {
+        "directory": "repair-control-2",
+        "status": "failed",
+        "error": {
+          "type": "AssertionError",
+          "message": "{'message': \"type object 'Retry' has no attribute 'DEFAULT_METHODS'\", 'type': 'AttributeError'}"
+        }
+      },
+      {
+        "directory": "grounded-repair-control-1",
+        "status": "failed",
+        "error": {
+          "type": "ReadTimeout",
+          "message": "timed out"
+        }
+      },
+      {
+        "directory": "grounded-repair-control-2",
+        "status": "failed",
+        "error": {
+          "type": "AssertionError",
+          "message": "{'message': \"Retry.__init__() got an unexpected keyword argument 'method_whitelist'\", 'type': 'TypeError'}"
+        }
+      }
+    ]
+  },
+  "priorEngineeringExecutions": [
+    {
+      "runId": "29f92d37-ab03-4d93-af1a-3e54da6f0b12",
+      "state": "COMPLETE",
+      "implementationHash": "937fad2338240fb9eab1f9cfbd5dffffd7c3ac39ea68750b9160a039a9813621",
+      "selectedForPublication": false
+    },
+    {
+      "runId": "b3ec8a0a-1b60-42e2-af75-94d91f0fd8e7",
+      "state": "COMPLETE",
+      "implementationHash": "1d570b1ed8395d51bf0a734fa256e3997299b802e09a9f27513bb11fed329209",
+      "selectedForPublication": false
+    },
+    {
+      "runId": "eb79add7-fae1-43cd-ac87-99c3f21a5eb8",
+      "state": "COMPLETE",
+      "implementationHash": "a5ae76c7d48bbed03610c63a15d96e2842a3b0604b8a76bb5cd958e1e1fe35b7",
+      "selectedForPublication": false
+    },
+    {
+      "runId": "c5e74967-c89a-4366-9049-7496bd49a578",
+      "state": "COMPLETE",
+      "implementationHash": "0f7e5c78d679d02132ed7d8829f57d76614eaa7762d47baf3c276fb18c5000f6",
+      "selectedForPublication": false
+    }
+  ],
+  "outsideInterventions": [
+    "Reused and runtime-revalidated an existing model-generated plan for a known development repository.",
+    "Copied a canonical candidate and restored its original owned source for the disclosed repair component control.",
+    "Product engineering added observed API diagnostics and streaming after retained failures; this was not runtime self-repair.",
+    "Strict exact-tree review and explicit user approval of the public fork preceded publication."
+  ],
+  "qualifications": [
+    "No successful live canonical self-repair is established.",
+    "No new paid inference or planning request; local timeout usage remains unknown.",
+    "Implementation changed between development requests; no independence or benchmark success/latency claim.",
+    "Older execution evidence had incorrect static preparation wording; the selected final execution records actual preparation and recovery provenance.",
+    "One regression run was interrupted after 217 passes for a review fix; the final complete suite passed separately."
+  ],
+  "checks": {
+    "python": {
+      "passed": 792,
+      "warnings": 1
+    },
+    "nodeUnit": 66,
+    "nodeIntegration": 21,
+    "fixtureControls": 20,
+    "buildLintFormat": "passed"
+  }
+}

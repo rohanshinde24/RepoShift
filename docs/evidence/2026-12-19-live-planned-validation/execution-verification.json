@@ -1,0 +1,14 @@
+{
+  "passed": false,
+  "pending": [
+    "manual-exact-tree-review"
+  ],
+  "attemptFence": 1,
+  "fullTreePassed": true,
+  "candidateTreeHash": "64c50f2f8296f9d39764a4569ba9079894d7bdda7978fa39777c282adcd55670",
+  "originalTestsPassed": true,
+  "wheelIntegrityPassed": true,
+  "publicationAuthorized": false,
+  "negativeControlsPassed": true,
+  "installedPolicyComparisonPassed": true
+}

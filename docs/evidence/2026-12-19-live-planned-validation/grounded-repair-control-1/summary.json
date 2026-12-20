@@ -1,0 +1,26 @@
+{
+  "scope": "controlled-live-repair-component-not-canonical-self-repair",
+  "canonicalRunId": "eb79add7-fae1-43cd-ac87-99c3f21a5eb8",
+  "image": "sha256:c8f55fd4a7a609540460a0091d62060937cbaddef9207dc03b9d09037c2704d1",
+  "model": "qwen2.5-coder:7b",
+  "injection": "Restore frozen original owned sources in a disposable canonical candidate; retain canonical dependency edit.",
+  "sourceHashes": {
+    "ci_release_publisher/config.py": "14921127e6ccef8bbcb1165086daceec1dd8d5242edb83d7ad553171d3518f0b"
+  },
+  "hypothesis": "Runtime-observed API facts prevent the nonexistent constant errors retained in the two previous local requests.",
+  "priorFailures": [
+    "repair-control-1/summary.json",
+    "repair-control-2/summary.json"
+  ],
+  "status": "failed",
+  "calls": [
+    {
+      "status": "reserved",
+      "usage": null
+    }
+  ],
+  "error": {
+    "type": "ReadTimeout",
+    "message": "timed out"
+  }
+}

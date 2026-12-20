@@ -407,6 +407,10 @@ def run_with_doubles(saved_runtime_plan, monkeypatch, tmp_path, *, failures=0, r
             "environment": {
                 "python": execution.PYTHON,
                 "urllib3": "1.26.18" if label == "baseline" else "2.2.3",
+                "retryApi": {
+                    "constructorParameters": ["allowed_methods"],
+                    "classAttributes": ["DEFAULT_ALLOWED_METHODS"],
+                },
             },
             "tests": tests,
             "behavior": {"policies": ["GET"]},
@@ -440,6 +444,9 @@ def test_runtime_repairs_then_repeats_both_candidate_checks(saved_runtime_plan, 
 
     def repair(files, failure, *, record_usage, **kwargs):
         assert failure["stage"] == "candidate"
+        assert failure["compatibilityMatrix"]["target"]["retryApi"]["constructorParameters"] == [
+            "allowed_methods"
+        ]
         record_usage({"input": 20, "output": 30})
         return {"edits": [{"path": "client.py", "content": files["client.py"] + "\n# repaired\n"}]}
 
@@ -474,9 +481,16 @@ def test_runtime_noop_repair_fails_without_changing_protected_files(
     assert not result["checkpoint"]["plannedRecovery"]["repairs"]
 
 
-def test_reclaimed_execution_rebuilds_and_reverifies(saved_runtime_plan, monkeypatch, tmp_path):
+@pytest.mark.parametrize("prepared", [False, True])
+def test_reclaimed_execution_rebuilds_and_reverifies(saved_runtime_plan, monkeypatch, tmp_path, prepared):
     store, child, calls, workflow = run_with_doubles(saved_runtime_plan, monkeypatch, tmp_path)
     claimed = store.claim("lost-worker", child["id"])
+    claimed["checkpoint"]["plannedRecovery"] = {
+        "repairs": [],
+        "requests": 0,
+        "image": "sha256:" + "a" * 64,
+        "wheelPreparationUsed": prepared,
+    }
     store.save(claimed, "BUILD")
     store.one(
         "UPDATE runs SET lease_until=now()-interval '1 second' WHERE id=%s RETURNING id", (child["id"],)
@@ -484,6 +498,9 @@ def test_reclaimed_execution_rebuilds_and_reverifies(saved_runtime_plan, monkeyp
     result = workflow.execute(store, store.claim("replacement", child["id"]))
     assert result["state"] == "COMPLETE", result["error"]
     assert result["fence"] == 2 and ("baseline", "baseline") in calls
+    artifacts = {item["name"]: item["value"] for item in store.artifacts(child["id"])}
+    assert artifacts["execution-environment-provenance"]["wheelPreparationUsed"] is prepared
+    assert artifacts["execution-environment-provenance"]["wheelPreparationUsedThisAttempt"] is False
 
 
 def test_planned_delivery_requires_review_and_recovers_lost_response(
@@ -527,6 +544,14 @@ def test_planned_delivery_requires_review_and_recovers_lost_response(
     assert second["state"] == "COMPLETE", second["error"]
     assert second["checkpoint"]["pr"].endswith("/pull/1")
     assert len(publications) == 2
+    assert publications[0]["evidence"]["environmentPreparation"]["wheelPreparationUsed"] is False
+    evidence = publications[0]["evidence"]
+    assert evidence["manualReview"]["passed"] is True
+    assert evidence["manualReview"]["candidateTreeHash"] == candidate
+    assert evidence["manualReview"]["publicationAuthorized"] is False
+    assert evidence["verification"]["pending"] == ["manual-exact-tree-review"]
+    assert evidence["verification"]["passed"] is False
+    assert "explicit" in evidence["deliveryAuthorization"]
 
 
 def test_recovery_pins_saved_image_before_running_any_container(saved_runtime_plan, monkeypatch, tmp_path):
@@ -641,3 +666,43 @@ def test_cli_submits_repair_options_and_separate_reviewed_delivery(
     publication = store.get(json.loads(capsys.readouterr().out)["id"])
     assert publication["input"]["mode"] == "planned-delivery"
     assert publication["state"] == "QUEUED"
+
+
+def test_repair_requires_installed_api_observations():
+    with pytest.raises(ValueError, match="observed library API"):
+        execution.repair_diagnostic({"error": "failure"}, {"baseline": {}, "target": {}})
+
+
+def test_invalid_api_facts_do_not_consume_repair_request(saved_runtime_plan, monkeypatch, tmp_path):
+    store, child, calls, workflow = run_with_doubles(
+        saved_runtime_plan,
+        monkeypatch,
+        tmp_path,
+        failures=1,
+        repair_limit=1,
+    )
+    sandbox = execution.sandbox
+
+    def missing_facts(*args, **kwargs):
+        result = sandbox(*args, **kwargs)
+        if args[3] == "environment":
+            result["environment"].pop("retryApi")
+        return result
+
+    monkeypatch.setattr(execution, "sandbox", missing_facts)
+    result = workflow.execute(store, store.claim("worker", child["id"]))
+    assert result["state"] == "FAILED" and "observed library API" in result["error"]
+    assert result["checkpoint"]["plannedRecovery"]["requests"] == 0
+    assert not result["checkpoint"]["plannedRecovery"].get("calls")
+
+
+def test_repair_stream_requires_completion_and_preserves_final_usage():
+    body = b'{"message":{"content":"part1"},"done":false}\n'
+    with pytest.raises(ValueError, match="complete"):
+        execution.decode_repair_response(body)
+    final = b'{"message":{"content":"part2"},"done":true,"prompt_eval_count":3,"eval_count":2}\n'
+    result = execution.decode_repair_response(body + final)
+    assert result["message"]["content"] == "part1part2"
+    assert result["prompt_eval_count"] == 3 and result["eval_count"] == 2
+    with pytest.raises(ValueError, match="exactly once"):
+        execution.decode_repair_response(final + final)

@@ -42,6 +42,10 @@ disables retries, and requires binary wheels. URLs, extras and markers in direct
 input declarations are unsupported; transitive direct URLs are rejected. No source
 distribution builds or dependency imports occur during acquisition.
 
+The `execution-environment-provenance` receipt records whether wheel preparation
+was used anywhere in the run and whether it was used in the current attempt.
+Recovery preserves that history even when it reuses an already prepared image.
+
 Wheel names, versions and SHA-256 hashes are frozen before a separate
 network-disabled, hash-enforced image build. Both environments use Python 3.11.18
 and Requests 2.31.0, with urllib3 1.26.18 and 2.2.3 respectively. Verification tools
@@ -102,8 +106,10 @@ Class constructors, factories requiring arguments, module-level policy objects,
 namespace packages, custom test adapters, arbitrary build environments, private
 indexes and network-dependent tests are unsupported. Failure does not authorize
 an assistant to supply a repository-specific workaround. Observed Retry behavior
-is not universal application or dependency compatibility. Broader agent-directed repair remains open. The narrow local repair and reviewed
-draft publication paths below are implemented, with live validation still pending.
+is not universal application or dependency compatibility. Broader agent-directed
+repair remains open. The narrow local repair path is implemented, but successful
+live repair remains unproven. Reviewed draft publication has been verified on the
+known repository described below.
 
 
 ## Optional bounded repair
@@ -114,11 +120,13 @@ python -m reposhift.cli execute-plan PLANNING_RUN_ID --repair-limit 2
 
 Ollama must be running locally with `REPOSHIFT_OLLAMA_MODEL` installed (default
 `qwen2.5:7b`). The model name is frozen at submission; the local server controls
-which weights that name resolves to. Live model repair effectiveness and model
-weight reproducibility have not been established for this path.
+which weights that name resolves to. Successful live model repair and model weight reproducibility have not been
+established for this path. The retained [live repair control](../evidence/2026-12-19-live-planned-validation/README.md)
+contains every development request, including failures and unknown timeout usage.
 
 Only a failed candidate sandbox or installed Retry policy comparison can request
-repair. A failed original baseline, environment, wheel-integrity or negative-control
+repair. Repair diagnostics include constructor parameter names and default-attribute
+names observed inside both installed environments, before any application code runs. A failed original baseline, environment, wheel-integrity or negative-control
 check stops execution. A repair may replace existing owned Python sources only;
 dependencies, tests, assets and modes stay protected. Each accepted repair reruns
 both candidate environments. Repeated candidate hashes stop the loop. All original
@@ -128,7 +136,9 @@ verification and negative-control gates still apply.
 its reported input/output token counts. A missing response leaves usage unknown.
 These separate repair records must be included when interpreting the legacy
 coordinator's model counters, which do not include planned repair requests.
-Requests have bounded input/output bytes, generation length and time. Local calls
+Requests have bounded input/output bytes and generation length. Streaming checks
+a 60-second monotonic deadline between chunks; a blocking read can add up to its
+30-second timeout. A completed final event and valid usage counts are required. Local calls
 incur no Azure API charges.
 
 ## Reviewed draft publication
@@ -152,7 +162,15 @@ reconciled against the existing branch and PR on reclamation, with at most three
 claims. A moved base, changed head or closed/non-draft PR is rejected.
 
 The implementation is covered by PostgreSQL workflow tests and GitHub/model
-protocol doubles. This path has not yet demonstrated live model repair or live
-planned-execution PR publication. Previously demonstrated profile deliveries are
-separate evidence. Runs from an older implementation require fresh planning and
-execution; implementation binding cannot be waived to reuse their review.
+protocol doubles. Live canonical draft delivery is verified on a reused known
+repository plan: [reviewed PR](https://github.com/rohanshinde24/reposhift-ci-release-demo/pull/1),
+[readback evidence](../evidence/2026-12-19-live-planned-validation/delivery-readback.json).
+That migration used zero repair calls. All four separate local repair development
+requests failed full verification, so successful live repair remains unproven.
+
+An older saved plan may be revalidated with `prepare-plan`. Execution and review
+must bind the current implementation; an older execution cannot waive that
+binding to publish under changed code. The PR evidence preserves the historical
+automated result and includes its separate approved exact-tree review receipt and
+actual environment preparation provenance. Explicit delivery submission provides
+publication authority separately from review.

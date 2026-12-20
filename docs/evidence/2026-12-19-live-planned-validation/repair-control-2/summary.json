@@ -1,0 +1,48 @@
+{
+  "scope": "controlled-live-repair-component-not-canonical-self-repair",
+  "canonicalRunId": "29f92d37-ab03-4d93-af1a-3e54da6f0b12",
+  "image": "sha256:fc2e14c55f128cdb19fe9547b8435f500fd88f9981fa5da242c6639e0ba06347",
+  "model": "qwen2.5-coder:7b",
+  "injection": "Second and final repair call, starting with the previous actual model proposal in the disposable candidate.",
+  "priorAttempt": {
+    "scope": "controlled-live-repair-component-not-canonical-self-repair",
+    "canonicalRunId": "29f92d37-ab03-4d93-af1a-3e54da6f0b12",
+    "image": "sha256:fc2e14c55f128cdb19fe9547b8435f500fd88f9981fa5da242c6639e0ba06347",
+    "model": "qwen2.5-coder:7b",
+    "injection": "Restore frozen original owned sources in a disposable canonical candidate; retain canonical dependency edit.",
+    "sourceHashes": {
+      "ci_release_publisher/config.py": "14921127e6ccef8bbcb1165086daceec1dd8d5242edb83d7ad553171d3518f0b"
+    },
+    "status": "failed",
+    "calls": [
+      {
+        "status": "response-received",
+        "usage": {
+          "input": 267,
+          "output": 154
+        }
+      }
+    ],
+    "error": {
+      "type": "AssertionError",
+      "message": "{'message': \"type object 'Retry' has no attribute 'DEFAULT_HTTP_METHODS'\", 'type': 'AttributeError'}"
+    }
+  },
+  "sourceHashes": {
+    "ci_release_publisher/config.py": "32b69e970c21a85fc15a43b9af618e82006da0650a7a89b86c9b141b1b3ee02c"
+  },
+  "status": "failed",
+  "calls": [
+    {
+      "status": "response-received",
+      "usage": {
+        "input": 263,
+        "output": 153
+      }
+    }
+  ],
+  "error": {
+    "type": "AssertionError",
+    "message": "{'message': \"type object 'Retry' has no attribute 'DEFAULT_METHODS'\", 'type': 'AttributeError'}"
+  }
+}

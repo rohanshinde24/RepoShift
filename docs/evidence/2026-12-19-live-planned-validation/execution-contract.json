@@ -1,0 +1,42 @@
+{
+  "kind": "retry-factory-pytest-v1",
+  "planHash": "10e1b95bf7ca944d836d04557124bc4a451bdbd1a518d97e8c77fe78877d9ef2",
+  "factories": [
+    {
+      "path": "ci_release_publisher/config.py",
+      "module": "ci_release_publisher.config",
+      "function": "retries"
+    }
+  ],
+  "testFiles": [
+    "tests/test_latest_release.py",
+    "tests/test_numbered_release.py",
+    "tests/test_tag_release.py",
+    "tests/test_temporary_store_release.py"
+  ],
+  "sourcePaths": [
+    "ci_release_publisher/config.py"
+  ],
+  "testCommand": [
+    "-m",
+    "pytest",
+    "-q",
+    "--junitxml=/tmp/results.xml"
+  ],
+  "requirements": {
+    "target": [
+      "PyGithub>=1.42",
+      "requests>=2.20.0",
+      "urllib3<3,>=1.26.7"
+    ],
+    "baseline": [
+      "PyGithub>=1.42",
+      "requests>=2.20.0"
+    ]
+  },
+  "schemaVersion": 1,
+  "sourceSnapshot": "27e1a69a02b4f9e8476c1e0ff4ac8b386ac5e7d2d15eaf9f634d268f91fdbf3c",
+  "environmentPolicy": "reviewed-immutable-offline-image; validate complete installed closure",
+  "testDependencyPolicy": "No undeclared dependencies are guessed; baseline must pass unchanged",
+  "publicationAuthorized": false
+}
