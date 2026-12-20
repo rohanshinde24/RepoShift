@@ -337,3 +337,55 @@ def authentication_headers(policy):
     if not isinstance(key, str) or not key:
         raise ValueError("Azure resource credentials unavailable")
     return {"api-key": key}
+
+
+def dispatch_tool(store, run, task, body, guard, function_name, artifact_prefix):
+    """Dispatch one forced tool call through the canonical paid ledger."""
+    from .provider import ProviderFailure, azure_patch_arguments, inference_timeout
+
+    if os.getenv("REPOSHIFT_ALLOW_PAID") != "1":
+        raise RuntimeError("Paid inference is disabled")
+    guard()
+    policy = run["checkpoint"]["modelConfig"]["azurePolicy"]
+    verify_live_policy(policy)
+    bound = request_reservation(policy, body)
+    reservation = store.reserve_model(run, task, bound["tokenBound"], paid_request=body)
+    artifact_id = task["id"] + "-" + str(reservation)
+    store.artifact(
+        run,
+        artifact_prefix + "-request-" + artifact_id,
+        {"body": body, "reservation": str(reservation), **bound},
+    )
+    guard()
+    try:
+        response = httpx.post(
+            policy["endpoint"].rstrip("/") + "/openai/v1/chat/completions",
+            headers=authentication_headers(policy),
+            json=body,
+            timeout=inference_timeout(store, run, task, reservation, 60),
+        )
+    except httpx.RequestError as exc:
+        raise ProviderFailure("transport_error", provider="azure", usageRecorded=False) from exc
+    if response.status_code != 200:
+        raise ProviderFailure(
+            "http_status", provider="azure", usageRecorded=False, status=response.status_code
+        )
+    data = response.json()
+    store.artifact(run, artifact_prefix + "-response-" + artifact_id, data)
+    usage = data.get("usage", {})
+    if data.get("model") != policy["model"] + "-" + policy["version"]:
+        raise ProviderFailure("usage_or_identity", provider="azure", usageRecorded=False)
+    counts = {
+        "input": usage.get("prompt_tokens"),
+        "output": usage.get("completion_tokens"),
+        "cached": (usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0),
+        "reasoning": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0),
+    }
+    if (
+        any(type(n) is not int or n < 0 for n in counts.values())
+        or counts["cached"] > counts["input"]
+        or counts["reasoning"] > counts["output"]
+    ):
+        raise ProviderFailure("usage_or_identity", provider="azure", usageRecorded=False)
+    store.complete_model(reservation, {**counts, "model": data["model"]})
+    return azure_patch_arguments(data, function_name=function_name)

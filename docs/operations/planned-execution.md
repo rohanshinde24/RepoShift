@@ -149,8 +149,7 @@ python -m reposhift.cli execute-plan PLANNING_RUN_ID \
 Ollama must be running with `REPOSHIFT_OLLAMA_MODEL` installed (default
 `qwen2.5:7b`). It may select exactly one offered action. It cannot submit source
 code, invented replacement identifiers, test changes or commands. The model name
-is frozen at submission; the local server controls its weights. Successful live
-model selection and weight reproducibility remain unproven. The historical
+is frozen at submission; the local server controls its weights. Local model selection and weight reproducibility have not been validated live. The historical
 [full-source repair controls](../evidence/2026-12-19-live-planned-validation/README.md)
 retain all four failed requests; those results do not measure the new typed path.
 
@@ -159,8 +158,21 @@ reported token counts. Missing response usage stays unknown. These separate mode
 records must be included when reading the legacy coordinator counters, which do
 not include planned repair inference. Streaming checks a 60-second monotonic
 deadline between chunks; a blocking read can add up to 30 seconds. Completion and
-valid final usage are required before accepting a model selection. There is no
-paid inference in this path.
+valid final usage are required before accepting a model selection. Ollama runs locally.
+
+Azure selection uses the same typed actions and is explicitly opt-in with
+`--repair-provider azure`. Submit the job before starting a worker. A trusted
+operator creates a bounded experiment under the existing grant using
+`reposhift.spending.typed_repair_identity(run["input"])`, creates a verified
+Azure budget in that experiment, and binds the budget to the execution run.
+Set `REPOSHIFT_AZURE_BUDGET_ID` and `REPOSHIFT_ALLOW_PAID=1` for that worker.
+The budget for a planning run does not authorize repair calls. Azure receives
+only offered action paths and semantic findings. The host retains the hashes
+and applies the selected action. Azure requests use the canonical
+[spending ledger](cumulative-inference.md), including reservations for unknown
+usage. The common repair round limit still applies. One controlled fixture run
+completed two Azure selections and passed every automated verification gate.
+See the [live validation receipt](../evidence/azure-typed-repair.json).
 
 To reproduce the disclosed real coordinator controls, run these serially with
 the required Docker images and PostgreSQL available:

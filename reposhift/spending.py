@@ -127,7 +127,36 @@ def lock_experiment(conn, experiment_id):
     return grant, experiment
 
 
+def typed_repair_identity(run_input):
+    return {
+        "mode": "typed-repair",
+        **{
+            key: run_input.get(key)
+            for key in (
+                "provider",
+                "repairProvider",
+                "planningRunId",
+                "executionSourceHash",
+                "executionImplementationHash",
+                "planHash",
+                "contractHash",
+                "repairLimit",
+            )
+        },
+    }
+
+
 def _check_planning_identity(run_input, experiment_identity):
+    typed_repair = run_input.get("mode") == "planned-execution" and run_input.get("repairProvider") == "azure"
+    if typed_repair or experiment_identity.get("mode") == "typed-repair":
+        if (
+            not typed_repair
+            or run_input.get("provider") != "azure"
+            or run_input.get("publish") is not False
+            or typed_repair_identity(run_input) != experiment_identity
+        ):
+            raise ValueError("Experiment does not authorize this exact typed repair")
+        return
     planning_run = run_input.get("mode") == "planning"
     planning_experiment = experiment_identity.get("mode") == "read-only-planning"
     if not planning_run and not planning_experiment:

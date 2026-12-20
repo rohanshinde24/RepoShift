@@ -362,7 +362,7 @@ class Store:
             raise ValueError("Invalid token reservation")
         with self.connect() as conn:
             parent = conn.execute(
-                f"SELECT id FROM runs WHERE {OWN_RUN} AND id=%s AND fence=%s AND lease_until>now() "
+                f"SELECT id,input FROM runs WHERE {OWN_RUN} AND id=%s AND fence=%s AND lease_until>now() "
                 "AND NOT cancel_requested AND state IN ('EXECUTE','REPAIR') "
                 "AND created_at > clock_timestamp()-interval '900 seconds' FOR UPDATE",
                 (run["id"], run["fence"]),
@@ -379,7 +379,7 @@ class Store:
             paid = None
             budget_id = None
             experiment_id = None
-            if run["input"]["provider"] == "azure":
+            if parent["input"]["provider"] == "azure":
                 from .azure_budget import CALL_LIMIT, LIMIT_USD_MICROS, request_reservation
 
                 budget_id = run["checkpoint"].get("modelConfig", {}).get("azureBudgetId")
@@ -417,7 +417,7 @@ class Store:
                     raise RuntimeError("Azure $1 or four-call ceiling would be exceeded")
             elif paid_request is not None:
                 raise ValueError("Paid requests require the Azure provider")
-            elif run["input"]["provider"] == "ollama":
+            elif parent["input"]["provider"] == "ollama":
                 experiment_id = run["checkpoint"].get("modelConfig", {}).get("inferenceExperimentId")
                 if not experiment_id:
                     raise RuntimeError("Local inference requires a bounded inference experiment")

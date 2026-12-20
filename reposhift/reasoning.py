@@ -5,7 +5,6 @@ import os
 import time
 from copy import deepcopy
 
-import httpx
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from .capabilities import inspect_capability, list_capabilities
@@ -607,13 +606,9 @@ def fit_request_context(body, token_room, *, message_byte_limit=None):
 
 def azure_reasoning_step(store, run, task, messages, guard):
     """Existing price policy/reservations; one raw HTTP request, zero automatic retries."""
-    from .azure_budget import authentication_headers, request_reservation, verify_live_policy
-    from .provider import ProviderFailure, azure_patch_arguments, inference_timeout
+    from .azure_budget import dispatch_tool
 
-    if os.getenv("REPOSHIFT_ALLOW_PAID") != "1":
-        raise RuntimeError("Paid inference is disabled")
     policy = run["checkpoint"]["modelConfig"]["azurePolicy"]
-    verify_live_policy(policy)
     decision_only = task.get("payload", {}).get("decisionOnly", False)
     if type(decision_only) is not bool:
         raise ValueError("Invalid host-owned planning phase")
@@ -643,45 +638,7 @@ def azure_reasoning_step(store, run, task, messages, guard):
     with store.connect() as connection:
         accounting = store.accounting(connection, run["id"])
     body = fit_request_context(body, 100000 - accounting["spent"] - accounting["pending"])
-    bound = request_reservation(policy, body)
-    reservation = store.reserve_model(run, task, bound["tokenBound"], paid_request=body)
-    artifact_id = task["id"] + "-" + str(reservation)
-    store.artifact(
-        run, "reasoning-request-" + artifact_id, {"body": body, "reservation": str(reservation), **bound}
-    )
-    guard()
-    try:
-        response = httpx.post(
-            policy["endpoint"].rstrip("/") + "/openai/v1/chat/completions",
-            headers=authentication_headers(policy),
-            json=body,
-            timeout=inference_timeout(store, run, task, reservation, 60),
-        )
-    except httpx.RequestError as exc:
-        raise ProviderFailure("transport_error", provider="azure", usageRecorded=False) from exc
-    if response.status_code != 200:
-        raise ProviderFailure(
-            "http_status", provider="azure", usageRecorded=False, status=response.status_code
-        )
-    data = response.json()
-    store.artifact(run, "reasoning-response-" + artifact_id, data)
-    usage = data.get("usage", {})
-    if data.get("model") != policy["model"] + "-" + policy["version"]:
-        raise ProviderFailure("usage_or_identity", provider="azure", usageRecorded=False)
-    counts = {
-        "input": usage.get("prompt_tokens"),
-        "output": usage.get("completion_tokens"),
-        "cached": (usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0),
-        "reasoning": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0),
-    }
-    if (
-        any(type(n) is not int or n < 0 for n in counts.values())
-        or counts["cached"] > counts["input"]
-        or counts["reasoning"] > counts["output"]
-    ):
-        raise ProviderFailure("usage_or_identity", provider="azure", usageRecorded=False)
-    store.complete_model(reservation, {**counts, "model": data["model"]})
-    arguments = azure_patch_arguments(data, function_name="reasoning_step")
+    arguments = dispatch_tool(store, run, task, body, guard, "reasoning_step", "reasoning")
     if decision_only and isinstance(arguments, dict) and set(arguments) == {"proposal"}:
         return {"actions": [], "proposal": arguments["proposal"]}
     return arguments

@@ -93,8 +93,8 @@ def submit_execution(
 ):
     if type(repair_limit) is not int or not 0 <= repair_limit <= 2:
         raise ValueError("Repair limit must be between zero and two")
-    if repair_provider not in {"deterministic", "ollama"}:
-        raise ValueError("Choose deterministic or ollama typed repair selection")
+    if repair_provider not in {"deterministic", "ollama", "azure"}:
+        raise ValueError("Choose deterministic, ollama or azure typed repair selection")
     report = prepare_saved_plan(store, planning_id, implementation_hash)
     parent = store.get(planning_id)
     session = RepositorySession(parent["input"]["path"])
@@ -103,7 +103,7 @@ def submit_execution(
     return store.submit(
         {
             "mode": "planned-execution",
-            "provider": "deterministic",
+            "provider": "azure" if repair_provider == "azure" else "deterministic",
             "publish": False,
             "planningRunId": str(planning_id),
             "planHash": report["binding"]["planHash"],
@@ -306,8 +306,10 @@ def record_execution_review(store, run_id, candidate_hash, reviewer):
 
 
 def execute_saved_plan(store, run, guard, transition, implementation_hash, base_dir):
+    repair_provider = run["input"].get("repairProvider", "deterministic")
+    expected_provider = "azure" if repair_provider == "azure" else "deterministic"
     if (
-        run["input"].get("provider") != "deterministic"
+        run["input"].get("provider") != expected_provider
         or run["input"].get("publish") is not False
         or run["input"].get("executionImplementationHash") != implementation_hash
     ):
@@ -514,6 +516,10 @@ def execute_saved_plan(store, run, guard, transition, implementation_hash, base_
         if provider == "deterministic":
             transition("REPAIR", {"round": recovery["rounds"], "provider": provider})
             proposal = {"actions": [analysis["availableActions"][0]]}
+        elif provider == "azure":
+            from .planned_repairs import select_azure_action
+
+            proposal = select_azure_action(store, run, failure, guard, transition)
         elif provider == "ollama":
             recovery["requests"] += 1
             call = {

@@ -1,0 +1,64 @@
+{
+  "runId": "32feabca-57b7-486a-a831-50f1d8bc4451",
+  "state": "COMPLETE",
+  "error": null,
+  "implementationHash": "2090a29e49a0482a18a19bce52ad03769333943fb7dff3cb97607cf9d9450944",
+  "model": "gpt-4.1-mini",
+  "modelVersion": "2025-04-14",
+  "spend": {
+    "calls": 2,
+    "committed_microusd": 185,
+    "unknown_microusd": 0
+  },
+  "rounds": 2,
+  "usage": [
+    {
+      "input": 250,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "cached": 0,
+      "output": 6,
+      "reasoning": 0
+    },
+    {
+      "input": 163,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "cached": 0,
+      "output": 6,
+      "reasoning": 0
+    }
+  ],
+  "verification": {
+    "passed": false,
+    "pending": [
+      "manual-exact-tree-review"
+    ],
+    "attemptFence": 1,
+    "fullTreePassed": true,
+    "candidateTreeHash": "4b17c019c9c5ec9dd0d20515c5f7722638775b94f5b788b8063b5702198b6bb0",
+    "originalTestsPassed": true,
+    "wheelIntegrityPassed": true,
+    "publicationAuthorized": false,
+    "negativeControlsPassed": true,
+    "installedPolicyComparisonPassed": true
+  },
+  "scope": "Live Azure typed action selection on the controlled two-file Retry fixture",
+  "planning": "Engineered fixture plan",
+  "fault": "Original owned files restored in initial candidate preview",
+  "manualReview": "Pending",
+  "published": false,
+  "implementationQualification": "Live run used the exact run-bound budget; final experiment identity additionally binds provider and parent planning run and was tested offline.",
+  "selections": [
+    {
+      "task": "azure-repair-1",
+      "arguments": {
+        "actionId": "1"
+      }
+    },
+    {
+      "task": "azure-repair-2",
+      "arguments": {
+        "actionId": "0"
+      }
+    }
+  ]
+}

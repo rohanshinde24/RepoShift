@@ -766,3 +766,75 @@ def test_two_file_typed_progress_and_budget(isolated_store, tmp_path, monkeypatc
     else:
         assert "budget exhausted" in result["error"]
         assert "execution-verification" not in artifacts
+
+
+@pytest.mark.parametrize("action_id", ["0", "invented"])
+def test_azure_repair_uses_bound_budget_and_only_applies_offered_action(
+    saved_runtime_plan, monkeypatch, tmp_path, action_id
+):
+    import httpx
+    from test_azure_budget import policy as azure_policy
+
+    from reposhift import azure_budget
+    from reposhift.spending import create_experiment, create_grant, typed_repair_identity
+
+    store, child, _, workflow = run_with_doubles(
+        saved_runtime_plan,
+        monkeypatch,
+        tmp_path,
+        repair_provider="azure",
+        repair_limit=1,
+        legacy_preview=True,
+    )
+    grant = create_grant(store, "offline-repair-grant", "1" * 64)
+    experiment = create_experiment(
+        store,
+        grant["id"],
+        "offline-repair-case",
+        "Verify typed repair spend and selection",
+        typed_repair_identity(child["input"]),
+    )
+    budget = store.create_azure_budget("offline-repair-budget", azure_policy(), experiment["id"])
+    for key, value in (("planningRunId", "different-plan"), ("repairProvider", "deterministic")):
+        different = store.submit({**child["input"], key: value}, "denied-repair-" + key)
+        with pytest.raises(ValueError, match="exact typed repair"):
+            store.bind_azure_budget(budget["id"], different["id"])
+    store.bind_azure_budget(budget["id"], child["id"])
+    monkeypatch.setenv("REPOSHIFT_ALLOW_PAID", "1")
+    monkeypatch.setenv("REPOSHIFT_AZURE_BUDGET_ID", str(budget["id"]))
+    monkeypatch.setattr(azure_budget, "verify_live_policy", lambda policy: None)
+    monkeypatch.setattr(azure_budget, "authentication_headers", lambda policy: {})
+
+    def post(url, **kwargs):
+        assert store.azure_spending(budget["id"])["unknown_microusd"] > 0
+        assert "from urllib3" not in json.dumps(kwargs["json"])
+        return httpx.Response(
+            200,
+            json={
+                "model": "gpt-4.1-mini-2025-04-14",
+                "usage": {"prompt_tokens": 100, "completion_tokens": 10},
+                "choices": [
+                    {
+                        "finish_reason": "tool_calls",
+                        "message": {
+                            "tool_calls": [
+                                {
+                                    "type": "function",
+                                    "function": {
+                                        "name": "select_repair",
+                                        "arguments": json.dumps({"actionId": action_id}),
+                                    },
+                                }
+                            ]
+                        },
+                    }
+                ],
+            },
+        )
+
+    monkeypatch.setattr(azure_budget.httpx, "post", post)
+    result = workflow.execute(store, store.claim("repair-worker", child["id"]))
+    assert result["state"] == ("COMPLETE" if action_id == "0" else "FAILED"), result["error"]
+    assert result["checkpoint"]["requests"] == 1
+    assert store.azure_spending(budget["id"])["unknown_microusd"] == 0
+    assert bool(result["checkpoint"]["plannedRecovery"]["repairs"]) == (action_id == "0")

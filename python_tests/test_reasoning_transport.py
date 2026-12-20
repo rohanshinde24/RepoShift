@@ -75,7 +75,7 @@ def test_reasoning_uses_canonical_reservation_and_conservative_failures(
             payload.pop("usage")
         return httpx.Response(200, json=payload)
 
-    monkeypatch.setattr(reasoning.httpx, "post", post)
+    monkeypatch.setattr(azure_budget.httpx, "post", post)
     if outcome == "valid":
         assert reasoning.azure_reasoning_step(store, run, task, messages, lambda: None) == result
     else:

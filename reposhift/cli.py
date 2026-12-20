@@ -48,13 +48,13 @@ def main():
         type=int,
         choices=range(3),
         default=0,
-        help="Allow up to two typed repair rounds; no paid inference",
+        help="Allow up to two typed repair rounds",
     )
     execution.add_argument(
         "--repair-provider",
-        choices=["deterministic", "ollama"],
+        choices=["deterministic", "ollama", "azure"],
         default="deterministic",
-        help="Select typed actions automatically or with local Ollama",
+        help="Select typed actions automatically, with Ollama, or with authorized Azure",
     )
     delivery = actions.add_parser("publish-execution", help="Queue reviewed exact-tree draft delivery")
     delivery.add_argument("id")
