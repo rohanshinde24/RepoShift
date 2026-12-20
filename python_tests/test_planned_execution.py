@@ -299,29 +299,6 @@ def test_canonical_child_rejects_drift_and_ungranted_authority_before_execution(
     assert not any(item["name"] == "execution-verification" for item in store.artifacts(child["id"]))
 
 
-@pytest.mark.parametrize(
-    "edit",
-    [
-        {"path": "tests/test_app.py", "content": "pass"},
-        {"path": "../app.py", "content": "pass"},
-        {"path": "app.py", "content": "def broken("},
-        {"path": "app.py", "content": "x" * 96001},
-    ],
-)
-def test_repair_cannot_edit_protected_paths_or_accept_invalid_sources(edit):
-    with pytest.raises((ValueError, SyntaxError)):
-        execution.accept_repair({"app.py": (b"x=1\n", 0o755)}, {"edits": [edit]}, ["app.py"])
-
-
-def test_repair_preserves_modes_and_protected_binary_assets():
-    original = {"app.py": (b"x=1\n", 0o755), "asset.bin": (b"\x00\xff", 0o644)}
-    result = execution.accept_repair(
-        original, {"edits": [{"path": "app.py", "content": "x=2\n"}]}, ["app.py"]
-    )
-    assert result == {"app.py": (b"x=2\n", 0o755), "asset.bin": original["asset.bin"]}
-    assert original["app.py"][0] == b"x=1\n"
-
-
 def test_git_tree_is_binary_safe_and_binds_mode_and_protected_payload():
     from reposhift.planned_delivery import git_tree
 
@@ -338,7 +315,8 @@ def saved_runtime_plan(isolated_store, tmp_path):
     from reposhift.reasoning import ReasoningSession, ToolAction, ToolArguments
 
     (tmp_path / "client.py").write_text(
-        "from urllib3.util import Retry\ndef policy():\n    return Retry(method_whitelist={'GET'})\n"
+        "from urllib3.util import Retry\ndef policy():\n"
+        "    return Retry(method_whitelist=list(Retry.DEFAULT_METHOD_WHITELIST)+['POST'])\n"
     )
     (tmp_path / "requirements.txt").write_text("requests>=2.20\n")
     (tmp_path / "test_client.py").write_text("def test_original():\n    assert True\n")
@@ -386,7 +364,16 @@ def saved_runtime_plan(isolated_store, tmp_path):
     return store, parent, tmp_path
 
 
-def run_with_doubles(saved_runtime_plan, monkeypatch, tmp_path, *, failures=0, repair_limit=0):
+def run_with_doubles(
+    saved_runtime_plan,
+    monkeypatch,
+    tmp_path,
+    *,
+    failures=0,
+    repair_limit=0,
+    repair_provider="deterministic",
+    legacy_preview=False,
+):
     from reposhift import workflow
 
     store, parent, repo = saved_runtime_plan
@@ -396,6 +383,7 @@ def run_with_doubles(saved_runtime_plan, monkeypatch, tmp_path, *, failures=0, r
     monkeypatch.setattr(execution.core, "ROOT", output)
     monkeypatch.setattr(workflow, "implementation_identity", lambda: "code")
     monkeypatch.setattr(execution.core, "resolve_image", lambda image: "sha256:" + "a" * 64)
+    monkeypatch.setattr(execution.core, "resolve_immutable_image", lambda image: "sha256:" + "a" * 64)
     monkeypatch.setattr(execution, "compare_wheels", lambda *args: None)
     calls = []
     tests = {"counts": {"tests": 1}, "identities": [["test_client", "test_original"]]}
@@ -429,7 +417,22 @@ def run_with_doubles(saved_runtime_plan, monkeypatch, tmp_path, *, failures=0, r
         return receipt
 
     monkeypatch.setattr(execution, "sandbox", sandbox)
-    child = execution.submit_execution(store, parent["id"], "code", repair_limit=repair_limit)
+    if legacy_preview:
+        import copy
+
+        prepare = execution.prepare_saved_plan
+
+        def incomplete_preview(*args, **kwargs):
+            report = copy.deepcopy(prepare(*args, **kwargs))
+            for edit in report["preview"]["edits"]:
+                if edit["path"].endswith(".py") and edit["path"] != "setup.py":
+                    edit["content"] = (repo / edit["path"]).read_text()
+            return report
+
+        monkeypatch.setattr(execution, "prepare_saved_plan", incomplete_preview)
+    child = execution.submit_execution(
+        store, parent["id"], "code", repair_limit=repair_limit, repair_provider=repair_provider
+    )
     return store, child, calls, workflow
 
 
@@ -438,24 +441,26 @@ def test_runtime_repairs_then_repeats_both_candidate_checks(saved_runtime_plan, 
         saved_runtime_plan,
         monkeypatch,
         tmp_path,
-        failures=1,
+        legacy_preview=True,
+        repair_provider="ollama",
         repair_limit=1,
     )
 
     def repair(files, failure, *, record_usage, **kwargs):
-        assert failure["stage"] == "candidate"
+        assert failure["stage"] == "compatibility"
         assert failure["compatibilityMatrix"]["target"]["retryApi"]["constructorParameters"] == [
             "allowed_methods"
         ]
         record_usage({"input": 20, "output": 30})
-        return {"edits": [{"path": "client.py", "content": files["client.py"] + "\n# repaired\n"}]}
+        assert len(failure["issues"]) == 2
+        return {"actions": [failure["availableActions"][0]]}
 
     monkeypatch.setattr(execution, "propose_repair", repair)
     result = workflow.execute(store, store.claim("worker", child["id"]))
     assert result["state"] == "COMPLETE", result["error"]
     recovery = result["checkpoint"]["plannedRecovery"]
     assert recovery["requests"] == 1 and recovery["calls"][0]["usage"]["output"] == 30
-    assert sum(item[0] == "candidate" for item in calls) == 3
+    assert sum(item[0] == "candidate" for item in calls) == 2
 
 
 def test_runtime_noop_repair_fails_without_changing_protected_files(
@@ -465,7 +470,8 @@ def test_runtime_noop_repair_fails_without_changing_protected_files(
         saved_runtime_plan,
         monkeypatch,
         tmp_path,
-        failures=10,
+        legacy_preview=True,
+        repair_provider="ollama",
         repair_limit=2,
     )
     monkeypatch.setattr(
@@ -476,7 +482,7 @@ def test_runtime_noop_repair_fails_without_changing_protected_files(
         },
     )
     result = workflow.execute(store, store.claim("worker", child["id"]))
-    assert result["state"] == "FAILED" and "no progress" in result["error"]
+    assert result["state"] == "FAILED" and "offered" in result["error"]
     assert result["checkpoint"]["plannedRecovery"]["requests"] == 1
     assert not result["checkpoint"]["plannedRecovery"]["repairs"]
 
@@ -574,14 +580,15 @@ def test_recovery_replays_accepted_repair_without_another_model_call(
         saved_runtime_plan,
         monkeypatch,
         tmp_path,
-        failures=1,
+        legacy_preview=True,
+        repair_provider="ollama",
         repair_limit=1,
     )
     proposals = []
 
     def repair(files, failure, **kwargs):
         proposals.append(failure)
-        return {"edits": [{"path": "client.py", "content": files["client.py"] + "\n# accepted\n"}]}
+        return {"actions": [failure["availableActions"][0]]}
 
     monkeypatch.setattr(execution, "propose_repair", repair)
     save = store.save
@@ -603,7 +610,8 @@ def test_recovery_replays_accepted_repair_without_another_model_call(
     assert result["state"] == "COMPLETE", result["error"]
     assert len(proposals) == 1 and result["checkpoint"]["plannedRecovery"]["requests"] == 1
     candidate = execution.core.ROOT / ".runs" / str(child["id"]) / "attempt-2/candidate/client.py"
-    assert candidate.read_text().endswith("# accepted\n")
+    assert "allowed_methods=" in candidate.read_text()
+    assert "DEFAULT_ALLOWED_METHODS" in candidate.read_text()
 
 
 def test_cancelled_delivery_cannot_call_publisher(isolated_store, monkeypatch):
@@ -623,22 +631,34 @@ def test_cancelled_delivery_cannot_call_publisher(isolated_store, monkeypatch):
     assert workflow.execute(store, claimed)["state"] == "CANCELLED"
 
 
+@pytest.mark.parametrize("provider", ["deterministic", "ollama"])
 def test_cli_submits_repair_options_and_separate_reviewed_delivery(
     saved_runtime_plan,
     monkeypatch,
     tmp_path,
     capsys,
+    provider,
 ):
     from reposhift import cli
 
     store, fixture_child, calls, workflow = run_with_doubles(saved_runtime_plan, monkeypatch, tmp_path)
     monkeypatch.setattr(cli, "Store", lambda: store)
     monkeypatch.setattr(
-        "sys.argv", ["reposhift", "execute-plan", str(saved_runtime_plan[1]["id"]), "--repair-limit", "1"]
+        "sys.argv",
+        [
+            "reposhift",
+            "execute-plan",
+            str(saved_runtime_plan[1]["id"]),
+            "--repair-limit",
+            "1",
+            "--repair-provider",
+            provider,
+        ],
     )
     cli.main()
     submitted = json.loads(capsys.readouterr().out)
     assert store.get(submitted["id"])["input"]["repairLimit"] == 1
+    assert store.get(submitted["id"])["input"]["repairProvider"] == provider
     assert not submitted["publish"]
     completed = workflow.execute(store, store.claim("worker", submitted["id"]))
     assert completed["state"] == "COMPLETE", completed["error"]
@@ -706,3 +726,43 @@ def test_repair_stream_requires_completion_and_preserves_final_usage():
     assert result["prompt_eval_count"] == 3 and result["eval_count"] == 2
     with pytest.raises(ValueError, match="exactly once"):
         execution.decode_repair_response(final + final)
+
+
+@pytest.mark.parametrize("limit,state,rounds", [(2, "COMPLETE", 2), (1, "FAILED", 1)])
+def test_two_file_typed_progress_and_budget(isolated_store, tmp_path, monkeypatch, limit, state, rounds):
+    import shutil
+
+    from control_helpers import load_control_module
+
+    from reposhift.core import ROOT
+
+    fixture_plan = load_control_module().fixture_plan
+
+    source = tmp_path / "source"
+    shutil.copytree(ROOT / "fixtures/planned-repair-two-round/base", source)
+    parent = fixture_plan(isolated_store, source)
+    store, child, calls, workflow = run_with_doubles(
+        (isolated_store, parent, source),
+        monkeypatch,
+        tmp_path,
+        repair_limit=limit,
+        legacy_preview=True,
+    )
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("Registered deterministic repairs must not call a model")
+
+    monkeypatch.setattr(execution, "propose_repair", forbidden)
+    result = workflow.execute(store, store.claim("typed-worker", child["id"]))
+    assert result["state"] == state, result["error"]
+    recovery = result["checkpoint"]["plannedRecovery"]
+    assert recovery["rounds"] == len(recovery["repairs"]) == rounds
+    assert recovery["requests"] == 0 and not recovery.get("calls")
+    artifacts = {item["name"]: item["value"] for item in store.artifacts(child["id"])}
+    assert len(artifacts["planned-repair-diagnostic-1"]["issues"]) == 4
+    if state == "COMPLETE":
+        assert len(artifacts["planned-repair-diagnostic-2"]["issues"]) == 2
+        assert artifacts["execution-verification"]["fullTreePassed"]
+    else:
+        assert "budget exhausted" in result["error"]
+        assert "execution-verification" not in artifacts

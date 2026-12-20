@@ -48,7 +48,13 @@ def main():
         type=int,
         choices=range(3),
         default=0,
-        help="Allow up to two local Ollama repairs; no paid inference",
+        help="Allow up to two typed repair rounds; no paid inference",
+    )
+    execution.add_argument(
+        "--repair-provider",
+        choices=["deterministic", "ollama"],
+        default="deterministic",
+        help="Select typed actions automatically or with local Ollama",
     )
     delivery = actions.add_parser("publish-execution", help="Queue reviewed exact-tree draft delivery")
     delivery.add_argument("id")
@@ -160,6 +166,7 @@ def main():
             implementation_identity(),
             acquire_wheels=args.acquire_wheels,
             repair_limit=args.repair_limit,
+            repair_provider=args.repair_provider,
         )
         print(json.dumps({"id": str(run["id"]), "state": run["state"], "publish": False}))
     elif args.action == "publish-execution":

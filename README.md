@@ -67,7 +67,9 @@ recovered after interruption, and submitted for exact-tree review before draft
 publication. Follow the [planned execution guide](docs/operations/planned-execution.md)
 for commands, verification requirements, and current validation limits.
 The [live validation record](docs/evidence/2026-12-19-live-planned-validation/README.md)
-retains the controlled repair outcomes and their limits.
+retains the historical model repair outcomes and their limits.
+The [typed repair controls](docs/evidence/2026-12-19-typed-repair/README.md) verify
+two deterministic repair rounds, budget exhaustion, and coordinator recovery.
 
 ## Supported migrations
 

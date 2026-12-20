@@ -1,0 +1,82 @@
+{
+  "scope": "Real coordinator and Docker on an engineered synthetic two-file Retry fixture; not a model or benchmark success claim",
+  "implementationHash": "d980b69b3d4ec7e477f5dab3263d63b9ee93fe635951060dc57d82920b668d6a",
+  "harnessHash": "64389b31f2c3169dba383ba98ceafecd724b0e97bdd42d4511d7dba9b7eeda56",
+  "fixtureHash": "65f68045dc12246d5dd065a9992790314a62fe8a2b6fd0f997db670ee3a73fb3",
+  "selectedCases": {
+    "two-round": {
+      "runId": "186cb5cf-50d9-430d-b108-46e44e0b67c6",
+      "state": "COMPLETE",
+      "rounds": 2,
+      "modelRequests": 0,
+      "fence": 1,
+      "controlPassed": true
+    },
+    "budget": {
+      "runId": "cce2ef6d-921e-48f2-a809-d23c6929abe6",
+      "state": "FAILED",
+      "rounds": 1,
+      "modelRequests": 0,
+      "fence": 1,
+      "controlPassed": true
+    },
+    "recovery": {
+      "runId": "20db943d-9dd8-48c4-829d-d288aad1e2e8",
+      "state": "COMPLETE",
+      "rounds": 2,
+      "modelRequests": 0,
+      "fence": 2,
+      "controlPassed": true
+    }
+  },
+  "preservedAttempts": 6,
+  "initialUnexpectedFailure": {
+    "runId": "fd223fbf-12ab-4074-b71e-cc6840825805",
+    "state": "FAILED",
+    "error": "Execution image changed during recovery",
+    "cause": "A recipe resolver was passed an image digest and selected the default runner. Exact immutable image resolution fixes it."
+  },
+  "recovery": {
+    "fault": "SIGKILL after first accepted action committed, before candidate write",
+    "leaseExpiryForced": false,
+    "finalFence": 2,
+    "totalRepairRounds": 2,
+    "totalAcceptedActions": 2,
+    "modelRequests": 0
+  },
+  "outsideInterventions": [
+    "Engineered planning fixture, not model-generated planning.",
+    "Only initial source transformation preview is fault-injected; runtime diagnostics/actions/verification remain real.",
+    "Supervisor injects SIGKILL and restarts a worker after natural expiry.",
+    "Product image resolver was corrected between retained initial and final control sets."
+  ],
+  "limits": [
+    "Only registered Retry renames are repairable.",
+    "Unrelated failures without an offered action fail closed.",
+    "No live Ollama typed-action selection was evaluated.",
+    "No unfamiliar-repository, cloud, general migration rate, latency or resume metric claim."
+  ],
+  "verificationForCompletedCases": {
+    "originalFixtureTestsPerEnvironment": 4,
+    "candidateEnvironments": [
+      "urllib3 1.26.18",
+      "urllib3 2.2.3"
+    ],
+    "independentInstalledPolicyChecks": true,
+    "wheelIntegrity": true,
+    "protectedFullTree": true,
+    "negativeControls": true
+  },
+  "regressionChecks": {
+    "python": {
+      "command": "env -u PYTHONPATH .venv/bin/pytest -q python_tests",
+      "passed": 801,
+      "existingDependencyWarnings": 1
+    },
+    "nodeUnit": 66,
+    "nodeIntegration": 21,
+    "fixtureControls": 20,
+    "buildLintFormat": "passed",
+    "affectedTestsWithoutPythonpath": 46
+  }
+}

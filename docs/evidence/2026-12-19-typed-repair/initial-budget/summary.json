@@ -1,0 +1,16 @@
+{
+  "case": "budget",
+  "runId": "6cb0ef6f-d8af-4011-8d7a-9f67d62c1faf",
+  "planningRunId": "bf21ee15-da01-4644-8073-c9daf9543f98",
+  "fixtureHash": "65f68045dc12246d5dd065a9992790314a62fe8a2b6fd0f997db670ee3a73fb3",
+  "harnessHash": "a2511ee45f862f723f471d08892f2a6c51709199af35315c4721dec0e3a0430d",
+  "planningFixtureModelGenerated": false,
+  "scope": "controlled synthetic two-file repair; not a benchmark or model success",
+  "controlPassed": true,
+  "outcome": "expected-budget-failure",
+  "terminalState": "FAILED",
+  "rounds": 1,
+  "modelRequests": 0,
+  "fence": 1,
+  "image": "sha256:2344f817dbbebd36dc9d7ed2c0c1ea8db2b61746ca55d0c35f9ccf5ad870459a"
+}

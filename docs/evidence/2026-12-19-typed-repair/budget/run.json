@@ -1,0 +1,57 @@
+{
+  "id": "cce2ef6d-921e-48f2-a809-d23c6929abe6",
+  "key": "34670ac2-0c53-41f4-801a-204403897f4d",
+  "request_hash": "107cabc54318591920027111c4edaea61a184b2ad92089e3482605e9997ebf71",
+  "input": {
+    "mode": "planned-execution",
+    "publish": false,
+    "planHash": "cf40dd97313c529b0e9e58a44aeff31e0b09ab66a74b15fb8fa92253df037d50",
+    "provider": "deterministic",
+    "repairLimit": 1,
+    "repairModel": "qwen2.5:7b",
+    "contractHash": "a19039148f674a18b9e4e26f1328e2dcacafb01fdef68bc21d93daf589e7a11a",
+    "acquireWheels": true,
+    "planningRunId": "ca0753d9-93a4-4dda-a764-fa805cce09dc",
+    "repairProvider": "deterministic",
+    "executionSourceHash": "65f68045dc12246d5dd065a9992790314a62fe8a2b6fd0f997db670ee3a73fb3",
+    "executionImplementationHash": "d980b69b3d4ec7e477f5dab3263d63b9ee93fe635951060dc57d82920b668d6a"
+  },
+  "state": "FAILED",
+  "checkpoint": {
+    "usage": [],
+    "tokens": 0,
+    "patches": [],
+    "repairs": 0,
+    "requests": 0,
+    "reservedTokens": 0,
+    "plannedRecovery": {
+      "seen": [
+        "b00ac748e4babdb1f7238bab25c164ebada261340be79c7860fd241afbfc7f90"
+      ],
+      "image": "sha256:2344f817dbbebd36dc9d7ed2c0c1ea8db2b61746ca55d0c35f9ccf5ad870459a",
+      "rounds": 1,
+      "repairs": [
+        {
+          "actions": [
+            {
+              "path": "repair_fixture/first.py",
+              "tool": "modernize_retry_api",
+              "sourceHash": "5e909a5f4a488a02382a79e428491f716db61eab8c3a39620229cca0dce5f9a2",
+              "capabilityHash": "86ce423088cba303573252121abea2921b322b106a112a55cf1ac0962ba3f3c9"
+            }
+          ]
+        }
+      ],
+      "requests": 0
+    }
+  },
+  "fence": 1,
+  "cancel_requested": false,
+  "lease_owner": "real-repair-control",
+  "lease_until": null,
+  "created_at": "2026-12-20 01:20:03.099510+00:00",
+  "updated_at": "2026-12-20 01:20:12.729607+00:00",
+  "error": "Candidate failed; repair budget exhausted: {'stage': 'compatibility', 'error': 'Supported legacy Retry APIs remain'}",
+  "engine": "python",
+  "protocol_version": 1
+}

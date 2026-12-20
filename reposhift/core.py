@@ -424,6 +424,16 @@ def apply_patch(root: Path, patch: dict, allowed: list[str], allowed_new=()) -> 
                 handle.write(edit["content"])
 
 
+def resolve_immutable_image(image_id: str) -> str:
+    """Resolve exactly the saved local image ID, without any recipe/tag fallback."""
+    if not isinstance(image_id, str) or not re.fullmatch(r"sha256:[0-9a-f]{64}", image_id):
+        raise ValueError("A full immutable execution image ID is required")
+    result = command(["docker", "image", "inspect", image_id, "--format", "{{.Id}}"], timeout=30)
+    if result["code"] or result["output"].strip() != image_id:
+        raise RuntimeError("Saved immutable execution image is unavailable or changed")
+    return image_id
+
+
 def resolve_image(recipe_id: str | None = None) -> str | dict:
     if recipe_id in RETRY_PROFILE_IDS:
         name = recipe(recipe_id)["runnerImage"]

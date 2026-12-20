@@ -1,0 +1,74 @@
+{
+  "id": "03df97dc-301d-47a1-9eec-ed1ff643e70f",
+  "key": "251148d3-686d-48cd-8519-54e652885303",
+  "request_hash": "ccd2a833c32f433044eda22c78d249bf30d18840368ba09a51591779813c8d01",
+  "input": {
+    "mode": "planned-execution",
+    "publish": false,
+    "planHash": "cf40dd97313c529b0e9e58a44aeff31e0b09ab66a74b15fb8fa92253df037d50",
+    "provider": "deterministic",
+    "repairLimit": 2,
+    "repairModel": "qwen2.5:7b",
+    "contractHash": "a19039148f674a18b9e4e26f1328e2dcacafb01fdef68bc21d93daf589e7a11a",
+    "acquireWheels": true,
+    "planningRunId": "98491a83-5000-4e8d-994f-6627be606b36",
+    "repairProvider": "deterministic",
+    "executionSourceHash": "65f68045dc12246d5dd065a9992790314a62fe8a2b6fd0f997db670ee3a73fb3",
+    "executionImplementationHash": "34efe1004a6af0c53d435672dd5ed7656f1b37fa33c90bcf222acd47ad48e061"
+  },
+  "state": "COMPLETE",
+  "checkpoint": {
+    "usage": [],
+    "tokens": 0,
+    "patches": [],
+    "repairs": 0,
+    "requests": 0,
+    "reservedTokens": 0,
+    "plannedRecovery": {
+      "seen": [
+        "b00ac748e4babdb1f7238bab25c164ebada261340be79c7860fd241afbfc7f90",
+        "70e18e4bdf6291adb8f3e83d40b6c3f5cea4f40db1ea7cdf7d1280fea9507bd2"
+      ],
+      "image": "sha256:2344f817dbbebd36dc9d7ed2c0c1ea8db2b61746ca55d0c35f9ccf5ad870459a",
+      "rounds": 2,
+      "repairs": [
+        {
+          "actions": [
+            {
+              "path": "repair_fixture/first.py",
+              "tool": "modernize_retry_api",
+              "sourceHash": "5e909a5f4a488a02382a79e428491f716db61eab8c3a39620229cca0dce5f9a2",
+              "capabilityHash": "86ce423088cba303573252121abea2921b322b106a112a55cf1ac0962ba3f3c9"
+            }
+          ]
+        },
+        {
+          "actions": [
+            {
+              "path": "repair_fixture/second.py",
+              "tool": "modernize_retry_api",
+              "sourceHash": "ac965b6d66f33aec1f3a386a0440b8cd0238decc80e2454c478d4d19d3976afe",
+              "capabilityHash": "86ce423088cba303573252121abea2921b322b106a112a55cf1ac0962ba3f3c9"
+            }
+          ]
+        }
+      ],
+      "requests": 0
+    },
+    "executionVerification": {
+      "manualReview": "pending",
+      "candidateTreeHash": "4b17c019c9c5ec9dd0d20515c5f7722638775b94f5b788b8063b5702198b6bb0",
+      "automatedChecksPassed": true,
+      "publicationAuthorized": false
+    }
+  },
+  "fence": 1,
+  "cancel_requested": false,
+  "lease_owner": "real-repair-control",
+  "lease_until": null,
+  "created_at": "2026-12-20 01:13:55.433091+00:00",
+  "updated_at": "2026-12-20 01:14:10.191448+00:00",
+  "error": null,
+  "engine": "python",
+  "protocol_version": 1
+}

@@ -112,6 +112,8 @@ def reviewed_publication(store, execution_id, repository, upstream, base_commit,
             "manualReview": review,
             "deliveryAuthorization": "explicit publish-execution submission; separate from review",
             "verificationScope": "planned-retry-installed-wheel-matrix",
+            "repairProvider": parent["input"].get("repairProvider", "ollama"),
+            "repairRounds": parent["checkpoint"].get("plannedRecovery", {}).get("rounds", 0),
             "repairCalls": parent["checkpoint"].get("plannedRecovery", {}).get("calls", []),
         },
     }

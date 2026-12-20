@@ -1,0 +1,9 @@
+{
+  "case": "recovery",
+  "runId": "fd223fbf-12ab-4074-b71e-cc6840825805",
+  "planningRunId": "15b8fe50-3c1e-4a34-94c0-f4c0a196a426",
+  "fixtureHash": "65f68045dc12246d5dd065a9992790314a62fe8a2b6fd0f997db670ee3a73fb3",
+  "harnessHash": "a2511ee45f862f723f471d08892f2a6c51709199af35315c4721dec0e3a0430d",
+  "planningFixtureModelGenerated": false,
+  "scope": "controlled synthetic two-file repair; not a benchmark or model success"
+}

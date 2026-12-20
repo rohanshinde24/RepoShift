@@ -48,6 +48,7 @@ def run(args):
 def environment(requirements):
     import inspect
     import platform
+    import warnings
 
     import urllib3
     from urllib3.util.retry import Retry
@@ -58,12 +59,22 @@ def environment(requirements):
         if not requirement.specifier.contains(version, prereleases=False):
             raise ValueError(f"Installed {requirement.name}=={version} does not satisfy {declaration}")
     run(["-m", "pip", "check"])
+    # Deprecated library aliases may resolve through a metaclass without appearing in dir().
+    attributes = set(name for name in dir(Retry) if name.startswith("DEFAULT_"))
+    for name in ("DEFAULT_METHOD_WHITELIST", "DEFAULT_ALLOWED_METHODS"):
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", DeprecationWarning)
+            try:
+                getattr(Retry, name)
+            except AttributeError:
+                continue
+        attributes.add(name)
     return {
         "python": platform.python_version(),
         "urllib3": urllib3.__version__,
         "retryApi": {
             "constructorParameters": sorted(inspect.signature(Retry).parameters),
-            "classAttributes": sorted(name for name in dir(Retry) if name.startswith("DEFAULT_")),
+            "classAttributes": sorted(attributes),
         },
         "distributions": sorted(
             (dist.metadata["Name"], dist.version) for dist in importlib.metadata.distributions()

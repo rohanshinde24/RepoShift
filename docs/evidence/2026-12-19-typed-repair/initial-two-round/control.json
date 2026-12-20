@@ -1,0 +1,9 @@
+{
+  "case": "two-round",
+  "runId": "03df97dc-301d-47a1-9eec-ed1ff643e70f",
+  "planningRunId": "98491a83-5000-4e8d-994f-6627be606b36",
+  "fixtureHash": "65f68045dc12246d5dd065a9992790314a62fe8a2b6fd0f997db670ee3a73fb3",
+  "harnessHash": "a2511ee45f862f723f471d08892f2a6c51709199af35315c4721dec0e3a0430d",
+  "planningFixtureModelGenerated": false,
+  "scope": "controlled synthetic two-file repair; not a benchmark or model success"
+}

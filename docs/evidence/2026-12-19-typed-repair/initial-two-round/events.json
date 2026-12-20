@@ -1,0 +1,55 @@
+[
+  {
+    "state": "ANALYZE",
+    "detail": {},
+    "at": "2026-12-20 01:13:56.212104+00:00"
+  },
+  {
+    "state": "BUILD",
+    "detail": {},
+    "at": "2026-12-20 01:13:59.327808+00:00"
+  },
+  {
+    "state": "REPAIR",
+    "detail": {
+      "round": 1,
+      "provider": "deterministic"
+    },
+    "at": "2026-12-20 01:14:01.292278+00:00"
+  },
+  {
+    "state": "BUILD",
+    "detail": {
+      "acceptedRepair": 1
+    },
+    "at": "2026-12-20 01:14:01.327212+00:00"
+  },
+  {
+    "state": "REPAIR",
+    "detail": {
+      "round": 2,
+      "provider": "deterministic"
+    },
+    "at": "2026-12-20 01:14:01.375816+00:00"
+  },
+  {
+    "state": "BUILD",
+    "detail": {
+      "acceptedRepair": 2
+    },
+    "at": "2026-12-20 01:14:01.448963+00:00"
+  },
+  {
+    "state": "VERIFY",
+    "detail": {},
+    "at": "2026-12-20 01:14:05.097763+00:00"
+  },
+  {
+    "state": "COMPLETE",
+    "detail": {
+      "scope": "automated-verification",
+      "manualReview": "pending"
+    },
+    "at": "2026-12-20 01:14:10.191448+00:00"
+  }
+]

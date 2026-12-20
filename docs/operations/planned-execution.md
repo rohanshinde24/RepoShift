@@ -107,9 +107,9 @@ namespace packages, custom test adapters, arbitrary build environments, private
 indexes and network-dependent tests are unsupported. Failure does not authorize
 an assistant to supply a repository-specific workaround. Observed Retry behavior
 is not universal application or dependency compatibility. Broader agent-directed
-repair remains open. The narrow local repair path is implemented, but successful
-live repair remains unproven. Reviewed draft publication has been verified on the
-known repository described below.
+repair remains open. Narrow deterministic typed repair is implemented for the
+registered Retry renames. Model-guided repair success remains unproven. Reviewed
+draft publication has been verified on the known repository described below.
 
 
 ## Optional bounded repair
@@ -118,28 +118,68 @@ known repository described below.
 python -m reposhift.cli execute-plan PLANNING_RUN_ID --repair-limit 2
 ```
 
-Ollama must be running locally with `REPOSHIFT_OLLAMA_MODEL` installed (default
-`qwen2.5:7b`). The model name is frozen at submission; the local server controls
-which weights that name resolves to. Successful live model repair and model weight reproducibility have not been
-established for this path. The retained [live repair control](../evidence/2026-12-19-live-planned-validation/README.md)
-contains every development request, including failures and unknown timeout usage.
+The default `--repair-provider deterministic` selects a registered action without
+calling a model. Each round applies `modernize_retry_api` to one owned file using
+the existing LibCST Retry transformation. Both supported deprecated identifiers
+in that file change atomically; argument values, surrounding code, modes, tests,
+dependencies and assets stay protected.
 
-Only a failed candidate sandbox or installed Retry policy comparison can request
-repair. Repair diagnostics include constructor parameter names and default-attribute
-names observed inside both installed environments, before any application code runs. A failed original baseline, environment, wheel-integrity or negative-control
-check stops execution. A repair may replace existing owned Python sources only;
-dependencies, tests, assets and modes stay protected. Each accepted repair reruns
-both candidate environments. Repeated candidate hashes stop the loop. All original
-verification and negative-control gates still apply.
+Before candidate execution, semantic diagnostics list all supported legacy
+keyword and constant uses across the owned files. They include actual constructor
+parameters and class attributes observed in both installed environments. Registered
+deprecated aliases are probed directly because they can be absent from `dir()`.
+Diagnostics run again after each accepted action. Once no known legacy uses
+remain, the complete candidate matrix, original tests, installed policy, wheel
+integrity, protected-tree checks and negative controls must pass. An unrelated
+candidate failure with no offered repair action stops execution.
 
-`checkpoint.plannedRecovery.calls` records each reserved local repair request and
-its reported input/output token counts. A missing response leaves usage unknown.
-These separate repair records must be included when interpreting the legacy
-coordinator's model counters, which do not include planned repair requests.
-Requests have bounded input/output bytes and generation length. Streaming checks
-a 60-second monotonic deadline between chunks; a blocking read can add up to its
-30-second timeout. A completed final event and valid usage counts are required. Local calls
-incur no Azure API charges.
+Actions bind the file path, source hash and capability hash. Stale, unowned,
+extra-field, multi-action and full-source replacement proposals are rejected.
+Accepted actions are checkpointed before application and replayed on recovery.
+`checkpoint.plannedRecovery.rounds` counts repair attempts; `requests` counts only
+model requests. A one-round limit cannot complete a two-file repair.
+
+For optional local model selection:
+
+```sh
+python -m reposhift.cli execute-plan PLANNING_RUN_ID \
+  --repair-limit 2 --repair-provider ollama
+```
+
+Ollama must be running with `REPOSHIFT_OLLAMA_MODEL` installed (default
+`qwen2.5:7b`). It may select exactly one offered action. It cannot submit source
+code, invented replacement identifiers, test changes or commands. The model name
+is frozen at submission; the local server controls its weights. Successful live
+model selection and weight reproducibility remain unproven. The historical
+[full-source repair controls](../evidence/2026-12-19-live-planned-validation/README.md)
+retain all four failed requests; those results do not measure the new typed path.
+
+`checkpoint.plannedRecovery.calls` records reserved local model requests and their
+reported token counts. Missing response usage stays unknown. These separate model
+records must be included when reading the legacy coordinator counters, which do
+not include planned repair inference. Streaming checks a 60-second monotonic
+deadline between chunks; a blocking read can add up to 30 seconds. Completion and
+valid final usage are required before accepting a model selection. There is no
+paid inference in this path.
+
+To reproduce the disclosed real coordinator controls, run these serially with
+the required Docker images and PostgreSQL available:
+
+```sh
+PYTHONPATH=. python scripts/validate_planned_repair.py --case two-round
+PYTHONPATH=. python scripts/validate_planned_repair.py --case budget
+PYTHONPATH=. python scripts/validate_planned_repair.py --case recovery
+```
+
+The synthetic fixture has two factories and an engineered planning input. The
+harness restores original owned sources in the initial transformation preview.
+It does not mock sandboxes, diagnostics, actions, leases or verification. The
+recovery case uses SIGKILL after the first accepted action is committed and waits
+for natural lease expiry before starting its replacement. A passed budget control
+means the migration correctly ends in `FAILED`; it is not a successful migration.
+Reports remain under `reports/local/typed-repair-controls/`. The retained
+[real control evidence](../evidence/2026-12-19-typed-repair/README.md) includes the
+first failed recovery and the final passing controls.
 
 ## Reviewed draft publication
 
@@ -166,7 +206,8 @@ protocol doubles. Live canonical draft delivery is verified on a reused known
 repository plan: [reviewed PR](https://github.com/rohanshinde24/reposhift-ci-release-demo/pull/1),
 [readback evidence](../evidence/2026-12-19-live-planned-validation/delivery-readback.json).
 That migration used zero repair calls. All four separate local repair development
-requests failed full verification, so successful live repair remains unproven.
+requests failed full verification. They predate typed action selection and do not
+establish successful model-guided repair.
 
 An older saved plan may be revalidated with `prepare-plan`. Execution and review
 must bind the current implementation; an older execution cannot waive that

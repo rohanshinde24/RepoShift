@@ -1,0 +1,9 @@
+{
+  "case": "budget",
+  "runId": "cce2ef6d-921e-48f2-a809-d23c6929abe6",
+  "planningRunId": "ca0753d9-93a4-4dda-a764-fa805cce09dc",
+  "fixtureHash": "65f68045dc12246d5dd065a9992790314a62fe8a2b6fd0f997db670ee3a73fb3",
+  "harnessHash": "64389b31f2c3169dba383ba98ceafecd724b0e97bdd42d4511d7dba9b7eeda56",
+  "planningFixtureModelGenerated": false,
+  "scope": "controlled synthetic two-file repair; not a benchmark or model success"
+}

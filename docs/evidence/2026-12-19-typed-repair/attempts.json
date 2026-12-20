@@ -1,0 +1,80 @@
+[
+  {
+    "case": "initial-two-round",
+    "runId": "03df97dc-301d-47a1-9eec-ed1ff643e70f",
+    "state": "COMPLETE",
+    "error": null,
+    "rounds": 2,
+    "modelRequests": 0,
+    "fence": 1,
+    "implementationHash": "34efe1004a6af0c53d435672dd5ed7656f1b37fa33c90bcf222acd47ad48e061",
+    "controlPassed": true,
+    "summaryAvailable": true,
+    "selectedForFinalValidation": false
+  },
+  {
+    "case": "initial-budget",
+    "runId": "6cb0ef6f-d8af-4011-8d7a-9f67d62c1faf",
+    "state": "FAILED",
+    "error": "Candidate failed; repair budget exhausted: {'stage': 'compatibility', 'error': 'Supported legacy Retry APIs remain'}",
+    "rounds": 1,
+    "modelRequests": 0,
+    "fence": 1,
+    "implementationHash": "34efe1004a6af0c53d435672dd5ed7656f1b37fa33c90bcf222acd47ad48e061",
+    "controlPassed": true,
+    "summaryAvailable": true,
+    "selectedForFinalValidation": false
+  },
+  {
+    "case": "initial-recovery-failed",
+    "runId": "fd223fbf-12ab-4074-b71e-cc6840825805",
+    "state": "FAILED",
+    "error": "Execution image changed during recovery",
+    "rounds": 1,
+    "modelRequests": 0,
+    "fence": 2,
+    "implementationHash": "34efe1004a6af0c53d435672dd5ed7656f1b37fa33c90bcf222acd47ad48e061",
+    "controlPassed": false,
+    "summaryAvailable": false,
+    "selectedForFinalValidation": false
+  },
+  {
+    "case": "two-round",
+    "runId": "186cb5cf-50d9-430d-b108-46e44e0b67c6",
+    "state": "COMPLETE",
+    "error": null,
+    "rounds": 2,
+    "modelRequests": 0,
+    "fence": 1,
+    "implementationHash": "d980b69b3d4ec7e477f5dab3263d63b9ee93fe635951060dc57d82920b668d6a",
+    "controlPassed": true,
+    "summaryAvailable": true,
+    "selectedForFinalValidation": true
+  },
+  {
+    "case": "budget",
+    "runId": "cce2ef6d-921e-48f2-a809-d23c6929abe6",
+    "state": "FAILED",
+    "error": "Candidate failed; repair budget exhausted: {'stage': 'compatibility', 'error': 'Supported legacy Retry APIs remain'}",
+    "rounds": 1,
+    "modelRequests": 0,
+    "fence": 1,
+    "implementationHash": "d980b69b3d4ec7e477f5dab3263d63b9ee93fe635951060dc57d82920b668d6a",
+    "controlPassed": true,
+    "summaryAvailable": true,
+    "selectedForFinalValidation": true
+  },
+  {
+    "case": "recovery",
+    "runId": "20db943d-9dd8-48c4-829d-d288aad1e2e8",
+    "state": "COMPLETE",
+    "error": null,
+    "rounds": 2,
+    "modelRequests": 0,
+    "fence": 2,
+    "implementationHash": "d980b69b3d4ec7e477f5dab3263d63b9ee93fe635951060dc57d82920b668d6a",
+    "controlPassed": true,
+    "summaryAvailable": true,
+    "selectedForFinalValidation": true
+  }
+]

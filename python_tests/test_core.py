@@ -193,3 +193,25 @@ def test_compiler_repairs_single_arrow_catch_fallback():
         "path": "src/reader.ts",
         "content": "export const read = () => load().catch(error => { throw error; });",
     }
+
+
+def test_immutable_image_lookup_uses_saved_digest_not_recipe_fallback(monkeypatch):
+    saved = "sha256:" + "a" * 64
+    calls = []
+    monkeypatch.setenv("REPOSHIFT_RUNNER_IMAGE", "unrelated-runner:dev")
+
+    def inspect(argv, **kwargs):
+        calls.append(argv)
+        return {"code": 0, "output": saved + "\n"}
+
+    monkeypatch.setattr(core, "command", inspect)
+    assert core.resolve_immutable_image(saved) == saved
+    assert calls == [["docker", "image", "inspect", saved, "--format", "{{.Id}}"]]
+    monkeypatch.setattr(core, "command", lambda *args, **kwargs: {"code": 0, "output": "sha256:" + "b" * 64})
+    with pytest.raises(RuntimeError, match="unavailable or changed"):
+        core.resolve_immutable_image(saved)
+    monkeypatch.setattr(core, "command", lambda *args, **kwargs: {"code": 1, "output": "missing"})
+    with pytest.raises(RuntimeError, match="unavailable or changed"):
+        core.resolve_immutable_image(saved)
+    with pytest.raises(ValueError, match="full immutable"):
+        core.resolve_immutable_image("runner:dev")
